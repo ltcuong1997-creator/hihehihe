@@ -10372,7 +10372,7 @@ function AttReqCard({ r, hot, act, onOpen }) {
 /* Hộp duyệt nhanh / xem chi tiết một đề xuất chấm công. Người tới lượt duyệt thì có ô ý kiến + nút
    Duyệt / Từ chối; người khác mở ra chỉ để xem ảnh và vết duyệt. */
 function AttReqQuick({ r, onClose }) {
-  const { cfg, user, att, saveAtt, saveAttReq, employees, addAdj, toast } = useApp();
+  const { cfg, user, att, saveAtt, saveAttReq, delAttReq, employees, addAdj, adjs, delAdj, toast } = useApp();
   const [note, setNote] = useState('');
   const [pay, setPay] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -10399,12 +10399,13 @@ function AttReqQuick({ r, onClose }) {
     }
     if (r.kind === 'extra') {
       const amt = +(pay != null ? pay : r.est) || 0;
+      const adjId = uid('PA');
       if (amt > 0) addAdj({
-        id: uid('PA'), empId: r.empId, period: (r.date || '').slice(0, 7), type: 'add', amount: amt,
+        id: adjId, empId: r.empId, period: (r.date || '').slice(0, 7), type: 'add', amount: amt,
         note: 'Chấm bổ sung ' + dShort(r.date) + ' · ' + hoursTxt(r.mins || 0) + (r.reason ? ' · ' + r.reason : ''),
         by: user.id, at: new Date().toISOString(),
       });
-      saveAttReq({ ...r, status: 'approved', approver: user.id, amount: amt, appr: trace, decidedAt: new Date().toISOString(), decideNote: note });
+      saveAttReq({ ...r, status: 'approved', approver: user.id, amount: amt, ...(amt > 0 ? { adjId } : {}), appr: trace, decidedAt: new Date().toISOString(), decideNote: note });
       toast('Đã duyệt và cộng ' + money(amt) + ' vào bổ sung lương');
       return onClose();
     }
@@ -10436,18 +10437,40 @@ function AttReqQuick({ r, onClose }) {
     onClose();
   };
   const run = (fn) => { if (busy) return; setBusy(true); fn(); };
+  /* ADMIN xoá hẳn phiếu (gửi nhầm, trùng, duyệt nhầm). Phiếu làm thêm đã duyệt có cộng tiền thì gỡ luôn khoản
+     bổ sung lương đã cộng (theo adjId, phiếu cũ chưa lưu adjId thì dò đúng người + kỳ + nội dung + số tiền).
+     Phiếu chấm bù đã duyệt thì giờ vào/ra đã ghi vào bảng công KHÔNG tự gỡ — báo rõ để sửa tay ở Chấm công. */
+  const isAdmin = user.role === 'ADMIN';
+  const linkedAdj = r.kind === 'extra' && r.status === 'approved' && (+r.amount || 0) > 0
+    ? (adjs || []).find(a => a.id === r.adjId) || (adjs || []).find(a => a.empId === r.empId && a.period === String(r.date || '').slice(0, 7)
+      && +a.amount === +r.amount && String(a.note || '').startsWith('Chấm bổ sung ' + dShort(r.date)))
+    : null;
+  const remove = async () => {
+    const warn = r.status === 'approved'
+      ? (r.kind === 'extra'
+        ? ((+r.amount || 0) > 0 ? (linkedAdj ? '\n\nKhoản ' + money(r.amount) + ' đã cộng vào bổ sung lương sẽ được gỡ theo.' : '\n\nKhông tìm thấy khoản ' + money(r.amount) + ' đã cộng — kiểm tra lại ở Bổ sung lương.') : '')
+        : '\n\nGiờ vào/ra đã ghi vào bảng công KHÔNG tự gỡ — sửa tay ở trang Chấm công nếu cần.')
+      : '';
+    if (!(await zsAsk('Xoá hẳn phiếu đề xuất chấm công ' + dShort(r.date) + ' của ' + nameOf(r.empId) + '? Không khôi phục được.' + warn))) return;
+    if (linkedAdj) delAdj(linkedAdj.id);
+    delAttReq(r.id);
+    toast('Đã xoá phiếu' + (linkedAdj ? ' và gỡ ' + money(r.amount) + ' bổ sung lương' : ''));
+    onClose();
+  };
+  const delBtn = isAdmin ? <button className="btn3d gray sm" style={{ marginRight: 'auto', color: 'var(--red)' }} disabled={busy} onClick={remove}><Ic.trash size={14} /> Xoá phiếu</button> : null;
 
   return (
     <Modal title={(canAct ? 'Duyệt nhanh · ' : 'Đề xuất chấm công · ') + nameOf(r.empId)}
       sub={dShort(r.date) + ' · ' + b.name} onClose={onClose}
       footer={canAct ? <>
+        {delBtn}
         <button className="btn3d gray sm" onClick={onClose}>Đóng</button>
         <button className="btn3d red sm" disabled={busy} onClick={() => run(reject)}><Ic.close size={15} /> Từ chối</button>
         <button className="btn3d lead" disabled={busy} onClick={() => run(approve)}
           title={last ? 'Bậc cuối — ghi thẳng vào dữ liệu' : 'Chuyển tới ' + attStepLabel(chain[idx + 1], employees)}>
           <Ic.check size={16} /> {last ? (r.kind === 'extra' ? 'Duyệt & cộng lương' : 'Duyệt & ghi công') : 'Duyệt bậc ' + (idx + 1) + ' →'}
         </button>
-      </> : <button className="btn3d gray sm" onClick={onClose}>Đóng</button>}>
+      </> : <>{delBtn}<button className="btn3d gray sm" onClick={onClose}>Đóng</button></>}>
       <div style={{ display: 'flex', gap: 7, alignItems: 'center', flexWrap: 'wrap' }}>
         <span className="tag t-blue">{(shiftOf(r.shiftId) || {}).code || 'không rõ ca'}</span>
         <span className="tag t-gray mono">{r.inTime || '—'} → {r.outTime || '—'}</span>
@@ -61448,6 +61471,7 @@ function App() {
   };
   const saveQuizResult = (r) => { setQuizResults(p => ({ ...p, [r.id]: { ...(p[r.id] || {}), ...r, tries: ((p[r.id] || {}).tries || 0) + 1 } })); putDoc(COL.qz, r.id, r); };
   const saveAttReq = (r) => { setAttReqs(p => p.find(x => x.id === r.id) ? p.map(x => x.id === r.id ? r : x) : [r, ...p]); putDoc(COL.areq, r.id, r); };
+  const delAttReq = (id) => { setAttReqs(p => p.filter(x => x.id !== id)); rmDoc(COL.areq, id); };
   /* ---- Tồn kho ----
      Ghi ĐÈ cả document chứ không merge: `snaps` là mảng (merge thay cả mảng nên vẫn đúng), nhưng
      `items` là map mã hàng -> số lượng, mà bỏ một mã khỏi danh mục thì phải mất hẳn — merge sẽ
@@ -61709,7 +61733,7 @@ function App() {
     brand, saveBrand,
     sched, schedLoaded, saveSchedule, issues, addIssue, saveIssue, deposits, addDeposit, saveDeposit,
     adjs, addAdj, delAdj, vouchers, addVouchers, saveVoucher, recons, saveRecon, delRecon, rooms, saveRoom, rlogs,
-    notices, saveNotice, delNotice, ackNotice, reactNotice, cmtNotice, reqs, saveReq, delReq, bookings, saveBooking, delBooking, attReqs, saveAttReq, quizResults, saveQuizResult, elearn, saveElearn, ftlogs, saveFtlog, saveFtlogSoon,
+    notices, saveNotice, delNotice, ackNotice, reactNotice, cmtNotice, reqs, saveReq, delReq, bookings, saveBooking, delBooking, attReqs, saveAttReq, delAttReq, quizResults, saveQuizResult, elearn, saveElearn, ftlogs, saveFtlog, saveFtlogSoon,
     revenue, saveRevenue, targets, saveTarget, txns, saveTxn, saveTxns, incomes, saveInc, saveIncs, visits, saveVisits, aggs, saveAgg, rebuildAgg, loadAllVisits,
     recipes, saveRecipe, delRecipe,
     saveEmp, delEmp, wipeDemo, saveTicket, addTickets, delTicket, saveCfg, saveAtt, delAtt, saveReg, saveCheck, seedAll,
