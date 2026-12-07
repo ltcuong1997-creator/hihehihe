@@ -443,6 +443,10 @@ svg{flex-shrink:0}
 .bq-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .bq-sum{margin-left:auto;font-size:13.5px}
 @media (max-width:900px){.bq-wrap{grid-template-columns:1fr}.bq-list{position:static}.bq-items{max-height:36vh}}
+.pnl-lk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pnl-lk>div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:2px;background:#fff}
+.pnl-lk span{font-size:11.5px;font-weight:700;color:var(--txt-3)}.pnl-lk b{font-size:20px}.pnl-lk small{font-size:11.5px;color:var(--txt-3)}
+@media (max-width:640px){.pnl-lk{grid-template-columns:1fr}}
 .inp{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;transition:.15s;font-size:14px}
 .inp:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(24,72,74,.13)}
 /* ---- Dropdown ----
@@ -35188,6 +35192,9 @@ function PnlLogTab({ mo, brs, canEdit, onEdit }) {
   const tIn = sum('in', shown), tOut = sum('out', shown);
   const days = [];
   shown.forEach(r => { const d = days[days.length - 1]; if (d && d.date === r.date) d.list.push(r); else days.push({ date: r.date, list: [r] }); });
+  /* LUỸ KẾ từ đầu tháng tới hết từng ngày (theo đúng các dòng đang hiện) — chủ nhìn là biết tới hôm đó đã thu / chi bao nhiêu */
+  { let ci = 0, co = 0; for (let i = days.length - 1; i >= 0; i--) { ci += sum('in', days[i].list); co += sum('out', days[i].list); days[i].ci = ci; days[i].co = co; } }
+  const ratio = tIn > 0 ? Math.round(tOut / tIn * 100) : null;
   const SRC = { kv: ['KiotViet', 't-gray'], file: ['File', 't-gray'], zalo: ['Zalo bot', 't-blue'], app: ['Nhập tay', 't-gray'], stmt: ['Sao kê', 't-gray'] };
   const nZalo = rows.filter(r => r.src === 'zalo').length;
   const dLbl = (d) => { const x = new Date(d + 'T00:00:00'); return ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][x.getDay()] + ' · ' + d.slice(8) + '/' + d.slice(5, 7); };
@@ -35206,9 +35213,17 @@ function PnlLogTab({ mo, brs, canEdit, onEdit }) {
           <input className="inp" style={{ width: 180 }} placeholder="Tìm nội dung, nhóm…" value={q} onChange={e => setQ(e.target.value)} />
         </div>
       </div>
+      <div className="card-b" style={{ paddingBottom: 0 }}>
+        <div className="pnl-lk">
+          <div><span>Thu luỹ kế</span><b className="mono" style={{ color: 'var(--green)' }}>{money(tIn)}</b><small>{days.length ? 'từ 01/' + mo.slice(5) + ' tới ' + days[0].date.slice(8) + '/' + mo.slice(5) : '—'}</small></div>
+          <div><span>Chi luỹ kế</span><b className="mono" style={{ color: 'var(--red)' }}>{money(tOut)}</b><small>{ratio != null ? 'bằng ' + ratio + '% số đã thu' : '—'}</small></div>
+          <div><span>Còn lại (thu − chi)</span><b className="mono" style={{ color: tIn - tOut < 0 ? 'var(--red)' : 'var(--teal, #18484A)' }}>{money(tIn - tOut)}</b><small>{tIn - tOut < 0 ? 'đang chi nhiều hơn thu' : 'đang dương'}</small></div>
+        </div>
+      </div>
       <div className="card-b scroll-x">
         <table className="tb tb-compact">
-          <thead><tr><th>Ngày</th><th>Nhóm</th><th>Nội dung</th><th>Cơ sở</th><th>Nguồn</th><th style={{ textAlign: 'right' }}>Thu</th><th style={{ textAlign: 'right' }}>Chi</th></tr></thead>
+          <thead><tr><th>Ngày</th><th>Nhóm</th><th>Nội dung</th><th>Cơ sở</th><th>Nguồn</th><th style={{ textAlign: 'right' }}>Thu</th><th style={{ textAlign: 'right' }}>Chi</th>
+            <th style={{ textAlign: 'right' }}>Thu luỹ kế</th><th style={{ textAlign: 'right' }}>Chi luỹ kế</th></tr></thead>
           <tbody>
             {days.map(D => {
               const di = sum('in', D.list), dout = sum('out', D.list);
@@ -35217,6 +35232,8 @@ function PnlLogTab({ mo, brs, canEdit, onEdit }) {
                   <td colSpan={5}><b>{dLbl(D.date)}</b></td>
                   <td className="mono" style={{ textAlign: 'right', fontWeight: 700, color: 'var(--green)' }}>{di ? money(di) : ''}</td>
                   <td className="mono" style={{ textAlign: 'right', fontWeight: 700, color: 'var(--red)' }}>{dout ? money(dout) : ''}</td>
+                  <td className="mono" style={{ textAlign: 'right', fontWeight: 700, color: 'var(--green)', background: '#F1F7F2' }}>{money(D.ci)}</td>
+                  <td className="mono" style={{ textAlign: 'right', fontWeight: 700, color: 'var(--red)', background: '#FBF1EF' }}>{money(D.co)}</td>
                 </tr>
                 {D.list.map(r => {
                   const can = canEdit && r.t && txnIsPlan(r.t);
@@ -35229,15 +35246,16 @@ function PnlLogTab({ mo, brs, canEdit, onEdit }) {
                       <td><span className={'tag ' + SRC[r.src][1]}>{SRC[r.src][0]}</span>{r.by && <div className="rc-sub">{r.by}</div>}</td>
                       <td className="mono" style={{ textAlign: 'right', color: 'var(--green)' }}>{r.io === 'in' ? money(r.amt) : ''}</td>
                       <td className="mono" style={{ textAlign: 'right', color: r.cogs ? 'var(--ink-3, #888)' : 'var(--red)' }}>{r.io === 'out' ? money(r.amt) : ''}</td>
+                      <td /><td />
                     </tr>
                   );
                 })}
               </React.Fragment>);
             })}
-            {!days.length && <tr><td colSpan={7}><Empty title="Chưa có khoản thu chi nào" desc={rows.length ? 'Không có dòng khớp bộ lọc.' : 'Doanh thu do robot KiotViet nạp; chi phí ghi bằng nút + Thêm ở Ma trận P&L hoặc nhắn bot Zalo.'} /></td></tr>}
+            {!days.length && <tr><td colSpan={9}><Empty title="Chưa có khoản thu chi nào" desc={rows.length ? 'Không có dòng khớp bộ lọc.' : 'Doanh thu do robot KiotViet nạp; chi phí ghi bằng nút + Thêm ở Ma trận P&L hoặc nhắn bot Zalo.'} /></td></tr>}
           </tbody>
         </table>
-        <div className="hint" style={{ marginTop: 8 }}>Thu = doanh thu sổ quỹ + thu khác · Chi = mọi khoản chi của kỳ (theo ngày ghi nhận){canEdit ? ' · bấm khoản chi nhập tay / qua Zalo để sửa hoặc xoá' : ''}.</div>
+        <div className="hint" style={{ marginTop: 8 }}>Thu = doanh thu sổ quỹ + thu khác · Chi = mọi khoản chi của kỳ (theo ngày ghi nhận) · Luỹ kế = cộng dồn từ đầu tháng tới hết ngày đó (theo bộ lọc đang chọn){canEdit ? ' · bấm khoản chi nhập tay / qua Zalo để sửa hoặc xoá' : ''}.</div>
       </div>
     </div>
   );
