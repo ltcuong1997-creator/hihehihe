@@ -16,7 +16,7 @@ const NAMES = [
   'ALL_PAGES', 'BASE_PAGES', 'DEFAULT_ROLES', 'ROLE_FALLBACK', '_rlSrc', 'roleList', 'roleOf',
   'inScope', 'scopeBranches', 'isBiz', 'bizList', 'canIssue', 'ISSUE_SEV', 'DEFAULT_ISSUE_CATS',
   'itemGroups', 'itemsInGroup', 'canPreq', 'canPreqAll', 'canPreqAppr', 'pqSees',
-  'canConfirmAtt', 'attApprCfg', 'attChain', 'attStepOK', 'posOf', 'attStepLabel', 'attStepIdx', 'attIsLast', 'attCanStep',
+  'canConfirmAtt', 'attApprCfg', 'attIsAdminStep', 'ATT_ADMIN_STEP', 'attChain', 'attStepOK', 'posOf', 'attStepLabel', 'attStepIdx', 'attIsLast', 'attCanStep',
   'noAccent', 'pushCfg', 'pushWho', 'pushTargets', 'pushTokensOf', 'pushSend', 'pushBulk',
   'canAttAll', 'canRecView',
   /* Kho: phiếu huỷ / nhập bổ sung qua bot */

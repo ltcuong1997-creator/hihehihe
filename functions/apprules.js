@@ -10,13 +10,13 @@ const hoursTxt = (mins) => `${Math.floor(mins / 60)}h${mins % 60 ? pad(mins % 60
 const dShort = (k) => k ? k.slice(8, 10) + '/' + k.slice(5, 7) : '';
 let _uidSeq = 0;
 const uid = (p) => p + (Date.now().toString(36).slice(-4) + (_uidSeq++).toString(36) + Math.random().toString(36).slice(2, 4)).toUpperCase();
-const ALL_PAGES = ['home', 'notices', 'guide', 'sop', 'shifts', 'schedule', 'attendance', 'payroll', 'payslip', 'vouchers', 'checklist', 'issues', 'requests', 'revenue', 'pnl', 'cash', 'recon', 'lookup', 'opsmap', 'staff', 'settings', 'profile', 'stock', 'purchase', 'poreceipt', 'poreq', 'sales', 'nvlout', 'nxt', 'recipes', 'norms', 'mats', 'prep', 'layout'];
+const ALL_PAGES = ['home', 'notices', 'guide', 'sop', 'shifts', 'schedule', 'attendance', 'payroll', 'payslip', 'vouchers', 'checklist', 'issues', 'requests', 'revenue', 'pnl', 'cash', 'recon', 'lookup', 'opsmap', 'staff', 'settings', 'profile', 'stock', 'purchase', 'poreceipt', 'poreq', 'sales', 'nvlout', 'nxt', 'recipes', 'norms', 'mats', 'prep', 'layout', 'latelog'];
 const BASE_PAGES = ['home', 'notices', 'guide', 'sop', 'requests', 'shifts', 'attendance', 'payslip', 'vouchers', 'checklist', 'issues', 'lookup', 'recipes', 'prep', 'layout', 'mats', 'profile'];
 const DEFAULT_ROLES = [
   { id: 'ADMIN', label: 'Quản trị hệ thống', short: 'Admin',     level: 99, tag: 't-gray',   scope: 'all',    ticket: 'any',     issue: 'any',    manage: true,  inOrg: false, pages: ALL_PAGES.slice() },
   { id: 'OM',    label: 'Giám đốc vận hành', short: 'OM',        level: 80, tag: 't-violet', scope: 'all',    ticket: 'close',   issue: 'close',  manage: true,  pages: ALL_PAGES.filter(p => p !== 'settings') },
   { id: 'AM',    label: 'Quản lý khu vực',   short: 'AM',        level: 60, tag: 't-blue',   scope: 'multi',  ticket: 'approve', issue: 'close',  manage: true,  pages: ALL_PAGES.filter(p => !['settings', 'recon'].includes(p)) },
-  { id: 'GS',    label: 'Giám sát chi nhánh',short: 'Giám sát',  level: 40, tag: 't-brand',  scope: 'single', ticket: 'explain', issue: 'handle', manage: false, pages: BASE_PAGES.concat(['schedule', 'cash', 'revenue', 'opsmap', 'staff']) },
+  { id: 'GS',    label: 'Giám sát chi nhánh',short: 'Giám sát',  level: 40, tag: 't-brand',  scope: 'single', ticket: 'explain', issue: 'handle', manage: false, pages: BASE_PAGES.concat(['schedule', 'cash', 'revenue', 'opsmap', 'staff', 'latelog']) },
   { id: 'NV',    label: 'Nhân viên',         short: 'Nhân viên', level: 20, tag: 't-amber',  scope: 'single', ticket: 'none',    issue: 'report', manage: false, pages: BASE_PAGES.slice() },
 ];
 const ROLE_FALLBACK = { id: '?', label: 'Chưa gán vai trò', short: '—', level: 0, tag: 't-gray', scope: 'single', ticket: 'none', issue: 'report', manage: false, inOrg: true, pages: ['home', 'profile'] };
@@ -69,9 +69,12 @@ const canPreqAppr = (u) => { const r = roleOf(u.role); return r.preqAppr != null
 const pqSees = (user, x) => !!x && (canPreqAll(user) || inScope(user, x.branchId) || x.by === user.id);
 const canConfirmAtt = (u) => { const r = roleOf(u.role); return r.attConfirm != null ? !!r.attConfirm : (r.level || 0) >= 40; };
 const attApprCfg = (cfg) => ({ steps: [], ...((cfg || {}).attAppr || {}) });
+const attIsAdminStep = (st) => !!st && ((((!st.mode || st.mode === 'role') && st.role === 'ADMIN')) || (st.mode === 'level' && (st.level || 0) >= 99));
+const ATT_ADMIN_STEP = { mode: 'role', role: 'ADMIN', auto: true };
 const attChain = (cfg) => {
   const s = attApprCfg(cfg).steps || [];
-  return s.length ? s : [{ mode: 'legacy' }];
+  const base = s.length ? s : [{ mode: 'legacy' }];
+  return attIsAdminStep(base[base.length - 1]) ? base : [...base, ATT_ADMIN_STEP];
 };
 const attStepOK = (user, st) => {
   if (!st || !user) return false;
@@ -84,14 +87,14 @@ const attStepOK = (user, st) => {
 const posOf = (id) => CFG.positions.find(p => p.id === id) || { name: '—', deptId: '' };
 const attStepLabel = (st, employees) => {
   if (!st) return '—';
-  if (st.mode === 'legacy') return 'Người có quyền xác nhận công';
+  if (st.mode === 'legacy') return 'Quản lý (quyền xác nhận công)';
   if (st.mode === 'pos') return posOf(st.posId).name;
   if (st.mode === 'level') return 'Cấp ≥ ' + (st.level || 0);
   if (st.mode === 'user') return ((employees || []).find(e => e.id === st.userId) || {}).name || 'Người chỉ định';
   return roleOf(st.role).label;
 };
 const attStepIdx = (r) => Math.max(0, (r && r.step) || 0);
-const attIsLast = (cfg, r) => attStepIdx(r) >= attChain(cfg).length - 1;
+const attIsLast = (cfg, r, user) => attStepIdx(r) >= attChain(cfg).length - 1 || (!!user && (roleOf(user.role).level || 0) >= 99);
 const attCanStep = (cfg, user, r) => {
   if (!r || !user || r.status !== 'pending') return false;
   if (!inScope(user, r.branchId)) return false;
