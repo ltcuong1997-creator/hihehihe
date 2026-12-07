@@ -10669,9 +10669,15 @@ const ATT_REASONS = ['Quên bấm vào ca', 'Quên bấm kết thúc ca', 'Máy 
    Cấu hình ở Cài đặt → Chấm công. CHƯA cấu hình thì chạy y hệt cách cũ (mode 'legacy'), nên bật
    bản mới lên không có phiếu nào đang chờ bị kẹt. */
 const attApprCfg = (cfg) => ({ steps: [], ...((cfg || {}).attAppr || {}) });
+/* 07/12/2026 (chủ: "quản lý duyệt xong thì phải chờ Admin duyệt thì mới done", giống ZSpace): bậc CUỐI luôn là Admin.
+   Chưa cấu hình -> 2 bậc: quản lý (người có quyền "Xác nhận công") rồi Admin. Đã cấu hình mà bậc cuối không phải
+   Admin -> tự thêm một bậc Admin vào cuối. Phiếu đang chờ ở bậc 1 không bị kẹt: quản lý duyệt xong là sang Admin. */
+const attIsAdminStep = (st) => !!st && ((((!st.mode || st.mode === 'role') && st.role === 'ADMIN')) || (st.mode === 'level' && (st.level || 0) >= 99));
+const ATT_ADMIN_STEP = { mode: 'role', role: 'ADMIN', auto: true };
 const attChain = (cfg) => {
   const s = attApprCfg(cfg).steps || [];
-  return s.length ? s : [{ mode: 'legacy' }];
+  const base = s.length ? s : [{ mode: 'legacy' }];
+  return attIsAdminStep(base[base.length - 1]) ? base : [...base, ATT_ADMIN_STEP];
 };
 const attStepOK = (user, st) => {
   if (!st || !user) return false;
@@ -10683,14 +10689,15 @@ const attStepOK = (user, st) => {
 };
 const attStepLabel = (st, employees) => {
   if (!st) return '—';
-  if (st.mode === 'legacy') return 'Người có quyền xác nhận công';
+  if (st.mode === 'legacy') return 'Quản lý (quyền xác nhận công)';
   if (st.mode === 'pos') return posOf(st.posId).name;
   if (st.mode === 'level') return 'Cấp ≥ ' + (st.level || 0);
   if (st.mode === 'user') return ((employees || []).find(e => e.id === st.userId) || {}).name || 'Người chỉ định';
   return roleOf(st.role).label;
 };
 const attStepIdx = (r) => Math.max(0, (r && r.step) || 0);
-const attIsLast = (cfg, r) => attStepIdx(r) >= attChain(cfg).length - 1;
+/* user (tuỳ chọn) là Admin thì duyệt ở bậc nào cũng là chốt luôn — Admin là bậc cuối, khỏi bấm hai lần */
+const attIsLast = (cfg, r, user) => attStepIdx(r) >= attChain(cfg).length - 1 || (!!user && (roleOf(user.role).level || 0) >= 99);
 /* Ai được bấm duyệt phiếu này, NGAY LÚC NÀY (đúng bậc hiện tại của nó) */
 const attCanStep = (cfg, user, r) => {
   if (!r || !user || r.status !== 'pending') return false;
@@ -10940,7 +10947,7 @@ function AttReqQuick({ r, onClose }) {
   const [busy, setBusy] = useState(false);
   const chain = attChain(cfg);
   const idx = attStepIdx(r);
-  const last = attIsLast(cfg, r);
+  const last = attIsLast(cfg, r, user);
   const canAct = attCanStep(cfg, user, r);
   const nameOf = (id) => (employees.find(e => e.id === id) || {}).name || '—';
   const b = branchOf(r.branchId || ((employees.find(e => e.id === r.empId) || {}).branches || [])[0]);
@@ -11103,7 +11110,7 @@ function AttReqPanel() {
   const isAppr = canApproveAtt(cfg, user);
   const seen = (attReqs || []).filter(r => r.empId === user.id || (isAppr && inScope(user, r.branchId)));
   if (!seen.length) return null;
-  const stLbl = (st) => chain.length < 2 ? 'Chờ duyệt'
+  const stLbl = (st) => chain.length < 2 ? 'Chờ duyệt' : st.mode === 'legacy' ? 'Chờ quản lý duyệt'
     : 'Chờ ' + (st.mode === 'role' || !st.mode ? roleOf(st.role).short : attStepLabel(st, employees)) + ' duyệt';
   const byNew = (a, b) => String(b.decidedAt || b.at || '').localeCompare(String(a.decidedAt || a.at || ''));
   const cols = [
@@ -41273,6 +41280,9 @@ function ShiftsTab() {
 function AttApprTab() {
   const { cfg, saveCfg, employees, toast } = useApp();
   const steps = attApprCfg(cfg).steps || [];
+  /* Luồng thật phiếu sẽ chạy — luôn kết thúc bằng Admin (xem attChain) */
+  const chain = attChain(cfg);
+  const autoAdmin = !attIsAdminStep(steps[steps.length - 1]);
   const put = (next) => saveCfg({ attAppr: { ...attApprCfg(cfg), steps: next } });
   const add = () => put([...steps, { mode: 'pos', posId: (cfg.positions[0] || {}).id || '' }]);
   const upd = (i, patch) => put(steps.map((s, j) => j === i ? { ...s, ...patch } : s));
@@ -41305,15 +41315,15 @@ function AttApprTab() {
         {!steps.length ? (
           <div className="card-b">
             <div className="pay-calc"><span>
-              Chưa cấu hình bậc nào — đang chạy theo cách cũ: <b>bất kỳ ai được tick quyền “Xác nhận công”</b> ở
-              Vai trò &amp; phân quyền đều duyệt được, và duyệt một phát là ghi thẳng vào công/lương.
-              Bấm <b>Thêm bậc duyệt</b> để dựng luồng nhiều bậc.
+              Chưa cấu hình bậc nào — đang chạy mặc định <b>2 bậc</b>: quản lý (ai được tick quyền “Xác nhận công” ở
+              Vai trò &amp; phân quyền) duyệt trước, rồi <b>Admin duyệt chốt</b> mới ghi vào công/lương.
+              Bấm <b>Thêm bậc duyệt</b> để dựng luồng riêng.
             </span></div>
           </div>
         ) : (
           <div className="card-b" style={{ display: 'grid', gap: 10 }}>
             {steps.map((s, i) => {
-              const last = i === steps.length - 1;
+              const last = i === steps.length - 1 && !autoAdmin;
               const who = whoFor(s);
               return (
                 <div key={i} style={{
@@ -41377,6 +41387,17 @@ function AttApprTab() {
           </div>
         )}
 
+        {autoAdmin && (
+          <div className="card-b" style={{ paddingTop: 0 }}>
+            <div style={{ border: '1px solid var(--brand)', borderRadius: 13, padding: '11px 13px', background: 'var(--brand-wash)' }}>
+              <span className="tag t-brand">Bậc {chain.length}</span> <span className="tag t-green">Admin — người duyệt cuối cùng, tự thêm</span>
+              <div style={{ marginTop: 8, fontSize: 12, color: 'var(--txt-3)' }}>
+                Bậc cuối luôn là <b>Admin</b>: các bậc trên duyệt xong phiếu vẫn chờ Admin chốt mới ghi vào công &amp; lương.
+                Admin bấm duyệt ở bậc nào cũng là chốt luôn.
+              </div>
+            </div>
+          </div>
+        )}
         <div className="card-b" style={{ paddingTop: 0 }}>
           <p className="hint">
             Phiếu đi <b>lần lượt từ bậc 1 xuống bậc cuối</b>. Bậc giữa chỉ xác nhận rồi đẩy tiếp —
@@ -41388,16 +41409,16 @@ function AttApprTab() {
         </div>
       </div>
 
-      {steps.length > 0 && (
+      {chain.length > 0 && (
         <div className="card">
           <div className="card-h"><div><h3>Xem trước luồng</h3><p>Phiếu sẽ chạy đúng theo thứ tự này</p></div></div>
           <div className="card-b scroll-x">
             <div className="flow" style={{ minWidth: 'min-content' }}>
               <div className="flow-s done"><div className="n">✓</div><span className="lbl">Nhân viên gửi</span></div>
-              {steps.map((s, i) => (
+              {chain.map((s, i) => (
                 <React.Fragment key={i}>
                   <div className="flow-ln" />
-                  <div className={'flow-s ' + (i === steps.length - 1 ? 'cur' : '')}>
+                  <div className={'flow-s ' + (i === chain.length - 1 ? 'cur' : '')}>
                     <div className="n">{i + 1}</div>
                     <span className="lbl">{attStepLabel(s, employees)}</span>
                   </div>
@@ -41405,7 +41426,7 @@ function AttApprTab() {
               ))}
             </div>
             <div className="hint" style={{ marginTop: 8 }}>
-              Bậc cuối — <b>{attStepLabel(steps[steps.length - 1], employees)}</b> — là người chốt; sau bậc này công và lương mới thay đổi.
+              Bậc cuối — <b>{attStepLabel(chain[chain.length - 1], employees)}</b> — là người chốt; sau bậc này công và lương mới thay đổi.
             </div>
           </div>
         </div>

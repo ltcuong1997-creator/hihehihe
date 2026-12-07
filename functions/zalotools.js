@@ -521,7 +521,7 @@ function createTools(deps) {
     const reqs = qa.docs.map(d => ({ ...(d.data() || {}), id: d.id })).filter(r => c.R.attCanStep(c.cfg, c.me, r));
     const emps = await empsByIds(reqs.map(r => r.empId));
     reqs.forEach(r => {
-      const last = c.R.attIsLast(c.cfg, r);
+      const last = c.R.attIsLast(c.cfg, r, c.me);
       out.push({
         loai: 'cong_bo_sung', id: r.id, nhan_vien: (emps[r.empId] || {}).name || r.empId, chi_nhanh: bName(c.cfg, r.branchId),
         ngay: r.date, kieu: r.kind === 'extra' ? 'làm ngoài ca' : r.kind === 'adj' ? 'sửa giờ vào/ra' : 'quên chấm công',
@@ -1013,7 +1013,7 @@ function createTools(deps) {
       const s = await db.collection(COL.areq).doc(String(a.id)).get();
       const r = s.exists ? { ...(s.data() || {}), id: s.id } : null;
       if (!r || r.status !== 'pending' || !c.R.attCanStep(c.cfg, c.me, r)) return err('Đơn này không còn chờ người hỏi duyệt.');
-      const last = c.R.attIsLast(c.cfg, r);
+      const last = c.R.attIsLast(c.cfg, r, c.me);
       if (act === 'approve' && last && r.kind !== 'extra') {
         return { can_mo_app: true, link: appUrl(c.cfg) + '#attendance', ghi_chu: 'Bậc cuối của đơn sửa giờ / quên chấm phải duyệt trong app (app tự tính lại giờ công). Gửi link này cho người dùng.' };
       }
@@ -1253,7 +1253,7 @@ function createTools(deps) {
         const s = await tx.get(ref);
         const r = s.exists ? { ...(s.data() || {}), id: s.id } : null;
         if (!r || r.status !== 'pending' || !R.attCanStep(cfg, me, r) || R.attStepIdx(r) !== d.step) return { ok: false, msg: 'Đơn không còn chờ anh/chị duyệt (có thể người khác vừa xử lý).' };
-        const idx = R.attStepIdx(r), last = R.attIsLast(cfg, r);
+        const idx = R.attStepIdx(r), last = R.attIsLast(cfg, r, me);
         const tr = { by: me.id, at: iso, step: idx, label, note: d.why || '' };
         if (d.act === 'reject') {
           tx.update(ref, { status: 'rejected', approver: me.id, decidedAt: iso, decideNote: d.why, appr: [...(r.appr || []), { ...tr, reject: true }] });

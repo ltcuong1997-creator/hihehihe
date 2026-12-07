@@ -69,9 +69,12 @@ const canPreqAppr = (u) => { const r = roleOf(u.role); return r.preqAppr != null
 const pqSees = (user, x) => !!x && (canPreqAll(user) || inScope(user, x.branchId) || x.by === user.id);
 const canConfirmAtt = (u) => { const r = roleOf(u.role); return r.attConfirm != null ? !!r.attConfirm : (r.level || 0) >= 40; };
 const attApprCfg = (cfg) => ({ steps: [], ...((cfg || {}).attAppr || {}) });
+const attIsAdminStep = (st) => !!st && ((((!st.mode || st.mode === 'role') && st.role === 'ADMIN')) || (st.mode === 'level' && (st.level || 0) >= 99));
+const ATT_ADMIN_STEP = { mode: 'role', role: 'ADMIN', auto: true };
 const attChain = (cfg) => {
   const s = attApprCfg(cfg).steps || [];
-  return s.length ? s : [{ mode: 'legacy' }];
+  const base = s.length ? s : [{ mode: 'legacy' }];
+  return attIsAdminStep(base[base.length - 1]) ? base : [...base, ATT_ADMIN_STEP];
 };
 const attStepOK = (user, st) => {
   if (!st || !user) return false;
@@ -84,14 +87,14 @@ const attStepOK = (user, st) => {
 const posOf = (id) => CFG.positions.find(p => p.id === id) || { name: '—', deptId: '' };
 const attStepLabel = (st, employees) => {
   if (!st) return '—';
-  if (st.mode === 'legacy') return 'Người có quyền xác nhận công';
+  if (st.mode === 'legacy') return 'Quản lý (quyền xác nhận công)';
   if (st.mode === 'pos') return posOf(st.posId).name;
   if (st.mode === 'level') return 'Cấp ≥ ' + (st.level || 0);
   if (st.mode === 'user') return ((employees || []).find(e => e.id === st.userId) || {}).name || 'Người chỉ định';
   return roleOf(st.role).label;
 };
 const attStepIdx = (r) => Math.max(0, (r && r.step) || 0);
-const attIsLast = (cfg, r) => attStepIdx(r) >= attChain(cfg).length - 1;
+const attIsLast = (cfg, r, user) => attStepIdx(r) >= attChain(cfg).length - 1 || (!!user && (roleOf(user.role).level || 0) >= 99);
 const attCanStep = (cfg, user, r) => {
   if (!r || !user || r.status !== 'pending') return false;
   if (!inScope(user, r.branchId)) return false;
