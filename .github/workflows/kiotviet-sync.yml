@@ -4,8 +4,15 @@
 # Repo CÔNG KHAI: robot không in số tiền ra log và KHÔNG tải ảnh màn hình lỗi lên (ai cũng tải được).
 name: Robot KiotViet – số bán + sổ quỹ mỗi giờ
 
+# CHẾ ĐỘ CHẠY NỐI (12/2026): lịch của GitHub bỏ gần hết lượt (có ngày 3 lượt, cách nhau 20–30 tiếng) nên
+# lượt nào được chạy theo lịch sẽ TỰ ĐỨNG CHẠY ~5 tiếng, cứ 20 phút kéo số một lần, rồi tự gọi lượt kế tiếp
+# (workflow_dispatch loop=true bằng GITHUB_TOKEN). Đêm 0h45–6h giờ VN nghỉ, sáng lịch đánh thức lại.
+# Bấm tay / nút "Đồng bộ ngay" trên app (có ngày) vẫn chạy 1 lượt riêng, không phải xếp hàng sau lượt nối.
 on:
   schedule:
+    # 5h50 và 6h20 giờ VN: đánh thức chuỗi chạy nối buổi sáng
+    - cron: '50 22 * * *'
+    - cron: '20 23 * * *'
     # GitHub tính giờ UTC: 0–16h UTC = 7h–23h giờ Việt Nam, chạy phút thứ 7 mỗi giờ
     - cron: '7 0-16 * * *'
     # Lượt dự phòng phút 37: GitHub hay bỏ lượt chạy theo lịch lúc đông máy (có ngày chỉ chạy 3–4 lần
@@ -27,18 +34,25 @@ on:
         description: 'Chạy thử, không ghi vào app'
         type: boolean
         default: false
+      loop:
+        description: 'Chạy nối (~5 tiếng, 20 phút một lần, rồi tự gọi lượt sau)'
+        type: boolean
+        default: false
 
+# Lượt nối dùng chung một hàng: chỉ 1 lượt chạy + tối đa 1 lượt chờ (GitHub tự bỏ lượt chờ cũ hơn) -> không bao giờ
+# có 2 chuỗi song song. Lượt chạy 1 lần (bấm tay) đi hàng riêng.
 concurrency:
-  group: kiotviet-sync
+  group: kiotviet-${{ (github.event_name == 'schedule' || inputs.loop == true) && 'loop' || 'once' }}
   cancel-in-progress: false
 
 permissions:
   contents: read
+  actions: write
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 340
     defaults:
       run:
         working-directory: robot/kiotviet-sync
@@ -71,4 +85,28 @@ jobs:
           DATES: ${{ github.event.inputs.dates }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           REV_OVERWRITE: ${{ github.event.inputs.rev_overwrite }}
-        run: node sync.mjs
+          LOOP: ${{ (github.event_name == 'schedule' || inputs.loop == true) && '1' || '' }}
+        run: |
+          if [ -z "$LOOP" ]; then node sync.mjs; exit $?; fi
+          start=$(date +%s); fail=0; n=0
+          while true; do
+            n=$((n+1))
+            if node sync.mjs; then fail=0; else fail=$((fail+1)); echo "Lượt $n lỗi ($fail lần liền) — 20 phút nữa thử lại"; fi
+            hm=$((10#$(TZ=Asia/Ho_Chi_Minh date +%H%M)))
+            el=$(( $(date +%s) - start ))
+            # Đêm 0h45–5h59 VN: nghỉ. Gần hết 5 tiếng: dừng để lượt sau nối tiếp.
+            if [ $hm -ge 45 ] && [ $hm -lt 600 ]; then echo "Đêm rồi — robot nghỉ, sáng chạy lại"; break; fi
+            if [ $el -gt 17400 ]; then echo "Đủ ~5 tiếng — chuyển cho lượt sau"; break; fi
+            if [ $fail -ge 6 ]; then echo "Lỗi 6 lượt liền — dừng để báo"; exit 1; fi
+            sleep 1200
+          done
+          [ $fail -eq 0 ]
+
+      - name: Gọi lượt chạy nối tiếp theo
+        if: ${{ always() && (github.event_name == 'schedule' || inputs.loop == true) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          hm=$((10#$(TZ=Asia/Ho_Chi_Minh date +%H%M)))
+          if [ $hm -ge 45 ] && [ $hm -lt 600 ]; then echo "Đêm — không gọi lượt sau"; exit 0; fi
+          gh workflow run kiotviet-sync.yml --repo "$GITHUB_REPOSITORY" --ref main -f loop=true && echo "Đã gọi lượt nối tiếp"
