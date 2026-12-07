@@ -54,6 +54,7 @@ const DEF = {
 };
 const AI_MODELS = ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'];
 /* Phiên bản câu đồng ý: 2 = có thêm ý tin nhắn được trợ lý AI xử lý */
+const GUIDE_MAX = 3;
 const CONSENT_V = 2;
 const LIM = {
   msgPerHour: 60,          /* tin đến / tài khoản Zalo / giờ — quá thì bỏ qua, không trả lời */
@@ -262,6 +263,8 @@ const T = {
   aiDown: 'Trợ lý AI đang tắt, em chỉ hiểu lệnh: LICH (lịch của tôi), GIUP, HUY KET NOI.',
   aiCap: 'Trợ lý AI đã dùng hết ngân sách tháng này, em tạm chỉ hiểu lệnh: LICH, GIUP, HUY KET NOI. Báo quản trị nếu cần tăng.',
   aiFail: 'Em chưa xử lý được câu này, anh/chị nói lại ngắn gọn hơn giúp em nhé.',
+  guideAgain: 'Zalo này CHƯA kết nối với app ' + APP + ' nên em chưa làm được việc anh/chị nhờ (ghi chi phí, tra số liệu…). Mở app ' + APP + ' > Hồ sơ của tôi > Kết nối Zalo > Lấy mã kết nối, rồi nhắn mã 6 số vào đây là dùng được ngay.',
+  oops: 'Em vừa gặp lỗi máy chủ nên chưa làm được việc này, anh/chị nhắn lại giúp em sau ít phút nhé.',
   voice: 'Em chưa nghe được tin thoại hay sticker, anh/chị nhắn chữ giúp em nhé.',
   groupNotLinked: 'Nhóm này chưa được gắn với app ' + APP + '. ADMIN (đã kết nối Zalo với app) gõ trong nhóm: bot ket noi nhom',
   groupAdminOnly: 'Chỉ ADMIN đã kết nối Zalo với app mới gắn / gỡ được nhóm.',
@@ -721,9 +724,20 @@ function createZalo(deps) {
   }
 
   /* ---------- Người chưa kết nối ---------- */
+  /* Người chưa kết nối: trước chỉ hướng dẫn 1 lần/ngày rồi IM LUÔN — người ta tưởng bot chết. Nay trả lời tối đa
+     GUIDE_MAX lần/ngày (đỡ tốn tin khi bị spam), lần sau nói rõ "chưa kết nối nên em chưa làm được". */
   async function guideOnce(v, gref, cmd) {
-    if (!(await claim(gref, 'guideDay', dayVN(now())))) return { cmd, result: 'guide_skipped' };
-    await send({ zaloId: v.zaloId, chatId: v.chatId, kind: 'guide', text: T.guide, cmd });
+    const day = dayVN(now());
+    const n = await db.runTransaction(async (tx) => {
+      const s = await tx.get(gref);
+      const g = s.exists ? (s.data() || {}) : {};
+      const k = g.guideDay === day ? (Number(g.guideN) || 1) : 0;
+      if (k >= GUIDE_MAX) return 0;
+      tx.set(gref, { guideDay: day, guideN: k + 1 }, { merge: true });
+      return k + 1;
+    });
+    if (!n) return { cmd, result: 'guide_skipped' };
+    await send({ zaloId: v.zaloId, chatId: v.chatId, kind: 'guide', text: n === 1 ? T.guide : T.guideAgain, cmd });
     return { cmd, result: 'guide' };
   }
 
@@ -874,9 +888,11 @@ function createZalo(deps) {
     let out;
     try { out = await handleIn(v); } catch (e) {
       log.error('zalo: xử lý tin lỗi', { id, err: String(e && e.message) });
-      out = { result: 'error' };
+      out = { result: 'error', err: String(e && e.message).slice(0, 300) };
+      /* Trước đây lỗi là im lặng — người nhắn tưởng bot chết. Báo lại một câu (không lộ chi tiết lỗi). */
+      await send({ zaloId: v.zaloId, chatId: v.chatId, kind: 'reply', text: T.oops, cmd: 'error' }).catch(() => {});
     }
-    await ref.update({ st: 'done', cmd: out.cmd || '', result: out.result || '', empId: out.empId || '', doneAt: FV.serverTimestamp() });
+    await ref.update({ st: 'done', cmd: out.cmd || '', result: out.result || '', empId: out.empId || '', ...(out.err ? { err: out.err } : {}), doneAt: FV.serverTimestamp() });
     return out;
   }
 

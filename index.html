@@ -15574,6 +15574,11 @@ function ZaloLinkCard() {
    bấm "Tải lại" (nhật ký không cần thời gian thực, khỏi tốn lượt đọc). Luật Firestore chỉ cho email nằm
    trong ops_vacl/main.admins đọc ba bảng này. */
 const ZALO_RES = { sent: 'Đã gửi', failed: 'Gửi lỗi', skipped_quota: 'Bỏ qua — hạn mức' };
+/* Kết quả xử lý TIN ĐẾN — để ADMIN nhìn nhật ký là biết vì sao bot không làm (chưa kết nối, spam, lỗi…) */
+const ZALO_IN = { guide: 'người chưa kết nối — đã hướng dẫn', guide_skipped: 'CHƯA KẾT NỐI — đã hướng dẫn 3 lần hôm nay, bỏ qua', rate_limited: 'nhắn quá nhiều trong giờ — bỏ qua',
+  error: 'LỖI MÁY CHỦ', group_off: 'nhóm chưa gắn', emp_off: 'nhân viên đã nghỉ', unknown: 'không hiểu lệnh', remind: 'nhắc nhập mã', locked: 'bị khoá do nhập sai mã',
+  ai_off: 'AI đang tắt', ai_cap: 'AI hết ngân sách tháng', need_link: 'cần kết nối', ok: 'xong', cost_saved: 'ĐÃ GHI CHI PHÍ', cost_fail: 'ghi chi phí lỗi', drop: 'đã huỷ nháp',
+  pend_done: 'đã ghi bản nháp', pend_fail: 'ghi bản nháp lỗi', linked: 'kết nối thành công', ignored_unsupported: 'tin không hỗ trợ (sticker/thoại)' };
 const ZaloBar = ({ k, v, max, sub, fmt }) => {
   const f = fmt || ((n) => n.toLocaleString('vi-VN'));
   const p = max > 0 ? Math.min(100, Math.round(v / max * 100)) : 0;
@@ -15868,7 +15873,7 @@ function ZaloTab() {
               <div key={m.id} style={{ alignSelf: out ? 'flex-end' : 'flex-start', maxWidth: '78%' }}>
                 <div style={{ fontSize: 11, color: 'var(--txt-3)', margin: '0 6px 2px', textAlign: out ? 'right' : 'left' }}>
                   {out ? 'Bot → ' + nm : nm}{m.chatType === 'GROUP' || (out && m.chatId && m.zaloId && m.chatId !== m.zaloId) ? ' · trong nhóm' : ''} · {m.atMs ? fmtDT(new Date(m.atMs).toISOString()) : ''}
-                  {!out && m.cmd ? ' · lệnh ' + m.cmd : ''}{!out && m.result ? ' · ' + m.result : ''}
+                  {!out && m.cmd ? ' · lệnh ' + m.cmd : ''}{!out && m.result ? ' · ' + (ZALO_IN[m.result] || m.result) : ''}{!out && m.err ? ' · ' + m.err : ''}
                   {out && m.result && m.result !== 'sent' ? ' · ' + (ZALO_RES[m.result] || m.result) : ''}
                 </div>
                 <div style={{

@@ -239,12 +239,24 @@ function world(opts = {}) {
   });
 
   console.log('luồng đầy đủ');
-  await t('người lạ nhắn -> 1 câu hướng dẫn, nhắn tiếp trong ngày -> im', async () => {
+  await t('người lạ nhắn -> hướng dẫn; nhắn tiếp -> nói rõ chưa kết nối; tối đa 3 lần/ngày rồi mới im', async () => {
     const w = world();
     await w.say('xin chào');
     assert.strictEqual(w.zl.sent.length, 1); assert.ok(/Kết nối Zalo/.test(w.zl.last()));
-    await w.say('alo');
-    assert.strictEqual(w.zl.sent.length, 1);
+    await w.say('ghi chi phí 3tr tiền điện');
+    assert.strictEqual(w.zl.sent.length, 2); assert.ok(/CHƯA kết nối/.test(w.zl.last()), w.zl.last());
+    await w.say('alo'); await w.say('alo nữa');
+    assert.strictEqual(w.zl.sent.length, 3, 'tối đa 3 câu/ngày');
+  });
+  await t('máy chủ lỗi khi xử lý tin -> vẫn báo lại một câu, không im', async () => {
+    const w = world();
+    await w.link('ua', 'za');
+    const orig = w.db.collection.bind(w.db);
+    w.db.collection = (n) => { if (n === 'ops_employees') throw new Error('Firestore sập'); return orig(n); };
+    await w.say('doanh thu hôm nay', { zid: 'za' });
+    w.db.collection = orig;
+    assert.ok(/lỗi máy chủ/.test(w.zl.last()), w.zl.last());
+    assert.ok(Object.values(w.db.store).some(d => d.result === 'error' && /sập/.test(d.err || '')));
   });
   await t('NV (không trong allowRoles mặc định) không lấy được mã', async () => {
     const w = world();
