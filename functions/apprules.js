@@ -10,13 +10,13 @@ const hoursTxt = (mins) => `${Math.floor(mins / 60)}h${mins % 60 ? pad(mins % 60
 const dShort = (k) => k ? k.slice(8, 10) + '/' + k.slice(5, 7) : '';
 let _uidSeq = 0;
 const uid = (p) => p + (Date.now().toString(36).slice(-4) + (_uidSeq++).toString(36) + Math.random().toString(36).slice(2, 4)).toUpperCase();
-const ALL_PAGES = ['home', 'notices', 'guide', 'sop', 'shifts', 'schedule', 'attendance', 'payroll', 'payslip', 'vouchers', 'checklist', 'issues', 'requests', 'revenue', 'pnl', 'cash', 'recon', 'lookup', 'opsmap', 'staff', 'settings', 'profile', 'stock', 'purchase', 'poreceipt', 'poreq', 'sales', 'nvlout', 'nxt', 'recipes', 'norms', 'mats', 'prep', 'layout'];
+const ALL_PAGES = ['home', 'notices', 'guide', 'sop', 'shifts', 'schedule', 'attendance', 'payroll', 'payslip', 'vouchers', 'checklist', 'issues', 'requests', 'revenue', 'pnl', 'cash', 'recon', 'lookup', 'opsmap', 'staff', 'settings', 'profile', 'stock', 'purchase', 'poreceipt', 'poreq', 'sales', 'nvlout', 'nxt', 'recipes', 'norms', 'mats', 'prep', 'layout', 'latelog'];
 const BASE_PAGES = ['home', 'notices', 'guide', 'sop', 'requests', 'shifts', 'attendance', 'payslip', 'vouchers', 'checklist', 'issues', 'lookup', 'recipes', 'prep', 'layout', 'mats', 'profile'];
 const DEFAULT_ROLES = [
   { id: 'ADMIN', label: 'Quản trị hệ thống', short: 'Admin',     level: 99, tag: 't-gray',   scope: 'all',    ticket: 'any',     issue: 'any',    manage: true,  inOrg: false, pages: ALL_PAGES.slice() },
   { id: 'OM',    label: 'Giám đốc vận hành', short: 'OM',        level: 80, tag: 't-violet', scope: 'all',    ticket: 'close',   issue: 'close',  manage: true,  pages: ALL_PAGES.filter(p => p !== 'settings') },
   { id: 'AM',    label: 'Quản lý khu vực',   short: 'AM',        level: 60, tag: 't-blue',   scope: 'multi',  ticket: 'approve', issue: 'close',  manage: true,  pages: ALL_PAGES.filter(p => !['settings', 'recon'].includes(p)) },
-  { id: 'GS',    label: 'Giám sát chi nhánh',short: 'Giám sát',  level: 40, tag: 't-brand',  scope: 'single', ticket: 'explain', issue: 'handle', manage: false, pages: BASE_PAGES.concat(['schedule', 'cash', 'revenue', 'opsmap', 'staff']) },
+  { id: 'GS',    label: 'Giám sát chi nhánh',short: 'Giám sát',  level: 40, tag: 't-brand',  scope: 'single', ticket: 'explain', issue: 'handle', manage: false, pages: BASE_PAGES.concat(['schedule', 'cash', 'revenue', 'opsmap', 'staff', 'latelog']) },
   { id: 'NV',    label: 'Nhân viên',         short: 'Nhân viên', level: 20, tag: 't-amber',  scope: 'single', ticket: 'none',    issue: 'report', manage: false, pages: BASE_PAGES.slice() },
 ];
 const ROLE_FALLBACK = { id: '?', label: 'Chưa gán vai trò', short: '—', level: 0, tag: 't-gray', scope: 'single', ticket: 'none', issue: 'report', manage: false, inOrg: true, pages: ['home', 'profile'] };

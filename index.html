@@ -4218,6 +4218,17 @@ em.zero,.sk-d.zero{color:var(--green)}
   margin-bottom:13px;background:var(--amber-wash);color:var(--amber)}
 .zs-ask-ic.danger{background:var(--red-wash);color:var(--red)}
 .zs-ask-ic.info{background:var(--brand-wash);color:var(--brand)}
+/* Hộp ghi lý do đi trễ (zsLateAsk) */
+.zs-ask-ic.warn{background:var(--amber-wash, #FDF3E1);color:var(--amber, #B7791F)}
+.zs-late .zs-late-over{margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--red-wash);color:var(--red);font-size:13px;line-height:1.45}
+.zs-late-ch{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.zs-late-c{border:1px solid var(--line);background:var(--bg-2, #F4F4F2);color:var(--txt);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.zs-late-c.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.zs-late textarea.inp{width:100%;min-height:74px;resize:vertical;font-size:14px;line-height:1.45}
+.zs-late-err{min-height:16px;margin-top:5px;font-size:12.5px;color:var(--red)}
+.zs-late .zs-ask-f{margin-top:10px}
+/* Nhật ký đi trễ */
+.lt-wrap .tb :is(th,td).r{text-align:right}
 .zs-ask h3{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.015em;line-height:1.38;overflow-wrap:anywhere}
 .zs-ask p{margin:7px 0 0;font-size:13.5px;color:var(--txt-2);white-space:pre-line;line-height:1.55;overflow-wrap:anywhere}
 .zs-ask-f{display:flex;gap:9px;justify-content:flex-end;margin-top:20px}
@@ -6108,6 +6119,69 @@ function zsDialog(msg, alertOnly) {
 }
 const zsAsk = (msg) => zsDialog(msg, false);
 const zsSay = (msg) => zsDialog(msg, true);
+/* ---- HỘP GHI LÝ DO ĐI TRỄ (07/12/2026) ----
+   Vuốt vào ca mà đã quá ân hạn, không có đơn xin đi trễ hợp lệ -> BẮT BUỘC ghi lý do mới vào ca được.
+   Dựng DOM thuần giống zsDialog. Trả Promise<string|null>: chuỗi lý do, hoặc null nếu huỷ (KHÔNG vào ca).
+   o = { mins, head, over } — over: dòng cảnh báo khi có đơn xin nhưng vào muộn hơn giờ đã xin. */
+function zsLateAsk(o) {
+  return new Promise((resolve) => {
+    const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+    const ovl = el('div', 'ovl zs-ask-ovl');
+    const box = el('div', 'modal zs-ask zs-late');
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    const ic = el('div', 'zs-ask-ic warn');
+    ic.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 2.5h5"/></svg>';
+    box.appendChild(ic);
+    box.appendChild(el('h3', '', 'Bạn vào ca trễ ' + o.mins + ' phút'));
+    box.appendChild(el('p', '', (o.head ? o.head + '\n' : '') + 'Ghi lý do đi trễ để vào ca. Lý do được lưu vào Nhật ký đi trễ để Ban quản lý xem xét.'));
+    if (o.over) box.appendChild(el('div', 'zs-late-over', o.over));
+    const chips = el('div', 'zs-late-ch');
+    const ta = el('textarea', 'inp');
+    ta.rows = 3; ta.maxLength = 300; ta.placeholder = 'Ví dụ: kẹt xe 20 phút ở vòng xoay';
+    ta.setAttribute('aria-label', 'Lý do đi trễ');
+    const err = el('div', 'zs-late-err', '');
+    LATE_REASONS.forEach(t => {
+      const b = el('button', 'zs-late-c', t); b.type = 'button';
+      b.onclick = () => {
+        const v = ta.value.trim();
+        /* ô trống hoặc đang là một lý do nhanh khác -> thay; đã gõ thêm chữ thì nối vào đầu */
+        ta.value = !v || LATE_REASONS.includes(v) ? t : t + ' — ' + v;
+        err.textContent = '';
+        chips.querySelectorAll('.zs-late-c').forEach(x => x.classList.toggle('on', x === b));
+        ta.focus({ preventScroll: true });
+      };
+      chips.appendChild(b);
+    });
+    box.appendChild(chips);
+    box.appendChild(ta);
+    box.appendChild(err);
+    const foot = el('div', 'zs-ask-f');
+    const no = el('button', 'btn btn-o', 'Huỷ');
+    const yes = el('button', 'btn btn-p', 'Vào ca');
+    no.type = yes.type = 'button';
+    foot.appendChild(no); foot.appendChild(yes);
+    box.appendChild(foot);
+    ovl.appendChild(box);
+    const prevFocus = document.activeElement;
+    const done = (v) => {
+      document.removeEventListener('keydown', key, true);
+      ovl.remove();
+      try { prevFocus && prevFocus.focus && prevFocus.focus({ preventScroll: true }); } catch (e) {}
+      resolve(v);
+    };
+    const key = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(null); } };
+    no.onclick = () => done(null);
+    yes.onclick = () => {
+      const v = ta.value.replace(/\s+/g, ' ').trim();
+      if (v.length < 4) { err.textContent = 'Ghi lý do cụ thể (ít nhất 4 ký tự) — hoặc chọn nhanh một lý do ở trên'; ta.focus({ preventScroll: true }); return; }
+      done(v);
+    };
+    ta.oninput = () => { if (err.textContent) err.textContent = ''; };
+    document.addEventListener('keydown', key, true);
+    document.body.appendChild(ovl);
+    ta.focus({ preventScroll: true });
+  });
+}
 
 /* ---- Dấu tích tự vẽ: vòng tròn nảy ra rồi nét tích chạy từ trái sang (toast + màn mừng) ---- */
 const ZS_TICK = '<svg class="zs-tick" viewBox="0 0 24 24" aria-hidden="true"><circle class="zs-halo" cx="12" cy="12" r="10"/>'
@@ -6504,7 +6578,7 @@ Object.keys(Ic).forEach(k => {
 });
 
 /* ===================== HẰNG SỐ ===================== */
-const ALL_PAGES = ['home', 'notices', 'guide', 'sop', 'shifts', 'schedule', 'attendance', 'payroll', 'payslip', 'vouchers', 'checklist', 'issues', 'requests', 'revenue', 'pnl', 'cash', 'recon', 'lookup', 'opsmap', 'staff', 'settings', 'profile', 'stock', 'purchase', 'poreceipt', 'poreq', 'sales', 'nvlout', 'nxt', 'recipes', 'norms', 'mats', 'prep', 'layout'];
+const ALL_PAGES = ['home', 'notices', 'guide', 'sop', 'shifts', 'schedule', 'attendance', 'payroll', 'payslip', 'vouchers', 'checklist', 'issues', 'requests', 'revenue', 'pnl', 'cash', 'recon', 'lookup', 'opsmap', 'staff', 'settings', 'profile', 'stock', 'purchase', 'poreceipt', 'poreq', 'sales', 'nvlout', 'nxt', 'recipes', 'norms', 'mats', 'prep', 'layout', 'latelog'];
 const BASE_PAGES = ['home', 'notices', 'guide', 'sop', 'requests', 'shifts', 'attendance', 'payslip', 'vouchers', 'checklist', 'issues', 'lookup', 'recipes', 'prep', 'layout', 'mats', 'profile'];
 const SCOPES = [
   { id: 'single', label: '1 chi nhánh' },
@@ -6530,7 +6604,7 @@ const DEFAULT_ROLES = [
   { id: 'ADMIN', label: 'Quản trị hệ thống', short: 'Admin',     level: 99, tag: 't-gray',   scope: 'all',    ticket: 'any',     issue: 'any',    manage: true,  inOrg: false, pages: ALL_PAGES.slice() },
   { id: 'OM',    label: 'Giám đốc vận hành', short: 'OM',        level: 80, tag: 't-violet', scope: 'all',    ticket: 'close',   issue: 'close',  manage: true,  pages: ALL_PAGES.filter(p => p !== 'settings') },
   { id: 'AM',    label: 'Quản lý khu vực',   short: 'AM',        level: 60, tag: 't-blue',   scope: 'multi',  ticket: 'approve', issue: 'close',  manage: true,  pages: ALL_PAGES.filter(p => !['settings', 'recon'].includes(p)) },
-  { id: 'GS',    label: 'Giám sát chi nhánh',short: 'Giám sát',  level: 40, tag: 't-brand',  scope: 'single', ticket: 'explain', issue: 'handle', manage: false, pages: BASE_PAGES.concat(['schedule', 'cash', 'revenue', 'opsmap', 'staff']) },
+  { id: 'GS',    label: 'Giám sát chi nhánh',short: 'Giám sát',  level: 40, tag: 't-brand',  scope: 'single', ticket: 'explain', issue: 'handle', manage: false, pages: BASE_PAGES.concat(['schedule', 'cash', 'revenue', 'opsmap', 'staff', 'latelog']) },
   { id: 'NV',    label: 'Nhân viên',         short: 'Nhân viên', level: 20, tag: 't-amber',  scope: 'single', ticket: 'none',    issue: 'report', manage: false, pages: BASE_PAGES.slice() },
 ];
 const ROLE_FALLBACK = { id: '?', label: 'Chưa gán vai trò', short: '—', level: 0, tag: 't-gray', scope: 'single', ticket: 'none', issue: 'report', manage: false, inOrg: true, pages: ['home', 'profile'] };
@@ -6747,11 +6821,73 @@ const attLateOf = (sh, inAt) => { const d = attLateDiff(sh, inAt), g = sh && sh.
 /* Số phút trễ của MỘT bản ghi chấm công — MỌI màn hình đều đọc qua hàm này. Luôn TÍNH LẠI từ giờ vào + ca
    chứ không tin field `late` đã lưu (bản ghi cũ / sửa tay / nhập Excel có thể lưu sai hoặc lưu theo công
    thức cũ). Ca đã xoá khỏi cấu hình thì dùng ca của dòng lịch (fb), hết cách mới đọc field cũ. */
-const attLate = (a, fb) => {
+/* Số phút trễ THẬT theo giờ vào (kể cả ca đã xin đi trễ trước) — Nhật ký đi trễ dùng để BQL thấy ai đến muộn có phép */
+const attLateRaw = (a, fb) => {
   if (!a || !a.inAt) return 0;
   const sh = (typeof shiftOf === 'function' && shiftOf(a.shift)) || fb || null;
-  return sh && sh.start ? attLateOf(sh, a.inAt) : (+a.late || 0);
+  return sh && sh.start ? attLateOf(sh, a.inAt) : (+a.lateRaw || +a.late || 0);
 };
+/* Ca có đơn xin đi trễ hợp lệ (lateReqId, ghi lúc vào ca / sửa công) -> KHÔNG tính trễ ở bất cứ đâu */
+const attLate = (a, fb) => (a && a.lateReqId ? 0 : attLateRaw(a, fb));
+/* ===================== ĐI TRỄ: LÝ DO BẮT BUỘC + ĐƠN XIN ĐI TRỄ (07/12/2026) =====================
+   Chủ: "vào ca trễ thì app yêu cầu điền lí do đi trễ mới cho vào ca · tab nhật ký đi trễ cho BQL đánh giá thưởng phạt ·
+   xin đi trễ trước: từ mấy giờ đến mấy giờ ngày nào, đúng thì không tính trễ · giờ xin phải trước giờ đi trễ ·
+   số giờ thực tế làm để tính lương không đổi".
+   Bản ghi chấm công (ops_attendance) có thêm:
+     lateRaw    số phút trễ thật lúc vào ca (kể cả khi được miễn)
+     lateReqId  mã đơn xin đi trễ đã miễn trễ cho ca ('' nếu không có) — attLate() thấy field này thì trả 0
+     lateReason lý do nhân viên ghi lúc vào ca trễ (bắt buộc khi bị tính trễ)
+     lateRej    mã đơn BQL không chấp nhận (ca bị tính trễ lại)
+   Giờ công / lương vẫn tính từ inAt–outAt như cũ — KHÔNG đụng tới.
+   Đơn xin đi trễ (ops_latereqs): { id, empId, date (ngày của ca), shiftId, branchId, from, to ('HH:MM'), fromAt, toAt (ISO),
+     mins, reason, at (giờ gửi), by, status }. status: 'ok' = có hiệu lực ngay, không chờ duyệt | 'cancel' = người xin tự huỷ
+     (chỉ được trước giờ bắt đầu) | 'rejected' = BQL không chấp nhận. */
+let LATE_REQS = [];
+const LATE_REASONS = ['Kẹt xe', 'Xe hỏng / thủng lốp', 'Việc gia đình', 'Ốm / không khoẻ', 'Mưa ngập', 'Ngủ quên'];
+const lateLive = (r) => !!r && r.status !== 'cancel' && r.status !== 'rejected';
+const lateGrace = (sh) => (sh && sh.grace != null && sh.grace !== '' ? +sh.grace : 5);
+/* Giờ 'HH:MM' của ca ngày date -> Date; ca vắt đêm thì giờ trước giờ vào ca thuộc ngày hôm sau */
+const lateAtOf = (date, hm, sh) => {
+  const d = new Date(date + 'T00:00:00');
+  let m = minutesOf(hm);
+  if (sh && minutesOf(sh.end) <= minutesOf(sh.start) && m < minutesOf(sh.start)) m += 1440;
+  return new Date(d.getTime() + m * 60000);
+};
+/* Mốc kết thúc ca ngày date */
+const lateEndAt = (date, sh) => {
+  let e = minutesOf(sh.end);
+  if (e <= minutesOf(sh.start)) e += 1440;
+  return new Date(new Date(date + 'T00:00:00').getTime() + e * 60000);
+};
+/* Mốc BẮT ĐẦU TÍNH TRỄ của ca ngày date = giờ vào ca + ân hạn (ca đêm vẫn là ngày bắt đầu ca) */
+const lateStartAt = (date, sh) => sh ? new Date(new Date(date + 'T00:00:00').getTime() + (minutesOf(sh.start) + lateGrace(sh)) * 60000) : null;
+/* Đơn xin đi trễ đang có hiệu lực che được giờ vào inAt của (empId, ngày ca, ca):
+   - đúng người, đúng ngày của ca, đúng ca (đơn không ghi ca thì áp cho mọi ca của ngày đó)
+   - đơn gửi TRƯỚC giờ đi trễ đã xin (at < fromAt) — gửi khi đã trễ rồi thì không có giá trị
+   - giờ vào không muộn hơn giờ "đến" đã xin (cho lố trong cùng phút) */
+const lateReqFor = (empId, date, shiftId, inAt, list) => {
+  if (!inAt) return null;
+  const t = new Date(inAt).getTime();
+  return (list || LATE_REQS).find(r => lateLive(r) && r.empId === empId && r.date === date
+    && (!r.shiftId || !shiftId || r.shiftId === shiftId)
+    && r.at && r.fromAt && r.toAt && new Date(r.at).getTime() < new Date(r.fromAt).getTime()
+    && t <= new Date(r.toAt).getTime() + 59999) || null;
+};
+/* Mọi đơn còn hiệu lực của ca — để màn vào ca nói rõ "bạn xin tới 08:30 nhưng vào 08:45" */
+const lateReqsOf = (empId, date, shiftId, list) => (list || LATE_REQS)
+  .filter(r => lateLive(r) && r.empId === empId && r.date === date && (!r.shiftId || !shiftId || r.shiftId === shiftId));
+/* Bộ field trễ ghi vào bản ghi chấm công — dùng chung lúc vào ca, sửa công, duyệt đơn bổ sung, nhập Excel.
+   raw = số phút trễ theo attLateOf. cur = bản ghi cũ: đơn xin chưa kịp tải về máy (LATE_REQS rỗng) mà giờ vào KHÔNG đổi
+   thì giữ nguyên miễn trễ cũ, không âm thầm biến ca đã xin phép thành trễ. */
+const lateFields = (empId, date, shiftId, inAt, raw, list, cur) => {
+  const req = raw > 0 ? lateReqFor(empId, date, shiftId, inAt, list) : null;
+  const keep = !req && raw > 0 && cur && cur.lateReqId && cur.inAt === inAt
+    && !(list || LATE_REQS).some(r => r.id === cur.lateReqId);
+  const id = req ? req.id : keep ? cur.lateReqId : '';
+  return { late: id ? 0 : (raw || 0), lateRaw: raw || 0, lateReqId: id };
+};
+/* Ca vào muộn nhưng đã xin phép trước (không bị tính trễ) */
+const lateExcused = (a, fb) => !!(a && a.inAt && a.lateReqId && attLateRaw(a, fb) > 0);
 /* Vào sau giờ ca nhưng còn trong ân hạn (không tính trễ) — để hiện rõ chứ không ghi trơn "Đúng giờ" */
 const attGraceIn = (a, fb) => {
   if (!a || !a.inAt) return 0;
@@ -8205,7 +8341,10 @@ const CK_PIN = '<svg width="40" height="52" viewBox="0 0 40 52" xmlns="http://ww
    - Ngoài vùng / không lấy được vị trí: KHOÁ thanh trượt, không còn đường "vào ca không định vị" như
      trước; thay vào đó là Chỉ đường, Định vị lại và Gửi yêu cầu chấm công ngoài vùng (đơn bổ sung công). */
 function CheckinCard() {
-  const { user, att, reg, sched, saveAtt, saveReg, toast, cfg, setGpsSignal, schedLoaded, go, elearn } = useApp();
+  /* Đơn xin đi trễ của chính mình — vào ca trễ mà có đơn hợp lệ thì không tính trễ, không hỏi lý do */
+  useNeed('lreq');
+  const { user, att, reg, sched, saveAtt, saveReg, toast, cfg, setGpsSignal, schedLoaded, go, elearn, lateReqs } = useApp();
+  const [lateRq, setLateRq] = useState(false);
   const now = useClock();
   /* E-learning chưa xong thì khoá VÀO ca (ra ca vẫn được — không bao giờ nhốt người đang trong ca) */
   const elLock = elLockOf(cfg, user, elearn);
@@ -8414,11 +8553,14 @@ function CheckinCard() {
     }, { enableHighAccuracy: true, timeout: 9000, maximumAge: 0 });
   };
 
-  const doIn = (g, w) => {
+  /* why = lý do đi trễ người làm vừa ghi (bắt buộc khi bị tính trễ — xem checkIn) */
+  const doIn = (g, w, why) => {
     try {
       const diff = attLateDiff(shift, now);
-      const grace = shift.grace == null ? 5 : +shift.grace;
-      const late = attLateOf(shift, now);
+      const grace = lateGrace(shift);
+      /* Có đơn xin đi trễ gửi trước và vào trong giờ đã xin -> không tính trễ (late = 0, lateRaw giữ số thật) */
+      const lf = lateFields(user.id, dk, shift.id, now.toISOString(), attLateOf(shift, now), lateReqs);
+      const late = lf.late;
       /* Số thứ tự ca đếm theo ĐÚNG ngày của ca (dk), không phải theo hôm nay — nếu không, ca đêm bấm
          sau 00:00 sẽ nhận seq=1 và ghi đè mất ca đầu ngày hôm qua */
       /* Key: vỏ rỗng của đúng ca này (bị Xoá giờ) thì ghi lại vào đó, không thì key trống đầu tiên
@@ -8429,13 +8571,15 @@ function CheckinCard() {
       const seq = key.includes('~') ? +key.split('~')[1] : 1;
       saveAtt(user.id, key, {
         shift: shift.id, branchId: bid, inAt: now.toISOString(), outAt: '',
-        late, geoIn: g || null, wifiIn: w || null, mult: hol.mult, seq, date: dk,
+        ...lf, lateReason: late ? String(why || '').slice(0, 300) : '',
+        geoIn: g || null, wifiIn: w || null, mult: hol.mult, seq, date: dk,
         outOfSchedule: !!(chosen && chosen.free),
         /* Dấu thiết bị: một máy chấm cho nhiều người trong cùng ngày là lộ ngay việc chấm hộ */
         dev: devStamp(),
       });
-      console.log('[checkin] vào ca thành công', { late });
-      zsCelebrate(late ? 'Đã vào ca' : 'Đã vào ca đúng giờ', late ? `Trễ ${diff} phút (ân hạn ${grace}′)` : '');
+      console.log('[checkin] vào ca thành công', { late, lateRaw: lf.lateRaw, lateReqId: lf.lateReqId });
+      zsCelebrate(late || lf.lateReqId ? 'Đã vào ca' : 'Đã vào ca đúng giờ',
+        late ? `Trễ ${diff} phút (ân hạn ${grace}′) · đã ghi lý do` : lf.lateReqId ? `Vào sau giờ ca ${diff} phút — đã xin đi trễ trước, không tính trễ` : '');
     } catch (err) {
       console.log('[checkin] LỖI khi vào ca', err && err.message);
       toast('Có lỗi khi vào ca, vui lòng thử lại');
@@ -8455,6 +8599,23 @@ function CheckinCard() {
   const checkIn = () => {
     console.log('[checkin] onConfirm vào ca — bắt đầu');
     if (!shift) { console.log('[checkin] huỷ: chưa có ca để vào'); return toast(needSched ? 'Bạn chưa được xếp ca hôm nay' : 'Chọn ca làm trước khi vào ca'); }
+    /* ---- VÀO CA TRỄ PHẢI GHI LÝ DO (07/12/2026) ----
+       Quá ân hạn mà KHÔNG có đơn xin đi trễ hợp lệ -> hỏi lý do TRƯỚC khi xác minh vị trí; huỷ = không vào ca.
+       Hỏi trước định vị để thanh trượt không bị lưới an toàn 9s của SwipeButton ép reset trong lúc đang gõ. */
+    const lateM = attLateOf(shift, now);
+    if (lateM > 0 && !lateReqFor(user.id, dk, shift.id, now.toISOString(), lateReqs)) {
+      const reqs = lateReqsOf(user.id, dk, shift.id, lateReqs);
+      const r0 = reqs.find(r => r.toAt && new Date(r.at) < new Date(r.fromAt)) || reqs[0];
+      const over = r0 ? (new Date(r0.at) >= new Date(r0.fromAt)
+          ? 'Đơn xin đi trễ ' + r0.from + '–' + r0.to + ' gửi lúc ' + fmtTime(new Date(r0.at)) + ' — sau giờ đi trễ đã xin nên không được tính.'
+          : 'Bạn đã xin đi trễ tới ' + r0.to + ' nhưng vào lúc ' + fmtTime(now) + ' — vượt giờ đã xin nên vẫn tính trễ.')
+        : '';
+      zsLateAsk({ mins: lateM, head: 'Ca ' + shift.code + ' bắt đầu ' + shift.start + ' · ân hạn ' + lateGrace(shift) + ' phút.', over }).then(why => {
+        if (!why) { console.log('[checkin] huỷ: không ghi lý do đi trễ'); return toast('Chưa vào ca — phải ghi lý do đi trễ mới vào ca được'); }
+        verify((g, w) => doIn(g, w, why));
+      });
+      return;
+    }
     verify(doIn);
   };
   const checkOut = () => {
@@ -8872,6 +9033,8 @@ function CheckinCard() {
                   label={shift ? 'Trượt để vào ca ' + shift.code : 'Trượt để vào ca'}
                   busyLabel="Đang xác minh vị trí…" doneLabel="Đã vào ca" />
                 )}
+                {/* Báo trước sẽ đi trễ — vào trong giờ đã xin thì không tính trễ */}
+                <button className="ck-link" onClick={() => setLateRq(true)}>Xin đi trễ</button>
               </>
             )}
           </>
@@ -8881,6 +9044,7 @@ function CheckinCard() {
     {/* Form nằm NGOÀI khung .ck: khung đó tự tạo lớp xếp chồng riêng (isolation) nên modal bên trong
         sẽ bị bảng chấm công z-index cao hơn đè lên */}
     {reqItem && <AttReqModal item={reqItem} date={dk} onClose={() => setReqItem(null)} />}
+    {lateRq && <LateReqModal onClose={() => setLateRq(false)} />}
     </>
   );
 }
@@ -9485,7 +9649,10 @@ function AttendanceView() {
      dùng tới. Chấm công là trang MỌI nhân viên mở MỖI ngày nên đây là lượt đọc lãng phí nặng nhất
      sau trang Tra cứu. Lương vẫn có đủ dữ liệu vì Công & lương / Phiếu lương tự khai 'pay'. */
   useNeed('areq');
-  const { user, att, employees, sched, cfg, fetchAttMonth, fetchAttRange, needSchedRange, saveAtt, delAtt, toast } = useApp();
+  /* Đơn xin đi trễ: nút "Xin đi trễ" + modal sửa công cần biết ca nào đã xin phép (không tính trễ) */
+  useNeed('lreq');
+  const { user, att, employees, sched, cfg, fetchAttMonth, fetchAttRange, needSchedRange, saveAtt, delAtt, toast, go } = useApp();
+  const [lateRq, setLateRq] = useState(false);
   const [fix, setFix] = useState(null);
   const [req, setReq] = useState(null);
   const [imp, setImp] = useState(false);
@@ -9708,6 +9875,12 @@ function AttendanceView() {
             {target === user.id && (
               <button className="btn btn-b btn-sm" onClick={() => setExtra(true)}><Ic.plus size={14} /> Chấm bổ sung</button>
             )}
+            {target === user.id && (
+              <button className="btn btn-o btn-sm" title="Báo trước giờ vào ca — vào trong giờ đã xin thì không tính trễ" onClick={() => setLateRq(true)}><Ic.clock size={14} /> Xin đi trễ</button>
+            )}
+            {(roleOf(user.role).pages || []).includes('latelog') && (
+              <button className="btn btn-o btn-sm" title="Báo cáo đi trễ, lý do, đơn xin — cho Ban quản lý" onClick={() => go('latelog')}><Ic.alert size={14} /> Nhật ký đi trễ</button>
+            )}
             {!whoIsBranch && emp && canSchedule(user) && (
               <button className="btn btn-o btn-sm" onClick={() => setAssignShift(true)}><Ic.plus size={14} /> Thêm ca bổ sung</button>
             )}
@@ -9838,6 +10011,7 @@ function AttendanceView() {
 
       {fix && <AttFixModal emp={fix.emp} recKey={fix.recKey} date={fix.k} shiftHint={fix.shiftHint} branchHint={fix.branchHint} onClose={() => setFix(null)} />}
       {extra && <ExtraWorkModal onClose={() => setExtra(false)} />}
+      {lateRq && <LateReqModal onClose={() => setLateRq(false)} />}
       {req && <AttReqModal date={req.k} shiftHint={req.shiftId} branchHint={req.branchId} onClose={() => setReq(null)} />}
       {assignShift && emp && <QuickAssignShiftModal emp={emp} onClose={() => setAssignShift(false)} />}
       {imp && <ImportAttModal onClose={() => setImp(false)} />}
@@ -9876,6 +10050,386 @@ function AttendanceView() {
           </Modal>
         );
       })()}
+    </div>
+  );
+}
+
+/* ===================== XIN ĐI TRỄ (07/12/2026) =====================
+   Nhân viên báo trước: ngày nào, ca nào, đi trễ từ mấy giờ đến mấy giờ, vì sao. Đơn có hiệu lực NGAY (không chờ duyệt) —
+   vào ca không muộn hơn giờ "đến" đã xin thì không tính trễ, không phải ghi lý do; vào muộn hơn thì vẫn tính trễ như thường.
+   Giờ xin phải TRƯỚC giờ đi trễ: chỉ gửi được khi chưa tới mốc bắt đầu trễ đã xin và chưa tới mốc tính trễ của ca
+   (giờ vào ca + ân hạn). BQL xem toàn bộ ở Nhật ký đi trễ và có thể "Không chấp nhận" một đơn. Giờ công / lương không đổi. */
+const LATE_HM = /^([01]\d|2[0-3]):[0-5]\d$/;
+const lateMoAdd = (mo, n) => { const d = new Date(+mo.slice(0, 4), +mo.slice(5, 7) - 1 + n, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); };
+const lateReqState = (r, att) => {
+  if (r.status === 'cancel') return { l: 'Đã huỷ', tag: 't-gray' };
+  if (r.status === 'rejected') return { l: 'BQL không chấp nhận', tag: 't-red' };
+  const recs = (att && att[r.empId]) || {};
+  const used = Object.keys(recs).find(k => recs[k] && recs[k].inAt && recs[k].lateReqId === r.id);
+  if (used) return { l: 'Đã dùng · vào ' + fmtTime(new Date(recs[used].inAt)) + ' · không tính trễ', tag: 't-green', used };
+  const own = Object.keys(recs).map(k => recs[k]).find(a => a && a.inAt && (a.date || '') === r.date && (!r.shiftId || a.shift === r.shiftId));
+  if (own) return attLate(own) ? { l: 'Vào ' + fmtTime(new Date(own.inAt)) + ' · vượt giờ xin, tính trễ ' + attLate(own) + '′', tag: 't-amber' }
+    : { l: 'Vào ' + fmtTime(new Date(own.inAt)) + ' · không trễ', tag: 't-green' };
+  if (r.toAt && Date.now() > new Date(r.toAt).getTime()) return { l: 'Chưa thấy vào ca', tag: 't-gray' };
+  return { l: 'Có hiệu lực', tag: 't-blue' };
+};
+function LateReqModal({ onClose, date: date0 }) {
+  useNeed('lreq');
+  const { cfg, user, att, sched, lateReqs, saveLateReq, toast, needSchedRange } = useApp();
+  const today0 = todayKey();
+  const [date, setDate] = useState(date0 || today0);
+  useEffect(() => { if (needSchedRange && date) needSchedRange(date, date); }, [date]);
+  const assigns = date ? myShiftsOn(cfg, sched, user, date) : [];
+  const [sid, setSid] = useState('');
+  const asg = assigns.find(a => a.shift.id === sid) || assigns[0] || null;
+  const sh = asg ? asg.shift : null;
+  const plus = (t, m) => { const x = (minutesOf(t) + m + 1440) % 1440; return pad(Math.floor(x / 60)) + ':' + pad(x % 60); };
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
+  /* Đổi ngày / ca -> điền sẵn giờ theo ca: trễ từ giờ vào ca, đến sau 30 phút */
+  const shKey = date + '|' + (sh ? sh.id : '');
+  useEffect(() => { if (sh) { setFrom(sh.start); setTo(plus(sh.start, 30)); } }, [shKey]);
+  const [reason, setReason] = useState('');
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+  const mine = (lateReqs || []).filter(r => r.empId === user.id).sort((a, b) => (b.at || '').localeCompare(a.at || '')).slice(0, 20);
+  const dup = sh ? lateReqsOf(user.id, date, sh.id, lateReqs).find(r => r.status === 'ok' && (!r.toAt || Date.now() <= new Date(r.toAt).getTime())) : null;
+  const fromD = sh && LATE_HM.test(from) ? lateAtOf(date, from, sh) : null;
+  const toD = sh && LATE_HM.test(to) ? lateAtOf(date, to, sh) : null;
+  const lateAt = sh ? lateStartAt(date, sh) : null;
+  const mins = fromD && toD ? Math.round((toD - fromD) / 60000) : 0;
+  const save = () => {
+    if (busy) return;
+    if (!date) return toast('Chọn ngày đi trễ');
+    if (date < today0) return toast('Không xin đi trễ cho ngày đã qua');
+    if (!sh) return toast('Ngày ' + dShort(date) + ' bạn chưa được xếp ca — chỉ xin đi trễ cho ca đã xếp');
+    if (!fromD || !toD) return toast('Nhập giờ dạng HH:MM, ví dụ 08:00 → 08:30');
+    if (fromD < lateAtOf(date, sh.start, sh)) return toast('Giờ bắt đầu trễ không được sớm hơn giờ vào ca ' + sh.start);
+    if (!(toD > fromD)) return toast('Giờ đến phải sau giờ bắt đầu trễ');
+    if (toD > lateEndAt(date, sh)) return toast('Giờ đến vượt quá giờ kết thúc ca ' + sh.end);
+    /* GIỜ XIN PHẢI TRƯỚC GIỜ ĐI TRỄ */
+    const nowMs = Date.now();
+    if (nowMs >= fromD.getTime() || (lateAt && nowMs >= lateAt.getTime()))
+      return toast('Đã qua giờ đi trễ (ca ' + sh.code + ' tính trễ từ ' + fmtTime(lateAt) + ') — không xin được nữa. Vào ca rồi ghi lý do đi trễ.');
+    if (dup) return toast('Ca này đã có đơn xin đi trễ ' + dup.from + '–' + dup.to + ' — huỷ đơn cũ ở danh sách bên dưới rồi gửi lại');
+    const why = [reason, String(note || '').trim()].filter(Boolean).join(' — ');
+    if (why.length < 4) return toast('Chọn hoặc ghi lý do đi trễ');
+    setBusy(true);
+    const r = { id: uid('LT'), empId: user.id, date, shiftId: sh.id, branchId: asg.branchId, from, to,
+      fromAt: fromD.toISOString(), toAt: toD.toISOString(), mins, reason: why, at: new Date().toISOString(), by: user.id, status: 'ok' };
+    Promise.resolve(saveLateReq(r)).then(() => {
+      toast('Đã gửi đơn xin đi trễ ' + from + '–' + to + ' ngày ' + dShort(date) + ' — vào ca trước ' + to + ' sẽ không tính trễ');
+      onClose();
+    }).catch(e => toast('Gửi đơn thất bại (' + ((e && e.message) || 'lỗi mạng') + ')')).finally(() => setBusy(false));
+  };
+  const cancel = async (r) => {
+    if (r.fromAt && Date.now() >= new Date(r.fromAt).getTime()) return toast('Đã tới giờ đi trễ của đơn này — không huỷ được nữa');
+    if (!(await zsAsk('Huỷ đơn xin đi trễ ' + r.from + '–' + r.to + ' ngày ' + dShort(r.date) + '?\n\nHuỷ xong mà vào ca trễ thì sẽ bị tính trễ và phải ghi lý do.'))) return;
+    saveLateReq({ ...r, status: 'cancel', cancelAt: new Date().toISOString() });
+    toast('Đã huỷ đơn xin đi trễ');
+  };
+  return (
+    <Modal title="Xin đi trễ" sub={user.name + ' · báo trước giờ vào ca — vào trong giờ đã xin thì không tính trễ'} onClose={onClose}
+      footer={<><button className="btn btn-o" onClick={onClose}>Đóng</button>
+        <button className="btn btn-p" disabled={busy || !sh} onClick={save}><Ic.send size={15} /> Gửi đơn</button></>}>
+      <div style={{ border: '1px solid var(--line)', borderLeft: '4px solid var(--amber)', borderRadius: 12, padding: '10px 12px', marginBottom: 14, fontSize: 13.5, lineHeight: 1.6 }}>
+        {sh
+          ? <div>Ca <b>{sh.code} · {sh.start}–{sh.end}</b> ngày <b>{dShort(date)}</b> tại {branchOf(asg.branchId).name} · tính trễ từ <b>{lateAt ? fmtTime(lateAt) : '—'}</b></div>
+          : <div><b>Ngày {dShort(date)} bạn chưa được xếp ca.</b> Chỉ xin đi trễ được cho ca đã xếp lịch.</div>}
+        <div className="hint" style={{ margin: '4px 0 0' }}>
+          Phải gửi <b>trước giờ đi trễ</b>. Vào ca không muộn hơn giờ “đến” đã xin thì <b>không tính trễ</b>; vào muộn hơn vẫn tính trễ và phải ghi lý do.
+          Giờ công tính lương vẫn theo giờ vào – ra thực tế.
+        </div>
+      </div>
+      <div className="grid g2" style={{ gap: 0, columnGap: 12 }}>
+        <Field label="Ngày đi trễ"><input className="inp" type="date" value={date} min={today0} max={dAdd(today0, 31)} onChange={e => { setDate(e.target.value); setSid(''); }} /></Field>
+        <Field label="Ca làm">
+          <select className="inp" value={sh ? sh.id : ''} disabled={!assigns.length} onChange={e => setSid(e.target.value)}>
+            {!assigns.length && <option value="">— chưa xếp ca —</option>}
+            {assigns.map(a => <option key={a.shift.id + a.branchId} value={a.shift.id}>{a.shift.code} · {a.shift.start}–{a.shift.end} · {branchOf(a.branchId).code}</option>)}
+          </select>
+        </Field>
+      </div>
+      <div className="grid g2" style={{ gap: 0, columnGap: 12 }}>
+        <Field label="Trễ từ (giờ)"><input className="inp mono" type="time" value={from} disabled={!sh} onChange={e => setFrom(e.target.value)} /></Field>
+        <Field label="Đến (giờ dự kiến vào ca)" hint={mins > 0 ? 'Xin trễ ' + (mins < 60 ? mins + ' phút' : hoursTxt(mins)) : ''}>
+          <input className="inp mono" type="time" value={to} disabled={!sh} onChange={e => setTo(e.target.value)} /></Field>
+      </div>
+      <Field label="Lý do">
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          {[...LATE_REASONS.filter(x => x !== 'Ngủ quên'), 'Việc cá nhân', 'Lý do khác'].map(x => (
+            <button key={x} type="button" className={'tag ' + (reason === x ? 't-brand' : 't-gray')}
+              style={{ padding: '7px 12px', border: '1px solid var(--line)', cursor: 'pointer' }} onClick={() => setReason(reason === x ? '' : x)}>{x}</button>
+          ))}
+        </div>
+      </Field>
+      <Field label="Ghi rõ thêm"><input className="inp" value={note} maxLength={240} onChange={e => setNote(e.target.value)} placeholder="Ví dụ: đưa con đi khám, xong khoảng 8h20" /></Field>
+      {dup && <div className="tag t-amber" style={{ whiteSpace: 'normal', lineHeight: 1.45, display: 'block', marginBottom: 10 }}>Ca này đã có đơn xin đi trễ {dup.from}–{dup.to} — muốn đổi giờ thì huỷ đơn cũ bên dưới rồi gửi lại.</div>}
+      <div style={{ marginTop: 6 }}>
+        <div style={{ fontWeight: 700, fontSize: 13.5, margin: '6px 0 8px' }}>Đơn xin đi trễ của tôi</div>
+        {!mine.length && <div className="hint">Bạn chưa gửi đơn nào.</div>}
+        {mine.map(r => {
+          const st = lateReqState(r, att), s2 = shiftOf(r.shiftId);
+          const canCancel = r.status === 'ok' && !st.used && r.fromAt && Date.now() < new Date(r.fromAt).getTime();
+          return (
+            <div key={r.id} style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '8px 0', borderTop: '1px solid var(--line)', fontSize: 13 }}>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div><b>{WDS[new Date(r.date + 'T00:00:00').getDay()]} {dShort(r.date)}</b> · {s2 ? s2.code : '—'} · <span className="mono">{r.from}–{r.to}</span></div>
+                <div className="hint" style={{ margin: 0, overflowWrap: 'anywhere' }}>{r.reason} · gửi {fmtTime(new Date(r.at))} {dShort(dKey(new Date(r.at)))}</div>
+              </div>
+              <span className={'tag ' + st.tag} style={{ whiteSpace: 'normal', textAlign: 'right', maxWidth: 170 }}>{st.l}</span>
+              {canCancel && <button className="btn btn-o btn-sm" onClick={() => cancel(r)}>Huỷ</button>}
+            </div>
+          );
+        })}
+      </div>
+    </Modal>
+  );
+}
+
+/* ===================== NHẬT KÝ ĐI TRỄ (07/12/2026) =====================
+   Trang cho Ban quản lý: tình hình đi trễ theo tháng, báo cáo theo từng nhân viên, chi tiết từng lượt trễ (giờ vào,
+   số phút, lý do nhân viên ghi), và các đơn xin đi trễ. Đọc thẳng từ chấm công đã tải (ops_attendance) + đơn
+   (ops_latereqs). "Bị tính trễ" = attLate() > 0 — đúng con số bảng công / lương / dashboard đang dùng.
+   Mức gợi ý chỉ để BQL tham khảo khi xét thưởng phạt: 0 lượt = chuyên cần, 1–2 lượt = nhắc nhở,
+   từ 3 lượt hoặc tổng từ 60 phút = cần xử lý. */
+const LATE_LV = (n, m) => !n ? { l: 'Chuyên cần', tag: 't-green' } : (n >= 3 || m >= 60) ? { l: 'Cần xử lý', tag: 't-red' } : { l: 'Nhắc nhở', tag: 't-amber' };
+function LateLogView() {
+  useNeed('lreq');
+  const { user, att, employees, cfg, lateReqs, saveLateReq, saveAtt, toast, fetchAttMonth } = useApp();
+  const today0 = todayKey();
+  const [mo, setMo] = useState(today0.slice(0, 7));
+  const [bf, setBf] = useState('all');
+  const [q, setQ] = useState('');
+  const [tab, setTab] = useState('emp');
+  const [who, setWho] = useState('');
+  const [kind, setKind] = useState('all');
+  /* Tháng cũ: chấm công ngoài cửa sổ realtime thì tải bù; đơn xin đi trễ cũ hơn LREQ_CUT thì đọc một lần */
+  const [oldReqs, setOldReqs] = useState([]);
+  useEffect(() => {
+    if (fetchAttMonth && mo + '-01' < CUT_ATT()) fetchAttMonth(mo);
+    if (!(cloud && db && mo + '-01' < LREQ_CUT())) return;
+    let live = true;
+    db.collection(COL.lreq).where('date', '>=', mo + '-01').where('date', '<=', mo + '-31').get()
+      .then(s2 => { if (live) setOldReqs(s2.docs.map(d => d.data())); })
+      .catch(e => console.warn('[latelog] tải đơn tháng cũ lỗi', e && e.message));
+    return () => { live = false; };
+  }, [mo]);
+  const canAllBr = roleOf(user.role).scope === 'all' || !!roleOf(user.role).manage || canAttAll(user);
+  const brs = canAllBr ? bizList(cfg) : bizList(cfg).filter(b => (user.branches || []).includes(b.id));
+  const brIds = brs.map(b => b.id);
+  const canReject = canConfirmAtt(user);
+  const team = useMemo(() => (employees || []).filter(e => e.role !== 'ADMIN'
+    && (canAllBr || (e.branches || []).some(b => brIds.includes(b)))), [employees, canAllBr, brIds.join(',')]);
+  const reqAll = useMemo(() => {
+    const o = {};
+    [...oldReqs, ...(lateReqs || [])].forEach(r => { if (r && r.id) o[r.id] = r; });
+    return Object.values(o);
+  }, [oldReqs, lateReqs]);
+  const reqById = useMemo(() => { const o = {}; reqAll.forEach(r => { o[r.id] = r; }); return o; }, [reqAll]);
+  const qn = q.trim().toLowerCase();
+  const empOk = (e) => !qn || (e.name || '').toLowerCase().includes(qn) || (e.code || '').toLowerCase().includes(qn);
+  /* Mọi ca ĐÃ VÀO trong tháng của người trong phạm vi -> dòng (để tính cả tỉ lệ đúng giờ) */
+  const shiftsRows = useMemo(() => {
+    const out = [];
+    team.forEach(e => {
+      const recs = att[e.id] || {};
+      Object.keys(recs).forEach(k => {
+        const a = recs[k];
+        const d = (a && a.date) || k.split('~')[0];
+        if (!a || !a.inAt || !d.startsWith(mo)) return;
+        const bid = a.branchId || (e.branches || [])[0];
+        if (bf !== 'all' ? bid !== bf : (!canAllBr && !brIds.includes(bid))) return;
+        const s = shiftOf(a.shift);
+        out.push({ e, k, d, a, bid, s, late: attLate(a), raw: attLateRaw(a), exc: lateExcused(a), req: a.lateReqId ? reqById[a.lateReqId] : null });
+      });
+    });
+    return out;
+  }, [team, att, mo, bf, reqById, canAllBr, brIds.join(',')]);
+  const vis = shiftsRows.filter(r => empOk(r.e));
+  const lateRows = vis.filter(r => r.late > 0 || r.exc)
+    .sort((x, y) => (y.d + y.a.inAt).localeCompare(x.d + x.a.inAt));
+  const T = {
+    shifts: vis.length,
+    n: vis.filter(r => r.late > 0).length,
+    m: vis.reduce((t, r) => t + (r.late > 0 ? r.late : 0), 0),
+    exc: vis.filter(r => r.exc).length,
+    noWhy: vis.filter(r => r.late > 0 && !r.a.lateReason).length,
+  };
+  T.ppl = new Set(vis.filter(r => r.late > 0).map(r => r.e.id)).size;
+  T.ontime = T.shifts ? Math.round((T.shifts - T.n) / T.shifts * 100) : null;
+  const byEmp = useMemo(() => {
+    const o = {};
+    vis.forEach(r => {
+      const x = o[r.e.id] || (o[r.e.id] = { e: r.e, bid: r.bid, shifts: 0, n: 0, m: 0, max: 0, exc: 0, reqs: 0 });
+      x.shifts++;
+      if (r.late > 0) { x.n++; x.m += r.late; x.max = Math.max(x.max, r.late); }
+      if (r.exc) x.exc++;
+    });
+    reqAll.forEach(r => { if (o[r.empId] && (r.date || '').startsWith(mo) && r.status !== 'cancel') o[r.empId].reqs++; });
+    return Object.values(o).sort((a, b) => b.n - a.n || b.m - a.m || b.exc - a.exc || (a.e.name || '').localeCompare(b.e.name || ''));
+  }, [vis, reqAll, mo]);
+  const detail = lateRows.filter(r => (!who || r.e.id === who) && (kind === 'all' || (kind === 'late' ? r.late > 0 : r.exc)));
+  const reqRows = reqAll.filter(r => (r.date || '').startsWith(mo))
+    .map(r => ({ r, e: (employees || []).find(x => x.id === r.empId) }))
+    .filter(x => x.e && team.includes(x.e) && empOk(x.e) && (!who || x.e.id === who)
+      && (bf === 'all' ? (canAllBr || brIds.includes(x.r.branchId)) : x.r.branchId === bf))
+    .sort((x, y) => (y.r.date + y.r.from).localeCompare(x.r.date + x.r.from));
+  const pickEmp = (id) => { setWho(id); setTab('det'); };
+  /* BQL không chấp nhận đơn: đơn hết hiệu lực; ca đã được miễn trễ nhờ đơn này bị tính trễ lại đúng số phút thật */
+  const reject = async (r, e) => {
+    if (!(await zsAsk('Không chấp nhận đơn xin đi trễ của ' + e.name + ' (' + r.from + '–' + r.to + ' ngày ' + dShort(r.date) + ')?\n\nCa đã dùng đơn này sẽ bị tính trễ lại theo số phút thực tế. Giờ công không đổi.'))) return;
+    saveLateReq({ ...r, status: 'rejected', rejBy: user.id, rejAt: new Date().toISOString() });
+    const recs = att[r.empId] || {};
+    let n = 0;
+    Object.keys(recs).forEach(k => {
+      const a = recs[k];
+      if (a && a.lateReqId === r.id) { saveAtt(r.empId, k, { ...a, late: attLateRaw(a), lateReqId: '', lateRej: r.id }); n++; }
+    });
+    toast('Đã không chấp nhận đơn' + (n ? ' · tính trễ lại ' + n + ' ca' : ''));
+  };
+  const exportX = async () => {
+    const H1 = ['Mã NV', 'Tên NV', 'Chi nhánh', 'Ca đã vào', 'Lượt trễ (bị tính)', 'Tổng phút trễ', 'TB phút/lượt', 'Trễ nhiều nhất (phút)', 'Lượt trễ có xin phép', 'Số đơn xin', 'Tỉ lệ đúng giờ', 'Mức gợi ý'];
+    const D1 = byEmp.map(x => [x.e.code || '', x.e.name, branchOf(x.bid).code, x.shifts, x.n, x.m, x.n ? Math.round(x.m / x.n) : 0, x.max, x.exc, x.reqs,
+      x.shifts ? Math.round((x.shifts - x.n) / x.shifts * 100) + '%' : '', LATE_LV(x.n, x.m).l]);
+    const H2 = ['Ngày', 'Mã NV', 'Tên NV', 'Chi nhánh', 'Ca', 'Giờ ca', 'Giờ vào', 'Phút trễ (bị tính)', 'Phút trễ thực tế', 'Trạng thái', 'Lý do đi trễ', 'Đơn xin đi trễ'];
+    const D2 = lateRows.map(r => [r.d, r.e.code || '', r.e.name, branchOf(r.bid).code, r.s ? r.s.code : '', r.s ? r.s.start + '–' + r.s.end : '',
+      fmtTime(new Date(r.a.inAt)), r.late, r.raw, r.exc ? 'Có xin phép' : 'Trễ', r.a.lateReason || '',
+      r.req ? r.req.from + '–' + r.req.to + ' · ' + (r.req.reason || '') : '']);
+    const name = 'nhat-ky-di-tre-' + mo;
+    const csv = () => { downloadCsv(name + '-chi-tiet.csv', [H2, ...D2]); downloadCsv(name + '-bao-cao.csv', [H1, ...D1]); };
+    try { await window.needLib('xlsx'); } catch (e) { return csv(); }
+    if (typeof XLSX === 'undefined') return csv();
+    const wb = XLSX.utils.book_new();
+    const w1 = XLSX.utils.aoa_to_sheet([H1, ...D1]); w1['!cols'] = H1.map((h, i) => ({ wch: i === 1 ? 22 : Math.max(9, h.length + 1) }));
+    const w2 = XLSX.utils.aoa_to_sheet([H2, ...D2]); w2['!cols'] = H2.map((h, i) => ({ wch: i === 2 ? 22 : i >= 10 ? 36 : Math.max(9, h.length + 1) }));
+    XLSX.utils.book_append_sheet(wb, w1, 'Bao cao');
+    XLSX.utils.book_append_sheet(wb, w2, 'Chi tiet');
+    XLSX.writeFile(wb, name + '.xlsx');
+    toast('Đã xuất Excel nhật ký đi trễ tháng ' + (+mo.slice(5)));
+  };
+  const whoE = who ? (employees || []).find(e => e.id === who) : null;
+  const cell = { whiteSpace: 'normal', minWidth: 160, maxWidth: 320, overflowWrap: 'anywhere' };
+  return (
+    <div className="grid lt-wrap" style={{ gap: 14 }}>
+      <div className="card">
+        <div className="card-b" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+            <button className="btn btn-o btn-sm" aria-label="Tháng trước" onClick={() => setMo(lateMoAdd(mo, -1))}>‹</button>
+            <b style={{ minWidth: 92, textAlign: 'center' }}>Tháng {+mo.slice(5)}/{mo.slice(0, 4)}</b>
+            <button className="btn btn-o btn-sm" aria-label="Tháng sau" disabled={mo >= today0.slice(0, 7)} onClick={() => setMo(lateMoAdd(mo, 1))}>›</button>
+          </div>
+          {brs.length > 1 && (
+            <select className="inp" style={{ width: 'auto' }} value={bf} onChange={e => setBf(e.target.value)} aria-label="Chi nhánh">
+              <option value="all">{canAllBr ? 'Toàn hệ thống' : 'Mọi chi nhánh của tôi'}</option>
+              {brs.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
+            </select>
+          )}
+          <input className="inp" style={{ width: 'min(220px, 100%)' }} value={q} onChange={e => setQ(e.target.value)} placeholder="Tìm tên / mã nhân viên" aria-label="Tìm nhân viên" />
+          <span style={{ flex: 1 }} />
+          <button className="btn btn-o btn-sm" disabled={!byEmp.length} onClick={exportX}><Ic.upload size={14} style={{ transform: 'rotate(180deg)' }} /> Xuất Excel</button>
+        </div>
+      </div>
+      <div className="grid g4" style={{ gap: 10 }}>
+        <Stat icon={<Ic.alert size={13} />} k="Lượt trễ bị tính" v={T.n} d={T.ppl + ' người · ' + T.shifts + ' ca đã vào'} color={T.n ? 'var(--amber)' : null} />
+        <Stat icon={<Ic.clock size={13} />} k="Tổng phút trễ" v={T.m} d={T.n ? 'TB ' + Math.round(T.m / T.n) + ' phút/lượt' : 'không có lượt trễ'} />
+        <Stat icon={<Ic.check size={13} />} k="Trễ có xin phép" v={T.exc} d="đã xin trước · không tính trễ" />
+        <Stat icon={<Ic.trend size={13} />} k="Tỷ lệ đúng giờ" v={T.ontime == null ? '—' : T.ontime + '%'} d={T.noWhy ? T.noWhy + ' lượt trễ chưa có lý do (dữ liệu cũ)' : 'trong tháng đang xem'} color="var(--brand-dark)" />
+      </div>
+      <div className="card">
+        <div className="card-h" style={{ flexWrap: 'wrap', gap: 8 }}>
+          <Seg value={tab} onChange={setTab} options={[
+            { v: 'emp', l: 'Báo cáo theo nhân viên', n: byEmp.length },
+            { v: 'det', l: 'Chi tiết đi trễ', n: detail.length },
+            { v: 'req', l: 'Đơn xin đi trễ', n: reqRows.length },
+          ]} />
+          {whoE && tab !== 'emp' && <span className="tag t-brand" style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>{whoE.name}
+            <button className="btn btn-o btn-sm" style={{ padding: '0 6px', minHeight: 0 }} aria-label="Bỏ lọc nhân viên" onClick={() => setWho('')}>×</button></span>}
+          {tab === 'det' && (
+            <select className="inp" style={{ width: 'auto', marginLeft: 'auto' }} value={kind} onChange={e => setKind(e.target.value)} aria-label="Loại">
+              <option value="all">Tất cả lượt vào muộn</option>
+              <option value="late">Chỉ lượt bị tính trễ</option>
+              <option value="exc">Chỉ lượt có xin phép</option>
+            </select>
+          )}
+        </div>
+        <div className="card-b" style={{ overflowX: 'auto', paddingTop: 0 }}>
+          {tab === 'emp' && (
+            <table className="tb tb-compact">
+              <thead><tr><th>Nhân viên</th><th>Chi nhánh</th><th className="r">Ca đã vào</th><th className="r">Lượt trễ</th><th className="r">Tổng phút</th><th className="r">TB / lượt</th><th className="r">Lâu nhất</th><th className="r">Có xin phép</th><th className="r">Đúng giờ</th><th>Mức gợi ý</th><th></th></tr></thead>
+              <tbody>
+                {!byEmp.length && <tr><td colSpan={11}><p className="hint" style={{ padding: 12 }}>Chưa có ca nào được chấm trong tháng này ở phạm vi đang xem.</p></td></tr>}
+                {byEmp.map(x => {
+                  const lv = LATE_LV(x.n, x.m);
+                  return (
+                    <tr key={x.e.id}>
+                      <td><b>{x.e.name}</b> <span className="hint">{x.e.code}</span></td>
+                      <td><span className="tag t-gray">{branchOf(x.bid).code}</span></td>
+                      <td className="mono r">{x.shifts}</td>
+                      <td className="mono r">{x.n ? <b style={{ color: 'var(--amber)' }}>{x.n}</b> : 0}</td>
+                      <td className="mono r">{x.m ? x.m + '′' : '—'}</td>
+                      <td className="mono r">{x.n ? Math.round(x.m / x.n) + '′' : '—'}</td>
+                      <td className="mono r">{x.max ? x.max + '′' : '—'}</td>
+                      <td className="mono r">{x.exc || '—'}{x.reqs ? <span className="hint"> / {x.reqs} đơn</span> : null}</td>
+                      <td className="mono r">{x.shifts ? Math.round((x.shifts - x.n) / x.shifts * 100) + '%' : '—'}</td>
+                      <td><span className={'tag ' + lv.tag}>{lv.l}</span></td>
+                      <td style={{ textAlign: 'right' }}>{(x.n || x.exc || x.reqs) ? <button className="btn btn-o btn-sm" onClick={() => pickEmp(x.e.id)}>Chi tiết</button> : null}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          )}
+          {tab === 'emp' && byEmp.length > 0 && <p className="hint" style={{ marginTop: 8 }}>Mức gợi ý chỉ để tham khảo khi xét thưởng phạt: 0 lượt trễ = chuyên cần · 1–2 lượt = nhắc nhở · từ 3 lượt hoặc tổng từ 60 phút = cần xử lý. Lượt có xin phép trước không tính vào số lượt trễ.</p>}
+          {tab === 'det' && (
+            <table className="tb tb-compact">
+              <thead><tr><th>Ngày</th><th>Nhân viên</th><th>Chi nhánh</th><th>Ca</th><th>Giờ vào</th><th className="r">Trễ</th><th>Trạng thái</th><th>Lý do / đơn xin</th></tr></thead>
+              <tbody>
+                {!detail.length && <tr><td colSpan={8}><p className="hint" style={{ padding: 12 }}>Không có lượt vào muộn nào khớp bộ lọc.</p></td></tr>}
+                {detail.map(r => (
+                  <tr key={r.e.id + '_' + r.k}>
+                    <td><b>{WDS[new Date(r.d + 'T00:00:00').getDay()]}</b> <span className="mono">{dShort(r.d)}</span></td>
+                    <td><b>{r.e.name}</b> <span className="hint">{r.e.code}</span></td>
+                    <td><span className="tag t-gray">{branchOf(r.bid).code}</span></td>
+                    <td>{r.s ? <span className="tag t-gray">{r.s.code} · {r.s.start}</span> : '—'}</td>
+                    <td className="mono">{fmtTime(new Date(r.a.inAt))}</td>
+                    <td className="mono r">{r.exc ? <span style={{ color: 'var(--txt-3)' }}>{r.raw}′</span> : <b style={{ color: 'var(--amber)' }}>{r.late}′</b>}</td>
+                    <td>{r.exc ? <span className="tag t-green">Có xin phép</span> : r.a.lateRej ? <span className="tag t-red" title="BQL không chấp nhận đơn xin đi trễ">Trễ · đơn bị từ chối</span> : <span className="tag t-amber">Trễ</span>}</td>
+                    <td style={cell}>
+                      {r.exc && r.req
+                        ? <>Xin trễ <span className="mono">{r.req.from}–{r.req.to}</span> · {r.req.reason}<div className="hint" style={{ margin: 0 }}>gửi lúc {fmtTime(new Date(r.req.at))} {dShort(dKey(new Date(r.req.at)))}</div></>
+                        : r.a.lateReason ? r.a.lateReason : <span className="hint">{r.a.fixed ? 'công sửa tay / bổ sung' : 'chưa có lý do (chấm trước khi có tính năng)'}</span>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          {tab === 'req' && (
+            <table className="tb tb-compact">
+              <thead><tr><th>Ngày</th><th>Nhân viên</th><th>Ca</th><th>Xin trễ</th><th>Lý do</th><th>Gửi lúc</th><th>Tình trạng</th><th></th></tr></thead>
+              <tbody>
+                {!reqRows.length && <tr><td colSpan={8}><p className="hint" style={{ padding: 12 }}>Chưa có đơn xin đi trễ nào trong tháng này.</p></td></tr>}
+                {reqRows.map(({ r, e }) => {
+                  const st = lateReqState(r, att), s2 = shiftOf(r.shiftId);
+                  return (
+                    <tr key={r.id}>
+                      <td><b>{WDS[new Date(r.date + 'T00:00:00').getDay()]}</b> <span className="mono">{dShort(r.date)}</span></td>
+                      <td><b>{e.name}</b> <span className="hint">{e.code}</span></td>
+                      <td>{s2 ? s2.code + ' · ' + s2.start : '—'} <span className="tag t-gray">{branchOf(r.branchId).code}</span></td>
+                      <td className="mono">{r.from}–{r.to}</td>
+                      <td style={cell}>{r.reason}</td>
+                      <td className="mono">{fmtTime(new Date(r.at))} {dShort(dKey(new Date(r.at)))}</td>
+                      <td><span className={'tag ' + st.tag} style={{ whiteSpace: 'normal' }}>{st.l}</span></td>
+                      <td style={{ textAlign: 'right' }}>{canReject && lateLive(r) && <button className="btn btn-o btn-sm btn-danger" onClick={() => reject(r, e)}>Không chấp nhận</button>}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
@@ -9964,6 +10518,8 @@ const parsePunchLog = (head, raw, employees) => {
   return out;
 };
 function ImportAttModal({ onClose }) {
+  /* Đơn xin đi trễ: ca đã xin phép trước thì sửa giờ vẫn giữ miễn trễ (lateFields) */
+  useNeed('lreq');
   const { cfg, employees, att, sched, saveAtt, user, toast } = useApp();
   const fileRef = useRef(null);
   const [rows, setRows] = useState(null);
@@ -10042,7 +10598,7 @@ function ImportAttModal({ onClose }) {
       if (inAt && outAt && outAt <= inAt) outAt = new Date(new Date(outAt).getTime() + 86400000).toISOString();
       const sh = shiftOf(shiftId);
       const late = attLateOf(sh, inAt);
-      const rec0 = { ...cur, inAt, outAt, shift: shiftId, branchId, late, fixed: true, fixBy: user.id, fixAt: new Date().toISOString(), date: r.date };
+      const rec0 = { ...cur, inAt, outAt, shift: shiftId, branchId, ...lateFields(empId, r.date, shiftId, inAt, late, null, cur), fixed: true, fixBy: user.id, fixAt: new Date().toISOString(), date: r.date };
       /* Ghi kèm mins để dòng nhập từ Excel cũng có ngay số giờ, không hiện "—" */
       const rec = { ...rec0, mins: attMinsOf({ ...rec0, mins: 0 }, cfg) };
       draft[empId][key] = rec;
@@ -10376,6 +10932,8 @@ function AttReqCard({ r, hot, act, onOpen }) {
 /* Hộp duyệt nhanh / xem chi tiết một đề xuất chấm công. Người tới lượt duyệt thì có ô ý kiến + nút
    Duyệt / Từ chối; người khác mở ra chỉ để xem ảnh và vết duyệt. */
 function AttReqQuick({ r, onClose }) {
+  /* Đơn xin đi trễ: ca đã xin phép trước thì sửa giờ vẫn giữ miễn trễ (lateFields) */
+  useNeed('lreq');
   const { cfg, user, att, saveAtt, saveAttReq, delAttReq, employees, addAdj, adjs, delAdj, toast } = useApp();
   const [note, setNote] = useState('');
   const [pay, setPay] = useState(null);
@@ -10425,7 +10983,7 @@ function AttReqQuick({ r, onClose }) {
     const late = attLateOf(sh, inAt);
     const recAp = {
       ...cur, inAt, outAt, shift: r.shiftId || cur.shift, branchId: r.branchId || cur.branchId,
-      late, fixed: true, fixBy: user.id, fixAt: new Date().toISOString(), date: r.date,
+      ...lateFields(r.empId, r.date, r.shiftId || cur.shift, inAt, late, null, cur), fixed: true, fixBy: user.id, fixAt: new Date().toISOString(), date: r.date,
     };
     /* Ghi kèm mins để dòng vừa duyệt hiện đúng số giờ ngay */
     saveAtt(r.empId, key, { ...recAp, mins: attMinsOf({ ...recAp, mins: 0 }, cfg) });
@@ -10597,6 +11155,8 @@ function AttReqPanel() {
 /* Admin sửa công trực tiếp — recKey là key lưu trữ thật (có thể có hậu tố ~2 khi nhiều ca/ngày),
    date luôn là ngày sạch YYYY-MM-DD dùng để dựng giờ và lưu field date */
 function AttFixModal({ emp, recKey, date, shiftHint, branchHint, onClose }) {
+  /* Đơn xin đi trễ: ca đã xin phép trước thì sửa giờ vẫn giữ miễn trễ (lateFields) */
+  useNeed('lreq');
   const { att, saveAtt, cfg, user, toast } = useApp();
   const key = recKey || date;
   const cur = (att[emp.id] || {})[key] || {};
@@ -10611,7 +11171,7 @@ function AttFixModal({ emp, recKey, date, shiftHint, branchHint, onClose }) {
     const sh = shiftOf(sid);
     const late = attLateOf(sh, inAt);
     /* Ghi luôn mins để bảng chấm công & bảng lương có số giờ ngay, không phải suy ra sau */
-    const rec = { ...cur, inAt, outAt, shift: sid, branchId: bid, late, fixed: true, fixBy: user.id, fixAt: new Date().toISOString(), date };
+    const rec = { ...cur, inAt, outAt, shift: sid, branchId: bid, ...lateFields(emp.id, date, sid, inAt, late, null, cur), fixed: true, fixBy: user.id, fixAt: new Date().toISOString(), date };
     saveAtt(emp.id, key, { ...rec, mins: attMinsOf({ ...rec, mins: 0 }, cfg) });
     toast('Đã cập nhật công ngày ' + dShort(date));
     onClose();
@@ -41614,6 +42174,7 @@ const DIAG_COLS = [
   { k: 'adj', l: 'Điều chỉnh lương', when: 'mở Chấm công / Lương', date: false, note: 'Không chặn ngày · Chấm công ai cũng mở' },
   { k: 'ftl', l: 'Bảng công tháng', when: 'mở Chấm công / Lương', date: false, note: 'Không chặn ngày · mỗi người mỗi tháng 1 doc' },
   { k: 'areq', l: 'Đơn xin sửa công', when: 'mở Chấm công', date: 'at', note: 'Không chặn ngày' },
+  { k: 'lreq', l: 'Đơn xin đi trễ', when: 'mở Chấm công / Nhật ký đi trễ', date: 'date', note: 'Chặn ~95 ngày · nhân viên chỉ nghe đơn CỦA MÌNH' },
   { k: 'rev', l: 'Doanh thu (sổ quỹ + hoá đơn)', when: 'mở Doanh thu / Đối soát / Bản đồ', date: 'date', note: 'Chặn 90 ngày — nhưng MỖI DOC CHỨA CẢ NGÀN DÒNG HOÁ ĐƠN' },
   { k: 'txn', l: 'Giao dịch ngân hàng', when: 'mở Tra cứu / Phân bổ', date: 'date', note: 'Chặn 420 ngày — quá rộng' },
   { k: 'vis', l: 'Lượt khách', when: 'mở Khách hàng / Tra cứu', date: 'date', note: 'Đã chặn 45 ngày' },
@@ -42561,7 +43122,7 @@ const FB_CFG = {
   appId: "1:27756157762:web:1543442a5e1e50539406db"
 };
 /* ⬆⬆⬆ HẾT KHỐI CẤU HÌNH FIREBASE ⬆⬆⬆ */
-const COL = { stk: 'ops_stock', po: 'ops_po', preq: 'ops_preq', sales: 'ops_sales', mv: 'ops_stkmove', emp: 'ops_employees', tk: 'ops_tickets', cfg: 'ops_config', att: 'ops_attendance', reg: 'ops_shiftreg', chk: 'ops_checks', sch: 'ops_schedule', iss: 'ops_issues', dep: 'ops_deposits', adj: 'ops_payadj', vou: 'ops_vouchers', rec: 'ops_recon', rom: 'ops_rooms', rlog: 'ops_roomlog', noti: 'ops_notices', req: 'ops_requests', bk: 'ops_bookings', areq: 'ops_attreqs', cfgbak: 'ops_cfgbak', agg: 'ops_agg', ftl: 'ops_ftlogs', qz: 'ops_quizres', rev: 'ops_revenue', tgt: 'ops_targets', txn: 'ops_txns', inc: 'ops_incomes', vis: 'ops_visits', ms: 'ops_msreviews', rcp: 'ops_recipes', sopi: 'ops_sopimg', el: 'ops_elearn' };
+const COL = { stk: 'ops_stock', po: 'ops_po', preq: 'ops_preq', sales: 'ops_sales', mv: 'ops_stkmove', emp: 'ops_employees', tk: 'ops_tickets', cfg: 'ops_config', att: 'ops_attendance', reg: 'ops_shiftreg', chk: 'ops_checks', sch: 'ops_schedule', iss: 'ops_issues', dep: 'ops_deposits', adj: 'ops_payadj', vou: 'ops_vouchers', rec: 'ops_recon', rom: 'ops_rooms', rlog: 'ops_roomlog', noti: 'ops_notices', req: 'ops_requests', bk: 'ops_bookings', areq: 'ops_attreqs', lreq: 'ops_latereqs', cfgbak: 'ops_cfgbak', agg: 'ops_agg', ftl: 'ops_ftlogs', qz: 'ops_quizres', rev: 'ops_revenue', tgt: 'ops_targets', txn: 'ops_txns', inc: 'ops_incomes', vis: 'ops_visits', ms: 'ops_msreviews', rcp: 'ops_recipes', sopi: 'ops_sopimg', el: 'ops_elearn' };
 let db = null, auth = null, cloud = false, fns = null;
 /* ---- GỌI CLOUD FUNCTION ----
    Hàm chạy ở asia-southeast1 nên PHẢI khai đúng vùng, để mặc định us-central1 là gọi vào hư
@@ -42846,6 +43407,8 @@ const cutBack = (days, step) => {
 /* Mốc dùng chung cho CẢ listener lẫn chỗ quyết định "có phải tải bù tháng cũ không".
    Hai chỗ này bắt buộc phải cùng một con số, lệch nhau là hoặc thiếu dữ liệu, hoặc tải bù thừa. */
 const CUT_ATT = () => cutBack(45, 14);
+/* Đơn xin đi trễ: nghe ~3 tháng (Nhật ký đi trễ xem theo tháng; tháng cũ hơn đọc một lần) */
+const LREQ_CUT = () => cutBack(95, 14);
 const CUT_REV = () => cutBack(90, 14);
 const CUT_VIS = () => cutBack(45, 14);
 /* ---- CỬA SỔ REALTIME CỦA ĐẶT PHÒNG & LỊCH XẾP CA ----
@@ -57880,6 +58443,7 @@ const NAV = [
   { k: 'nvlout', l: 'Xuất sử dụng NVL', ic: Ic.flow, roles: ['GS', 'AM', 'OM', 'ADMIN'], g: 'Kho & Mua hàng' },
   { k: 'nxt', l: 'Nhập xuất tồn NVL', ic: Ic.sheet, roles: ['GS', 'AM', 'OM', 'ADMIN'], g: 'Kho & Mua hàng' },
   { k: 'staff', l: 'Nhân sự', ic: Ic.users, roles: ['GS', 'AM', 'OM', 'ADMIN'], g: 'Tổ chức' },
+  { k: 'latelog', l: 'Nhật ký đi trễ', ic: Ic.alert, roles: ['GS', 'AM', 'OM', 'ADMIN'], g: 'Tổ chức' },
   { k: 'settings', l: 'Cấu hình', ic: Ic.settings, roles: ['ADMIN'], g: 'Tổ chức' },
   { k: 'profile', l: 'Hồ sơ của tôi', ic: Ic.user, roles: ['NV', 'GS', 'AM', 'OM', 'ADMIN'], g: 'Tổ chức' },
 ];
@@ -57937,6 +58501,7 @@ const TITLES = {
   recon: ['Đối soát doanh thu', 'Ráp dữ liệu bán hàng với sao kê ngân hàng'],
   lookup: ['Tra cứu giao dịch', 'Dữ liệu đọc từ Google Sheet'],
   attendance: ['Chấm công', 'Lịch sử vào ca – ra ca'],
+  latelog: ['Nhật ký đi trễ', 'Đi trễ, lý do, đơn xin — BQL xét thưởng phạt'],
   payroll: ['Công & lương', 'Bảng lương gộp fulltime + parttime, giờ công từng ngày, VietQR trả lương'],
   payslip: ['Phiếu lương', 'Phiếu lương chi tiết theo từng tháng'],
   vouchers: ['Ví voucher', 'Voucher được công ty cấp'],
@@ -60355,6 +60920,9 @@ function App() {
   const [reqs, setReqs] = useState([]);
   const [bookings, setBookings] = useState([]);
   const [attReqs, setAttReqs] = useState([]);
+  /* Đơn xin đi trễ — giữ bản sao ở LATE_REQS để lateFields() dùng được ngoài cây React (sửa công, nhập Excel) */
+  const [lateReqs, setLateReqsRaw] = useState([]);
+  const setLateReqs = (fn) => setLateReqsRaw(p => { const n = typeof fn === 'function' ? fn(p) : fn; LATE_REQS = n; return n; });
   /* Kho & mua hàng — module riêng, nạp lười theo trang nên không đụng gì tới các trang cũ */
   const [stocks, setStocks] = useState({});
   const [pos, setPos] = useState([]);
@@ -60781,6 +61349,12 @@ function App() {
         ];
       },
       areq: () => [rdOn(dbi.collection(COL.areq), COL.areq, s2 => setAttReqs(s2.docs.map(d => d.data()).sort((a, b) => (b.at || '').localeCompare(a.at || ''))))],
+      /* Đơn xin đi trễ: quản lý nghe ~95 ngày của mọi người (Nhật ký đi trễ); nhân viên chỉ nghe đơn của mình */
+      lreq: () => {
+        const u = userRef.current;
+        const q = !u || canSeeTeamAtt(u) ? dbi.collection(COL.lreq).where('date', '>=', LREQ_CUT()) : dbi.collection(COL.lreq).where('empId', '==', u.id);
+        return [rdOn(q, COL.lreq, s2 => setLateReqs(s2.docs.map(d => d.data()).sort((a, b) => (b.at || '').localeCompare(a.at || ''))))];
+      },
       /* Tồn kho: chặn ngày như mọi bảng theo ngày khác, dùng chung mốc đứng yên cho khỏi
          tải lại từ đầu mỗi ngày (xem chú thích ở cutBack) */
       stk: () => [rdOn(dbi.collection(COL.stk).where('date', '>=', CUT_STK()), COL.stk, s2 => {
@@ -61493,6 +62067,7 @@ function App() {
     (whole ? setDocAll : putDoc)(COL.el, id, nx);
   };
   const saveQuizResult = (r) => { setQuizResults(p => ({ ...p, [r.id]: { ...(p[r.id] || {}), ...r, tries: ((p[r.id] || {}).tries || 0) + 1 } })); putDoc(COL.qz, r.id, r); };
+  const saveLateReq = (r) => { setLateReqs(p => p.find(x => x.id === r.id) ? p.map(x => x.id === r.id ? r : x) : [r, ...p]); return putDoc(COL.lreq, r.id, r); };
   const saveAttReq = (r) => { setAttReqs(p => p.find(x => x.id === r.id) ? p.map(x => x.id === r.id ? r : x) : [r, ...p]); putDoc(COL.areq, r.id, r); };
   const delAttReq = (id) => { setAttReqs(p => p.filter(x => x.id !== id)); rmDoc(COL.areq, id); };
   /* ---- Tồn kho ----
@@ -61756,7 +62331,7 @@ function App() {
     brand, saveBrand,
     sched, schedLoaded, saveSchedule, issues, addIssue, saveIssue, deposits, addDeposit, saveDeposit,
     adjs, addAdj, delAdj, vouchers, addVouchers, saveVoucher, recons, saveRecon, delRecon, rooms, saveRoom, rlogs,
-    notices, saveNotice, delNotice, ackNotice, reactNotice, cmtNotice, reqs, saveReq, delReq, bookings, saveBooking, delBooking, attReqs, saveAttReq, delAttReq, quizResults, saveQuizResult, elearn, saveElearn, ftlogs, saveFtlog, saveFtlogSoon,
+    notices, saveNotice, delNotice, ackNotice, reactNotice, cmtNotice, reqs, saveReq, delReq, bookings, saveBooking, delBooking, attReqs, saveAttReq, delAttReq, lateReqs, saveLateReq, quizResults, saveQuizResult, elearn, saveElearn, ftlogs, saveFtlog, saveFtlogSoon,
     revenue, saveRevenue, targets, saveTarget, txns, saveTxn, saveTxns, incomes, saveInc, saveIncs, visits, saveVisits, aggs, saveAgg, rebuildAgg, loadAllVisits,
     recipes, saveRecipe, delRecipe,
     saveEmp, delEmp, wipeDemo, saveTicket, addTickets, delTicket, saveCfg, saveAtt, delAtt, saveReg, saveCheck, seedAll,
@@ -61765,7 +62340,7 @@ function App() {
     needSchedRange, needSchedMonth,
   };
   const V = {
-    home: Dashboard, shifts: ShiftView, attendance: AttendanceView, payroll: PayrollView,
+    home: Dashboard, shifts: ShiftView, attendance: AttendanceView, latelog: LateLogView, payroll: PayrollView,
     ceo: CeoReport, notices: NoticeView, training: TrainingView, guide: GuideView, payslip: PayslipView, vouchers: VoucherView, schedule: ScheduleView, issues: IssuesView, requests: RequestsView, revenue: RevenueView, customers: CustomerView, pnl: PnlView, cash: CashView, recon: ReconView, lookup: LookupView, checklist: ChecklistView, opsmap: OpsMapView,
     stock: StockView, purchase: PurchaseView, poreceipt: PoReceiptView, poreq: PoReqView, sales: SalesView, nvlout: NvlOutView, nxt: NxtView,
     sop: SopView, recipes: RecipeView, norms: NormView, mats: MatView, prep: PrepView, layout: LayoutView,

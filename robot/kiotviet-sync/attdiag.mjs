@@ -195,7 +195,8 @@ if (env('LATEFIX') === 'dry' || env('LATEFIX') === 'yes') {
   for (const d of live.docs) {
     const v = d.data(); if (!v.inAt) continue;
     const sh = sOf(v.shift); if (!sh) { skip++; continue; }
-    const nl = lateOf(sh, v.inAt), ol = +v.late || 0;
+    /* Ca có đơn xin đi trễ hợp lệ (lateReqId) thì app không tính trễ — giữ 0, không ghi đè */
+    const nl = v.lateReqId ? 0 : lateOf(sh, v.inAt), ol = +v.late || 0;
     if (nl === ol) { same++; continue; }
     ch++; nl > ol ? up++ : down++;
     console.log(`TRỄ ${h6(v.empId)} ${v.date} ${sLbl(v.shift)} vào ${hm(v.inAt)} (ân hạn ${sh.grace ?? 5}′): đang ghi ${ol}′ → đúng ${nl}′${v.fixed ? ' · sửa tay' : ' · tự chấm'}`);
