@@ -6162,6 +6162,20 @@ html.zs-min .qr-c{animation:qr-in .7s var(--zs-spring) forwards;animation-delay:
 @media(min-width:1300px){.xb-w2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:start}}
 @media(min-width:761px) and (max-width:1099px){.xb-kpi{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:760px){.xb-top .seg{flex:1}.xb-top .seg button{flex:1}.xb-acts{width:100%}.xb-acts .btn{flex:1}}
+/* Bộ lọc đã lưu (đặt tên) */
+.xb-svs{display:flex;flex-direction:column;gap:8px}
+.xb-sv{display:inline-flex;align-items:center;flex:none;height:36px;border-radius:99px;background:var(--amber-wash);box-shadow:inset 0 0 0 1px #F1D9AE;overflow:hidden}
+.xb-sv button{height:100%;padding:0 14px;font:700 13px var(--sans);color:#7A4A00;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.xb-sv.on{background:var(--amber);box-shadow:none}.xb-sv.on button{color:#fff}
+.xb-sv .x{padding:0 12px 0 4px;font-size:18px;line-height:1;opacity:.85}
+.xb-svadd{border:1px dashed var(--line)!important;box-shadow:none!important;background:transparent!important;color:var(--txt-2)}
+.xb-svadd.on{border-style:solid!important;background:var(--brand-wash)!important}
+.xb-svf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:10px}
+.xb-svf .xb-in{flex:1;min-width:0}
+.xb-svf small{width:100%;font-size:11.5px;color:var(--txt-3)}
+.xb-vn{margin:0 0 6px;display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--amber);padding:2px 10px;border-radius:99px;position:relative;z-index:1}
+.xb-kpi.odd .xb-k:first-child{grid-column:span 2}
+@media(min-width:761px) and (max-width:1099px){.xb-kpi.odd .xb-k:first-child{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -7577,6 +7591,7 @@ const seedDemoRev = () => {
       r.lines.push({ c: 'HD' + d + '-' + i, t: 420 + Math.floor(rnd() * 900), a, m, s: k[0] });
     }
     if (d <= 2) { delete r.ch; delete r.chN; }       /* 2 ngày đầu giả làm dữ liệu cũ chưa có nguồn */
+    r.cust = Math.round(r.invoices * (.22 + rnd() * .1));   /* khách có lưu tên trên KiotViet (robot ghi `cust`) */
     o['B1_' + date] = r;
   }
   return o;
@@ -33840,6 +33855,7 @@ function PqNewModal({ bid, onClose, onDone }) {
 const sdVi = (v) => Math.round(v || 0).toLocaleString('vi-VN');
 const sdMoAdd = (mo, n) => { const d = new Date(mo + '-01T00:00:00'); d.setMonth(d.getMonth() + n); return dKey(d).slice(0, 7); };
 const sdMoLbl = (mo) => 'Tháng ' + (+mo.slice(5)) + '/' + mo.slice(0, 4);
+const XB_VIEWS = ['ops_views', 'sales'];
 const SD_NOG = 'Chưa phân nhóm';
 const SD_WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
 const SD_PER = [['today', 'Hôm nay'], ['yday', 'Hôm qua'], ['7d', '7 ngày'], ['month', 'Tháng này'], ['lmonth', 'Tháng trước'], ['custom', 'Chọn ngày']];
@@ -33926,8 +33942,8 @@ function SdDelta({ v, p, pl }) {
 }
 
 function SalesView() {
-  useNeed('sales');
-  const { cfg, user, sales } = useApp();
+  useNeed('sales', 'rev');
+  const { cfg, user, sales, revenue, fetchRevRange, toast } = useApp();
   const today = todayKey(), curMo = today.slice(0, 7);
   const brs = bizList(cfg).filter(b => inScope(user, b.id));
   const sv = useMemo(() => { try { return JSON.parse(localStorage.getItem('zs_xb') || '{}') || {}; } catch (e) { return {}; } }, []);
@@ -33938,13 +33954,22 @@ function SalesView() {
   const [gOff, setGOff] = useState(Array.isArray(sv.goff) ? sv.goff : []);
   const [gOpen, setGOpen] = useState(false);
   const [met, setMet] = useState(sv.met === 'a' ? 'a' : 'q');
+  const [cmet, setCmet] = useState(['a', 'b'].includes(sv.cmet) ? sv.cmet : 'q');
+  const [views, setViews] = useState({});
+  const [svName, setSvName] = useState(null);
   const [nTop, setNTop] = useState(10);
   const [open, setOpen] = useState('');
   const [q, setQ] = useState('');
   const [dSel, setDSel] = useState('');
   const [up, setUp] = useState(false);
   const [view, setView] = useState(sv.view === 'table' ? 'table' : 'dash');
-  useEffect(() => { try { localStorage.setItem('zs_xb', JSON.stringify({ per, bf, goff: gOff, met, view })); } catch (e) {} }, [per, bf, gOff, met, view]);
+  useEffect(() => { try { localStorage.setItem('zs_xb', JSON.stringify({ per, bf, goff: gOff, met, cmet, view })); } catch (e) {} }, [per, bf, gOff, met, cmet, view]);
+  /* Bộ lọc đã đặt tên: lưu CHUNG ở ops_views/sales (ai xem được Xuất bán cũng chọn được), mỗi bộ một khoá
+     trong map `views` — ghi gộp từng khoá nên hai người lưu cùng lúc không đè nhau. Demo: chỉ trong máy. */
+  useEffect(() => {
+    if (!cloud || !db) { try { setViews(JSON.parse(localStorage.getItem('zs_xb_views') || '{}') || {}); } catch (e) {} return undefined; }
+    return db.collection(XB_VIEWS[0]).doc(XB_VIEWS[1]).onSnapshot(d => setViews(((d.exists && d.data()) || {}).views || {}), () => {});
+  }, []);
 
   const R = sdRange(per, today, cf, ct);
   const span = sdSpan(R.from, R.to);
@@ -33953,16 +33978,46 @@ function SalesView() {
   const cur = useMemo(() => sdCut(recs, R.from, R.to, cat), [recs, R.from, R.to, cat]);
   const prv = useMemo(() => sdCut(recs, R.pf, R.pt, cat), [recs, R.pf, R.pt, cat]);
 
+  /* Số bill: lấy từ doanh thu theo ngày (ops_revenue — robot KiotViet ghi `invoices` mỗi ngày mỗi cơ sở).
+     Bill là của CẢ cửa hàng, không tách được theo nhóm món. Realtime chỉ giữ 90 ngày gần nhất; kỳ cũ hơn
+     thì tải bù đúng khoảng đó một lần. `cust` = khách có lưu tên trên KiotViet (robot ghi từ 12/2026). */
+  useEffect(() => {
+    const cut = CUT_REV();
+    if (fetchRevRange && R.pf < cut) fetchRevRange(R.pf, R.to < cut ? R.to : sdAdd(cut, -1));
+  }, [R.pf, R.to]);
+  const revs = useMemo(() => Object.values(revenue || {}).filter(r => r && r.date && inScope(user, r.branchId) && (bf === 'all' || r.branchId === bf)), [revenue, user, bf]);
+  const billOf = (from, to) => {
+    const o = { n: 0, a: 0, c: 0, hasC: false, nd: 0, by: {} };
+    revs.forEach(r => {
+      if (r.date < from || r.date > to || r.invoices == null) return;
+      const n = +r.invoices || 0;
+      o.n += n; o.a += +r.amount || 0; o.by[r.date] = (o.by[r.date] || 0) + n;
+      if (r.cust != null) { o.hasC = true; o.c += +r.cust || 0; }
+    });
+    o.nd = Object.keys(o.by).length;
+    return o;
+  };
+  const B = billOf(R.from, R.to), PB = billOf(R.pf, R.pt);
+
   /* Nhóm: lưu nhóm BỊ BỎ TÍCH (không lưu nhóm được tích) — nhóm mới xuất hiện sau này tự được tính vào */
   const gStat = useMemo(() => {
     const m = {};
     cur.list.forEach(o => { const x = m[o.group] || (m[o.group] = { q: 0, a: 0, c: 0, n: 0 }); x.q += o.qty; x.a += o.amount; x.n++; if (o.cup) x.c += o.qty; });
     return m;
   }, [cur]);
+  /* Nhóm lấy từ chính số bán (mọi tháng đang tải), KHÔNG lấy cả danh mục kho — danh mục còn nhóm nguyên
+     liệu (đá, sữa, syrup…) không bao giờ xuất hiện trong số bán, liệt kê ra chỉ thêm rối. */
+  const allG = useMemo(() => {
+    const s = new Set();
+    Object.values(sales || {}).forEach(r => { if (!r || !inScope(user, r.branchId)) return; Object.keys(r.items || {}).forEach(k => {
+      s.add(String(((cat[k] || {}).group) || r.items[k].group || '').trim() || SD_NOG);
+    }); });
+    return [...s];
+  }, [sales, cat, user]);
   const gAll = useMemo(() => {
-    const s = new Set([...Object.keys(gStat), ...itemGroups(cfg)]);
+    const s = new Set([...Object.keys(gStat), ...allG]);
     return [...s].sort((a, b) => ((gStat[b] || {}).a || -1) - ((gStat[a] || {}).a || -1) || a.localeCompare(b));
-  }, [gStat, cfg]);
+  }, [gStat, allG]);
   const on = (g) => !gOff.includes(g);
   const nOn = gAll.filter(on).length;
   const tog = (g) => setGOff(p => p.includes(g) ? p.filter(x => x !== g) : [...p, g]);
@@ -33985,12 +34040,14 @@ function SalesView() {
   const days = useMemo(() => {
     if (span < 2 || span > 92) return [];
     const out = [], ix = {};
-    for (let d = R.from; d <= R.to; d = sdAdd(d, 1)) { ix[d] = out.length; out.push({ d, q: 0, a: 0 }); }
+    for (let d = R.from; d <= R.to; d = sdAdd(d, 1)) { ix[d] = out.length; out.push({ d, q: 0, a: 0, b: B.by[d] || 0 }); }
     list.forEach(o => Object.keys(o.dd).forEach(d => { const x = out[ix[d]]; if (!x) return; x.q += hv(o, o.dd[d]); x.a += o.dd[d].a; }));
     return out;
-  }, [list, R.from, R.to, span, cupMode]);
+  }, [list, R.from, R.to, span, cupMode, B.nd, B.n]);
   const hasDays = days.some(x => x.q || x.a);
-  const dv = (x) => (met === 'a' ? x.a : x.q);
+  const hasB = B.n > 0;
+  const cm = cmet === 'b' && !hasB ? 'q' : cmet;
+  const dv = (x) => (cm === 'a' ? x.a : cm === 'b' ? x.b : x.q);
   const dMax = Math.max(1, ...days.map(dv));
   const live = days.filter(x => x.d <= today);
   const peak = hasDays ? days.reduce((m, x) => (dv(x) > dv(m) ? x : m), days[0]) : null;
@@ -34030,6 +34087,53 @@ function SalesView() {
     ...top.map(o => [o.code, o.name, o.group, o.unit, Math.round(o.qty * 100) / 100, Math.round(o.amount), ...brShow.map(b => (o.brs[b.id] ? Math.round(o.brs[b.id].q * 100) / 100 : 0))]),
   ]);
   const upOk = canSalesUp(user);
+
+  /* ---- Bộ lọc đã lưu: kỳ (tương đối — "Tháng này" luôn là tháng hiện tại), cơ sở, nhóm đang tích, kiểu xem ---- */
+  const curF = { per, cf: per === 'custom' ? R.from : '', ct: per === 'custom' ? R.to : '', bf, gon: nOn === gAll.length ? null : gAll.filter(on).sort(), met };
+  const sameF = (f) => !!f && f.per === curF.per && (f.per !== 'custom' || (f.cf === curF.cf && f.ct === curF.ct))
+    && (brs.some(b => b.id === f.bf) ? f.bf : 'all') === bf && (f.met || 'q') === met
+    && JSON.stringify(Array.isArray(f.gon) ? f.gon.filter(g => gAll.includes(g)).sort() : null) === JSON.stringify(curF.gon);
+  const vList = Object.entries(views || {}).filter(([, v]) => v && v.name).sort((x, y) => String(x[1].at || '').localeCompare(String(y[1].at || '')));
+  const act = (vList.find(([, v]) => sameF(v.f)) || [])[0] || '';
+  const fDesc = (f) => {
+    const p = (SD_PER.find(x => x[0] === f.per) || [])[1] || '';
+    const k = f.per === 'custom' ? (f.cf === f.ct ? dShort(f.cf) : dShort(f.cf) + '–' + dShort(f.ct)) : p;
+    const b = f.bf && f.bf !== 'all' ? brName(f.bf) : 'mọi cơ sở';
+    const g = Array.isArray(f.gon) ? (f.gon.length <= 3 ? f.gon.join(', ') : f.gon.length + ' nhóm') : 'mọi nhóm';
+    return k + ' · ' + g + ' · ' + b;
+  };
+  const putViews = (next) => { setViews(next); try { localStorage.setItem('zs_xb_views', JSON.stringify(next)); } catch (e) {} };
+  const saveView = async () => {
+    const name = String(svName || '').trim().slice(0, 40);
+    if (!name) return toast('Đặt tên cho bộ lọc trước đã');
+    if (vList.some(([, v]) => v.name.toLowerCase() === name.toLowerCase())) return toast('Đã có bộ lọc tên "' + name + '" — đặt tên khác');
+    const id = 'v' + Date.now().toString(36);
+    const v = { name, by: user.id, byName: user.name || user.id, at: new Date().toISOString(), f: curF };
+    setSvName(null);
+    if (!cloud || !db) { putViews({ ...views, [id]: v }); return toast('Đã lưu bộ lọc "' + name + '"'); }
+    setViews(p => ({ ...p, [id]: v }));
+    try { await db.collection(XB_VIEWS[0]).doc(XB_VIEWS[1]).set({ views: { [id]: v } }, { merge: true }); toast('Đã lưu bộ lọc "' + name + '"'); }
+    catch (e) { toast('Không lưu được bộ lọc: ' + (e.message || e)); }
+  };
+  const applyView = (id) => {
+    const f = ((views || {})[id] || {}).f; if (!f) return;
+    setPer(SD_PER.some(x => x[0] === f.per) ? f.per : 'month');
+    if (f.per === 'custom' && f.cf) { setCf(f.cf); setCt(f.ct || f.cf); }
+    setBf(brs.some(b => b.id === f.bf) ? f.bf : 'all');
+    setGOff(Array.isArray(f.gon) ? allG.filter(g => !f.gon.includes(g)) : []);
+    setMet(f.met === 'a' ? 'a' : 'q');
+    setDSel(''); setNTop(10); setOpen(''); setGOpen(false); setSvName(null);
+  };
+  const canDel = (v) => !!v && (v.by === user.id || upOk);
+  const delView = async (id) => {
+    const v = (views || {})[id]; if (!canDel(v)) return;
+    if (!await zsAsk('Xoá bộ lọc "' + v.name + '"?\n\nMọi người đều không thấy bộ lọc này nữa. Số liệu không bị ảnh hưởng.')) return;
+    const next = { ...views }; delete next[id];
+    if (!cloud || !db) return putViews(next);
+    setViews(next);
+    try { await db.collection(XB_VIEWS[0]).doc(XB_VIEWS[1]).update({ ['views.' + id]: firebase.firestore.FieldValue.delete() }); toast('Đã xoá bộ lọc'); }
+    catch (e) { toast('Không xoá được: ' + (e.message || e)); }
+  };
   const pickDay = (d) => { setPer('custom'); setCf(d); setCt(d); setDSel(''); };
   const axLab = (x, i) => {
     const n = days.length;
@@ -34039,6 +34143,13 @@ function SalesView() {
     return n <= 35 ? (dd === 1 || dd % 5 === 0 ? dd : '') : (i % 7 === 0 ? dShort(x.d) : '');
   };
 
+  const segC = (
+    <div className="xb-seg" role="tablist">
+      {[['q', cupMode ? 'Số ly' : 'Số lượng'], ['a', 'Doanh thu'], hasB && ['b', 'Bill']].filter(Boolean).map(([k, l]) => (
+        <button key={k} role="tab" aria-selected={cm === k} className={cm === k ? 'on' : ''} onClick={() => setCmet(k)}>{l}</button>
+      ))}
+    </div>
+  );
   const segM = (
     <div className="xb-seg" role="tablist">
       {[['q', cupMode ? 'Số ly' : 'Số lượng'], ['a', 'Doanh thu']].map(([k, l]) => (
@@ -34049,6 +34160,25 @@ function SalesView() {
 
   const ctl = (
     <div className="xb-ctl">
+      <div className="xb-svs">
+        <div className="xb-row">
+          {vList.map(([id, v]) => (
+            <span key={id} className={'xb-sv' + (id === act ? ' on' : '')}>
+              <button onClick={() => applyView(id)} title={fDesc(v.f || {}) + ' · lưu bởi ' + (v.byName || '')}>★ {v.name}</button>
+              {id === act && canDel(v) && <button className="x" aria-label={'Xoá bộ lọc ' + v.name} onClick={() => delView(id)}>×</button>}
+            </span>
+          ))}
+          {!act && <button className={'xb-pill sm xb-svadd' + (svName != null ? ' on' : '')} onClick={() => setSvName(svName == null ? '' : null)}>+ Lưu bộ lọc này</button>}
+        </div>
+        {svName != null && !act && (
+          <div className="xb-svf">
+            <input className="xb-in" autoFocus maxLength={40} placeholder="Đặt tên, vd: Cà phê tháng này" value={svName}
+              onChange={e => setSvName(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') saveView(); if (e.key === 'Escape') setSvName(null); }} />
+            <button className="xb-pill on" onClick={saveView}>Lưu</button>
+            <small>{fDesc(curF)} — mọi người xem Xuất bán đều chọn được</small>
+          </div>
+        )}
+      </div>
       <div className="xb-row">
         {SD_PER.map(([k, l]) => <button key={k} className={'xb-pill' + (per === k ? ' on' : '')} onClick={() => { setPer(k); setDSel(''); }}>{l}</button>)}
       </div>
@@ -34105,10 +34235,11 @@ function SalesView() {
 
   const hero = (
     <div className="xb-hero">
+      {act && <p className="xb-vn">★ {views[act].name}</p>}
       <p className="xb-eb">{R.l}{bf !== 'all' ? ' · ' + brName(bf) : brs.length > 1 ? ' · mọi cơ sở' : ''}</p>
       <div className="xb-big">{sdVi(H)}<small>{hu} đã bán</small></div>
       <p className="xb-sub">
-        <b>{sdMoney(T.a)}</b> doanh thu · <b>{list.length}</b> món
+        <b>{sdMoney(T.a)}</b> doanh thu · <b>{list.length}</b> món{hasB ? <> · <b>{sdVi(B.n)}</b> bill</> : ''}
         {sdPct(H, PH) != null && <> · <SdDelta v={H} p={PH} pl={R.pl} /> so với {R.pl}</>}
       </p>
       {others.length > 0 && (
@@ -34121,39 +34252,43 @@ function SalesView() {
   const kpis = [
     ['Doanh thu', sdMoney(T.a), <SdDelta v={T.a} p={P.a} pl={R.pl} />],
     span > 1 ? ['TB mỗi ngày', sdVi(H / nDayLive) + ' ' + hu, sdMoney(T.a / nDayLive) + '/ngày'] : ['Kỳ trước', sdVi(PH) + ' ' + hu, R.pl],
-    peak ? ['Ngày đông nhất', sdWd(peak.d) + ' ' + dShort(peak.d), sdVi(peak.q) + ' ' + hu + ' · ' + sdMoney(peak.a)]
+    hasB ? ['Số bill', sdVi(B.n) + ' bill', <><SdDelta v={B.n} p={PB.n} pl={R.pl} /> {B.n ? sdMoney(B.a / B.n) + '/bill' : ''}</>] : null,
+    hasB ? [nOn < gAll.length ? hu + ' nhóm lọc / bill' : hu + ' / bill', (H / B.n).toLocaleString('vi-VN', { maximumFractionDigits: 1 }),
+      B.nd < nDayLive ? 'có số bill ' + B.nd + '/' + nDayLive + ' ngày' : nOn < gAll.length ? 'bill tính cả cửa hàng' : span > 1 ? sdVi(B.n / nDayLive) + ' bill/ngày' : 'cả cửa hàng'] : null,
+    B.hasC ? ['Khách có tên', sdVi(B.c) + ' khách', 'lưu trên KiotViet'] : null,
+    peak ? ['Ngày đông nhất', sdWd(peak.d) + ' ' + dShort(peak.d), sdVi(peak.q) + ' ' + hu + (hasB ? ' · ' + sdVi(peak.b) + ' bill' : ' · ' + sdMoney(peak.a))]
       : best ? ['Món chạy nhất', best.name, sdVi(best.qty) + ' ' + sdUnit(best)] : null,
     [cupMode ? 'Giá TB một ly' : 'Giá TB một món', (cupMode ? T.c : T.q) ? sdMoney((cupMode ? T.ca : T.a) / (cupMode ? T.c : T.q)) : '—', 'doanh thu ÷ số ' + hu],
   ].filter(Boolean);
 
   const kpiEl = (
-    <div className="xb-kpi">
+    <div className={'xb-kpi' + (kpis.length % 2 ? ' odd' : '')}>
       {kpis.map(([k, v, s], i) => <div key={i} className="xb-k"><span>{k}</span><b>{v}</b><small>{s}</small></div>)}
     </div>
   );
 
   const chart = hasDays && (
     <div className="xb-card xb-chart">
-      <div className="xb-ch"><h3>Theo ngày</h3>{segM}</div>
+      <div className="xb-ch"><h3>Theo ngày</h3>{segC}</div>
       <div className="xb-plot">
         <div className="xb-bars" style={{ '--n': days.length }}>
           {days.map((x, i) => {
             const v = dv(x);
             return (
               <button key={x.d} className={'b' + (peak && x.d === peak.d ? ' pk' : '') + (x.d === dSel ? ' sel' : '') + (x.d > today ? ' fu' : '')}
-                aria-label={sdWd(x.d) + ' ' + dShort(x.d) + ': ' + sdVi(x.q) + ' ' + hu + ', ' + sdMoney(x.a)}
+                aria-label={sdWd(x.d) + ' ' + dShort(x.d) + ': ' + sdVi(x.q) + ' ' + hu + ', ' + sdMoney(x.a) + (hasB ? ', ' + x.b + ' bill' : '')}
                 onClick={() => setDSel(dSel === x.d ? '' : x.d)}>
                 <i style={{ height: (v ? Math.max(2, v / dMax * 100) : 0) + '%' }} />
               </button>
             );
           })}
-          {dAvg > 0 && <em className="avg" style={{ bottom: (dAvg / dMax * 100) + '%' }}><span>TB {met === 'a' ? sdMoney(dAvg) : sdVi(dAvg)}</span></em>}
+          {dAvg > 0 && <em className="avg" style={{ bottom: (dAvg / dMax * 100) + '%' }}><span>TB {cm === 'a' ? sdMoney(dAvg) : sdVi(dAvg)}</span></em>}
         </div>
         <div className="xb-ax" style={{ '--n': days.length }}>{days.map((x, i) => { const wd = new Date(x.d + 'T00:00:00').getDay(); return <span key={x.d} className={wd === 0 || wd === 6 ? 'we' : ''}>{axLab(x, i)}</span>; })}</div>
       </div>
       <div className="xb-tip">
         {sel ? <>
-          <span><b>{sdWd(sel.d)} {dShort(sel.d)}</b> · {sdVi(sel.q)} {hu} · {sdMoney(sel.a)}</span>
+          <span><b>{sdWd(sel.d)} {dShort(sel.d)}</b> · {sdVi(sel.q)} {hu} · {sdMoney(sel.a)}{hasB ? <> · {sdVi(sel.b)} bill</> : ''}</span>
           <button onClick={() => pickDay(sel.d)}>Xem riêng ngày này ›</button>
         </> : <span>Chạm một cột để xem từng ngày{peak ? <> · đông nhất <b>{sdWd(peak.d)} {dShort(peak.d)}</b></> : ''}</span>}
       </div>
@@ -34181,7 +34316,7 @@ function SalesView() {
 
   const topEl = (
     <div className="xb-card xb-topc">
-      <div className="xb-ch"><h3>Món bán chạy</h3>{!hasDays && segM}</div>
+      <div className="xb-ch"><h3>Món bán chạy</h3>{segM}</div>
       <input className="xb-in xb-q" placeholder="Tìm món…" value={q} onChange={e => { setQ(e.target.value); setNTop(10); }} />
       <div className="xb-its">
         {top.slice(0, nTop).map((o, i) => {

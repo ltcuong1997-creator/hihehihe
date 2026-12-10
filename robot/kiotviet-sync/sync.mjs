@@ -154,7 +154,7 @@ async function readKiot(page, dates, branchIds) {
     };
     for (const bid of branchIds) {
       for (const d of dates) {
-        const agg = {}; const book = []; const ch = {}, chN = {}, chL = {}; const vinv = []; let skip = 0, total = 0, inv = 0, sum = 0;
+        const agg = {}; const book = []; const ch = {}, chN = {}, chL = {}; const vinv = []; const custs = {}; let skip = 0, total = 0, inv = 0, sum = 0;
         do {
           const flt = `((BranchId eq ${bid}) and PurchaseDate ge datetime'${d}T00:00:00+07:00' and PurchaseDate lt datetime'${nd(d)}T00:00:00+07:00' and (Status eq 1 or Status eq 3))`;
           const u = '/api/invoices?format=json&Includes=' + encodeURIComponent('["InvoiceDetails","Payments"]') + '&$top=100&$skip=' + skip
@@ -163,6 +163,9 @@ async function readKiot(page, dates, branchIds) {
           total = j.Total || 0;
           (j.Data || []).forEach(v => {
             inv++; sum += +v.Total || 0;
+            /* Khách có lưu trên KiotViet (thu ngân chọn khách lúc tính tiền) — đếm số người khác nhau trong ngày */
+            const cu = v.CustomerId != null ? v.CustomerId : v.CustomerCode;
+            if (cu != null && cu !== '' && cu !== 0) custs[String(cu)] = 1;
             if (!diag.keys) diag.keys = Object.keys(v).sort().join(',');
             const c = invChannel(v);
             ch[c.k] = (ch[c.k] || 0) + (+v.Total || 0); chN[c.k] = (chN[c.k] || 0) + 1;
@@ -186,7 +189,7 @@ async function readKiot(page, dates, branchIds) {
           skip += 100;
           await new Promise(r => setTimeout(r, 400));
         } while (skip < total);
-        out.push({ kvBranch: String(bid), date: d, invoices: inv, total, sum, book, ch, chN, chL, vinv, items: Object.values(agg) });
+        out.push({ kvBranch: String(bid), date: d, invoices: inv, cust: Object.keys(custs).length, total, sum, book, ch, chN, chL, vinv, items: Object.values(agg) });
       }
     }
     return { out, diag };
@@ -224,7 +227,7 @@ function revenueDoc(r, now) {
   const bank = r.book.filter(l => l.m === 'b').reduce((a, l) => a + l.a, 0);
   const wallet = r.book.filter(l => l.m === 'w').reduce((a, l) => a + l.a, 0);
   return {
-    branchId: bid, date: r.date, amount: r.sum, invoices: r.invoices, cash, bank, wallet,
+    branchId: bid, date: r.date, amount: r.sum, invoices: r.invoices, cust: r.cust || 0, cash, bank, wallet,
     /* Nguồn doanh thu cả ngày (tính trên MỌI hoá đơn, không bị chặn 900 dòng như lines) */
     ch: r.ch, chN: r.chN, chL: r.chL,
     /* chặn 900 dòng/ngày như RevImport để doc không chạm giới hạn 1MB */
