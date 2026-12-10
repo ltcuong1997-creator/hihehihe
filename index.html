@@ -435,6 +435,17 @@ svg{flex-shrink:0}
 .bq-it.on{border-color:var(--brand);background:#FFF8F5}
 .bq-it-n{display:grid;gap:2px;min-width:0}.bq-it-n b{font-size:13px}.bq-it-n small{font-size:11px;color:var(--ink-3,#8a8a8a)}
 .bq-dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none}.bq-dot.ok{background:var(--green)}.bq-dot.no{background:var(--red)}
+.bq-dot.sk{background:#b8b8b8}
+.bq-it-n small.bq-sk-note{color:var(--txt-2,#555);font-style:italic;white-space:normal;overflow-wrap:anywhere}
+.bq-sk .card-b{padding-top:10px;padding-bottom:10px}
+.bq-sk.on{background:#F7F7F5}
+.bq-sk-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bq-sk-st{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.bq-sk-nt{margin-top:6px;font-size:13px;overflow-wrap:anywhere}
+.bq-sk-form{display:grid;gap:8px;margin-top:10px}
+.bq-sk-tpl{display:flex;gap:6px;flex-wrap:wrap}
+.bq-sk-chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer;color:inherit}
+.bq-sk-chip:hover{border-color:var(--brand)}.bq-sk-chip.on{border-color:var(--brand);background:#FFF8F5;color:var(--brand-dark,inherit)}
 .bq-f{display:grid;gap:4px}.bq-f>span{font-size:11px;font-weight:700;color:var(--ink-3,#8a8a8a)}
 .bq-tb td{vertical-align:middle}.bq-in{padding:6px 8px;font-size:13px}
 .bq-new td{background:#FFFBF0}.bq-new-f td{background:#FFFBF0;padding-top:0}
@@ -16788,6 +16799,13 @@ const stkBomOf = (recipes) => {
 /* ---- HÀNG HÓA (nhập về bán nguyên, không qua công thức): mã KiotViet → mã kho ----
    Mã danh mục loại 'goods' khai một hay nhiều mã KiotViet (kvCodes). Bán 1 trên KiotViet là trừ đúng 1 ĐVT
    của mã kho đó — vd "Hạt các loại" gom Hạt mix + Hướng Dương + Đậu phộng… */
+/* ---- MÃ MÓN KHÔNG CẦN ĐỊNH MỨC (10/12/2026) ----
+   Có những mã bán trên KiotViet không bao giờ có công thức: tiền giờ hát, phụ thu, món tặng, hàng bán
+   nguyên… Trước đây chúng nằm mãi trong danh sách "Chưa có định mức" và báo đỏ ở các báo cáo.
+   Nay quản lý bấm "Loại: không cần định mức" + ghi chú lý do ở màn Nhập nhanh định mức.
+   cfg.bomSkip = { 'MÃ KIOTVIET' (hoặc 'R_<id công thức>' với món chưa gắn mã): { note, name, kvCode, by, byName, at } } */
+const bomSkipKey = (code) => String(code || '').trim().toUpperCase();
+const bomSkipOf = (cfg, code) => { const k = bomSkipKey(code); return k ? (((cfg || {}).bomSkip || {})[k] || null) : null; };
 const stkGoodsMap = (cfg) => {
   const o = {};
   ((cfg || {}).items || []).forEach(m => {
@@ -16912,7 +16930,7 @@ const stkRecon = ({ cfg, stocks, pos, sales, moves, bid, baseDate, from, to, onl
     /* actOn: bản đếm có đúng ngày mình chọn không. soldPartial: có tháng nào không cắt được theo ngày. */
     actOn: !!(act && act.date === aDate), actDate: aDate, soldPartial: !!soldPartial, soldCut: !!soldCut,
     /* Món bán ra đã quy về NVL theo BOM, và món có mã nhưng CHƯA có định mức (không trừ được gì) */
-    soldBom: Object.values(soldBom), soldNoBom: Object.values(soldBom).filter(x => x.noBom),
+    soldBom: Object.values(soldBom), soldNoBom: Object.values(soldBom).filter(x => x.noBom && !bomSkipOf(cfg, x.code)),
     nDiff: cnt.length,
     absQty: rows.reduce((a, r) => a + Math.abs(r.diff || 0), 0),
     /* Tách hụt và dư: gộp lại thành một số thì hụt 10 triệu và dư 10 triệu trông như hoàn hảo */
@@ -46931,7 +46949,7 @@ function NvlOutView() {
       const b = bomOf(s.code);
       if (!b) { plain.push(s); return; }
       const cup = b.per.reduce((a, u) => a + u.cost, 0);
-      dishes.push({ ...s, r: b.r, cup, cost: cup * s.qty, noBom: !b.per.length });
+      dishes.push({ ...s, r: b.r, cup, cost: cup * s.qty, noBom: !b.per.length, skip: !b.per.length && !!bomSkipOf(cfg, s.code) });
       b.per.forEach(u => {
         const o = nvl[u.sku] || (nvl[u.sku] = { sku: u.sku, name: u.name, unit: u.unit, qty: 0, cost: 0, from: [] });
         o.qty += u.qty * s.qty; o.cost += u.cost * s.qty;
@@ -46957,7 +46975,7 @@ function NvlOutView() {
       cost: rows.reduce((a, r) => a + r.cost, 0),
       cups: dishes.filter(x => !x.noBom).reduce((a, x) => a + x.qty, 0),
       rev: dishes.filter(x => !x.noBom).reduce((a, x) => a + x.amount, 0),
-      noBom: dishes.filter(x => x.noBom),
+      noBom: dishes.filter(x => x.noBom && !x.skip),
     };
   }, [sales, recipes, bid, from, to, cfg]);
 
@@ -47062,9 +47080,11 @@ function NvlOutView() {
                 <th style={{ textAlign: 'right' }}>Vốn/ly</th><th style={{ textAlign: 'right' }}>Tổng vốn</th><th style={{ textAlign: 'right' }}>% vốn</th></tr></thead>
               <tbody>
                 {R.dishes.map(x => (
-                  <tr key={x.code} style={x.noBom ? { background: 'var(--red-wash)' } : null}>
+                  <tr key={x.code} style={x.noBom && !x.skip ? { background: 'var(--red-wash)' } : null}>
                     <td><b>{x.r.name}</b>{x.r.code && <small className="hint mono"> · {x.r.code}</small>}
-                      {x.noBom && <span className="tag t-red" style={{ marginLeft: 6 }}>Chưa có định mức</span>}</td>
+                      {x.noBom && (x.skip
+                        ? <span className="tag t-gray" style={{ marginLeft: 6 }} title={(bomSkipOf(cfg, x.code) || {}).note || ''}>Không cần định mức</span>
+                        : <span className="tag t-red" style={{ marginLeft: 6 }}>Chưa có định mức</span>)}</td>
                     <td className="mono">{x.code}</td>
                     <td className="mono" style={{ textAlign: 'right' }}>{numFmt(x.qty)}</td>
                     <td className="mono" style={{ textAlign: 'right' }}>{money(Math.round(x.amount))}</td>
@@ -47474,6 +47494,8 @@ const rcpUsage = (recipes, sold, all) => {
    Giá vốn trong công thức là bản chụp, nên đổi giá ở đây là cập nhật luôn mọi công thức đang dùng mã đó. */
 const BQ_OPT = /^(it|nhieu|khong|ko|them|bot|binh thuong|bth)?\s*(da|duong|ngot)?\s*(\d+\s*%)?\s*(da|duong|ngot)?\s*(bt|bth|binh thuong)?$/;
 const bqIsOpt = (name) => { const k = noAccent(String(name || '')).toLowerCase().replace(/[()\-]/g, ' ').replace(/\s+/g, ' ').trim(); return !!k && k.length <= 22 && BQ_OPT.test(k); };
+/* Khoá lưu "không cần định mức" của một món trong danh sách: theo mã KiotViet, món chưa gắn mã thì theo id công thức */
+const bqSkipK = (t) => t && t.kvCode ? bomSkipKey(t.kvCode) : (t && t.rec && t.rec.id ? 'R_' + t.rec.id : '');
 /* "1,5" -> 1.5 · "1.000" -> 1000 · "25k" -> 25000 */
 const bqNum = (v) => {
   let s = String(v == null ? '' : v).trim().toLowerCase().replace(/\s|₫|đ/g, '');
@@ -47523,16 +47545,20 @@ function BomQuick() {
   }, [sales, recipes, cfg]);
   const btps = useMemo(() => (recipes || []).filter(isBtp).map(r => ({ key: 'b:' + r.id, type: 'btp', name: r.name, code: r.code || '', rec: r, qty: 0 })), [recipes]);
   const okOf = (t) => !!(t.rec && (t.rec.items || []).some(i => i.sku && +i.qty > 0));
+  /* Món đã loại "không cần định mức" (chỉ món chưa có định mức — có định mức rồi thì thôi không tính loại) */
+  const skipOf = (t) => (t.type === 'dish' && !okOf(t) && bqSkipK(t)) ? ((cfg.bomSkip || {})[bqSkipK(t)] || null) : null;
+  const doneOf = (t) => okOf(t) || !!skipOf(t);
   const ql = mlKey(q);
-  const pool = (view === 'btp' ? btps : dishes.filter(d => !hideOpt || !bqIsOpt(d.name)))
-    .filter(t => (view !== 'todo' || !okOf(t)) && (!ql || mlKey(t.name + ' ' + (t.kvCode || t.code || '')).includes(ql)))
-    .sort((a, b) => okOf(a) - okOf(b) || b.qty - a.qty || String(a.name).localeCompare(String(b.name)));
+  const pool = (view === 'btp' ? btps : view === 'skip' ? dishes.filter(d => skipOf(d)) : dishes.filter(d => !hideOpt || !bqIsOpt(d.name)))
+    .filter(t => (view !== 'todo' || !doneOf(t)) && (!ql || mlKey(t.name + ' ' + (t.kvCode || t.code || '') + ' ' + ((skipOf(t) || {}).note || '')).includes(ql)))
+    .sort((a, b) => doneOf(a) - doneOf(b) || b.qty - a.qty || String(a.name).localeCompare(String(b.name)));
   const all = [...dishes, ...btps];
   const cur = all.find(t => t.key === sel) || null;
-  const nTodo = dishes.filter(d => !okOf(d) && !bqIsOpt(d.name)).length;
+  const nTodo = dishes.filter(d => !doneOf(d) && !bqIsOpt(d.name)).length;
+  const nSkip = dishes.filter(d => skipOf(d)).length;
   const nBtpTodo = btps.filter(b => !okOf(b)).length;
-  const soldTodo = dishes.filter(d => !okOf(d) && !bqIsOpt(d.name)).reduce((a, d) => a + d.qty, 0);
-  const soldAll = dishes.filter(d => !bqIsOpt(d.name)).reduce((a, d) => a + d.qty, 0);
+  const soldTodo = dishes.filter(d => !doneOf(d) && !bqIsOpt(d.name)).reduce((a, d) => a + d.qty, 0);
+  const soldAll = dishes.filter(d => !bqIsOpt(d.name) && !skipOf(d)).reduce((a, d) => a + d.qty, 0);
 
   /* Giá vốn trong công thức là bản chụp: kéo lại theo giá danh mục cho MỌI công thức */
   const syncAll = async () => {
@@ -47556,7 +47582,7 @@ function BomQuick() {
     setSyncing(false);
     toast(n ? 'Đã cập nhật giá vốn ' + n + ' công thức' : 'Mọi công thức đã đúng giá danh mục');
   };
-  const nextTodo = () => { const t = pool.find(x => x.key !== sel && !okOf(x)); setSel(t ? t.key : null); };
+  const nextTodo = () => { const t = pool.find(x => x.key !== sel && !doneOf(x)); setSel(t ? t.key : null); };
   const newBtp = () => setSel('new:btp');
 
   return (
@@ -47564,12 +47590,12 @@ function BomQuick() {
       <div className="card bq-list">
         <div className="card-h" style={{ flexWrap: 'wrap', gap: 8 }}>
           <div><h3>Nhập nhanh định mức</h3>
-            <p>{nTodo} món đang bán chưa có định mức{soldAll ? ' · chiếm ' + Math.round(soldTodo / soldAll * 100) + '% số ly bán' : ''}{nBtpTodo ? ' · ' + nBtpTodo + ' BTP chưa có' : ''}</p></div>
+            <p>{nTodo} món đang bán chưa có định mức{soldAll ? ' · chiếm ' + Math.round(soldTodo / soldAll * 100) + '% số ly bán' : ''}{nBtpTodo ? ' · ' + nBtpTodo + ' BTP chưa có' : ''}{nSkip ? ' · ' + nSkip + ' mã không cần định mức' : ''}</p></div>
         </div>
         <div className="card-b" style={{ display: 'grid', gap: 8 }}>
-          <Seg value={view} onChange={setView} options={[{ v: 'todo', l: 'Chưa có', n: nTodo || undefined }, { v: 'all', l: 'Tất cả món' }, { v: 'btp', l: 'Bán thành phẩm', n: nBtpTodo || undefined }]} />
+          <Seg value={view} onChange={setView} options={[{ v: 'todo', l: 'Chưa có', n: nTodo || undefined }, { v: 'all', l: 'Tất cả món' }, { v: 'skip', l: 'Không cần ĐM', n: nSkip || undefined }, { v: 'btp', l: 'Bán thành phẩm', n: nBtpTodo || undefined }]} />
           <input className="inp" placeholder="Tìm món / mã…" value={q} onChange={e => setQ(e.target.value)} />
-          {view !== 'btp' && <label className="hint" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+          {view !== 'btp' && view !== 'skip' && <label className="hint" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
             <input type="checkbox" checked={hideOpt} onChange={e => setHideOpt(e.target.checked)} /> Ẩn dòng tuỳ chọn (đá, đường, 50%…)</label>}
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             {admin && <button className="btn btn-o btn-sm" onClick={newBtp}><Ic.plus size={13} /> BTP mới</button>}
@@ -47578,26 +47604,99 @@ function BomQuick() {
           <div className="bq-items">
             {pool.map(t => {
               const ok = okOf(t);
+              const sk = skipOf(t);
               const cost = ok ? (t.type === 'btp' ? bqBtpCost(t.rec, cfg, recipes) : (t.rec.items || []).reduce((a, i) => a + (+i.qty || 0) * (+i.cost || 0), 0)) : 0;
               return (
                 <button key={t.key} type="button" className={'bq-it' + (t.key === sel ? ' on' : '')} onClick={() => setSel(t.key)}>
-                  <span className={'bq-dot ' + (ok ? 'ok' : 'no')} />
+                  <span className={'bq-dot ' + (ok ? 'ok' : sk ? 'sk' : 'no')} />
                   <span className="bq-it-n"><b>{t.name}</b>
-                    <small>{[t.type === 'btp' ? 'BTP ' + (t.code || '') : t.kvCode, t.qty ? numFmt(t.qty) + ' ly' : '', ok ? (t.type === 'btp' ? money(Math.round(cost)) + '/' + ((t.rec.batch || {}).unit || '') : 'vốn ' + money(Math.round(cost)) + (t.price ? ' · ' + Math.round(cost / t.price * 100) + '%' : '')) : 'chưa có định mức'].filter(Boolean).join(' · ')}</small></span>
+                    <small>{[t.type === 'btp' ? 'BTP ' + (t.code || '') : t.kvCode, t.qty ? numFmt(t.qty) + ' ly' : '', ok ? (t.type === 'btp' ? money(Math.round(cost)) + '/' + ((t.rec.batch || {}).unit || '') : 'vốn ' + money(Math.round(cost)) + (t.price ? ' · ' + Math.round(cost / t.price * 100) + '%' : '')) : sk ? 'không cần định mức' : 'chưa có định mức'].filter(Boolean).join(' · ')}</small>
+                    {sk && sk.note && <small className="bq-sk-note">📝 {sk.note}</small>}</span>
                 </button>
               );
             })}
-            {!pool.length && <Empty title={view === 'todo' ? 'Món đang bán đã có định mức hết 🎉' : 'Không có dòng nào'} desc={view === 'todo' ? 'Xem tab Bán thành phẩm hoặc Tất cả món để sửa.' : ''} />}
+            {!pool.length && <Empty title={view === 'todo' ? 'Món đang bán đã có định mức hết 🎉' : view === 'skip' ? 'Chưa loại mã nào' : 'Không có dòng nào'}
+              desc={view === 'todo' ? 'Xem tab Bán thành phẩm hoặc Tất cả món để sửa.' : view === 'skip' ? 'Chọn một món ở tab "Chưa có" rồi bấm "Loại: không cần định mức" (tiền giờ, phụ thu, món tặng…).' : ''} />}
           </div>
         </div>
       </div>
       <div className="bq-main">
         {!admin ? <div className="card"><div className="card-b"><Empty title="Chỉ quản lý sửa được định mức" desc="Vai trò của bạn chỉ xem." /></div></div>
           : sel === 'new:btp' ? <BomQuickEdit key="new:btp" target={{ key: 'new:btp', type: 'btp', name: '', code: '', rec: null }} onSaved={(rid) => setSel(rid ? 'b:' + rid : null)} />
-          : cur ? <BomQuickEdit key={cur.key} target={cur} onSaved={nextTodo} />
+          : cur ? (cur.type === 'dish' && !okOf(cur) && bqSkipK(cur)
+            ? <div style={{ display: 'grid', gap: 12 }}>
+                <BomSkipBar key={'sk' + cur.key} target={cur} onDone={nextTodo} />
+                {!skipOf(cur) && <BomQuickEdit key={cur.key} target={cur} onSaved={nextTodo} />}
+              </div>
+            : <BomQuickEdit key={cur.key} target={cur} onSaved={nextTodo} />)
           : <div className="card"><div className="card-b"><Empty title="Chọn một món bên trái" desc="Gõ mã nguyên liệu / BTP + định mức. Mã chưa có thì khai luôn tại chỗ — lưu một lần là xong, tự nhảy sang món kế tiếp." /></div></div>}
       </div>
     </div>
+  );
+}
+
+/* Nút LOẠI mã món không cần định mức + ghi chú lý do (10/12/2026). Lưu cfg.bomSkip qua saveCfg — chỉ vá
+   đúng field này (mapPatch), không đụng phần cấu hình khác. Loại xong tự nhảy sang món kế tiếp. */
+const BQ_SKIP_TPL = ['Tiền giờ hát / phòng', 'Phụ thu, phí dịch vụ', 'Món tặng / khuyến mãi', 'Hàng bán nguyên chiếc', 'Tuỳ chọn thêm (đá, đường…)', 'Ngừng bán'];
+function BomSkipBar({ target, onDone }) {
+  const { cfg, saveCfg, user, toast } = useApp();
+  const k = bqSkipK(target);
+  const cur = k ? ((cfg.bomSkip || {})[k] || null) : null;
+  const [open, setOpen] = useState(false);
+  const [note, setNote] = useState(cur ? cur.note || '' : '');
+  if (!k) return null;
+  const write = (next) => saveCfg({ bomSkip: next }, { bomSkip: mapPatch(cfg.bomSkip, next) });
+  const save = () => {
+    const was = !!cur;
+    write({ ...(cfg.bomSkip || {}), [k]: { note: note.trim(), name: target.name || '', kvCode: target.kvCode || '',
+      by: user.id, byName: user.name || '', at: new Date().toISOString() } });
+    setOpen(false);
+    toast(was ? 'Đã sửa ghi chú' : 'Đã loại ' + (target.name || k) + ' — không cần định mức');
+    if (!was && onDone) onDone();
+  };
+  const undo = async () => {
+    if (!(await zsAsk('Đưa "' + (target.name || k) + '" trở lại danh sách cần định mức?'))) return;
+    const next = { ...(cfg.bomSkip || {}) }; delete next[k];
+    write(next); setNote(''); setOpen(false);
+    toast('Đã đưa trở lại danh sách cần định mức');
+  };
+  const form = (
+    <div className="bq-sk-form">
+      <input className="inp" autoFocus value={note} onChange={e => setNote(e.target.value)} maxLength={200}
+        onKeyDown={e => { if (e.key === 'Enter') save(); if (e.key === 'Escape') setOpen(false); }}
+        placeholder="Ghi chú lý do — vd: tiền giờ hát, không trừ kho" />
+      <div className="bq-sk-tpl">{BQ_SKIP_TPL.map(s => <button key={s} type="button" className={'bq-sk-chip' + (note === s ? ' on' : '')} onClick={() => setNote(s)}>{s}</button>)}</div>
+      <div style={{ display: 'flex', gap: 6 }}>
+        <button className="btn btn-p btn-sm" onClick={save}>{cur ? 'Lưu ghi chú' : 'Loại mã này'}</button>
+        <button className="btn btn-o btn-sm" onClick={() => { setOpen(false); setNote(cur ? cur.note || '' : ''); }}>Huỷ</button>
+      </div>
+    </div>
+  );
+  if (cur) return (
+    <div className="card bq-sk on"><div className="card-b">
+      <div className="bq-sk-row">
+        <div style={{ minWidth: 0 }}>
+          <b>{target.name}{target.kvCode ? <small className="mono hint"> · {target.kvCode}</small> : null}</b>
+          <div className="bq-sk-st"><span className="tag t-gray">Không cần định mức</span>
+            <small className="hint">{[cur.byName, cur.at ? fmtDT(cur.at) : ''].filter(Boolean).join(' · ')}</small></div>
+          {!open && <div className="bq-sk-nt">{cur.note ? '📝 ' + cur.note : <span className="hint">Chưa có ghi chú</span>}</div>}
+        </div>
+        {!open && <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          <button className="btn btn-o btn-sm" onClick={() => setOpen(true)}>Sửa ghi chú</button>
+          <button className="btn btn-o btn-sm" onClick={undo}>Bỏ loại</button>
+        </div>}
+      </div>
+      {open && form}
+    </div></div>
+  );
+  return (
+    <div className="card bq-sk"><div className="card-b">
+      <div className="bq-sk-row">
+        <span className="hint">Mã này không cần định mức? (tiền giờ, phụ thu, món tặng, hàng bán nguyên…)</span>
+        {!open && <button className="btn btn-o btn-sm" onClick={() => setOpen(true)}>🚫 Loại: không cần định mức</button>}
+      </div>
+      {open && form}
+    </div></div>
   );
 }
 
