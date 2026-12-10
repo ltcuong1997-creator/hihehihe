@@ -6021,6 +6021,147 @@ html.zs-min .qr-c{animation:qr-in .7s var(--zs-spring) forwards;animation-delay:
   .ml *,.ml,.ml-bar,.ml-bar *,.ml-toast{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
 }
 /* ==ML-CSS-END== */
+/* ---------- Xuất bán · bản chủ xem (SalesDash, 10/12/2026) — điện thoại trước, web nới rộng ---------- */
+.xb{--xb-cell:#F7F1EA;font-family:var(--sans);color:var(--txt);display:flex;flex-direction:column;gap:14px}
+.xb button{font-family:var(--sans);-webkit-tap-highlight-color:transparent}
+.xb-hero{background:var(--brand);color:#fff;border-radius:var(--r-xl);padding:16px 18px 16px;position:relative;overflow:hidden}
+.xb-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.10),rgba(255,255,255,0) 70%);pointer-events:none}
+.xb-eb{margin:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.7)}
+.xb-big{font-size:68px;font-weight:300;letter-spacing:-.045em;line-height:1;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.xb-big small{font-size:18px;letter-spacing:0;font-weight:500;color:rgba(255,255,255,.75);margin-left:8px}
+.xb-sub{margin:8px 0 0;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.78)}
+.xb-sub b{color:#fff;font-weight:700}
+.xb-units{margin:4px 0 0;font-size:12.5px;color:rgba(255,255,255,.7)}.xb-units b{color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:600}
+.xb-gon{margin:8px 0 0;display:inline-block;font-size:12px;color:#fff;font-weight:600;background:rgba(255,255,255,.14);padding:3px 10px;border-radius:99px}
+.xb-dt{display:inline-flex;align-items:center;gap:2px;height:20px;padding:0 7px;border-radius:99px;background:var(--green-wash);color:var(--green);font:700 11px 'JetBrains Mono',ui-monospace,monospace;vertical-align:1px}
+.xb-dt.dn{background:var(--red-wash);color:var(--red)}
+.xb-hero .xb-dt{background:#fff;color:var(--green)}.xb-hero .xb-dt.dn{background:#fff;color:var(--red)}
+/* Bộ lọc */
+.xb-ctl{display:flex;flex-direction:column;gap:8px}
+.xb-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center;padding:1px}.xb-row::-webkit-scrollbar{display:none}
+.xb-pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 15px;border-radius:99px;border:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--txt);font:600 13px var(--sans);white-space:nowrap;cursor:pointer;flex:none}
+.xb-pill.sm{height:32px;padding:0 12px;font-size:12.5px}
+.xb-pill.on{background:var(--brand);color:#fff;box-shadow:none}
+.xb-lb{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-3);font-weight:600;flex:none;margin-right:2px}
+.xb-cus{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:12px}
+
+.xb-dts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xb-dts label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--txt-3);font-weight:600;letter-spacing:.04em;min-width:0}
+.xb-in{width:100%;min-width:0;height:42px;border-radius:14px;border:1px solid var(--line-soft);background:var(--xb-cell);color:var(--txt);font:500 16px var(--sans);padding:0 12px;box-sizing:border-box;-webkit-appearance:none;appearance:none}
+.xb-in:focus{outline:2px solid var(--brand);outline-offset:0}
+.xb-fl{display:flex;gap:8px}
+.xb-gbtn{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:99px;border:0;background:var(--card);color:var(--txt);font:600 14px var(--sans);cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.xb-gbtn span{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xb-gbtn b{flex:none;white-space:nowrap;font:700 12.5px 'JetBrains Mono',ui-monospace,monospace;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--brand) 8%,transparent)}
+.xb-gbtn.f b{background:var(--amber);color:#fff}
+.xb-gbtn em{font-style:normal;font-size:12px;color:var(--txt-3);transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.xb-gbtn.op em{transform:rotate(180deg)}
+.xb-sel{flex:0 1 auto;max-width:46%;min-width:0;height:44px;border-radius:99px;border:0;box-shadow:inset 0 0 0 1px var(--line-soft);background:var(--card);color:var(--txt);font:600 16px var(--sans);padding:0 14px;text-overflow:ellipsis}
+.xb-gp{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-1);border-radius:var(--r-xl);padding:12px;display:flex;flex-direction:column;gap:10px;animation:xbIn .28s cubic-bezier(.22,1,.36,1)}
+@keyframes xbIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.xb-gph{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--txt-3);font-weight:600}
+.xb-gph span{flex:1}
+.xb-gph button{height:30px;padding:0 12px;border-radius:99px;border:0;background:var(--xb-cell);color:var(--txt);font-weight:600;font-size:12.5px;cursor:pointer}
+.xb-gl{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.xb-ck{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 10px;border-radius:14px;border:0;background:var(--xb-cell);color:var(--txt-3);text-align:left;cursor:pointer;min-width:0}
+.xb-ck i{flex:none;width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 2px var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;color:#fff;transition:background .15s}
+.xb-ck span{flex:1;min-width:0;font-size:13px;font-weight:600;line-height:1.2;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.xb-ck small{flex:none;font:600 11px 'JetBrains Mono',ui-monospace,monospace;color:var(--txt-3)}
+.xb-ck.on{background:var(--brand-wash);color:var(--txt)}
+.xb-ck.on i{background:var(--brand);box-shadow:none}
+.xb-gok{height:44px;border-radius:99px;border:0;background:var(--brand);color:#fff;font-weight:600;font-size:14px;cursor:pointer}
+/* Ô chỉ số */
+.xb-kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xb-k{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-1);border-radius:var(--r-l);padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.xb-k span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-3);font-weight:600}
+.xb-k b{font-size:21px;font-weight:500;letter-spacing:-.02em;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xb-k small{font-size:11.5px;color:var(--txt-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:20px;display:flex;align-items:center}
+.xb-k:first-child{background:var(--brand);color:#fff}.xb-k:first-child span,.xb-k:first-child small{color:rgba(255,255,255,.72)}
+.xb-k:first-child .xb-dt{background:#fff;color:var(--txt)}.xb-k:first-child .xb-dt.dn{background:var(--red-wash);color:var(--red)}
+.xb-hero .xb-dt{background:#fff;color:var(--green)}.xb-hero .xb-dt.dn{background:#fff;color:var(--red)}
+/* Thẻ */
+.xb-card{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-1);border-radius:var(--r-xl);padding:14px 16px}
+.xb-ch{display:flex;align-items:center;gap:8px;margin-bottom:10px;min-height:32px}
+.xb-ch h3{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em;flex:1}
+.xb-ch small{font-size:11.5px;color:var(--txt-3)}
+.xb-seg{display:inline-flex;padding:3px;border-radius:99px;background:var(--xb-cell);flex:none}
+.xb-seg button{height:28px;padding:0 11px;border-radius:99px;border:0;background:none;color:var(--txt-3);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.xb-seg button.on{background:var(--brand);color:#fff}
+/* Biểu đồ ngày */
+.xb-plot{position:relative}
+.xb-bars{position:relative;height:150px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;align-items:end;border-bottom:1px solid var(--line-soft)}
+.xb-bars .b{height:100%;border:0;background:none;padding:0;display:flex;align-items:flex-end;cursor:pointer;min-width:0;border-radius:4px 4px 0 0}
+.xb-bars .b i{display:block;width:100%;background:var(--brand);opacity:.82;border-radius:4px 4px 1px 1px;transform-origin:bottom}
+.xb-bars .b.pk i{background:var(--amber);opacity:1}
+.xb-bars .b.fu i{opacity:.2}
+.xb-bars .b.sel{background:color-mix(in srgb,var(--brand) 7%,transparent)}
+.xb-bars .b.sel i{opacity:1;box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--brand)}
+.xb-bars .avg{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed color-mix(in srgb,var(--amber) 70%,transparent);pointer-events:none}
+.xb-bars .avg span{position:absolute;right:0;bottom:2px;font:700 10px 'JetBrains Mono',ui-monospace,monospace;color:#A85F00;background:color-mix(in srgb,var(--card) 85%,transparent);padding:0 3px;border-radius:4px}
+.xb-ax{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;margin-top:4px}
+.xb-ax span{font:500 10px 'JetBrains Mono',ui-monospace,monospace;color:var(--txt-3);text-align:center;white-space:nowrap;overflow:visible;min-width:0}
+.xb-ax span.we{color:var(--txt);font-weight:700}
+.xb-tip{display:flex;align-items:center;gap:8px;margin-top:10px;min-height:36px;padding:6px 6px 6px 12px;border-radius:14px;background:var(--xb-cell);font-size:12.5px;color:var(--txt-3)}
+.xb-tip span{flex:1;min-width:0}.xb-tip b{color:var(--txt)}
+.xb-tip button{flex:none;height:30px;padding:0 12px;border-radius:99px;border:0;background:var(--brand);color:#fff;font-weight:600;font-size:12px;cursor:pointer}
+/* Thanh nhóm / cơ sở */
+.xb-gs{display:flex;flex-direction:column;gap:2px}
+.xb-g{display:flex;flex-direction:column;gap:5px;padding:9px 8px;margin:0 -8px;border:0;border-radius:14px;background:none;color:var(--txt);text-align:left;cursor:pointer}
+.xb-g.on{background:var(--xb-cell)}
+.xb-g .t{display:flex;align-items:baseline;gap:8px}
+.xb-g .t span{flex:1;min-width:0;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xb-g .t em{font-style:normal;font-size:11px;color:#A85F00;font-weight:700}
+.xb-g .t b{font:600 14px 'JetBrains Mono',ui-monospace,monospace;white-space:nowrap}.xb-g .t b small{font:500 11px var(--sans);color:var(--txt-3)}
+.xb-g .s{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--txt-3)}
+.xb-bar{height:10px;border-radius:9px;background:color-mix(in srgb,var(--brand) 8%,transparent);overflow:hidden}
+.xb-bar i{display:block;height:100%;border-radius:9px;background:var(--brand);transform-origin:left}
+.xb-bar i.r{background:var(--amber)}
+.xb-bar.sm{height:5px;margin-top:6px}
+.xb-lnk{align-self:center;display:block;margin:8px auto 0;height:36px;padding:0 16px;border-radius:99px;border:0;background:var(--xb-cell);color:var(--txt);font-weight:600;font-size:13px;cursor:pointer}
+/* Món bán chạy */
+.xb-q{margin-bottom:6px;height:40px}
+.xb-its{display:flex;flex-direction:column}
+.xb-it{border-bottom:1px solid var(--line-soft)}.xb-it:last-child{border-bottom:0}
+.xb-it .h{width:100%;display:flex;align-items:center;gap:10px;padding:10px 0;border:0;background:none;color:var(--txt);text-align:left;cursor:pointer}
+.xb-it .rk{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 11.5px 'JetBrains Mono',ui-monospace,monospace;background:var(--xb-cell);color:var(--txt-3)}
+.xb-it .rk.t3{background:var(--brand);color:#fff}
+.xb-it:first-child .rk.t3{background:var(--amber);color:#fff}
+.xb-it .nm{flex:1;min-width:0;display:flex;flex-direction:column}
+.xb-it .nm b{font-size:14px;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xb-it .nm small{font-size:11.5px;color:var(--txt-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xb-it .v{flex:none;display:flex;flex-direction:column;align-items:flex-end;max-width:42%}
+.xb-it .v b{font:600 17px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.02em}
+.xb-it .v small{font-size:11px;color:var(--txt-3);white-space:nowrap}
+.xb-it.op .h{padding-bottom:6px}
+.xb-it .dt{padding:0 0 12px 36px;display:flex;flex-direction:column;gap:8px}
+.xb-it .spk{height:40px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:1px;align-items:end;border-bottom:1px solid var(--line-soft)}
+.xb-it .spk i{display:block;background:var(--brand);opacity:.75;border-radius:2px 2px 0 0}
+.xb-it .bs{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--txt-3)}.xb-it .bs b{color:var(--txt)}
+.xb-it .bs .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+.xb-em{margin:0;padding:16px 4px;text-align:center;color:var(--txt-3);font-size:13px;line-height:1.5}
+.xb-empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:28px 18px}
+.xb-empty b{font-size:16px}.xb-empty p{margin:0;color:var(--txt-3);font-size:13px;line-height:1.5}
+.xb-notes{display:flex;flex-direction:column;gap:6px}
+.xb-notes p{margin:0;padding:10px 14px;border-radius:16px;background:var(--amber-wash);color:#6B4200;font-size:12.5px;line-height:1.45}
+.xb-notes b{font-weight:700}
+@media (hover:hover){.xb-g:hover,.xb-it .h:hover{background:var(--xb-cell)}.xb-it .h:hover{border-radius:12px}.xb-pill:not(.on):hover{background:var(--brand-wash)}}
+@media (prefers-reduced-motion:reduce){.xb-gp{animation:none}}
+/* Bố cục: điện thoại 1 cột; web hai cột — trái: số lớn + lọc + chỉ số; phải: biểu đồ + nhóm + món */
+.xb-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.xb-acts{margin-left:auto;display:flex;gap:8px}
+.xb-wg{display:flex;flex-direction:column;gap:12px}
+.xb-wl,.xb-wr,.xb-w2,.xb-w2>div{display:flex;flex-direction:column;gap:12px;min-width:0}
+@media(min-width:1100px){
+  .xb-wg{display:grid;grid-template-columns:minmax(300px,370px) minmax(0,1fr);gap:16px;align-items:start}
+  .xb-wl{position:sticky;top:calc(var(--top-h) + 12px)}
+  .xb-big{font-size:80px}
+  .xb-bars{height:210px;gap:4px}.xb-ax{gap:4px}
+  .xb-row{flex-wrap:wrap;overflow:visible}
+  .xb-sel,.xb-in{font-size:14px}
+}
+@media(min-width:1300px){.xb-w2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:start}}
+@media(min-width:761px) and (max-width:1099px){.xb-kpi{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){.xb-top .seg{flex:1}.xb-top .seg button{flex:1}.xb-acts{width:100%}.xb-acts .btn{flex:1}}
 </style>
 </head>
 <body>
@@ -7399,9 +7540,25 @@ const seedDemoSales = () => {
   const L = [['SP000001', 'Bạc Xỉu', 'Cà phê', 820, 29000], ['SP000002', 'Cà Phê Muối', 'Cà phê', 610, 35000], ['SP000003', 'Trà Sữa Trân Châu', 'Trà sữa', 540, 42000],
     ['SP000004', 'Phê Nâu', 'Cà phê', 930, 25000], ['SP000005', 'Trà Đào Cam Sả', 'Trà trái cây', 470, 45000], ['SP000006', 'Matcha Latte', 'Trà sữa', 260, 45000],
     ['SP000007', 'Hồng Trà Sữa', 'Trà sữa', 310, 33000], ['SP000008', 'Trà Vải', 'Trà trái cây', 220, 39000], ['SP000009', 'Thêm trân châu', 'Topping', 380, 7000]];
-  const items = {};
-  L.forEach(([c, name, group, qty, pr]) => { items[c] = { name, unit: 'Ly', group, qty, amount: qty * pr }; });
-  return { ['B1_' + ym]: { id: 'B1_' + ym, branchId: 'B1', ym, items } };
+  /* Có số theo ngày (d = số lượng, da = doanh thu) như robot ghi — trang Xuất bán xem được theo ngày */
+  const out = {}, t = todayKey();
+  let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  [sdMoAdd(ym, -1), ym].forEach(m => {
+    const last = m === ym ? +t.slice(8, 10) : +sdMoEnd(m).slice(8, 10);
+    const items = {}, days = {};
+    L.forEach(([c, name, group, qty, pr]) => { items[c] = { name, unit: group === 'Topping' ? 'Phần' : 'Ly', group, qty: 0, amount: 0, d: {}, da: {} }; });
+    for (let d = 1; d <= last; d++) {
+      const dk = m + '-' + pad(d), we = [0, 5, 6].includes(new Date(dk + 'T00:00:00').getDay());
+      L.forEach(([c, , , qty, pr]) => {
+        const q = Math.round(qty / 30 * (we ? 1.35 : .85) * (.7 + rnd() * .6));
+        if (!q) return;
+        const o = items[c]; o.qty += q; o.amount += q * pr; o.d[dk] = q; o.da[dk] = q * pr;
+        const x = days[dk] || (days[dk] = { qty: 0, amount: 0 }); x.qty += q; x.amount += q * pr;
+      });
+    }
+    out['B1_' + m] = { id: 'B1_' + m, branchId: 'B1', ym: m, items, days };
+  });
+  return out;
 };
 const seedDemoRev = () => {
   const o = {}, t = todayKey(), mo = t.slice(0, 7);
@@ -33672,12 +33829,470 @@ function PqNewModal({ bid, onClose, onDone }) {
   );
 }
 
+/* ===================== XUẤT BÁN · TỔNG QUAN CHO CHỦ (10/12/2026) =====================
+   Chủ: "coi dễ hơn, tích chọn các nhóm món, coi theo ngày, thấy số ly bán được, kèm dashboard, tối ưu điện thoại".
+   Đọc đúng các bản tóm tắt sẵn có (cơ sở × tháng) — không thêm lượt đọc Firestore nào. Cắt theo ngày:
+   · kỳ phủ trọn tháng → lấy số tổng của mã (đúng cả với file nạp tay không có cột ngày)
+   · có `d` + `da`      → số lượng + doanh thu từng ngày, cộng thẳng
+   · chỉ có `d`         → tiền ngày chia theo giá bình quân của món trong tháng (ghi chú "ước tính" dưới trang)
+   · không có ngày      → không cắt được, báo ra chứ không lặng lẽ bỏ.
+   Bảng cũ vẫn giữ nguyên ở nút "Bảng chi tiết" (SalesTable). */
+const sdVi = (v) => Math.round(v || 0).toLocaleString('vi-VN');
+const sdMoAdd = (mo, n) => { const d = new Date(mo + '-01T00:00:00'); d.setMonth(d.getMonth() + n); return dKey(d).slice(0, 7); };
+const sdMoLbl = (mo) => 'Tháng ' + (+mo.slice(5)) + '/' + mo.slice(0, 4);
+const SD_NOG = 'Chưa phân nhóm';
+const SD_WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+const SD_PER = [['today', 'Hôm nay'], ['yday', 'Hôm qua'], ['7d', '7 ngày'], ['month', 'Tháng này'], ['lmonth', 'Tháng trước'], ['custom', 'Chọn ngày']];
+const sdIsCup = (u) => /^(ly|coc|cup|glass)\b/.test(noAccent(String(u || '')).toLowerCase().trim());
+const sdUnit = (o) => String((o && o.unit) || '').trim().toLowerCase() || 'sp';
+const sdAdd = (k, n) => { const d = new Date(k + 'T00:00:00'); d.setDate(d.getDate() + n); return dKey(d); };
+const sdMoEnd = (ym) => { const [y, m] = ym.split('-').map(Number); return ym + '-' + pad(new Date(y, m, 0).getDate()); };
+const sdSpan = (a, b) => Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 864e5) + 1;
+const sdWd = (k) => SD_WD[new Date(k + 'T00:00:00').getDay()];
+const sdMoney = (v) => {
+  const n = Math.round(v || 0), a = Math.abs(n);
+  if (a >= 1e9) return (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' tỷ';
+  if (a >= 1e6) return (n / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' tr';
+  if (a >= 1e3) return Math.round(n / 1e3).toLocaleString('vi-VN') + 'k';
+  return n.toLocaleString('vi-VN') + 'đ';
+};
+/* Kỳ xem + kỳ so sánh (cùng độ dài, ngay trước đó; "tháng này" so với cùng số ngày đầu tháng trước) */
+const sdRange = (per, today, cf, ct) => {
+  const cm = today.slice(0, 7), pm = sdMoAdd(cm, -1);
+  if (per === 'today') { const y = sdAdd(today, -1); return { from: today, to: today, pf: y, pt: y, l: 'Hôm nay', pl: 'hôm qua' }; }
+  if (per === 'yday') { const y = sdAdd(today, -1), y2 = sdAdd(today, -2); return { from: y, to: y, pf: y2, pt: y2, l: 'Hôm qua · ' + sdWd(y) + ' ' + dShort(y), pl: 'hôm kia' }; }
+  if (per === '7d') return { from: sdAdd(today, -6), to: today, pf: sdAdd(today, -13), pt: sdAdd(today, -7), l: '7 ngày qua', pl: '7 ngày trước đó' };
+  if (per === 'lmonth') { const pp = sdMoAdd(pm, -1); return { from: pm + '-01', to: sdMoEnd(pm), pf: pp + '-01', pt: sdMoEnd(pp), l: sdMoLbl(pm), pl: 'tháng ' + (+pp.slice(5)) }; }
+  if (per === 'custom') {
+    let a = cf || today, b = ct || a; if (b < a) { const t = a; a = b; b = t; }
+    const n = sdSpan(a, b);
+    const whole = a.slice(8) === '01' && b === sdMoEnd(a.slice(0, 7));
+    return { from: a, to: b, pf: sdAdd(a, -n), pt: sdAdd(a, -1),
+      l: whole ? sdMoLbl(a.slice(0, 7)) : a === b ? sdWd(a) + ' ' + dShort(a) + '/' + a.slice(0, 4) : dShort(a) + ' – ' + dShort(b),
+      pl: n === 1 ? 'ngày trước đó' : n + ' ngày trước đó' };
+  }
+  const pt = sdAdd(pm + '-01', +today.slice(8, 10) - 1);
+  return { from: cm + '-01', to: today, pf: pm + '-01', pt: pt > sdMoEnd(pm) ? sdMoEnd(pm) : pt, l: sdMoLbl(cm) + ' · tới hôm nay', pl: 'cùng kỳ tháng ' + (+pm.slice(5)) };
+};
+/* Cắt các bản tóm tắt theo khoảng ngày → danh sách mã (gộp mọi cơ sở) kèm chi tiết theo ngày, theo cơ sở */
+const sdCut = (recs, from, to, cat) => {
+  const out = {}, noDay = {};
+  let est = false;
+  (recs || []).forEach(r => {
+    if (!r || !r.ym) return;
+    const mFrom = r.ym + '-01', mTo = sdMoEnd(r.ym);
+    if (mTo < from || mFrom > to) return;
+    const whole = from <= mFrom && to >= mTo;
+    const it = r.items || {};
+    Object.keys(it).forEach(code => {
+      const s = it[code] || {};
+      const tq = +s.qty || 0, ta = +s.amount || 0;
+      const dd = {};
+      let has = false;
+      if (s.d) {
+        /* `da` = doanh thu từng ngày (robot KiotViet / file có cột ngày nạp từ bản mới). Bản ghi cũ chỉ có `d`
+           (số lượng theo ngày) thì chia tiền theo giá bình quân của món trong tháng. */
+        const pr = tq ? ta / tq : 0;
+        Object.keys(s.d).forEach(d => {
+          has = true;
+          if (d < from || d > to) return;
+          const q = +s.d[d] || 0;
+          const a = s.da && s.da[d] != null ? +s.da[d] || 0 : q * pr;
+          if (!(s.da && s.da[d] != null) && q) est = true;
+          dd[d] = { q, a };
+        });
+      }
+      let q = 0, a = 0;
+      if (whole) { q = tq; a = ta; }
+      else if (has) Object.keys(dd).forEach(d => { q += dd[d].q; a += dd[d].a; });
+      else { if (tq || ta) noDay[r.branchId] = 1; return; }
+      if (!q && !a) return;
+      const ref = (cat || {})[code] || {};
+      const o = out[code] || (out[code] = { code, name: s.name || ref.name || code, unit: String(s.unit || ref.unit || '').trim(),
+        group: String(ref.group || s.group || '').trim() || SD_NOG, qty: 0, amount: 0, brs: {}, dd: {} });
+      o.qty += q; o.amount += a;
+      const b = o.brs[r.branchId] || (o.brs[r.branchId] = { q: 0, a: 0 }); b.q += q; b.a += a;
+      Object.keys(dd).forEach(d => { const x = o.dd[d] || (o.dd[d] = { q: 0, a: 0 }); x.q += dd[d].q; x.a += dd[d].a; });
+    });
+  });
+  return { list: Object.values(out).map(o => ({ ...o, cup: sdIsCup(o.unit) })), noDay: Object.keys(noDay), est };
+};
+const sdSum = (l) => l.reduce((t, o) => ({ q: t.q + o.qty, a: t.a + o.amount, c: t.c + (o.cup ? o.qty : 0), ca: t.ca + (o.cup ? o.amount : 0) }), { q: 0, a: 0, c: 0, ca: 0 });
+const sdPct = (v, p) => (p > 0 ? Math.round((v - p) / p * 100) : null);
+function SdDelta({ v, p, pl }) {
+  const d = sdPct(v, p);
+  if (d == null) return null;
+  return <span className={'xb-dt' + (d < 0 ? ' dn' : '')} title={'So với ' + pl}>{d >= 0 ? '▲' : '▼'} {Math.abs(d)}%</span>;
+}
+
+function SalesView() {
+  useNeed('sales');
+  const { cfg, user, sales } = useApp();
+  const today = todayKey(), curMo = today.slice(0, 7);
+  const brs = bizList(cfg).filter(b => inScope(user, b.id));
+  const sv = useMemo(() => { try { return JSON.parse(localStorage.getItem('zs_xb') || '{}') || {}; } catch (e) { return {}; } }, []);
+  const [per, setPer] = useState(SD_PER.some(p => p[0] === sv.per) && sv.per !== 'custom' ? sv.per : 'month');
+  const [cf, setCf] = useState(() => sdAdd(today, -6));
+  const [ct, setCt] = useState(today);
+  const [bf, setBf] = useState(brs.some(b => b.id === sv.bf) ? sv.bf : 'all');
+  const [gOff, setGOff] = useState(Array.isArray(sv.goff) ? sv.goff : []);
+  const [gOpen, setGOpen] = useState(false);
+  const [met, setMet] = useState(sv.met === 'a' ? 'a' : 'q');
+  const [nTop, setNTop] = useState(10);
+  const [open, setOpen] = useState('');
+  const [q, setQ] = useState('');
+  const [dSel, setDSel] = useState('');
+  const [up, setUp] = useState(false);
+  const [view, setView] = useState(sv.view === 'table' ? 'table' : 'dash');
+  useEffect(() => { try { localStorage.setItem('zs_xb', JSON.stringify({ per, bf, goff: gOff, met, view })); } catch (e) {} }, [per, bf, gOff, met, view]);
+
+  const R = sdRange(per, today, cf, ct);
+  const span = sdSpan(R.from, R.to);
+  const recs = useMemo(() => Object.values(sales || {}).filter(r => r && inScope(user, r.branchId) && (bf === 'all' || r.branchId === bf)), [sales, user, bf]);
+  const cat = useMemo(() => { const m = {}; (cfg.items || []).forEach(i => { if (i && i.code) m[i.code] = i; }); return m; }, [cfg.items]);
+  const cur = useMemo(() => sdCut(recs, R.from, R.to, cat), [recs, R.from, R.to, cat]);
+  const prv = useMemo(() => sdCut(recs, R.pf, R.pt, cat), [recs, R.pf, R.pt, cat]);
+
+  /* Nhóm: lưu nhóm BỊ BỎ TÍCH (không lưu nhóm được tích) — nhóm mới xuất hiện sau này tự được tính vào */
+  const gStat = useMemo(() => {
+    const m = {};
+    cur.list.forEach(o => { const x = m[o.group] || (m[o.group] = { q: 0, a: 0, c: 0, n: 0 }); x.q += o.qty; x.a += o.amount; x.n++; if (o.cup) x.c += o.qty; });
+    return m;
+  }, [cur]);
+  const gAll = useMemo(() => {
+    const s = new Set([...Object.keys(gStat), ...itemGroups(cfg)]);
+    return [...s].sort((a, b) => ((gStat[b] || {}).a || -1) - ((gStat[a] || {}).a || -1) || a.localeCompare(b));
+  }, [gStat, cfg]);
+  const on = (g) => !gOff.includes(g);
+  const nOn = gAll.filter(on).length;
+  const tog = (g) => setGOff(p => p.includes(g) ? p.filter(x => x !== g) : [...p, g]);
+  const solo = nOn === 1 ? gAll.find(on) : '';
+  const soloG = (g) => setGOff(solo === g ? [] : gAll.filter(x => x !== g));
+
+  const list = cur.list.filter(o => on(o.group));
+  const T = sdSum(list), P = sdSum(prv.list.filter(o => on(o.group)));
+  const cupMode = T.c > 0 || (!T.q && P.c > 0);
+  const hu = cupMode ? 'ly' : 'món';
+  const H = cupMode ? T.c : T.q, PH = cupMode ? P.c : P.q;
+  const hv = (o, x) => (cupMode ? (o.cup ? x.q : 0) : x.q);
+  const others = useMemo(() => {
+    const m = {};
+    list.forEach(o => { if (cupMode && o.cup) return; const u = sdUnit(o); m[u] = (m[u] || 0) + o.qty; });
+    return Object.entries(m).sort((a, b) => b[1] - a[1]);
+  }, [list, cupMode]);
+
+  /* Theo ngày (2–92 ngày): cột = số ly (hoặc doanh thu) của các nhóm đang tích */
+  const days = useMemo(() => {
+    if (span < 2 || span > 92) return [];
+    const out = [], ix = {};
+    for (let d = R.from; d <= R.to; d = sdAdd(d, 1)) { ix[d] = out.length; out.push({ d, q: 0, a: 0 }); }
+    list.forEach(o => Object.keys(o.dd).forEach(d => { const x = out[ix[d]]; if (!x) return; x.q += hv(o, o.dd[d]); x.a += o.dd[d].a; }));
+    return out;
+  }, [list, R.from, R.to, span, cupMode]);
+  const hasDays = days.some(x => x.q || x.a);
+  const dv = (x) => (met === 'a' ? x.a : x.q);
+  const dMax = Math.max(1, ...days.map(dv));
+  const live = days.filter(x => x.d <= today);
+  const peak = hasDays ? days.reduce((m, x) => (dv(x) > dv(m) ? x : m), days[0]) : null;
+  const dAvg = live.length ? live.reduce((t, x) => t + dv(x), 0) / live.length : 0;
+  const sel = days.find(x => x.d === dSel) || null;
+  const nDayLive = Math.max(1, sdSpan(R.from, R.to < today ? R.to : today));
+
+  const byG = gAll.filter(on).map(g => {
+    const l = list.filter(o => o.group === g);
+    const s = sdSum(l);
+    const us = [...new Set(l.map(sdUnit))];
+    return { g, n: l.length, ...s, u: us.length === 1 ? us[0] : 'sp' };
+  }).filter(x => x.n).sort((a, b) => (met === 'a' ? b.a - a.a : b.q - a.q));
+  const gMax = Math.max(1, ...byG.map(x => (met === 'a' ? x.a : x.q)));
+
+  const qq = noAccent(q).toLowerCase().trim();
+  const top = list.filter(o => !qq || noAccent(o.name + ' ' + o.code).toLowerCase().includes(qq))
+    .sort((a, b) => (met === 'a' ? b.amount - a.amount : b.qty - a.qty) || a.name.localeCompare(b.name));
+  const tMax = Math.max(1, ...top.slice(0, 1).map(o => (met === 'a' ? o.amount : o.qty)));
+  const best = list.slice().sort((a, b) => hv(b, { q: b.qty }) - hv(a, { q: a.qty }) || b.qty - a.qty)[0];
+
+  const mos = sdMonthsOf(R.from, R.to);
+  const brShow = bf === 'all' ? brs : brs.filter(b => b.id === bf);
+  const byB = brShow.map(b => {
+    const s = list.reduce((t, o) => { const x = o.brs[b.id]; if (!x) return t; return { q: t.q + hv(o, x), a: t.a + x.a }; }, { q: 0, a: 0 });
+    const has = Object.values(sales || {}).some(r => r && r.branchId === b.id && mos.includes(r.ym));
+    return { b, ...s, has };
+  }).sort((a, b) => b.a - a.a);
+  const miss = byB.filter(x => !x.has);
+  const bMax = Math.max(1, ...byB.map(x => (met === 'a' ? x.a : x.q)));
+  const brName = (id) => String(((brs.find(b => b.id === id) || {}).name) || id).replace(/^ZSpace\s*/i, '');
+  const noDay = cur.noDay.filter(id => bf === 'all' || id === bf).map(brName);
+  const est = hasDays && cur.est;
+
+  const expCsv = () => downloadCsv('xuat-ban-' + R.from + '_' + R.to + '.csv', [
+    ['Mã hàng', 'Tên hàng', 'Nhóm', 'ĐVT', 'Số lượng bán', 'Doanh thu', ...brShow.map(b => 'SL ' + b.name)],
+    ...top.map(o => [o.code, o.name, o.group, o.unit, Math.round(o.qty * 100) / 100, Math.round(o.amount), ...brShow.map(b => (o.brs[b.id] ? Math.round(o.brs[b.id].q * 100) / 100 : 0))]),
+  ]);
+  const upOk = canSalesUp(user);
+  const pickDay = (d) => { setPer('custom'); setCf(d); setCt(d); setDSel(''); };
+  const axLab = (x, i) => {
+    const n = days.length;
+    if (n <= 8) return sdWd(x.d);
+    if (n <= 16) return +x.d.slice(8);
+    const dd = +x.d.slice(8);
+    return n <= 35 ? (dd === 1 || dd % 5 === 0 ? dd : '') : (i % 7 === 0 ? dShort(x.d) : '');
+  };
+
+  const segM = (
+    <div className="xb-seg" role="tablist">
+      {[['q', cupMode ? 'Số ly' : 'Số lượng'], ['a', 'Doanh thu']].map(([k, l]) => (
+        <button key={k} role="tab" aria-selected={met === k} className={met === k ? 'on' : ''} onClick={() => setMet(k)}>{l}</button>
+      ))}
+    </div>
+  );
+
+  const ctl = (
+    <div className="xb-ctl">
+      <div className="xb-row">
+        {SD_PER.map(([k, l]) => <button key={k} className={'xb-pill' + (per === k ? ' on' : '')} onClick={() => { setPer(k); setDSel(''); }}>{l}</button>)}
+      </div>
+      {per === 'custom' && (
+        <div className="xb-cus">
+          <div className="xb-dts">
+            <label><span>Từ ngày</span><input type="date" className="xb-in" value={cf} max={today} onChange={e => e.target.value && setCf(e.target.value)} /></label>
+            <label><span>Đến ngày</span><input type="date" className="xb-in" value={ct} max={today} onChange={e => e.target.value && setCt(e.target.value)} /></label>
+          </div>
+          <div className="xb-row">
+            <span className="xb-lb">Cả tháng</span>
+            {[0, 1, 2, 3, 4, 5].map(n => {
+              const m = sdMoAdd(curMo, -n), e = n ? sdMoEnd(m) : today;
+              return <button key={m} className={'xb-pill sm' + (cf === m + '-01' && ct === e ? ' on' : '')} onClick={() => { setCf(m + '-01'); setCt(e); }}>T{+m.slice(5)}{m.slice(0, 4) !== curMo.slice(0, 4) ? '/' + m.slice(2, 4) : ''}</button>;
+            })}
+          </div>
+        </div>
+      )}
+      <div className="xb-fl">
+        <button className={'xb-gbtn' + (gOpen ? ' op' : '') + (nOn < gAll.length ? ' f' : '')} aria-expanded={gOpen} onClick={() => setGOpen(v => !v)}>
+          <Ic.filter size={15} /><span>{nOn === gAll.length ? 'Lọc nhóm món' : 'Nhóm món'}</span>{nOn < gAll.length && <b>{nOn}/{gAll.length}</b>}<em>▾</em>
+        </button>
+        {brs.length > 1 && (
+          <select className="xb-sel" value={bf} onChange={e => setBf(e.target.value)} aria-label="Cơ sở">
+            <option value="all">Mọi cơ sở</option>
+            {brs.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
+          </select>
+        )}
+      </div>
+      {gOpen && (
+        <div className="xb-gp">
+          <div className="xb-gph">
+            <span>Tích nhóm muốn xem</span>
+            <button onClick={() => setGOff([])}>Chọn hết</button>
+            <button onClick={() => setGOff(gAll)}>Bỏ hết</button>
+          </div>
+          {!gAll.length && <p className="xb-em">Chưa có nhóm nào — khai cột Nhóm ở Cấu hình → Danh mục mã hàng.</p>}
+          <div className="xb-gl">
+            {gAll.map(g => {
+              const s = gStat[g], ck = on(g);
+              return (
+                <button key={g} role="checkbox" aria-checked={ck} className={'xb-ck' + (ck ? ' on' : '')} onClick={() => tog(g)}>
+                  <i>{ck ? '✓' : ''}</i><span>{g}</span>
+                  <small>{s ? sdVi(s.c || s.q) + (s.c ? ' ly' : '') : '0'}</small>
+                </button>
+              );
+            })}
+          </div>
+          <button className="xb-gok" onClick={() => setGOpen(false)}>Xem {nOn} nhóm</button>
+        </div>
+      )}
+    </div>
+  );
+
+  const hero = (
+    <div className="xb-hero">
+      <p className="xb-eb">{R.l}{bf !== 'all' ? ' · ' + brName(bf) : brs.length > 1 ? ' · mọi cơ sở' : ''}</p>
+      <div className="xb-big">{sdVi(H)}<small>{hu} đã bán</small></div>
+      <p className="xb-sub">
+        <b>{sdMoney(T.a)}</b> doanh thu · <b>{list.length}</b> món
+        {sdPct(H, PH) != null && <> · <SdDelta v={H} p={PH} pl={R.pl} /> so với {R.pl}</>}
+      </p>
+      {others.length > 0 && (
+        <p className="xb-units">{cupMode ? 'Kèm ' : ''}{others.slice(0, 4).map(([u, v], i) => <span key={u}>{i ? ' · ' : ''}<b>{sdVi(v)}</b> {u}</span>)}{others.length > 4 ? ' …' : ''}</p>
+      )}
+      {nOn < gAll.length && <p className="xb-gon">Đang xem {nOn}/{gAll.length} nhóm: {gAll.filter(on).slice(0, 4).join(', ')}{nOn > 4 ? '…' : ''}</p>}
+    </div>
+  );
+
+  const kpis = [
+    ['Doanh thu', sdMoney(T.a), <SdDelta v={T.a} p={P.a} pl={R.pl} />],
+    span > 1 ? ['TB mỗi ngày', sdVi(H / nDayLive) + ' ' + hu, sdMoney(T.a / nDayLive) + '/ngày'] : ['Kỳ trước', sdVi(PH) + ' ' + hu, R.pl],
+    peak ? ['Ngày đông nhất', sdWd(peak.d) + ' ' + dShort(peak.d), sdVi(peak.q) + ' ' + hu + ' · ' + sdMoney(peak.a)]
+      : best ? ['Món chạy nhất', best.name, sdVi(best.qty) + ' ' + sdUnit(best)] : null,
+    [cupMode ? 'Giá TB một ly' : 'Giá TB một món', (cupMode ? T.c : T.q) ? sdMoney((cupMode ? T.ca : T.a) / (cupMode ? T.c : T.q)) : '—', 'doanh thu ÷ số ' + hu],
+  ].filter(Boolean);
+
+  const kpiEl = (
+    <div className="xb-kpi">
+      {kpis.map(([k, v, s], i) => <div key={i} className="xb-k"><span>{k}</span><b>{v}</b><small>{s}</small></div>)}
+    </div>
+  );
+
+  const chart = hasDays && (
+    <div className="xb-card xb-chart">
+      <div className="xb-ch"><h3>Theo ngày</h3>{segM}</div>
+      <div className="xb-plot">
+        <div className="xb-bars" style={{ '--n': days.length }}>
+          {days.map((x, i) => {
+            const v = dv(x);
+            return (
+              <button key={x.d} className={'b' + (peak && x.d === peak.d ? ' pk' : '') + (x.d === dSel ? ' sel' : '') + (x.d > today ? ' fu' : '')}
+                aria-label={sdWd(x.d) + ' ' + dShort(x.d) + ': ' + sdVi(x.q) + ' ' + hu + ', ' + sdMoney(x.a)}
+                onClick={() => setDSel(dSel === x.d ? '' : x.d)}>
+                <i style={{ height: (v ? Math.max(2, v / dMax * 100) : 0) + '%' }} />
+              </button>
+            );
+          })}
+          {dAvg > 0 && <em className="avg" style={{ bottom: (dAvg / dMax * 100) + '%' }}><span>TB {met === 'a' ? sdMoney(dAvg) : sdVi(dAvg)}</span></em>}
+        </div>
+        <div className="xb-ax" style={{ '--n': days.length }}>{days.map((x, i) => { const wd = new Date(x.d + 'T00:00:00').getDay(); return <span key={x.d} className={wd === 0 || wd === 6 ? 'we' : ''}>{axLab(x, i)}</span>; })}</div>
+      </div>
+      <div className="xb-tip">
+        {sel ? <>
+          <span><b>{sdWd(sel.d)} {dShort(sel.d)}</b> · {sdVi(sel.q)} {hu} · {sdMoney(sel.a)}</span>
+          <button onClick={() => pickDay(sel.d)}>Xem riêng ngày này ›</button>
+        </> : <span>Chạm một cột để xem từng ngày{peak ? <> · đông nhất <b>{sdWd(peak.d)} {dShort(peak.d)}</b></> : ''}</span>}
+      </div>
+    </div>
+  );
+
+  const groups = byG.length > 0 && (
+    <div className="xb-card">
+      <div className="xb-ch"><h3>Theo nhóm món</h3><small>chạm để xem riêng nhóm</small></div>
+      <div className="xb-gs">
+        {byG.map((x, i) => {
+          const v = met === 'a' ? x.a : x.q;
+          return (
+            <button key={x.g} className={'xb-g' + (solo === x.g ? ' on' : '')} onClick={() => soloG(x.g)}>
+              <div className="t"><span>{x.g}</span><b>{met === 'a' ? sdMoney(x.a) : <>{sdVi(x.q)}<small> {x.u}</small></>}</b></div>
+              <div className="xb-bar"><i className={i === 0 ? 'r' : ''} style={{ width: Math.max(2, v / gMax * 100) + '%' }} /></div>
+              <div className="s"><span>{x.n} món · {T.a ? Math.round(x.a / T.a * 100) : 0}% doanh thu</span><span>{met === 'a' ? sdVi(x.q) + ' ' + x.u : sdMoney(x.a)}</span></div>
+            </button>
+          );
+        })}
+      </div>
+      {solo && <button className="xb-lnk" onClick={() => setGOff([])}>‹ Xem lại tất cả nhóm</button>}
+    </div>
+  );
+
+  const topEl = (
+    <div className="xb-card xb-topc">
+      <div className="xb-ch"><h3>Món bán chạy</h3>{!hasDays && segM}</div>
+      <input className="xb-in xb-q" placeholder="Tìm món…" value={q} onChange={e => { setQ(e.target.value); setNTop(10); }} />
+      <div className="xb-its">
+        {top.slice(0, nTop).map((o, i) => {
+          const v = met === 'a' ? o.amount : o.qty, op = open === o.code;
+          const od = op && hasDays ? days.map(x => ({ d: x.d, v: met === 'a' ? (o.dd[x.d] || {}).a || 0 : (o.dd[x.d] || {}).q || 0 })) : [];
+          const oMax = Math.max(1, ...od.map(x => x.v));
+          return (
+            <div key={o.code} className={'xb-it' + (op ? ' op' : '')}>
+              <button className="h" onClick={() => setOpen(op ? '' : o.code)} aria-expanded={op}>
+                <span className={'rk' + (i < 3 && !qq ? ' t3' : '')}>{i + 1}</span>
+                <span className="nm"><b>{o.name}</b><small>{o.group}{o.unit ? ' · ' + o.unit : ''}</small>
+                  <span className="xb-bar sm"><i className={i === 0 && !qq ? 'r' : ''} style={{ width: Math.max(2, v / tMax * 100) + '%' }} /></span></span>
+                <span className="v"><b>{met === 'a' ? sdMoney(o.amount) : sdVi(o.qty)}</b><small>{met === 'a' ? sdVi(o.qty) + ' ' + sdUnit(o) : sdUnit(o) + ' · ' + sdMoney(o.amount)}</small></span>
+              </button>
+              {op && (
+                <div className="dt">
+                  {od.length > 0 && <div className="spk" style={{ '--n': od.length }}>{od.map(x => <i key={x.d} title={dShort(x.d) + ': ' + (met === 'a' ? sdMoney(x.v) : sdVi(x.v))} style={{ height: (x.v ? Math.max(4, x.v / oMax * 100) : 0) + '%' }} />)}</div>}
+                  <div className="bs">
+                    {brShow.filter(b => o.brs[b.id]).map(b => <span key={b.id}>{brName(b.id)} <b>{sdVi(o.brs[b.id].q)}</b> · {sdMoney(o.brs[b.id].a)}</span>)}
+                    <span className="mono">Mã {o.code}{o.qty ? ' · giá TB ' + sdMoney(o.amount / o.qty) : ''}</span>
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
+        {!top.length && <p className="xb-em">{qq ? 'Không có món nào khớp "' + q + '".' : 'Chưa có món nào bán trong kỳ này.'}</p>}
+      </div>
+      {top.length > nTop && <button className="xb-lnk" onClick={() => setNTop(n => n + 20)}>Xem thêm · còn {top.length - nTop} món</button>}
+    </div>
+  );
+
+  const brEl = byB.length > 1 && (
+    <div className="xb-card">
+      <div className="xb-ch"><h3>Theo cơ sở</h3><small>chạm để xem riêng cơ sở</small></div>
+      <div className="xb-gs">
+        {byB.map((x, i) => {
+          const v = met === 'a' ? x.a : x.q;
+          return (
+            <button key={x.b.id} className="xb-g" onClick={() => setBf(x.b.id)}>
+              <div className="t"><span>{brName(x.b.id)}{!x.has && <em> chưa có số</em>}</span><b>{met === 'a' ? sdMoney(x.a) : <>{sdVi(x.q)}<small> {hu}</small></>}</b></div>
+              <div className="xb-bar"><i className={i === 0 ? 'r' : ''} style={{ width: (v ? Math.max(2, v / bMax * 100) : 0) + '%' }} /></div>
+              <div className="s"><span>{T.a ? Math.round(x.a / T.a * 100) : 0}% doanh thu</span><span>{met === 'a' ? sdVi(x.q) + ' ' + hu : sdMoney(x.a)}</span></div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+
+  const notes = (miss.length > 0 || noDay.length > 0 || est) && (
+    <div className="xb-notes">
+      {miss.length > 0 && <p><b>Chưa có số bán</b> của {miss.map(x => brName(x.b.id)).join(', ')} trong kỳ này — tổng phía trên đang thiếu phần của các cơ sở đó.</p>}
+      {noDay.length > 0 && <p><b>{noDay.join(', ')}</b>: file nạp không có cột ngày nên không tách được theo ngày — chọn cả tháng để thấy đủ số.</p>}
+      {est && <p>Số bán nạp từ file chỉ có số lượng theo ngày; doanh thu theo ngày là <b>ước tính</b> theo giá bình quân của món trong tháng.</p>}
+    </div>
+  );
+
+  const empty = !cur.list.length && (
+    <div className="xb-card xb-empty">
+      <b>Chưa có số bán trong {R.l.toLowerCase()}</b>
+      <p>{per === 'today' ? 'Số hôm nay có khi robot KiotViet kéo về (mỗi giờ). ' : ''}{upOk ? 'Nạp file bán hàng, hoặc chọn kỳ khác.' : 'Chọn kỳ khác, hoặc nhờ quản lý nạp file bán hàng.'}</p>
+      {upOk && <button className="xb-pill on" onClick={() => setUp(true)}>Nạp file bán hàng</button>}
+    </div>
+  );
+
+  return (
+    <div className="xb">
+      <div className="xb-top">
+        <div className="seg">
+          <button className={view === 'dash' ? 'on' : ''} onClick={() => setView('dash')}>Tổng quan</button>
+          <button className={view === 'table' ? 'on' : ''} onClick={() => setView('table')}>Bảng chi tiết</button>
+        </div>
+        {view === 'dash' && <KvRobotBadge />}
+        {view === 'dash' && <div className="xb-acts">
+          <button className="btn btn-o btn-sm" onClick={expCsv} title={'Xuất ' + top.length + ' món · ' + R.l}><Ic.upload size={13} /> CSV</button>
+          {upOk && <button className="btn btn-p btn-sm" onClick={() => setUp(true)}><Ic.upload size={14} /> Nạp file</button>}
+        </div>}
+      </div>
+      {view === 'table' ? <SalesTable /> : (
+        <div className="xb-wg">
+          <div className="xb-wl">
+            {hero}
+            {ctl}
+            {!empty && kpiEl}
+            {notes}
+          </div>
+          <div className="xb-wr">
+            {empty || <>
+              {chart}
+              <div className="xb-w2">
+                <div>{groups}{brEl}</div>
+                {topEl}
+              </div>
+            </>}
+          </div>
+        </div>
+      )}
+      {up && <SalesUpModal onClose={() => setUp(false)} />}
+    </div>
+  );
+}
+const sdMonthsOf = (from, to) => { const out = []; let m = from.slice(0, 7); while (m <= to.slice(0, 7) && out.length < 40) { out.push(m); m = sdMoAdd(m, 1); } return out; };
+
+
 /* ===================== XUẤT BÁN =====================
    Nạp file bán hàng của chi nhánh rồi PHÂN TÍCH, nhưng CHỈ GIỮ SỐ TỔNG.
    File một tháng của một cơ sở dễ tới hàng chục nghìn dòng; đổ hết vào Firestore thì mỗi lần mở
    tab là ngần ấy lượt đọc — tiền thật, mà không ai cần nhìn từng dòng. Nên app cộng ngay tại máy
    lúc nạp, rồi chỉ ghi MỘT document cho mỗi chi nhánh mỗi tháng. */
-function SalesView() {
+function SalesTable() {
   useNeed('sales');
   const { cfg, user, sales } = useApp();
   const [mode, setMode] = useState('month');
