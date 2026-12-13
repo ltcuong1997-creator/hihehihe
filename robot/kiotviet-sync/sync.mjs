@@ -95,9 +95,10 @@ async function readKiot(page, dates, branchIds) {
     const cm = {}; (cats.Data || cats || []).forEach(c => { cm[c.Id] = c.Name; });
     /* Danh sách món: đọc HẾT các trang (trước chỉ đọc 1 trang 1000 món). Món đã ngừng bán / đã xoá thường
        không có trong danh sách này mà vẫn nằm trong hoá đơn cũ — những món đó tra riêng từng món bên dưới. */
-    const prod = {};
+    const prod = {}; const plist = [];
     const addP = (p) => {
       if (!p || p.Id == null || !p.Code) return false;
+      plist.push({ id: +p.Id, code: p.Code, name: p.FullName || p.Name || p.Code, group: cm[p.CategoryId] || p.CategoryName || '', price: +p.BasePrice || 0, on: p.isActive !== false && p.IsActive !== false });
       prod[p.Id] = { code: p.Code, name: p.FullName || p.Name || p.Code, unit: p.Unit || '', group: cm[p.CategoryId] || p.CategoryName || '' };
       return true;
     };
@@ -230,7 +231,9 @@ async function readKiot(page, dates, branchIds) {
               if (!prod[x.ProductId]) {
                 /* Soát món không tra được: tên trên dòng hoá đơn + mã hoá đơn để chủ mở xem trên KiotViet (không in tiền) */
                 const u = (diag.unk = diag.unk || {})[x.ProductId] || (diag.unk[x.ProductId] = { n: {}, inv: [], days: {}, q: 0, top: 0, ptp: 0 });
-                [x.ProductName, x.ProductSName, x.Note].forEach(t => { if (t) u.n[String(t).slice(0, 60)] = 1; });
+                /* KHÔNG in ghi chú (Note) — có tên khách, repo công khai */
+                [x.ProductName, x.ProductSName].forEach(t => { if (t) u.n[String(t).slice(0, 60)] = 1; });
+                (u.pr = u.pr || {})[+x.Price || 0] = 1;
                 if (u.inv.length < 6 && v.Code) u.inv.push(v.Code + ' ' + String(v.PurchaseDate || '').slice(0, 16));
                 u.days[d] = 1; u.q += +x.Quantity || 0; if (x.ToppingQty) u.top++; if (x.IsProcessedGoods) u.ptp++;
               }
@@ -245,6 +248,14 @@ async function readKiot(page, dates, branchIds) {
       }
     }
     diag.prod = pDiag;
+    /* Gợi ý món: món trong danh sách CÙNG GIÁ bán với món không tra được + món có Id sát bên (tạo cùng đợt) — chỉ in tên */
+    Object.entries(diag.unk || {}).forEach(([id, u]) => {
+      const prs = Object.keys(u.pr || {}).map(Number);
+      u.same = plist.filter(q => prs.includes(q.price)).map(q => q.name + ' [' + (q.group || '-') + (q.on ? '' : ', ngừng') + ']');
+      const near = [...plist].sort((a, b) => Math.abs(a.id - id) - Math.abs(b.id - id)).slice(0, 6);
+      u.near = near.map(q => q.name + ' [' + (q.group || '-') + '] Id' + q.id);
+      u.np = prs.length;
+    });
     return { out, diag };
   }, { dates, branchIds });
 }
@@ -332,7 +343,10 @@ async function main() {
     const pd = rk.diag.prod || {};
     log('Danh sách món KiotViet:', pd.got, '/', pd.total, 'món' + (Object.keys(pd.miss || {}).length ? ' · tra riêng không được: ' + Object.entries(pd.miss).map(([k, v]) => k + ' (' + v + ')').join(', ') : ''));
     Object.entries(pd.found || {}).forEach(([k, v]) => log('  món ngoài danh sách, tra riêng được: ID' + k + ' → mã ' + v.code + ' · ' + v.name + ' · nhóm ' + (v.group || '(không nhóm)') + (v.unit ? ' · ĐVT ' + v.unit : '')));
-    Object.entries(rk.diag.unk || {}).forEach(([k, u]) => log('  soát ID' + k + ': tên trên hoá đơn [' + Object.keys(u.n).join(' | ') + '] · ' + u.q + ' phần · ngày ' + Object.keys(u.days).join(',') + (u.top ? ' · ' + u.top + ' dòng có topping' : '') + (u.ptp ? ' · hàng chế biến' : '') + ' · HĐ: ' + u.inv.join(', ')));
+    Object.entries(rk.diag.unk || {}).forEach(([k, u]) => { log('  soát ID' + k + ': tên trên hoá đơn [' + Object.keys(u.n).join(' | ') + '] · ' + u.q + ' phần · ngày ' + Object.keys(u.days).join(',') + (u.top ? ' · ' + u.top + ' dòng có topping' : '') + (u.ptp ? ' · hàng chế biến' : '') + ' · HĐ: ' + u.inv.join(', '));
+      log('    cùng giá bán (' + (u.np || 0) + ' mức giá): ' + ((u.same || []).join(' ; ') || '(không có món nào)'));
+      log('    món có Id sát bên: ' + (u.near || []).join(' ; '));
+    });
     if (rk.diag.detKeys) log('Trường của dòng hoá đơn (món không tra được):', rk.diag.detKeys);
     rk.out.forEach(r => log('  số khách ' + r.date + ' · KV ' + r.kvBranch + ': ' + r.gInv + '/' + r.invoices + ' bill có nhập, tổng ' + r.guests + ' khách'));
   } catch (e) {
