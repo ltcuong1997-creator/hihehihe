@@ -121,6 +121,13 @@ async function readKiot(page, dates, branchIds) {
         let ok = false;
         try { const p = await get('/api/products/' + id + '?format=json'); ok = addP(p && p.Id != null ? p : (p && p.Data) || null); if (ok) pDiag.found[id] = prod[id]; }
         catch (e) { pDiag.miss[id] = String(e.message || e).slice(0, 60); }
+        /* Món đã xoá: thử đọc danh sách có kèm món ngừng bán / đã xoá */
+        for (const u of ['/api/products?format=json&IncludeInactive=true&IncludeDeleted=true&$filter=' + encodeURIComponent('Id eq ' + id),
+                         '/api/products?format=json&IsActive=false&$filter=' + encodeURIComponent('Id eq ' + id)]) {
+          if (ok) break;
+          try { const r = await get(u); const row = (r.Data || []).find(q => q.Id == id); ok = addP(row); if (ok) { pDiag.found[id] = prod[id]; delete pDiag.miss[id]; } }
+          catch (e) { /* bỏ qua */ }
+        }
         if (!ok && !pDiag.miss[id]) pDiag.miss[id] = 'không có mã trong kết quả';
       }
     };
@@ -217,9 +224,16 @@ async function readKiot(page, dates, branchIds) {
               /* Vẫn không tra được thì lấy tên/mã ngay trên dòng hoá đơn, chỉ khi không có gì mới để "Món #Id" */
               const p = prod[x.ProductId] || {
                 code: x.ProductCode || ('ID' + x.ProductId),
-                name: x.ProductName || x.ProductFullName || (x.Product && (x.Product.FullName || x.Product.Name)) || ('Món #' + x.ProductId),
+                name: x.ProductName || x.ProductSName || x.ProductFullName || (x.Product && (x.Product.FullName || x.Product.Name)) || ('Món #' + x.ProductId),
                 unit: x.Unit || (x.Product && x.Product.Unit) || '', group: (x.Product && cm[x.Product.CategoryId]) || '' };
               if (!prod[x.ProductId] && !diag.detKeys) diag.detKeys = Object.keys(x).sort().join(',');
+              if (!prod[x.ProductId]) {
+                /* Soát món không tra được: tên trên dòng hoá đơn + mã hoá đơn để chủ mở xem trên KiotViet (không in tiền) */
+                const u = (diag.unk = diag.unk || {})[x.ProductId] || (diag.unk[x.ProductId] = { n: {}, inv: [], days: {}, q: 0, top: 0, ptp: 0 });
+                [x.ProductName, x.ProductSName, x.Note].forEach(t => { if (t) u.n[String(t).slice(0, 60)] = 1; });
+                if (u.inv.length < 6 && v.Code) u.inv.push(v.Code + ' ' + String(v.PurchaseDate || '').slice(0, 16));
+                u.days[d] = 1; u.q += +x.Quantity || 0; if (x.ToppingQty) u.top++; if (x.IsProcessedGoods) u.ptp++;
+              }
               const o = agg[p.code] || (agg[p.code] = { ...p, qty: 0, amount: 0 });
               o.qty += +x.Quantity || 0; o.amount += +x.SubTotal || 0;
             });
@@ -318,6 +332,7 @@ async function main() {
     const pd = rk.diag.prod || {};
     log('Danh sách món KiotViet:', pd.got, '/', pd.total, 'món' + (Object.keys(pd.miss || {}).length ? ' · tra riêng không được: ' + Object.entries(pd.miss).map(([k, v]) => k + ' (' + v + ')').join(', ') : ''));
     Object.entries(pd.found || {}).forEach(([k, v]) => log('  món ngoài danh sách, tra riêng được: ID' + k + ' → mã ' + v.code + ' · ' + v.name + ' · nhóm ' + (v.group || '(không nhóm)') + (v.unit ? ' · ĐVT ' + v.unit : '')));
+    Object.entries(rk.diag.unk || {}).forEach(([k, u]) => log('  soát ID' + k + ': tên trên hoá đơn [' + Object.keys(u.n).join(' | ') + '] · ' + u.q + ' phần · ngày ' + Object.keys(u.days).join(',') + (u.top ? ' · ' + u.top + ' dòng có topping' : '') + (u.ptp ? ' · hàng chế biến' : '') + ' · HĐ: ' + u.inv.join(', ')));
     if (rk.diag.detKeys) log('Trường của dòng hoá đơn (món không tra được):', rk.diag.detKeys);
     rk.out.forEach(r => log('  số khách ' + r.date + ' · KV ' + r.kvBranch + ': ' + r.gInv + '/' + r.invoices + ' bill có nhập, tổng ' + r.guests + ' khách'));
   } catch (e) {
