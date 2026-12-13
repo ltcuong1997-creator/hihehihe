@@ -93,8 +93,37 @@ async function readKiot(page, dates, branchIds) {
     const nd = (d) => { const [y, m, dd] = d.split('-').map(Number); return new Date(Date.UTC(y, m - 1, dd + 1)).toISOString().slice(0, 10); };
     const cats = await get('/api/categories?format=json');
     const cm = {}; (cats.Data || cats || []).forEach(c => { cm[c.Id] = c.Name; });
-    const pr = await get('/api/products?format=json&$top=1000&$inlinecount=allpages');
-    const prod = {}; (pr.Data || []).forEach(p => { prod[p.Id] = { code: p.Code, name: p.Name, unit: p.Unit || '', group: cm[p.CategoryId] || '' }; });
+    /* Danh sách món: đọc HẾT các trang (trước chỉ đọc 1 trang 1000 món). Món đã ngừng bán / đã xoá thường
+       không có trong danh sách này mà vẫn nằm trong hoá đơn cũ — những món đó tra riêng từng món bên dưới. */
+    const prod = {};
+    const addP = (p) => {
+      if (!p || p.Id == null || !p.Code) return false;
+      prod[p.Id] = { code: p.Code, name: p.FullName || p.Name || p.Code, unit: p.Unit || '', group: cm[p.CategoryId] || p.CategoryName || '' };
+      return true;
+    };
+    let pTotal = 0, pSkip = 0;
+    do {
+      const pr = await get('/api/products?format=json&$top=1000&$skip=' + pSkip + '&$inlinecount=allpages');
+      pTotal = pr.Total || 0;
+      const rows = pr.Data || [];
+      rows.forEach(addP);
+      if (!rows.length) break;
+      pSkip += rows.length;
+    } while (pSkip < pTotal && pSkip < 20000);
+    const pDiag = { total: pTotal, got: Object.keys(prod).length, miss: {} };
+    const tried = {};
+    /* Món có trong hoá đơn mà không có trong danh sách: tra riêng theo Id (đọc được cả món đã ngừng bán) */
+    const resolveMissing = async (invs) => {
+      const ids = [...new Set(invs.flatMap(v => (v.InvoiceDetails || []).map(x => x.ProductId)))]
+        .filter(id => id != null && !prod[id] && !tried[id]);
+      for (const id of ids) {
+        tried[id] = 1;
+        let ok = false;
+        try { const p = await get('/api/products/' + id + '?format=json'); ok = addP(p && p.Id != null ? p : (p && p.Data) || null); }
+        catch (e) { pDiag.miss[id] = String(e.message || e).slice(0, 60); }
+        if (!ok && !pDiag.miss[id]) pDiag.miss[id] = 'không có mã trong kết quả';
+      }
+    };
     /* ---- KÊNH BÁN (nguồn doanh thu) ----
        Thu ngân chọn Kênh bán cho đơn Grab / ShopeeFood…; đơn thường để kênh mặc định, có bàn = tại chỗ,
        không bàn (tab Mang về) = mang về. Không rõ đường dẫn danh sách kênh của bản F&B nên thử lần lượt,
@@ -154,18 +183,22 @@ async function readKiot(page, dates, branchIds) {
     };
     for (const bid of branchIds) {
       for (const d of dates) {
-        const agg = {}; const book = []; const ch = {}, chN = {}, chL = {}; const vinv = []; const custs = {}; let skip = 0, total = 0, inv = 0, sum = 0;
+        const agg = {}; const book = []; const ch = {}, chN = {}, chL = {}; const vinv = []; const custs = {}; let skip = 0, total = 0, inv = 0, sum = 0, guests = 0, gInv = 0;
         do {
           const flt = `((BranchId eq ${bid}) and PurchaseDate ge datetime'${d}T00:00:00+07:00' and PurchaseDate lt datetime'${nd(d)}T00:00:00+07:00' and (Status eq 1 or Status eq 3))`;
           const u = '/api/invoices?format=json&Includes=' + encodeURIComponent('["InvoiceDetails","Payments"]') + '&$top=100&$skip=' + skip
             + '&$orderby=PurchaseDate%20desc&$inlinecount=allpages&$filter=' + encodeURIComponent(flt) + '&BranchIds=' + encodeURIComponent('[' + bid + ']');
           const j = await get(u);
           total = j.Total || 0;
+          await resolveMissing(j.Data || []);
           (j.Data || []).forEach(v => {
             inv++; sum += +v.Total || 0;
             /* Khách có lưu trên KiotViet (thu ngân chọn khách lúc tính tiền) — đếm số người khác nhau trong ngày */
             const cu = v.CustomerId != null ? v.CustomerId : v.CustomerCode;
             if (cu != null && cu !== '' && cu !== 0) custs[String(cu)] = 1;
+            /* Số khách của bill (thu ngân nhập "Số khách" trên KiotViet F&B) */
+            const nc = +v.NumberCustomer || 0;
+            if (nc > 0) { guests += nc; gInv++; }
             if (!diag.keys) diag.keys = Object.keys(v).sort().join(',');
             const c = invChannel(v);
             ch[c.k] = (ch[c.k] || 0) + (+v.Total || 0); chN[c.k] = (chN[c.k] || 0) + 1;
@@ -181,7 +214,12 @@ async function readKiot(page, dates, branchIds) {
               vinv.push({ c: v.Code || '', t: v.PurchaseDate || '', b: JSON.stringify([v.Payments || [], v.InvoicePromotions || [], v.Description || '', v.DiscountRatio || 0, v.Discount || 0]).toUpperCase() });
             }
             (v.InvoiceDetails || []).forEach(x => {
-              const p = prod[x.ProductId] || { code: 'ID' + x.ProductId, name: x.ProductName || ('Món #' + x.ProductId), unit: '', group: '' };
+              /* Vẫn không tra được thì lấy tên/mã ngay trên dòng hoá đơn, chỉ khi không có gì mới để "Món #Id" */
+              const p = prod[x.ProductId] || {
+                code: x.ProductCode || ('ID' + x.ProductId),
+                name: x.ProductName || x.ProductFullName || (x.Product && (x.Product.FullName || x.Product.Name)) || ('Món #' + x.ProductId),
+                unit: x.Unit || (x.Product && x.Product.Unit) || '', group: (x.Product && cm[x.Product.CategoryId]) || '' };
+              if (!prod[x.ProductId] && !diag.detKeys) diag.detKeys = Object.keys(x).sort().join(',');
               const o = agg[p.code] || (agg[p.code] = { ...p, qty: 0, amount: 0 });
               o.qty += +x.Quantity || 0; o.amount += +x.SubTotal || 0;
             });
@@ -189,9 +227,10 @@ async function readKiot(page, dates, branchIds) {
           skip += 100;
           await new Promise(r => setTimeout(r, 400));
         } while (skip < total);
-        out.push({ kvBranch: String(bid), date: d, invoices: inv, cust: Object.keys(custs).length, total, sum, book, ch, chN, chL, vinv, items: Object.values(agg) });
+        out.push({ kvBranch: String(bid), date: d, invoices: inv, cust: Object.keys(custs).length, guests, gInv, total, sum, book, ch, chN, chL, vinv, items: Object.values(agg) });
       }
     }
+    diag.prod = pDiag;
     return { out, diag };
   }, { dates, branchIds });
 }
@@ -227,7 +266,9 @@ function revenueDoc(r, now) {
   const bank = r.book.filter(l => l.m === 'b').reduce((a, l) => a + l.a, 0);
   const wallet = r.book.filter(l => l.m === 'w').reduce((a, l) => a + l.a, 0);
   return {
-    branchId: bid, date: r.date, amount: r.sum, invoices: r.invoices, cust: r.cust || 0, cash, bank, wallet,
+    branchId: bid, date: r.date, amount: r.sum, invoices: r.invoices, cust: r.cust || 0,
+    /* guests = tổng "Số khách" thu ngân nhập; gInv = số bill CÓ nhập số khách (để app biết số này phủ được bao nhiêu) */
+    guests: r.guests || 0, gInv: r.gInv || 0, cash, bank, wallet,
     /* Nguồn doanh thu cả ngày (tính trên MỌI hoá đơn, không bị chặn 900 dòng như lines) */
     ch: r.ch, chN: r.chN, chL: r.chL,
     /* chặn 900 dòng/ngày như RevImport để doc không chạm giới hạn 1MB */
@@ -274,6 +315,10 @@ async function main() {
     log('Trường của hoá đơn KiotViet:', rk.diag.keys || '(không có hoá đơn)');
     log('Danh sách kênh bán đọc được:', rk.diag.chApi, 'kênh');
     Object.entries(rk.diag.ch).forEach(([k, n]) => log('  nguồn:', k, '·', n, 'hoá đơn'));
+    const pd = rk.diag.prod || {};
+    log('Danh sách món KiotViet:', pd.got, '/', pd.total, 'món' + (Object.keys(pd.miss || {}).length ? ' · tra riêng không được: ' + Object.entries(pd.miss).map(([k, v]) => k + ' (' + v + ')').join(', ') : ''));
+    if (rk.diag.detKeys) log('Trường của dòng hoá đơn (món không tra được):', rk.diag.detKeys);
+    rk.out.forEach(r => log('  số khách ' + r.date + ' · KV ' + r.kvBranch + ': ' + r.gInv + '/' + r.invoices + ' bill có nhập, tổng ' + r.guests + ' khách'));
   } catch (e) {
     await page.screenshot({ path: 'loi-kiotviet.png', fullPage: true }).catch(() => {});
     throw e;

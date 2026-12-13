@@ -7592,6 +7592,7 @@ const seedDemoRev = () => {
     }
     if (d <= 2) { delete r.ch; delete r.chN; }       /* 2 ngày đầu giả làm dữ liệu cũ chưa có nguồn */
     r.cust = Math.round(r.invoices * (.22 + rnd() * .1));   /* khách có lưu tên trên KiotViet (robot ghi `cust`) */
+    r.gInv = Math.round(r.invoices * .9); r.guests = Math.round(r.gInv * (1.4 + rnd() * .5));   /* "Số khách" thu ngân nhập */
     o['B1_' + date] = r;
   }
   return o;
@@ -33987,12 +33988,14 @@ function SalesView() {
   }, [R.pf, R.to]);
   const revs = useMemo(() => Object.values(revenue || {}).filter(r => r && r.date && inScope(user, r.branchId) && (bf === 'all' || r.branchId === bf)), [revenue, user, bf]);
   const billOf = (from, to) => {
-    const o = { n: 0, a: 0, c: 0, hasC: false, nd: 0, by: {} };
+    const o = { n: 0, a: 0, c: 0, hasC: false, nd: 0, by: {}, g: 0, gInv: 0, gN: 0 };
     revs.forEach(r => {
       if (r.date < from || r.date > to || r.invoices == null) return;
       const n = +r.invoices || 0;
       o.n += n; o.a += +r.amount || 0; o.by[r.date] = (o.by[r.date] || 0) + n;
       if (r.cust != null) { o.hasC = true; o.c += +r.cust || 0; }
+      /* Số khách thu ngân nhập trên KiotViet (robot ghi `guests` từ 13/12/2026); gN = bill của những ngày có số này */
+      if (r.guests != null) { o.g += +r.guests || 0; o.gInv += +r.gInv || 0; o.gN += n; }
     });
     o.nd = Object.keys(o.by).length;
     return o;
@@ -34239,7 +34242,7 @@ function SalesView() {
       <p className="xb-eb">{R.l}{bf !== 'all' ? ' · ' + brName(bf) : brs.length > 1 ? ' · mọi cơ sở' : ''}</p>
       <div className="xb-big">{sdVi(H)}<small>{hu} đã bán</small></div>
       <p className="xb-sub">
-        <b>{sdMoney(T.a)}</b> doanh thu · <b>{list.length}</b> món{hasB ? <> · <b>{sdVi(B.n)}</b> bill</> : ''}
+        <b>{sdMoney(T.a)}</b> doanh thu · <b>{list.length}</b> món{hasB ? <> · <b>{sdVi(B.n)}</b> bill</> : ''}{B.gInv > 0 ? <> · <b>{sdVi(B.g)}</b> khách</> : ''}
         {sdPct(H, PH) != null && <> · <SdDelta v={H} p={PH} pl={R.pl} /> so với {R.pl}</>}
       </p>
       {others.length > 0 && (
@@ -34255,7 +34258,8 @@ function SalesView() {
     hasB ? ['Số bill', sdVi(B.n) + ' bill', <><SdDelta v={B.n} p={PB.n} pl={R.pl} /> {B.n ? sdMoney(B.a / B.n) + '/bill' : ''}</>] : null,
     hasB ? [nOn < gAll.length ? hu + ' nhóm lọc / bill' : hu + ' / bill', (H / B.n).toLocaleString('vi-VN', { maximumFractionDigits: 1 }),
       B.nd < nDayLive ? 'có số bill ' + B.nd + '/' + nDayLive + ' ngày' : nOn < gAll.length ? 'bill tính cả cửa hàng' : span > 1 ? sdVi(B.n / nDayLive) + ' bill/ngày' : 'cả cửa hàng'] : null,
-    B.hasC ? ['Khách có tên', sdVi(B.c) + ' khách', 'lưu trên KiotViet'] : null,
+    B.gInv > 0 ? ['Số khách', sdVi(B.g) + ' khách', <><SdDelta v={B.g} p={PB.gInv > 0 ? PB.g : 0} pl={R.pl} /> {B.gInv < B.gN ? 'nhập ở ' + sdVi(B.gInv) + '/' + sdVi(B.gN) + ' bill' : (B.g / B.gInv).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' khách/bill'}</>]
+      : B.hasC && B.c > 0 ? ['Khách có tên', sdVi(B.c) + ' khách', 'lưu trên KiotViet'] : null,
     peak ? ['Ngày đông nhất', sdWd(peak.d) + ' ' + dShort(peak.d), sdVi(peak.q) + ' ' + hu + (hasB ? ' · ' + sdVi(peak.b) + ' bill' : ' · ' + sdMoney(peak.a))]
       : best ? ['Món chạy nhất', best.name, sdVi(best.qty) + ' ' + sdUnit(best)] : null,
     [cupMode ? 'Giá TB một ly' : 'Giá TB một món', (cupMode ? T.c : T.q) ? sdMoney((cupMode ? T.ca : T.a) / (cupMode ? T.c : T.q)) : '—', 'doanh thu ÷ số ' + hu],
