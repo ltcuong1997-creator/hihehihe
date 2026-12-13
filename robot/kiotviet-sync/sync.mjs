@@ -110,7 +110,7 @@ async function readKiot(page, dates, branchIds) {
       if (!rows.length) break;
       pSkip += rows.length;
     } while (pSkip < pTotal && pSkip < 20000);
-    const pDiag = { total: pTotal, got: Object.keys(prod).length, miss: {} };
+    const pDiag = { total: pTotal, got: Object.keys(prod).length, miss: {}, found: {} };
     const tried = {};
     /* Món có trong hoá đơn mà không có trong danh sách: tra riêng theo Id (đọc được cả món đã ngừng bán) */
     const resolveMissing = async (invs) => {
@@ -119,7 +119,7 @@ async function readKiot(page, dates, branchIds) {
       for (const id of ids) {
         tried[id] = 1;
         let ok = false;
-        try { const p = await get('/api/products/' + id + '?format=json'); ok = addP(p && p.Id != null ? p : (p && p.Data) || null); }
+        try { const p = await get('/api/products/' + id + '?format=json'); ok = addP(p && p.Id != null ? p : (p && p.Data) || null); if (ok) pDiag.found[id] = prod[id]; }
         catch (e) { pDiag.miss[id] = String(e.message || e).slice(0, 60); }
         if (!ok && !pDiag.miss[id]) pDiag.miss[id] = 'không có mã trong kết quả';
       }
@@ -317,6 +317,7 @@ async function main() {
     Object.entries(rk.diag.ch).forEach(([k, n]) => log('  nguồn:', k, '·', n, 'hoá đơn'));
     const pd = rk.diag.prod || {};
     log('Danh sách món KiotViet:', pd.got, '/', pd.total, 'món' + (Object.keys(pd.miss || {}).length ? ' · tra riêng không được: ' + Object.entries(pd.miss).map(([k, v]) => k + ' (' + v + ')').join(', ') : ''));
+    Object.entries(pd.found || {}).forEach(([k, v]) => log('  món ngoài danh sách, tra riêng được: ID' + k + ' → mã ' + v.code + ' · ' + v.name + ' · nhóm ' + (v.group || '(không nhóm)') + (v.unit ? ' · ĐVT ' + v.unit : '')));
     if (rk.diag.detKeys) log('Trường của dòng hoá đơn (món không tra được):', rk.diag.detKeys);
     rk.out.forEach(r => log('  số khách ' + r.date + ' · KV ' + r.kvBranch + ': ' + r.gInv + '/' + r.invoices + ' bill có nhập, tổng ' + r.guests + ' khách'));
   } catch (e) {
