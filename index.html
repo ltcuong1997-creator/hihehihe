@@ -467,7 +467,7 @@ svg{flex-shrink:0}
 .ns-side-c{display:flex;flex-direction:column;max-height:calc(100vh - var(--top-h) - 20px)}
 .ns-side-c .card-h{padding-bottom:6px}
 .ns-tool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px 8px}
-.ns-q{flex:1 1 180px;min-width:140px;height:34px}.ns-sel{width:auto;height:34px;padding-right:26px}
+.ns-tool .inp.ns-q{flex:1 1 180px;width:auto;min-width:140px;height:34px}.ns-tool .inp.ns-sel{flex:none;width:auto;height:34px;padding-right:26px}
 .ns-tool-r{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
 .ns-chips{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}.ns-chips::-webkit-scrollbar{display:none}
 .ns-chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 11px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--txt-2)}
@@ -514,7 +514,7 @@ svg{flex-shrink:0}
 .ns-in.dirty{background:var(--amber-wash);border-color:#F1C979}.ns-in.ok{background:var(--green-wash);border-color:#9CD9B2}
 .ns-ro{display:block;text-align:right;padding:0 6px}.ns-ro.bad{color:var(--red)}
 .ns-add{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 8px;background:#FCF9F5;border-top:1px solid var(--line-soft)}
-.ns-addc{flex:1 1 170px;height:32px;max-width:260px}.ns-addq{width:96px;height:32px;text-align:right}
+.ns-add .inp.ns-addc{flex:1 1 170px;width:auto;height:32px;max-width:260px}.ns-add .inp.ns-addq{flex:none;width:96px;height:32px;text-align:right}
 .ns-add .hint{font-size:11.5px;flex:1 1 120px}
 .ns-nvl-tool{display:flex;gap:8px;align-items:center;padding:0 14px 8px;flex-wrap:wrap}.ns-nvl-tool .inp{flex:1;height:32px}
 .ns-nvl-tool label{display:flex;gap:5px;align-items:center;white-space:nowrap}
@@ -544,8 +544,8 @@ svg{flex-shrink:0}
   .ns-l{grid-template-columns:minmax(0,1fr) 62px 66px 60px 20px;gap:4px;padding:4px 6px}
   .ns-sm{display:block}
   .ns-in{font-size:16px;height:32px;padding:0 4px}
-  .ns-n{grid-template-columns:minmax(0,1fr) 78px 70px 30px;padding:5px 10px}
-  .ns-addc{max-width:none;flex-basis:100%}.ns-addq{flex:1;font-size:16px}
+  .ns-n{grid-template-columns:minmax(0,1fr) 76px 86px 28px;gap:4px;padding:5px 10px}
+  .ns-add .inp.ns-addc{max-width:none;flex-basis:100%}.ns-add .inp.ns-addq{flex:1;font-size:16px}
 }
 .pnl-lk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .pnl-lk>div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:2px;background:#fff}
@@ -48823,6 +48823,39 @@ function BomQuickEdit({ target, onSaved }) {
    hình khác. Mã mới / BTP mới vẫn khai ở tab Nhập nhanh (cần tên, ĐVT mua, quy đổi…). */
 const nsFc = (p) => p == null ? '' : p <= 35 ? 'gap-ok' : p <= 50 ? 'gap-warn' : 'gap-bad';
 const nsQ = (n) => Math.round((+n || 0) * 10000) / 10000;
+/* Hệ số đổi giá danh mục (theo ĐVT của mã) sang ĐVT của dòng định mức: kg↔g, lít↔ml. null = không đổi được
+   (vd danh mục tính theo "lon" mà định mức ghi "ml") — khi đó KHÔNG dùng giá danh mục, giữ giá chụp trong công thức. */
+const NS_U = { g: ['g', 1], gr: ['g', 1], gam: ['g', 1], gram: ['g', 1], kg: ['g', 1000], ml: ['ml', 1], l: ['ml', 1000], 'lít': ['ml', 1000], lit: ['ml', 1000] };
+const nsUF = (lu, cu) => {
+  const a = String(lu || '').trim().toLowerCase(), b = String(cu || '').trim().toLowerCase();
+  if (!a || !b || a === b) return 1;
+  const x = NS_U[a], y = NS_U[b];
+  return x && y && x[0] === y[0] ? x[1] / y[1] : null;
+};
+/* Bộ tính giá vốn sống theo danh mục + công thức cho trước (BTP đệ quy, có chặn vòng lặp) */
+const nsCostFn = (cfgN, recsN) => {
+  const matBy = {}; ((cfgN || {}).items || []).forEach(m => { matBy[m.code] = m; });
+  const btpBy = {}; (recsN || []).forEach(r => { if (isBtp(r) && r.code) btpBy[r.code] = r; });
+  const bc = {};
+  const src = (it) => !it.sku ? 'none' : matBy[it.sku] ? (nsUF(it.unit, matBy[it.sku].unit) == null ? 'unit' : 'nvl') : btpBy[it.sku] ? 'btp' : 'miss';
+  const btpU = (b, d) => {
+    if (bc[b.code] != null) return bc[b.code];
+    bc[b.code] = 0;
+    const q = +((b.batch || {}).qty) || 0;
+    if (!q) return 0;
+    const t = (b.items || []).reduce((a, it) => a + (it.noStock ? 0 : (+it.qty || 0) * uc(it, d + 1)), 0);
+    return (bc[b.code] = t / q);
+  };
+  const uc = (it, d) => {
+    const s = src(it);
+    if (s === 'nvl') return (+matBy[it.sku].price || 0) * nsUF(it.unit, matBy[it.sku].unit);
+    if (s === 'btp' && (d || 0) < 4) return btpU(btpBy[it.sku], d || 0);
+    return +it.cost || 0;
+  };
+  /* Giá chụp đúng cho 1 dòng, null = dòng không tự tính được (mã lạ / ĐVT lệch / không mã) */
+  const fresh = (it) => { const s = src(it); return s === 'nvl' || s === 'btp' ? bqR(uc(it, 0)) : null; };
+  return { matBy, btpBy, src, uc, fresh };
+};
 function useNsWide() {
   const q = '(min-width:1181px)';
   const get = () => !!(window.matchMedia && window.matchMedia(q).matches);
@@ -48888,10 +48921,8 @@ function NormSheet({ onQuick, onImport }) {
   }), [rec0, dr]);
 
   const C = useMemo(() => {
-    const matBy = {}; catL.forEach(m => { matBy[m.code] = m; });
-    const btpBy = {}; recL.forEach(r => { if (isBtp(r) && r.code) btpBy[r.code] = r; });
-    const bc = {}; Object.values(btpBy).forEach(b => { bc[b.code] = bqBtpCost(b, cfgL, recL); });
-    const uc = (it) => !it.sku ? (+it.cost || 0) : matBy[it.sku] ? (+matBy[it.sku].price || 0) : btpBy[it.sku] ? bc[it.sku] : (+it.cost || 0);
+    const F = nsCostFn(cfgL, recL);
+    const { matBy, btpBy } = F;
     /* Bộ mã NVL "chạm tới" của 1 BTP (kể cả qua BTP con) — để lọc "món nào dùng mã này" */
     const reach = {};
     const reachOf = (b, depth) => {
@@ -48905,24 +48936,25 @@ function NormSheet({ onQuick, onImport }) {
     recL.forEach(r => {
       const b = isBtp(r);
       const lines = (r.items || []).map((it, i) => {
-        const u = uc(it);
-        const src = !it.sku ? 'none' : matBy[it.sku] ? 'nvl' : btpBy[it.sku] ? 'btp' : 'miss';
+        const u = F.uc(it, 0);
+        const src = F.src(it);
         const lc = it.noStock ? 0 : (+it.qty || 0) * u;
-        if (it.sku && src !== 'miss' && Math.abs((+it.cost || 0) - bqR(u)) >= 0.005) drift++;
-        return { it, i, lk: it.id || '#' + i, u, lc, src, m: matBy[it.sku] || null, b: btpBy[it.sku] || null };
+        if ((src === 'nvl' || src === 'btp') && Math.abs((+it.cost || 0) - bqR(u)) >= 0.005) drift++;
+        const m = matBy[it.sku] || null;
+        return { it, i, lk: it.id || '#' + i, u, lc, src, m, f: m ? nsUF(it.unit, m.unit) : null, b: btpBy[it.sku] || null };
       });
       const cost = lines.reduce((a, l) => a + l.lc, 0);
       const bq = b ? +((r.batch || {}).qty) || 0 : 0;
       const all = new Set();
       lines.forEach(l => { if (!l.it.sku) return; all.add(l.it.sku); if (l.b) reachOf(l.b, 0).forEach(x => all.add(x)); });
       const fc = !b && +r.price > 0 && cost > 0 ? Math.round(cost / r.price * 100) : null;
-      const warn = lines.filter(l => l.src === 'miss' || (l.src === 'nvl' && !(+l.m.price > 0)) || (l.src === 'btp' && !(l.u > 0))).length;
+      const warn = lines.filter(l => l.src === 'miss' || l.src === 'unit' || (l.src === 'nvl' && !(+l.m.price > 0)) || (l.src === 'btp' && !(l.u > 0))).length;
       row[r.id] = { r, lines, cost, unit: b && bq ? cost / bq : 0, bq, all, fc, warn };
     });
     /* Mã -> những công thức dùng tới (trực tiếp hoặc qua BTP) */
     const used = {};
     recL.forEach(r => row[r.id].all.forEach(s => { (used[s] = used[s] || []).push(r.id); }));
-    return { matBy, btpBy, bc, row, used, drift };
+    return { matBy, btpBy, row, used, drift };
   }, [catL, recL, cfgL]);
 
   const dishes = recL.filter(r => !isBtp(r));
@@ -48953,15 +48985,13 @@ function NormSheet({ onQuick, onImport }) {
   const sv = (r) => { const p = saveRecipe(r); if (p && p.catch) p.catch(e => toast('Lưu lỗi: ' + ((e && e.message) || e))); return p; };
   /* Kéo giá chụp trong công thức theo giá sống; skip = id vừa tự lưu */
   const syncFrom = (cfgN, recsN, skip) => {
+    const F = nsCostFn(cfgN, recsN);
     const jobs = [];
     recsN.forEach(r => {
       if (skip && skip.has(r.id)) return;
       let ch = false;
       const items = (r.items || []).map(it => {
-        if (!it.sku) return it;
-        const m = matOf(cfgN, it.sku);
-        const b = !m ? recsN.find(x => isBtp(x) && x.code === it.sku) : null;
-        const c = m ? (+m.price || 0) : b ? bqR(bqBtpCost(b, cfgN, recsN)) : null;
+        const c = F.fresh(it);
         if (c == null || Math.abs((+it.cost || 0) - c) < 0.005) return it;
         ch = true; return { ...it, cost: c };
       });
@@ -48969,13 +48999,7 @@ function NormSheet({ onQuick, onImport }) {
     });
     return jobs;
   };
-  const freshItems = (items, cfgN, recsN) => (items || []).map(it => {
-    if (!it.sku) return it;
-    const m = matOf(cfgN, it.sku);
-    const b = !m ? recsN.find(x => isBtp(x) && x.code === it.sku) : null;
-    const c = m ? (+m.price || 0) : b ? bqR(bqBtpCost(b, cfgN, recsN)) : null;
-    return c == null ? it : { ...it, cost: c };
-  });
+  const freshItems = (items, cfgN, recsN) => { const F = nsCostFn(cfgN, recsN); return (items || []).map(it => { const c = F.fresh(it); return c == null ? it : { ...it, cost: c }; }); };
   const putRec = (nr, msg, k) => {
     const has = rec0.some(x => x.id === nr.id);
     let recsN = has ? rec0.map(x => x.id === nr.id ? nr : x) : [...rec0, nr];
@@ -49091,14 +49115,15 @@ function NormSheet({ onQuick, onImport }) {
                   <span className="tag t-violet">BTP</span> {it.name}</button>
                   : <button type="button" className="ns-lk" title="Lọc các món dùng mã này" onClick={() => it.sku && pickUse(it.sku)}>{it.name || it.sku || 'chưa đặt tên'}</button>}
                 {l.src === 'miss' && <span className="tag t-amber" title="Mã không có trong danh mục — đang dùng giá chụp">mã lạ</span>}
+                {l.src === 'unit' && <span className="tag t-amber" title={'Danh mục tính giá theo ' + (l.m.unit || '?') + ', định mức ghi ' + (it.unit || '?') + ' — không quy đổi được nên đang dùng giá chụp. Sửa ĐVT ở danh mục mã hàng cho khớp.'}>ĐVT lệch</span>}
                 {it.noStock && <span className="tag t-gray">không trừ kho</span>}
                 <small className="ns-sm">{[it.sku, it.unit].filter(Boolean).join(' · ')}</small>
               </span>
               <NsIn {...P} k={kq} val={numFmt(nsQ(it.qty))} title={'Định mức ' + (it.unit || '') + (isBtp(r) ? ' cho cả mẻ' : ' cho 1 ly')} />
               <span className="ns-hm ns-u">{it.unit}</span>
-              {l.src === 'nvl'
+              {l.src === 'nvl' && l.f === 1
                 ? <NsIn {...P} k={'p|' + it.sku} val={numFmt(bqR(l.m.price))} ph="giá?" title={'Giá ' + l.m.name + ' / ' + (l.m.unit || 'ĐVT') + ' — sửa là đổi ở mọi món'} />
-                : <span className={'mono ns-ro' + (l.u > 0 ? '' : ' bad')} title={l.src === 'btp' ? 'Giá vốn BTP tự tính theo định mức của nó' : 'Giá chụp'}>{l.u > 0 ? numFmt(bqR(l.u)) : '—'}</span>}
+                : <span className={'mono ns-ro' + (l.u > 0 ? '' : ' bad')} title={l.src === 'btp' ? 'Giá vốn BTP tự tính theo định mức của nó' : l.src === 'nvl' ? 'Quy đổi từ giá ' + numFmt(bqR(l.m.price)) + 'đ/' + l.m.unit + ' — sửa giá ở cột Giá nguyên liệu' : 'Giá chụp'}>{l.u > 0 ? numFmt(bqR(l.u)) : '—'}</span>}
               <span className="mono r ns-lc" style={{ backgroundSize: Math.round(l.lc / max * 100) + '% 100%' }}>{numFmt(Math.round(l.lc))}</span>
               <span className="ns-hm mono r ns-pc">{pct}%</span>
               {admin ? <button type="button" className="ns-x" title="Bỏ dòng này" onClick={() => rmLine(r, l)}>×</button> : <span />}
