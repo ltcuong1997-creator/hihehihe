@@ -48895,6 +48895,7 @@ function NormSheet({ onQuick, onImport }) {
   const [add, setAdd] = useState({});
   const [ok, setOk] = useState('');
   const [dr, setDr] = useState({});
+  const [bomImp, setBomImp] = useState(false);
   const drRef = useRef({});
   drRef.current = dr;
   const setD = (k, v) => { drRef.current = { ...drRef.current, [k]: v }; setDr(drRef.current); };
@@ -48948,13 +48949,16 @@ function NormSheet({ onQuick, onImport }) {
       const all = new Set();
       lines.forEach(l => { if (!l.it.sku) return; all.add(l.it.sku); if (l.b) reachOf(l.b, 0).forEach(x => all.add(x)); });
       const fc = !b && +r.price > 0 && cost > 0 ? Math.round(cost / r.price * 100) : null;
-      const warn = lines.filter(l => l.src === 'miss' || l.src === 'unit' || (l.src === 'nvl' && !(+l.m.price > 0)) || (l.src === 'btp' && !(l.u > 0))).length;
+      const warn = lines.filter(l => !l.it.noStock && (l.src === 'miss' || l.src === 'unit' || (l.src === 'nvl' && !(+l.m.price > 0)) || (l.src === 'btp' && !(l.u > 0)))).length;
       row[r.id] = { r, lines, cost, unit: b && bq ? cost / bq : 0, bq, all, fc, warn };
     });
     /* Mã -> những công thức dùng tới (trực tiếp hoặc qua BTP) */
     const used = {};
     recL.forEach(r => row[r.id].all.forEach(s => { (used[s] = used[s] || []).push(r.id); }));
-    return { matBy, btpBy, row, used, drift };
+    /* Mã có dùng ở dòng TÍNH TIỀN (bỏ dòng nước lọc / không trừ kho) — để đếm "NVL chưa có giá" */
+    const paid = new Set();
+    recL.forEach(r => (r.items || []).forEach(it => { if (it.sku && !it.noStock) paid.add(it.sku); }));
+    return { matBy, btpBy, row, used, paid, drift };
   }, [catL, recL, cfgL]);
 
   const dishes = recL.filter(r => !isBtp(r));
@@ -48977,7 +48981,7 @@ function NormSheet({ onQuick, onImport }) {
   const fcs = withBom.map(r => S(r).fc).filter(x => x != null);
   const fcAvg = fcs.length ? Math.round(fcs.reduce((a, b) => a + b, 0) / fcs.length) : null;
   const nHigh = fcs.filter(x => x > 50).length;
-  const noPrice = catL.filter(m => !(+m.price > 0) && (C.used[m.code] || []).length);
+  const noPrice = catL.filter(m => !(+m.price > 0) && C.paid.has(m.code));
   const nWarn = recL.filter(r => S(r).warn).length;
 
   /* ---- LƯU ---- */
@@ -49267,6 +49271,7 @@ function NormSheet({ onQuick, onImport }) {
                 <button className="btn btn-o btn-sm" onClick={toggleAll}>{allOpen ? 'Thu hết' : 'Mở hết'}</button>
                 <div className="ns-tool-r">
                   {admin && onQuick && <button className="btn btn-o btn-sm" onClick={onQuick}><Ic.plus size={13} /> Món / mã mới</button>}
+                  {admin && <button className="btn btn-o btn-sm" onClick={() => setBomImp(true)} title="Nạp file BOM chuẩn hoá: danh mục NVL + BTP + định mức món"><Ic.sheet size={13} /> Nạp bộ BOM</button>}
                   {admin && onImport && <button className="btn btn-o btn-sm" onClick={onImport}><Ic.upload size={13} /> Nhập Excel</button>}
                   <button className="btn btn-o btn-sm" onClick={exportCsv}><Ic.sheet size={13} /> CSV</button>
                 </div>
@@ -49306,6 +49311,7 @@ function NormSheet({ onQuick, onImport }) {
         </div>
         <div className="ns-side">{NvlPanel}</div>
       </div>
+      {bomImp && <BomImport onClose={() => setBomImp(false)} />}
       {admin && <div className="hint">Gõ số là cả bảng tính lại ngay · Enter hoặc bấm ra ngoài là lưu · Esc huỷ ô đang gõ · Bấm tên nguyên liệu để xem những món dùng nó.</div>}
     </div>
   );
@@ -61208,10 +61214,18 @@ function BomImport({ onClose }) {
       });
       /* Cùng tên mà khác mã: không chặn (có thể là hàng kho cũ), nhưng báo để người nạp biết sẽ có 2 dòng */
       const twin = nNew.filter(m => items.some(x => bomKey(x.name) === bomKey(m.name)));
-      const pair = (list, isB) => list.map(n => {
-        const o = (recipes || []).find(r => !!isBtp(r) === isB && ((r.code && r.code === n.code) || bomKey(r.name) === bomKey(n.name)));
+      /* Ghép với công thức đang có: theo MÃ, rồi theo MÃ KIOTVIET, rồi mới tới TÊN — và không ghép theo tên vào món
+         đang gắn mã KiotViet KHÁC (KiotViet có nhiều mã cùng tên, vd topping "Trân Châu Đen" SP000052 / K000043).
+         Mỗi công thức chỉ ghép một lần để hai dòng file không cùng ghi đè một món. */
+      const U = (v) => String(v || '').trim().toUpperCase();
+      const pair = (list, isB) => { const taken = new Set(); return list.map(n => {
+        const pool = (recipes || []).filter(r => !!isBtp(r) === isB && !taken.has(r.id));
+        const o = pool.find(r => r.code && r.code === n.code)
+          || (n.kvCode ? pool.find(r => U(r.kvCode) === U(n.kvCode)) : null)
+          || pool.find(r => bomKey(r.name) === bomKey(n.name) && !(n.kvCode && r.kvCode && U(r.kvCode) !== U(n.kvCode)));
+        if (o) taken.add(o.id);
         return { n, o };
-      });
+      }); };
       const missing = [...btps, ...drinks].flatMap(r => r.items.filter(i => i.sku && !matBy[i.sku] && !btpBy[i.sku]).map(i => r.code + ': ' + i.sku));
       setData({ mats, btps: pair(btps, true), drinks: pair(drinks, false), clash, nNew, nUpd, twin, missing, fileName: file.name });
     } catch (e) { toast(e.message || String(e)); }
