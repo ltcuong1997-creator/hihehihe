@@ -49140,7 +49140,7 @@ function NsNum({ v, children }) {
 }
 
 function NormSheet({ onQuick, onImport }) {
-  const { recipes, cfg, user, saveRecipe, saveCfg, toast } = useApp();
+  const { recipes, cfg, user, saveRecipe, saveCfg, toast, sales } = useApp();
   const admin = roleOf(user.role).manage || user.role === 'ADMIN' || (roleOf(user.role).level || 0) >= 60;
   const [view, setView] = useState(() => { try { return localStorage.getItem('nx_view') || 'mon'; } catch (e) { return 'mon'; } });
   const [mode, setMode] = useState('card');
@@ -49328,6 +49328,14 @@ function NormSheet({ onQuick, onImport }) {
     const items = (r.items || []).filter((_, i) => i !== l.i);
     logIt({ label: 'Bỏ ' + (l.it.name || l.it.sku) + ' · ' + r.name, from: numFmt(nsQ(l.it.qty)) + ' ' + (l.it.unit || ''), to: '—', up: false, u: { type: 'add', rid: r.id, item: l.it, idx: l.i } });
     putRec({ ...r, items, steps: (r.steps || []).map(s => ({ ...s, use: (s.use || []).filter(u => u !== l.it.id) })) }, 'Đã bỏ ' + (l.it.name || l.it.sku));
+  };
+  /* Món đã gắn mã KiotViet mà chưa có giá bán → lấy giá bán thực tế từ số bán KiotViet (doanh thu / số ly) */
+  const kvPx = useMemo(() => { const o = {}; mlSalesItems(sales, [], cfg).forEach(x => { if (x.price > 0) o[x.code.toUpperCase()] = x.price; }); return o; }, [sales, cfg]);
+  const pxFill = rec0.filter(r => !isBtp(r) && !(+r.price > 0) && r.kvCode && kvPx[String(r.kvCode).trim().toUpperCase()]);
+  const fillPx = async () => {
+    if (!(await zsAsk('Điền giá bán KiotViet cho ' + pxFill.length + ' món đang chưa có giá?'))) return;
+    await Promise.all(pxFill.map(r => saveRecipe({ ...r, price: kvPx[String(r.kvCode).trim().toUpperCase()] })));
+    toast('Đã điền giá bán cho ' + pxFill.length + ' món');
   };
   const syncAll = async () => {
     if (!(await zsAsk('Áp giá danh mục hiện tại vào giá vốn chụp trong mọi công thức?'))) return;
@@ -49895,6 +49903,7 @@ function NormSheet({ onQuick, onImport }) {
         <div className="nx-tabs">{TABS.map(([k, l, n]) => <button key={k} type="button" className={view === k ? 'on' : ''} onClick={() => go(k)}>{l}{n != null && <span>{n}</span>}</button>)}</div>
         <div className="nx-topr">
           {admin && log.length > 0 && <button className="btn btn-o btn-sm" onClick={() => undo(log[0])} title={'Hoàn tác: ' + log[0].label}>↶ Hoàn tác</button>}
+          {admin && pxFill.length > 0 && <button className="btn btn-p btn-sm" onClick={fillPx} title="Lấy giá bán thực tế trên KiotViet (doanh thu ÷ số ly) cho món đã gắn mã mà chưa có giá">Điền giá bán KiotViet ({pxFill.length})</button>}
           {admin && C.drift > 0 && <button className="btn btn-o btn-sm" onClick={syncAll} title="Giá vốn chụp trong công thức lệch với giá danh mục">Áp giá ({C.drift})</button>}
           {admin && <button className="btn btn-o btn-sm" onClick={() => setBomImp(true)}><Ic.sheet size={13} /> Nạp bộ BOM</button>}
           {admin && onQuick && <button className="btn btn-o btn-sm" onClick={onQuick}><Ic.plus size={13} /> Mã mới</button>}
@@ -49911,7 +49920,7 @@ function NormSheet({ onQuick, onImport }) {
 }
 
 function NormView() {
-  useNeed('rcp');
+  useNeed('rcp', 'sales');
   const { recipes, cfg, user, saveRecipe, toast } = useApp();
   const admin = roleOf(user.role).manage || user.role === 'ADMIN';
   const [tab, setTab] = useState('sheet');
@@ -61818,6 +61827,7 @@ const bomFromRaw = (wb, kv) => {
 };
 
 function BomImport({ onClose }) {
+  useNeed('rcp', 'sales');
   const { cfg, saveCfg, recipes, saveRecipe, user, toast, sales } = useApp();
   const fileRef = useRef(null);
   const [data, setData] = useState(null);
