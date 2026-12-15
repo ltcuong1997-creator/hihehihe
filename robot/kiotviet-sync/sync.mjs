@@ -256,7 +256,7 @@ async function readKiot(page, dates, branchIds) {
       u.near = near.map(q => q.name + ' [' + (q.group || '-') + '] Id' + q.id);
       u.np = prs.length;
     });
-    return { out, diag };
+    return { out, diag, plist };
   }, { dates, branchIds });
 }
 
@@ -331,11 +331,11 @@ async function main() {
   const browser = await chromium.launch({ headless: true });
   const ctx = await browser.newContext({ locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh' });
   const page = await ctx.newPage();
-  let raw;
+  let raw, plist = [];
   try {
     await login(page);
     const rk = await readKiot(page, dates, kvBranches);
-    raw = rk.out;
+    raw = rk.out; plist = rk.plist || [];
     /* Chẩn đoán nguồn đơn — chỉ in tên trường và SỐ hoá đơn mỗi kênh, không in tiền (repo công khai) */
     log('Trường của hoá đơn KiotViet:', rk.diag.keys || '(không có hoá đơn)');
     log('Danh sách kênh bán đọc được:', rk.diag.chApi, 'kênh');
@@ -402,13 +402,39 @@ async function main() {
     log('Đã ghi ops_sales/' + id);
   }
   const vc = await reconcileVouchers(db, raw).catch(e => { log('⚠ Đối soát voucher lỗi:', e.message); return null; });
+  const px = await fillRecipePrices(db, plist, now).catch(e => { log('⚠ Điền giá bán món lỗi:', e.message); return null; });
   /* Nhịp tim: app đọc để biết robot chạy lần cuối lúc nào, có lỗi gì không */
   await db.collection('ops_robot').doc('kiotviet').set({
     ok: true, at: now, dates, err: '',
     qty: raw.reduce((a, r) => a + r.items.reduce((s, x) => s + x.qty, 0), 0),
     invoices: raw.reduce((a, r) => a + r.invoices, 0),
-    rev, vc,
+    rev, vc, px,
   });
+}
+
+/* ---- ĐIỀN GIÁ BÁN CHO CÔNG THỨC ----
+   Món trong app (ops_recipes, không phải BTP) đã gắn mã KiotViet mà CHƯA có giá bán → lấy giá bán gốc
+   (BasePrice) của đúng mã đó trên KiotViet. Món đã có giá thì KHÔNG đụng (giá người dùng tự sửa giữ nguyên).
+   Chỉ ghi trường price (merge). Log chỉ in SỐ món, không in giá (repo công khai). */
+async function fillRecipePrices(db, plist, now) {
+  if (!plist.length) return null;
+  const kv = {};
+  plist.forEach(q => { const k = String(q.code || '').trim().toUpperCase(); if (k && q.price > 0 && !kv[k]) kv[k] = q.price; });
+  const snap = await db.collection('ops_recipes').get();
+  let filled = 0, noKv = 0, missing = 0;
+  const batch = db.batch();
+  snap.docs.forEach(d => {
+    const r = d.data() || {};
+    if (r.kind === 'btp' || +r.price > 0) return;
+    const k = String(r.kvCode || '').trim().toUpperCase();
+    if (!k) { noKv++; return; }
+    if (!kv[k]) { missing++; return; }
+    batch.set(d.ref, { price: kv[k], priceSrc: 'kiotviet', priceAt: now }, { merge: true });
+    filled++;
+  });
+  if (filled) await batch.commit();
+  log('Giá bán món: điền ' + filled + ' món từ KiotViet' + (missing ? ' · ' + missing + ' món có mã nhưng KiotViet không có giá' : '') + (noKv ? ' · ' + noKv + ' món chưa gắn mã KiotViet' : ''));
+  return { filled, missing, noKv };
 }
 
 /* ---- ĐỐI SOÁT VOUCHER NHÂN VIÊN ----
