@@ -61737,16 +61737,30 @@ function BomImport({ onClose }) {
   const [data, setData] = useState(null);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(null);
+  const [err, setErr] = useState('');
   const items = cfg.items || [];
 
   const load = async (file) => {
-    setBusy(true); setData(null);
+    setBusy(true); setData(null); setErr('');
     try {
       try { await window.needLib('xlsx'); } catch (e) { throw new Error('Không tải được thư viện đọc Excel — kiểm tra mạng'); }
       const wb = XLSX.read(await file.arrayBuffer());
+      /* Tìm sheet: trùng tên (bỏ dấu, hoa thường, khoảng trắng/gạch) → không có thì dò theo tiêu đề cột */
+      const nk = (x) => bomKey(x).replace(/[^a-z0-9]/g, '');
+      const SIG = { NVL: ['Mã NVL', 'Tên nguyên liệu'], BTP: ['Mã BTP', 'Tên BTP'], BTP_BUOC: ['Mã BTP', 'Thao tác'],
+        MON: ['Mã món', 'Tên món'], MON_BUOC: ['Mã món', 'Thao tác'] };
+      const hdr = (x) => ((XLSX.utils.sheet_to_json(wb.Sheets[x], { header: 1, defval: '' })[0]) || []).map(v => String(v).trim());
+      const pick = (n) => wb.SheetNames.find(x => nk(x) === nk(n)) || wb.SheetNames.find(x => {
+        const h = hdr(x); return SIG[n].every(c => h.includes(c)) && (/_BUOC$/.test(n) || !h.includes('Thao tác'));
+      });
+      const names = wb.SheetNames || [];
+      if (!pick('NVL') && names.some(x => /^(DM_NVL|BOM_MON|DM_MON)$/i.test(x.trim())))
+        throw new Error('Đây là file BOM gốc (' + file.name + ' — sheet DM_NVL, BOM_MON…), app không đọc thẳng file này. Chọn file "Hí Hế - BOM chuẩn hoá.xlsx" — bản đã chuẩn hoá từ file gốc, có 4 sheet NVL · BTP · BTP_BUOC · MON.');
       const sh = (n) => {
-        if (!wb.Sheets[n]) throw new Error('File thiếu sheet "' + n + '" — dùng đúng file "Hí Hế - BOM chuẩn hoá.xlsx"');
-        return XLSX.utils.sheet_to_json(wb.Sheets[n], { defval: '' });
+        const x = pick(n);
+        if (!x) throw new Error('Không thấy sheet "' + n + '" trong file "' + file.name + '" (file này có: ' + (names.join(', ') || 'không có sheet nào')
+          + '). Chọn file "Hí Hế - BOM chuẩn hoá.xlsx" — có 4 sheet NVL · BTP · BTP_BUOC · MON.');
+        return XLSX.utils.sheet_to_json(wb.Sheets[x], { defval: '' });
       };
       const S = (v) => String(v == null ? '' : v).trim();
       const mats = sh('NVL').filter(r => S(r['Mã NVL'])).map(r => ({
@@ -61791,7 +61805,7 @@ function BomImport({ onClose }) {
       });
       /* Quy trình pha NHÁP (sheet không bắt buộc — file cũ chưa có thì bỏ qua). Cột "Dùng" ghi mã
          nguyên liệu, nước không mã thì ghi "~Tên", ngăn bằng dấu ; — lúc ghi mới đổi ra id dòng. */
-      if (wb.Sheets.MON_BUOC) sh('MON_BUOC').forEach(r => {
+      if (pick('MON_BUOC')) sh('MON_BUOC').forEach(r => {
         const d = drinks.find(x => x.code === S(r['Mã món'])); if (!d) return;
         (d.steps = d.steps || []).push({ act: S(r['Thao tác']) || 'pour', label: S(r['Tiêu đề']), note: S(r['Chi tiết']),
           useKeys: S(r['Dùng']).split(';').map(x => x.trim()).filter(Boolean) });
@@ -61821,7 +61835,7 @@ function BomImport({ onClose }) {
       }); };
       const missing = [...btps, ...drinks].flatMap(r => r.items.filter(i => i.sku && !matBy[i.sku] && !btpBy[i.sku]).map(i => r.code + ': ' + i.sku));
       setData({ mats, btps: pair(btps, true), drinks: pair(drinks, false), clash, nNew, nUpd, twin, missing, fileName: file.name });
-    } catch (e) { toast(e.message || String(e)); }
+    } catch (e) { setErr(e.message || String(e)); }
     setBusy(false);
   };
 
@@ -61907,6 +61921,7 @@ function BomImport({ onClose }) {
             <Ic.upload size={14} /> {busy ? 'Đang đọc…' : 'Chọn file "Hí Hế - BOM chuẩn hoá.xlsx"'}
           </button>
           <input ref={fileRef} type="file" accept=".xlsx,.xls" hidden onChange={e => { const f = e.target.files[0]; e.target.value = ''; if (f) load(f); }} />
+          {err && <div className="login-note warn" role="alert" style={{ marginBottom: 0 }}><Ic.alert size={15} /><span><b>Chưa nạp được.</b> {err}</span></div>}
           <div className="hint">Nạp là <b>gộp</b>: hàng/món đã có được cập nhật định mức và giá, ảnh và các bước pha đã dựng giữ nguyên.
             Trước khi ghi app tự sao lưu cấu hình (Cấu hình → Sao lưu &amp; khôi phục).</div>
         </div>
