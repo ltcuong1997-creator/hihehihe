@@ -61731,8 +61731,94 @@ const bomMergeItems = (oldItems, fresh, pfx) => {
   return { items, gone: olds.filter(y => !used.has(y.id)).map(y => y.id) };
 };
 
+/* ── Đọc thẳng file BOM GỐC (BOM_HIHE.xlsx: DM_NVL, DM_BTP, BOM_BTP, DM_MON, BOM_MON — tiêu đề cột ở dòng 5)
+   rồi chuẩn hoá ra đúng 4 bảng NVL / BTP / BTP_BUOC / MON như file "Hí Hế - BOM chuẩn hoá.xlsx".
+   Bảng ghép mã món BOM ↔ mã KiotViet và topping bán lẻ ↔ BTP/NVL (chỉ là mã, không có giá). */
+const BOM_KV_MAIN = {
+  TT01: ['SP000054'], TT02: ['SP000001'], TT03: ['SP000059'], TT04: ['SP000002'], TT05: ['SP000056'], TT06: ['SP000217'], TT07: ['SP000055'], TT08: ['SP000004'],
+  TC01: ['SP000005'], TC02: ['SP000100'], TC03: ['SP000008'], TC04: ['SP000007'], TC05: ['SP000006'], TC06: ['SP000101'],
+  HT01: ['SP000022'], HT02: ['SP000024'], HT03: ['SP000023'], HT04: ['SP000028'], HT05: ['SP000098'], HT06: ['SP000030'],
+  TS01: ['SP000012'], TS02: ['SP000013'], TS03: ['SP000014'], TS04: ['SP000017'], TS05: ['SP000099'], TS06: ['SP000029'], TS07: ['SP000096'], TS08: ['SP000025'],
+  CF01: ['SP000018', 'SP000091'], CF02: ['SP000019', 'SP000093'], CF03: ['SP000020', 'SP000092'], CF04: ['SP000021', 'SP000094'],
+  DX01: ['SP000009'], DX02: ['SP000010'], DX03: ['SP000011'],
+};
+const BOM_KV_TOP = {
+  SP000052: ['BTP06', 1, '1 phần = 1 vá rưỡi'], K000043: ['BTP06', 1, '1 phần = 1 vá rưỡi'], SP000368: ['BTP06', 1, '1 phần'],
+  SP000053: ['TC002', 60, '1 vá'], K000042: ['TC002', 60, '1 vá'], SP000221: ['TC002', 60, '1 vá'],
+  SP000036: ['BTP11', 1, '1 cái'], K000047: ['BTP11', 1, '1 cái'], TPBL_FLAN: ['BTP11', 1, '1 cái'],
+  SP000037: ['BTP07', 140, '1 phần 140g'], K000044: ['BTP07', 140, '1 phần 140g'], TPBL_THACH_BONG_CUC: ['BTP07', 140, '1 phần 140g'],
+  SP000038: ['BTP14', 40, 'Như ly Cacao kem cheese (40g)'], K000050: ['BTP14', 40, 'Như ly Cacao kem cheese (40g)'],
+  SP000039: ['BTP09', 9, '1 phần 9 cục'], K000049: ['BTP09', 9, '1 phần 9 cục'], TPBL_PHO_MAI_TUOI: ['BTP09', 9, '1 phần 9 cục'],
+  SP000040: ['BTP12', 3, '3 viên'], K000045: ['BTP12', 3, '3 viên'], K000046: ['BTP12', 6, '6 viên'], TPBL_PHO_MAI_VO: ['BTP12', 3, '3 viên'],
+  SP000041: ['BTP08', 82.5, '1 vá'], K000048: ['BTP08', 82.5, '1 vá'], TPBL_DAC_THOM: ['BTP08', 82.5, '1 vá'],
+  TPBL_MANG_CAU: ['BTP13', 110, '2 vá'],
+  SP000081: ['TQ002', 5, 'Như ly Lài cam quýt (5 múi)'], SP000082: ['TQ004', 3, 'Như ly Vải lài (3 trái)'],
+  SP000083: ['TQ005', 5, 'Như ly Ổi cam lài (5 trái)'], SP000084: ['TQ003', 2, 'Như ly TS chôm chôm (2 trái)'],
+};
+const BOM_NOSTOCK = { KT001: 1 };
+const bomIsRaw = (wb) => ['DM_NVL', 'BOM_MON'].every(n => (wb.SheetNames || []).some(x => x.trim().toUpperCase() === n));
+/* kv: { 'MÃ KV': { name, cat, price } } — lấy từ món đang có trong app và số bán KiotViet */
+const bomFromRaw = (wb, kv) => {
+  const nk = (x) => noAccent(String(x || '')).toLowerCase().replace(/đ/g, 'd').replace(/[^a-z0-9]/g, '');
+  const S = (v) => String(v == null ? '' : v).trim();
+  const N = (v) => { const n = bomNum(v); return isFinite(n) ? n : 0; };
+  const r4 = (v) => Math.round(N(v) * 10000) / 10000;
+  const tab = (name, key) => {
+    const sn = wb.SheetNames.find(x => x.trim().toUpperCase() === name);
+    if (!sn) return [];
+    const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '' });
+    const hi = aoa.findIndex(r => r.some(c => nk(c) === key));
+    if (hi < 0) return [];
+    const H = aoa[hi].map(nk);
+    const col = (p, exact) => H.findIndex(h => exact ? h === p : h.startsWith(p));
+    return aoa.slice(hi + 1).filter(r => S(r[H.indexOf(key)])).map(r => (p, exact) => { const i = col(p, exact); return i < 0 ? '' : r[i]; });
+  };
+  const nvl = tab('DM_NVL', 'manvl').map(g => ({ c: S(g('manvl')), n: S(g('tennvl')), g: S(g('nhom')), bu: S(g('dvtmua')), pk: g('quycach'),
+    u: S(g('dvttinh')), pb: N(g('dongiamua')), pu: N(g('dongiavnd')), note: S(g('ghichu')) }));
+  const btp = tab('DM_BTP', 'mabtp').map(g => ({ c: S(g('mabtp')), n: S(g('tenbtp')), u: S(g('dvtthanhpham')), y: N(g('sanluong')),
+    cu: N(g('giavon')), note: S(g('ghichu')) }));
+  const nvlBy = {}, btpBy = {}; nvl.forEach(x => { nvlBy[x.c] = x; }); btp.forEach(x => { btpBy[x.c] = x; });
+  const nm = (c) => (nvlBy[c] || btpBy[c] || {}).n || '';
+  const btpcat = (n) => { n = n.toLowerCase();
+    if (n.includes('cà phê')) return 'Cà phê ủ';
+    if ((n.includes('cốt') && n.includes('trà')) || n.includes('trà sữa')) return 'Trà ủ';
+    if (n.includes('kem cheese')) return 'Kem & foam';
+    if (n.includes('mãng cầu')) return 'Sơ chế trái cây';
+    return 'Trân châu & topping'; };
+  const NVL = nvl.map(x => { const same = !x.bu || x.bu === x.u; const pk = N(x.pk);
+    return { 'Mã NVL': x.c, 'Tên nguyên liệu': x.n, 'Nhóm': x.g, 'Quy cách mua': same || !pk ? '' : x.bu + ' ' + pk + x.u,
+      'Đơn vị mua': same ? '' : x.bu, 'Hệ số quy đổi': same ? '' : pk, 'ĐVT dùng': x.u, 'Giá mua': x.pb || '', 'Giá vốn/ĐVT': r4(x.pu), 'Ghi chú': x.note }; });
+  const bl = tab('BOM_BTP', 'mabtp');
+  const BTP = [];
+  btp.forEach(b => bl.filter(g => S(g('mabtp')) === b.c).forEach(g => { const m = S(g('manvl'));
+    BTP.push({ 'Mã BTP': b.c, 'Tên BTP': b.n, 'Nhóm': btpcat(b.n), 'Bảo quản': b.note, 'Sản lượng mẻ': b.y, 'ĐVT mẻ': b.u, 'Mã NVL': m, 'Nguyên liệu': nm(m),
+      'Định lượng': r4(g('slme')), 'ĐVT': S(g('dvttinh')), 'Giá vốn/ĐVT': r4(g('dongia')), 'Không trừ kho': BOM_NOSTOCK[m] ? 'x' : '' }); }));
+  const mons = tab('DM_MON', 'mamon').map(g => ({ c: S(g('mamon')), n: S(g('tenmon')), g: S(g('nhom')), how: S(g('cachpha')) }));
+  const ml = tab('BOM_MON', 'mamon').map(g => ({ m: S(g('mamon')), c: S(g('manvlbtp')), qM: N(g('slsizem')), qL: N(g('slsizel')), u: S(g('dvt', true)), p: N(g('dongia')) }));
+  const MON = [];
+  const dish = (code, name, desc, grp, kvc, size, lines) => {
+    const k = kvc ? kv[kvc.toUpperCase()] : null;
+    const head = { 'Mã món': code, 'Tên món': (k && k.name) || name, 'Mô tả': desc || '', 'Nhóm': (k && k.cat) || (grp.toLowerCase() === 'trà thuần' ? 'Trà Thuần' : grp),
+      'Giá bán': (k && k.price) || '', 'Size': size, 'Ly': 'tall', 'Quy cách ly': '', 'Trạng thái': '', 'Mã KiotViet': kvc || '', 'Tên KiotViet': (k && k.name) || '' };
+    if (!lines.length) { MON.push(head); return; }
+    lines.forEach(([c, q, u, p]) => MON.push({ ...head, 'Mã NVL/BTP': c, 'Nguyên liệu': nm(c), 'Định lượng': r4(q), 'ĐVT': u, 'Giá vốn/ĐVT': r4(p), 'Không trừ kho': BOM_NOSTOCK[c] ? 'x' : '' }));
+  };
+  mons.forEach(mo => {
+    const ls = ml.filter(l => l.m === mo.c);
+    const [kvM, kvL] = BOM_KV_MAIN[mo.c] || [];
+    dish(mo.c, mo.n, mo.how, mo.g, kvM, 'M', ls.filter(l => l.qM).map(l => [l.c, l.qM, l.u, l.p]));
+    if (kvL) dish(mo.c + 'L', mo.n + ' (L)', mo.how, mo.g, kvL, 'L', ls.filter(l => l.qL).map(l => [l.c, l.qL, l.u, l.p]));
+  });
+  Object.keys(BOM_KV_TOP).forEach(kvc => {
+    const [c, q, note] = BOM_KV_TOP[kvc]; const b = btpBy[c], m = nvlBy[c];
+    if (!b && !m) return;
+    dish('TOP-' + kvc, 'Topping ' + (b || m).n, note, 'Topping', kvc, '', [[c, q, (b || m).u, b ? b.cu : m.pu]]);
+  });
+  return { NVL, BTP, BTP_BUOC: [], MON };
+};
+
 function BomImport({ onClose }) {
-  const { cfg, saveCfg, recipes, saveRecipe, user, toast } = useApp();
+  const { cfg, saveCfg, recipes, saveRecipe, user, toast, sales } = useApp();
   const fileRef = useRef(null);
   const [data, setData] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -61754,12 +61840,20 @@ function BomImport({ onClose }) {
         const h = hdr(x); return SIG[n].every(c => h.includes(c)) && (/_BUOC$/.test(n) || !h.includes('Thao tác'));
       });
       const names = wb.SheetNames || [];
-      if (!pick('NVL') && names.some(x => /^(DM_NVL|BOM_MON|DM_MON)$/i.test(x.trim())))
-        throw new Error('Đây là file BOM gốc (' + file.name + ' — sheet DM_NVL, BOM_MON…), app không đọc thẳng file này. Chọn file "Hí Hế - BOM chuẩn hoá.xlsx" — bản đã chuẩn hoá từ file gốc, có 4 sheet NVL · BTP · BTP_BUOC · MON.');
+      /* File BOM gốc: chuẩn hoá ngay trong app. Tên/nhóm/giá bán món lấy từ món đang có (theo mã KiotViet), rồi số bán KiotViet */
+      let raw = null;
+      if (!pick('NVL') && bomIsRaw(wb)) {
+        const kv = {};
+        mlSalesItems(sales, [], cfg).forEach(x => { kv[x.code.toUpperCase()] = { name: x.name, cat: x.group, price: x.price }; });
+        (recipes || []).forEach(r => { if (!isBtp(r) && r.kvCode) kv[String(r.kvCode).trim().toUpperCase()] = { name: r.name, cat: r.cat, price: +r.price || 0 }; });
+        raw = bomFromRaw(wb, kv);
+        if (!raw.NVL.length || !raw.MON.length) throw new Error('Đọc file BOM gốc "' + file.name + '" không ra nguyên liệu/món — kiểm tra sheet DM_NVL, BOM_MON còn tiêu đề cột "Mã NVL", "Mã món".');
+      }
       const sh = (n) => {
+        if (raw) return raw[n] || [];
         const x = pick(n);
         if (!x) throw new Error('Không thấy sheet "' + n + '" trong file "' + file.name + '" (file này có: ' + (names.join(', ') || 'không có sheet nào')
-          + '). Chọn file "Hí Hế - BOM chuẩn hoá.xlsx" — có 4 sheet NVL · BTP · BTP_BUOC · MON.');
+          + '). Chọn file BOM gốc BOM_HIHE.xlsx (có DM_NVL, BOM_MON…) hoặc bản chuẩn hoá (4 sheet NVL · BTP · BTP_BUOC · MON).');
         return XLSX.utils.sheet_to_json(wb.Sheets[x], { defval: '' });
       };
       const S = (v) => String(v == null ? '' : v).trim();
@@ -61805,7 +61899,7 @@ function BomImport({ onClose }) {
       });
       /* Quy trình pha NHÁP (sheet không bắt buộc — file cũ chưa có thì bỏ qua). Cột "Dùng" ghi mã
          nguyên liệu, nước không mã thì ghi "~Tên", ngăn bằng dấu ; — lúc ghi mới đổi ra id dòng. */
-      if (pick('MON_BUOC')) sh('MON_BUOC').forEach(r => {
+      if (!raw && pick('MON_BUOC')) sh('MON_BUOC').forEach(r => {
         const d = drinks.find(x => x.code === S(r['Mã món'])); if (!d) return;
         (d.steps = d.steps || []).push({ act: S(r['Thao tác']) || 'pour', label: S(r['Tiêu đề']), note: S(r['Chi tiết']),
           useKeys: S(r['Dùng']).split(';').map(x => x.trim()).filter(Boolean) });
@@ -61834,7 +61928,8 @@ function BomImport({ onClose }) {
         return { n, o };
       }); };
       const missing = [...btps, ...drinks].flatMap(r => r.items.filter(i => i.sku && !matBy[i.sku] && !btpBy[i.sku]).map(i => r.code + ': ' + i.sku));
-      setData({ mats, btps: pair(btps, true), drinks: pair(drinks, false), clash, nNew, nUpd, twin, missing, fileName: file.name });
+      setData({ mats, btps: pair(btps, true), drinks: pair(drinks, false), clash, nNew, nUpd, twin, missing, fileName: file.name,
+        raw: raw ? { noPrice: drinks.filter(d => !d.price).length } : null });
     } catch (e) { setErr(e.message || String(e)); }
     setBusy(false);
   };
@@ -61882,7 +61977,7 @@ function BomImport({ onClose }) {
             use: s.useKeys.map(idOf).filter(Boolean) }))
         : kept;
       jobs.push(saveRecipe({
-        ...base, code: n.code, name: n.name, cat: n.cat, price: n.price, desc: n.desc || base.desc || '',
+        ...base, code: n.code, name: n.name || base.name, cat: n.cat || base.cat, price: n.price || base.price || 0, desc: n.desc || base.desc || '',
         size: n.size || base.size || '', cup: n.cup, status: n.status, glass: o ? base.glass || n.glass : n.glass,
         kvCode: n.kvCode || base.kvCode || '', kvName: n.kvName || base.kvName || '',
         todo: its.length ? '' : 'Thiếu định mức (BOM) — bán món này chưa trừ được nguyên liệu',
@@ -61918,10 +62013,11 @@ function BomImport({ onClose }) {
       ) : !data ? (
         <div className="grid" style={{ gap: 10 }}>
           <button className="btn btn-o" disabled={busy} onClick={() => fileRef.current && fileRef.current.click()}>
-            <Ic.upload size={14} /> {busy ? 'Đang đọc…' : 'Chọn file "Hí Hế - BOM chuẩn hoá.xlsx"'}
+            <Ic.upload size={14} /> {busy ? 'Đang đọc…' : 'Chọn file BOM (.xlsx)'}
           </button>
           <input ref={fileRef} type="file" accept=".xlsx,.xls" hidden onChange={e => { const f = e.target.files[0]; e.target.value = ''; if (f) load(f); }} />
           {err && <div className="login-note warn" role="alert" style={{ marginBottom: 0 }}><Ic.alert size={15} /><span><b>Chưa nạp được.</b> {err}</span></div>}
+          <div className="hint">Nhận cả file BOM gốc <b>BOM_HIHE.xlsx</b> (app tự chuẩn hoá) lẫn bản <b>Hí Hế - BOM chuẩn hoá.xlsx</b>.</div>
           <div className="hint">Nạp là <b>gộp</b>: hàng/món đã có được cập nhật định mức và giá, ảnh và các bước pha đã dựng giữ nguyên.
             Trước khi ghi app tự sao lưu cấu hình (Cấu hình → Sao lưu &amp; khôi phục).</div>
         </div>
@@ -61932,6 +62028,8 @@ function BomImport({ onClose }) {
             <KPI k="BTP sơ chế" v={data.btps.length} d={bc.add + ' mới · ' + bc.upd + ' cập nhật'} />
             <KPI k="Món" v={data.drinks.length} d={dc.add + ' mới · ' + dc.upd + ' cập nhật'} />
           </div>
+          {data.raw && <div className="hint">Đã tự chuẩn hoá từ file BOM gốc <b>{data.fileName}</b> (DM_NVL · BOM_BTP · BOM_MON), gắn mã KiotViet cho món và topping bán lẻ.
+            {data.raw.noPrice > 0 && <> {data.raw.noPrice} món chưa có giá bán (chưa thấy trên số bán KiotViet) — món đã có giá trong app thì giữ nguyên giá đó.</>}</div>}
           {!!data.clash.length && (
             <div className="login-note warn" style={{ marginBottom: 0 }}>
               <Ic.alert size={15} />
