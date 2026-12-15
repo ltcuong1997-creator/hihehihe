@@ -547,6 +547,201 @@ svg{flex-shrink:0}
   .ns-n{grid-template-columns:minmax(0,1fr) 76px 86px 28px;gap:4px;padding:5px 10px}
   .ns-add .inp.ns-addc{max-width:none;flex-basis:100%}.ns-add .inp.ns-addq{flex:1;font-size:16px}
 }
+/* Xưởng định mức (NormSheet, kiểu bản demo BOM) */
+.nx{display:grid;gap:14px;padding-bottom:8px;min-width:0}.nx>*{min-width:0}.nx.has-imp{padding-bottom:150px}
+.nx-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nx-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}.nx-tabs::-webkit-scrollbar{display:none}
+.nx-tabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;font:inherit;font-size:14px;font-weight:600;color:var(--txt-2);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.nx-tabs button:hover{border-color:var(--brand)}
+.nx-tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.nx-tabs button span{margin-left:6px;font-size:11.5px;opacity:.6;font-variant-numeric:tabular-nums}
+.nx-topr{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.nx-hero h2{margin:4px 0 4px;font-size:clamp(24px,3.4vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:800;color:var(--txt);max-width:900px}
+.nx-hero.sm h2{font-size:clamp(22px,2.6vw,32px)}
+.nx-hero p{margin:0;color:var(--txt-2);max-width:760px;font-size:14.5px}
+.nx-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.nx-kpi{background:var(--card);border-radius:20px;padding:16px 20px;display:grid;gap:3px;align-content:start;box-shadow:var(--sh-1);min-width:0}
+.nx-kpi[role=button]{cursor:pointer}
+.nx-kpi>span{font-size:13px;color:var(--txt-2)}
+.nx-kpi>b{font-size:30px;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.nx-kpi>small{font-size:12.5px;color:var(--txt-3)}
+.nx-kpi.dark{background:var(--brand);color:#fff}.nx-kpi.dark>span,.nx-kpi.dark>small{color:rgba(255,255,255,.75)}
+.nx-kpi.warn>b{color:#E8590C}
+.nx-kd{font-size:12px;font-weight:700}.nx-kd.up{color:var(--red)}.nx-kd.dn{color:var(--green)}.nx-kpi.dark .nx-kd.up{color:#FFB4A8}.nx-kpi.dark .nx-kd.dn{color:#9FE8BC}
+.t-ok{color:var(--green)}.t-warn{color:#C77700}.t-bad{color:var(--red)}
+.nx-tg{display:flex;gap:4px;align-items:center;margin-top:4px;flex-wrap:wrap}.nx-tg small{font-size:12px;color:var(--txt-3);margin-right:4px}
+.nx-tg button{border:0;background:var(--line-soft);border-radius:99px;padding:3px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--txt-2)}
+.nx-tg button.on{background:var(--txt);color:#fff}
+.nx-tq{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.nx-side{display:grid;gap:14px}
+.nx-pad{padding:18px 20px;border-radius:20px}
+.nx-ct{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap}.nx-ct h3{margin:0;font-size:17px}
+.nx-lg2{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--txt-3)}
+.nx-lg2 i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-left:8px}.nx-lg2 i.ok{background:var(--brand)}.nx-lg2 i.bad{background:#E8590C}.nx-lg2 i.was{background:none;border:2px solid #C9A227;width:4px;border-width:0 2px}
+.nx-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.nx-chips::-webkit-scrollbar{display:none}
+.nx-chips button{flex:none;border:0;background:var(--line-soft);border-radius:99px;padding:6px 13px;font:inherit;font-size:13px;cursor:pointer;color:var(--txt-2);white-space:nowrap}
+.nx-chips button.on{background:var(--brand);color:#fff}
+.nx-pad .nx-chips{margin-bottom:12px}
+.nx-fcs{display:grid;grid-template-columns:1fr 1fr;gap:2px 22px}
+.nx-fr{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 40px 30px;gap:8px;align-items:center;border:0;background:none;padding:5px 4px;border-radius:8px;font:inherit;font-size:13px;color:inherit;cursor:pointer;text-align:left}
+.nx-fr:hover{background:var(--line-soft)}
+.nx-fr .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nx-fr .t{position:relative;height:14px;border-radius:99px;background:repeating-linear-gradient(135deg,#EFE6DC 0 4px,#F8F2EC 4px 8px)}
+.nx-fr .t i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--brand);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.nx-fr .t i.o{background:#E8590C}
+.nx-fr .t em{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed #E8590C;width:0}
+.nx-fr .t u{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1px;background:#C9A227;border-radius:2px}
+.nx-fr b{text-align:right;font-variant-numeric:tabular-nums}
+.nx-fr small{font-size:11px;font-weight:700}.nx-fr small.up{color:var(--red)}.nx-fr small.dn{color:var(--green)}
+.nx-fr.mv{background:#FFF8E1}
+.nx-tops{display:grid}
+.nx-tp{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 2px;border:0;border-bottom:1px solid var(--line-soft);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.nx-tp:last-child{border-bottom:0}.nx-tp span{display:grid;min-width:0}.nx-tp small{font-size:12px;color:var(--txt-3)}
+.nx-tp .r{text-align:right}.nx-tp b.g,.nx-cm b.g{color:var(--green)}.nx-tp b.bad{color:var(--red)}
+.nx-log{display:grid;gap:2px;max-height:300px;overflow:auto}
+.nx-lgi{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line-soft)}
+.nx-lgi .dot{width:8px;height:8px;border-radius:50%;flex:none}.nx-lgi .dot.up{background:var(--red)}.nx-lgi .dot.dn{background:var(--green)}
+.nx-lgi .t{display:grid;flex:1;min-width:0}.nx-lgi .t b{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nx-lgi .t small{font-size:12px;color:var(--txt-3)}
+.nx-tool{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nx-tool .inp.nx-q{flex:1 1 240px;width:auto;max-width:420px;height:40px;border-radius:99px;padding:0 16px;background:var(--card)}
+.nx-tool .inp.nx-sel{flex:none;width:auto;height:40px;border-radius:99px;padding:0 30px 0 14px;background-color:var(--card)}
+.nx-ck{display:flex;gap:6px;align-items:center}
+.nx-mode{display:flex;background:var(--line-soft);border-radius:99px;padding:3px}
+.nx-mode button{border:0;background:none;border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--txt-2)}.nx-mode button.on{background:var(--card);color:var(--txt);box-shadow:var(--sh-1)}
+.nx-filter{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 14px;border-radius:14px;background:var(--brand-wash);font-size:13.5px}.nx-filter .btn{margin-left:auto}
+.nx-gh{display:flex;gap:10px;align-items:baseline;margin:6px 2px -4px}.nx-gh b{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--brand)}.nx-gh span{font-size:12.5px;color:var(--txt-3)}
+.nx-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.nx-card{background:var(--card);border-radius:20px;padding:16px 18px 14px;display:grid;gap:9px;align-content:start;cursor:pointer;box-shadow:var(--sh-1);border:2px solid transparent;transition:border-color .2s,box-shadow .2s,transform .15s;outline:none;min-width:0}
+.nx-card:hover{box-shadow:0 6px 22px rgba(46,32,25,.09)}
+.nx-card:focus-visible{border-color:var(--brand)}
+.nx-card.on{border-color:var(--brand)}
+.nx-card.chg{border-color:#E9C46A;background:#FFFCF2}
+.nx-card.pend{border-color:#F4A340;background:#FFF6E8;box-shadow:0 0 0 4px rgba(244,163,64,.18)}
+.nx-ch{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.nx-cn{display:grid;min-width:0}.nx-cn b{font-size:16.5px;font-weight:700;line-height:1.25}.nx-cn small{font-size:12.5px;color:var(--txt-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nx-fc{flex:none;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nx-fc.ok{background:var(--green-wash);color:#0B7A3C}.nx-fc.warn{background:var(--amber-wash);color:#96600A}.nx-fc.bad{background:var(--red-wash);color:#B4302B}.nx-fc.na{background:var(--line-soft);color:var(--txt-2);font-weight:600}
+.nx-cm{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.nx-cm>div{display:grid;gap:0}.nx-cm span{font-size:12px;color:var(--txt-3)}.nx-cm b{font-size:14px;font-variant-numeric:tabular-nums}
+.nx-big b{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.nx-bar{display:flex;height:9px;border-radius:99px;overflow:hidden;background:var(--line-soft)}
+.nx-bar i{display:block;height:100%;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.nx-leg{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12px;color:var(--txt-2)}.nx-leg span{display:flex;gap:5px;align-items:center}.nx-leg i{width:9px;height:9px;border-radius:3px}
+.nx-d{font-size:12.5px;padding:6px 10px;border-radius:10px;font-variant-numeric:tabular-nums}
+.nx-d em{font-style:normal;font-weight:800}
+.nx-d.up{background:var(--red-wash);color:#9C2A25}.nx-d.dn{background:var(--green-wash);color:#0B6B35}
+.nx-d.pend{box-shadow:inset 3px 0 0 #F4A340}
+.nx-warn{font-size:12px;color:#B56E00}
+.nx-num{display:inline-block;border-radius:6px}
+.nx-fl{animation:nxfl 1.3s ease-out}
+@keyframes nxfl{0%{background:#FFD76A;box-shadow:0 0 0 4px #FFD76A}100%{background:transparent;box-shadow:0 0 0 4px transparent}}
+@media (prefers-reduced-motion:reduce){.nx-fl{animation:none}.nx-bar i,.nx-fr .t i{transition:none}}
+.nx-step{display:inline-flex;align-items:center;background:#F6F0EA;border-radius:10px;border:1px solid transparent;vertical-align:middle}
+.nx-step.dirty{background:var(--amber-wash);border-color:#F1C979}
+.nx-step button{border:0;background:none;width:28px;height:32px;font-size:17px;font-weight:700;color:var(--brand);cursor:pointer;border-radius:8px;flex:none;line-height:1}
+.nx-step button:hover{background:rgba(24,72,74,.08)}.nx-step button:active{transform:scale(.92)}
+.nx-step .ns-in{width:76px;background:transparent;border-color:transparent;text-align:center;height:32px;padding:0 2px;font-weight:700}
+.nx-step .ns-in:focus{background:#fff}
+.nx-step .ns-in.dirty{background:transparent;border-color:transparent}
+.nx-ro{display:inline-block;padding:0 6px;font-weight:600}.nx-ro.bad{color:var(--red)}
+.nx-u{font-size:11.5px;color:var(--txt-3);margin-left:4px}
+.nx-nvl{border-radius:20px;overflow:hidden}
+.nx-nv{display:grid;grid-template-columns:minmax(0,1fr) 190px 190px 80px;gap:10px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line-soft)}
+.nx-nv .r{text-align:right;white-space:nowrap}
+.nx-nvh{font-size:11.5px;font-weight:700;color:var(--txt-3);background:#FCF9F5;padding-top:9px;padding-bottom:9px}
+.nx-nvn{display:grid;min-width:0}.nx-nvn b{font-size:14px;font-weight:600}.nx-nvn small{font-size:11.5px;color:var(--txt-3)}
+.nx-was{color:#8A6500 !important;font-weight:600}
+.nx-nv.chg{background:#FFFCF2}.nx-nv.pend{background:#FFF6E8}.nx-nv.hit{background:#FFF6DA}
+.nx-nv.nop .nx-step{background:var(--red-wash)}
+.nx-ng{padding:10px 16px 4px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--brand);background:var(--canvas)}
+.nx-use{border:1px solid var(--line);background:#fff;border-radius:99px;font:inherit;font-size:12px;font-weight:700;padding:3px 10px;cursor:pointer;color:var(--brand);white-space:nowrap}
+.nx-use.z{color:var(--txt-3);cursor:default;border-color:transparent}.nx-use:not(.z):hover{background:var(--brand);color:#fff}
+.nx-flowc{border-radius:20px;overflow:auto;background-color:#fff;background-image:radial-gradient(#E4D8CB 1px,transparent 1px);background-size:18px 18px;padding:12px}
+.nx-flow{position:relative;margin:0 auto}
+.nx-svg{position:absolute;left:0;top:0;pointer-events:none}
+.nx-svg path{fill:none;stroke:#B9ABA0;stroke-width:1.6;transition:stroke .2s}
+.nx-svg path.pend{stroke:#F4A340;stroke-width:3}
+.nx-colh{position:absolute;top:0;font-size:11.5px;font-weight:700;color:var(--txt-3)}
+.nx-node{position:absolute;display:flex;gap:9px;align-items:center;padding:6px 10px;background:#fff;border:1.5px solid var(--line);border-radius:14px;box-shadow:var(--sh-1);transition:border-color .2s,background .2s}
+.nx-node.chg{border-color:#E9C46A;background:#FFFCF2}.nx-node.pend{border-color:#F4A340;background:#FFF6E8}.nx-node.mute{opacity:.65}
+.nx-node.dish{border-color:var(--brand);border-width:2px}
+.nx-nb{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:10.5px;font-weight:800;color:#fff;background:#2A6B6C}
+.nx-nb.b{background:#D98B2B}.nx-nb.k{background:#B3A193}.nx-nb.d{background:var(--brand)}
+.nx-nt{display:grid;min-width:0;flex:1}.nx-nt b{font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.nx-nt small{font-size:11px;color:var(--txt-3);display:flex;align-items:center;gap:2px;white-space:nowrap}
+.nx-node .nx-step{background:#F6F0EA;border-radius:7px}.nx-node .nx-step button{width:18px;height:20px;font-size:13px}.nx-node .nx-step .ns-in{width:52px;height:20px;font-size:11.5px}
+.nx-nc{font-size:11.5px;font-weight:700;color:var(--txt-2);font-variant-numeric:tabular-nums}
+.nx-el{position:absolute;display:flex;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:1px 7px 1px 2px;box-shadow:var(--sh-1);z-index:1}
+.nx-el.pend{border-color:#F4A340;background:#FFF6E8}
+.nx-el .ns-in{width:52px;height:22px;font-size:11.5px;text-align:right;background:transparent}
+.nx-el small{font-size:10.5px;color:var(--txt-3)}
+.nx-ovl{position:fixed;inset:0;background:rgba(30,24,20,.18);z-index:90;animation:nxin .2s ease-out}
+.nx-dw{position:fixed;top:0;right:0;bottom:0;width:min(640px,100vw);background:var(--canvas);display:flex;flex-direction:column;;z-index:91;box-shadow:var(--sh-3);animation:nxdw .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes nxdw{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes nxin{from{opacity:0}to{opacity:1}}
+.nx-dwh{display:flex;gap:6px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.nx-dwt{display:grid;flex:1;min-width:0}.nx-dwt small{font-size:12px;color:var(--txt-3)}.nx-dwt b{font-size:19px;line-height:1.2}
+.nx-ib{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;color:var(--txt-2)}.nx-ib:disabled{opacity:.35;cursor:default}
+.nx-dwb{flex:1;overflow:auto;padding:16px;display:grid;gap:12px;align-content:start}
+.nx-dm{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;background:var(--card);border-radius:18px;padding:14px 16px}
+.nx-dm>div{display:grid;gap:3px}.nx-dm span{font-size:12px;color:var(--txt-3)}.nx-dm b{font-size:16px;font-variant-numeric:tabular-nums}.nx-dm b.g{color:var(--green)}
+.nx-fcb{position:relative;display:block;width:90px;height:6px;border-radius:99px;background:var(--line-soft);margin-top:3px}
+.nx-fcb i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--green);transition:width .4s}.nx-fcb i.warn{background:var(--amber)}.nx-fcb i.bad{background:var(--red)}
+.nx-fcb em{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed #E8590C}
+.nx-lns{background:var(--card);border-radius:18px;overflow:hidden}
+.nx-ln{display:grid;grid-template-columns:minmax(0,1fr) 150px 150px 92px 24px;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line-soft);transition:background .2s}
+.nx-lnh{font-size:11px;font-weight:700;color:var(--txt-3);background:#FCF9F5;padding-top:7px;padding-bottom:7px}
+.nx-ln.pend{background:#FFF6E8}.nx-ln.mute{opacity:.65}
+.nx-lnn{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;min-width:0;font-size:13.5px}.nx-lnn small{width:100%;font-size:11px;color:var(--txt-3)}
+.nx-lnn .tag{font-size:10px;padding:1px 6px}
+.nx-lnq,.nx-lnp{display:flex;align-items:center;white-space:nowrap}
+.nx-lnc{display:grid;justify-items:end;gap:1px}.nx-lnc b{font-size:13.5px;font-variant-numeric:tabular-nums}.nx-lnc small{font-size:10.5px;color:var(--txt-3)}
+.nx-lnc em,.nx-ubr em{font-style:normal;font-size:11px;font-weight:800}.nx-lnc em.up,.nx-ubr em.up{color:var(--red)}.nx-lnc em.dn,.nx-ubr em.dn{color:var(--green)}
+.nx-sh{display:block;width:70px;height:4px;border-radius:99px;background:var(--line-soft);overflow:hidden}.nx-sh i{display:block;height:100%;background:var(--brand);transition:width .4s}
+.nx-lns .nx-step .ns-in{width:64px}
+.nx-ub{background:var(--card);border-radius:18px;padding:12px 14px}.nx-ub h4{margin:0 0 6px;font-size:14px}
+.nx-ubr{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line-soft);background:none;padding:7px 0;font:inherit;font-size:13.5px;color:inherit;cursor:pointer;text-align:left}
+.nx-ubr .r{display:flex;gap:8px;align-items:center}
+.nx-imp{position:fixed;left:calc(var(--nav-w) + 24px);right:24px;bottom:18px;z-index:95;background:#1F2A2B;color:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 18px 50px rgba(0,0,0,.3);display:grid;gap:8px;animation:nxup .22s cubic-bezier(.2,.8,.2,1)}
+.nx-imp.dw{right:calc(min(640px,100vw) + 18px)}
+@keyframes nxup{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.nx-imph{display:flex;gap:10px;align-items:center}
+.nx-pulse{width:10px;height:10px;border-radius:50%;background:#F4A340;flex:none;animation:nxp 1.2s infinite}
+@keyframes nxp{0%{box-shadow:0 0 0 0 rgba(244,163,64,.7)}100%{box-shadow:0 0 0 10px rgba(244,163,64,0)}}
+.nx-impt{display:grid;flex:1;min-width:0}.nx-impt b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nx-impt small{font-size:12px;color:rgba(255,255,255,.7)}
+.nx-imp .btn-o{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.nx-impl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.nx-ic{flex:none;border:0;border-radius:99px;padding:5px 11px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nx-ic em{font-style:normal;font-weight:800}
+.nx-ic.up{background:rgba(224,69,63,.22);color:#FFC9C4}.nx-ic.dn{background:rgba(18,161,80,.22);color:#B5F0CB}
+.ns-r.chg{background:#FFFCF2}.ns-r.pend{background:#FFF6E8}
+@media (max-width:1100px){.nx-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.nx-tq{grid-template-columns:1fr}.nx-imp{left:16px;right:16px}.nx-imp.dw{right:16px}}
+@media (max-width:820px){.nx-fcs{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .nx-top{gap:8px}.nx-topr{margin-left:0}
+  .nx-tabs button{padding:7px 13px;font-size:13.5px}
+  .nx-kpis{gap:8px}.nx-kpi{padding:12px 14px;border-radius:16px}.nx-kpi>b{font-size:22px}
+  .nx-pad{padding:14px;border-radius:16px}
+  .nx-fr{grid-template-columns:minmax(0,110px) minmax(0,1fr) 38px 26px}
+  .nx-cards{grid-template-columns:1fr}
+  .nx-card{border-radius:16px;padding:14px}
+  .nx-big b{font-size:24px}
+  .nx-tool .inp.nx-q{flex-basis:100%;max-width:none}
+  .nx-nv{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'n u' 'b p';row-gap:6px;padding:10px 12px}
+  .nx-nv>:nth-child(1){grid-area:n}.nx-nv>:nth-child(2){grid-area:b;text-align:left}.nx-nv>:nth-child(3){grid-area:p}.nx-nv>:nth-child(4){grid-area:u}
+  .nx-nvh{display:none}
+  .nx-dw{width:100vw}
+  .nx-dwb{padding:12px}
+  .nx-dm{gap:12px}
+  .nx-ln{grid-template-columns:minmax(0,1fr) auto 24px;grid-template-areas:'n c x' 'q p p';row-gap:6px}
+  .nx-ln>:nth-child(1){grid-area:n}.nx-ln>:nth-child(2){grid-area:q}.nx-ln>:nth-child(3){grid-area:p;justify-content:flex-end}.nx-ln>:nth-child(4){grid-area:c}.nx-ln>:nth-child(5){grid-area:x}
+  .nx-lnh{display:none}
+  .nx-step .ns-in{font-size:16px}
+  .nx-imp{left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));border-radius:16px;padding:10px 12px}
+  .nx.has-imp{padding-bottom:180px}
+  .nx-imp.dw{bottom:calc(10px + env(safe-area-inset-bottom))}
+  .nx-dw .nx-dwb{padding-bottom:170px}
+}
 .pnl-lk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .pnl-lk>div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:2px;background:#fff}
 .pnl-lk span{font-size:11.5px;font-weight:700;color:var(--txt-3)}.pnl-lk b{font-size:20px}.pnl-lk small{font-size:11.5px;color:var(--txt-3)}
@@ -2851,7 +3046,7 @@ table.tb tbody tr:hover{background:#FBFAF9}
 .page .card .card,.page .card .stat{animation:none}
 .page.leaving .card,.page.leaving .stat,.page.leaving .kpibar,.page.leaving .pl-hero,.page.leaving .kb-col{animation:none}
 
-.roll{position:relative}
+.roll{position:relative}.topbar>.roll{min-width:0}
 .roll-out{position:absolute;left:0;right:0;top:0;pointer-events:none;
   animation:rollOut .42s cubic-bezier(.4,0,.2,1) forwards}
 .roll-in{animation:rollIn .6s cubic-bezier(.16,1,.3,1) .2s backwards}
@@ -48822,6 +49017,7 @@ function BomQuickEdit({ target, onSaved }) {
    Giá NVL lưu qua saveCfg({ items }) — chỉ vá đúng field items (cùng cách Nhập nhanh), không đụng phần cấu
    hình khác. Mã mới / BTP mới vẫn khai ở tab Nhập nhanh (cần tên, ĐVT mua, quy đổi…). */
 const nsFc = (p) => p == null ? '' : p <= 35 ? 'gap-ok' : p <= 50 ? 'gap-warn' : 'gap-bad';
+const nsPx = (v) => Math.abs(+v || 0) >= 100 ? Math.round(+v || 0) : bqR(v);
 const nsQ = (n) => Math.round((+n || 0) * 10000) / 10000;
 /* Hệ số đổi giá danh mục (theo ĐVT của mã) sang ĐVT của dòng định mức: kg↔g, lít↔ml. null = không đổi được
    (vd danh mục tính theo "lon" mà định mức ghi "ml") — khi đó KHÔNG dùng giá danh mục, giữ giá chụp trong công thức. */
@@ -48864,13 +49060,13 @@ function useNsWide() {
   return w;
 }
 /* Ô số sửa tại chỗ: nháp nằm ở cha (để cả bảng tính lại theo), rời ô / Enter = lưu, Esc = huỷ */
-function NsIn({ k, val, dr, setD, dropD, onCommit, ok, ro, ph, title, w }) {
+function NsIn({ k, val, dr, setD, dropD, onCommit, ok, ro, ph, title, w, onFoc }) {
   const d = dr[k];
   if (ro) return <span className="mono ns-ro" title={title}>{val}</span>;
   return (
     <input className={'ns-in mono' + (d != null ? ' dirty' : '') + (ok === k ? ' ok' : '')} inputMode="decimal" title={title}
       style={w ? { width: w } : null} value={d != null ? d : val} placeholder={ph || ''}
-      onFocus={e => e.target.select()}
+      onFocus={e => { e.target.select(); if (onFoc) onFoc(k); }}
       onChange={e => setD(k, e.target.value)}
       onBlur={() => onCommit(k)}
       onKeyDown={e => {
@@ -48880,11 +49076,74 @@ function NsIn({ k, val, dr, setD, dropD, onCommit, ok, ro, ph, title, w }) {
   );
 }
 
+/* ---- XƯỞNG ĐỊNH MỨC (15/12/2026) — giao diện theo bản demo BOM: Tổng quan · Món · Bán thành phẩm · Nguyên liệu · Sơ đồ.
+   Ô nào sửa cũng phủ "nháp" lên dữ liệu nên cả màn tính lại NGAY; thanh ẢNH HƯỞNG dưới đáy liệt kê món nào đổi giá vốn
+   bao nhiêu, FC trung bình đổi ra sao — trước khi lưu. Nút −/+ tăng giảm theo bước hợp lý rồi tự lưu sau 0,9s.
+   Sau khi lưu, thẻ / biểu đồ vẫn giữ chênh lệch so với MỐC (lúc mở trang — đặt lại được) + số vừa đổi chớp sáng,
+   kèm lịch sử thay đổi trong phiên có nút hoàn tác. */
+const NS_SEG = [{ k: 'nvl', l: 'Nguyên liệu', c: '#2A6B6C' }, { k: 'btp', l: 'Bán thành phẩm', c: '#D98B2B' }, { k: 'pk', l: 'Bao bì', c: '#B3A193' }];
+const nsK = (v) => Math.abs(v) >= 1000 ? String(Math.round(v / 100) / 10).replace('.', ',') + 'k' : numFmt(Math.round(v));
+const nsStepQ = (v) => v >= 200 ? 10 : v >= 50 ? 5 : v >= 10 ? 1 : v >= 2 ? 0.5 : 0.1;
+const nsStepP = (v) => v >= 20000 ? 1000 : v >= 2000 ? 100 : v >= 200 ? 10 : v >= 20 ? 1 : 0.1;
+const nsCalc = (cfg, cat, recs) => {
+  const F = nsCostFn({ ...cfg, items: cat }, recs);
+  const { matBy, btpBy } = F;
+  const reach = {};
+  const reachOf = (b, depth) => {
+    if (reach[b.code]) return reach[b.code];
+    const s = new Set();
+    reach[b.code] = s;
+    (b.items || []).forEach(it => { if (!it.sku) return; s.add(it.sku); const sub = btpBy[it.sku]; if (sub && sub !== b && depth < 4) reachOf(sub, depth + 1).forEach(x => s.add(x)); });
+    return s;
+  };
+  const row = {};
+  let drift = 0;
+  recs.forEach(r => {
+    const b = isBtp(r);
+    const seg = { nvl: 0, btp: 0, pk: 0 };
+    const lines = (r.items || []).map((it, i) => {
+      const u = F.uc(it, 0);
+      const src = F.src(it);
+      const lc = it.noStock ? 0 : (+it.qty || 0) * u;
+      if ((src === 'nvl' || src === 'btp') && Math.abs((+it.cost || 0) - bqR(u)) >= 0.005) drift++;
+      const m = matBy[it.sku] || null;
+      const g = src === 'btp' ? 'btp' : m && /bao b|vật tư/i.test(m.group || '') ? 'pk' : 'nvl';
+      seg[g] += lc;
+      return { it, i, lk: it.id || '#' + i, u, lc, src, m, g, f: m ? nsUF(it.unit, m.unit) : null, b: btpBy[it.sku] || null };
+    });
+    const cost = lines.reduce((a, l) => a + l.lc, 0);
+    const bq = b ? +((r.batch || {}).qty) || 0 : 0;
+    const all = new Set();
+    lines.forEach(l => { if (!l.it.sku) return; all.add(l.it.sku); if (l.b) reachOf(l.b, 0).forEach(x => all.add(x)); });
+    const fc = !b && +r.price > 0 && cost > 0 ? Math.round(cost / r.price * 100) : null;
+    const warn = lines.filter(l => !l.it.noStock && (l.src === 'miss' || l.src === 'unit' || (l.src === 'nvl' && !(+l.m.price > 0)) || (l.src === 'btp' && !(l.u > 0)))).length;
+    row[r.id] = { r, lines, cost, unit: b && bq ? cost / bq : 0, bq, all, fc, warn, seg };
+  });
+  const used = {};
+  recs.forEach(r => row[r.id].all.forEach(s => { (used[s] = used[s] || []).push(r.id); }));
+  const paid = new Set();
+  recs.forEach(r => (r.items || []).forEach(it => { if (it.sku && !it.noStock) paid.add(it.sku); }));
+  return { matBy, btpBy, row, used, paid, drift };
+};
+const nsVal = (x) => x ? (isBtp(x.r) ? x.unit : x.cost) : 0;
+const nsAvg = (a) => a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
+const nsSum = (X) => {
+  const ds = Object.values(X.row).filter(x => !isBtp(x.r) && x.fc != null);
+  return { n: ds.length, fc: ds.length ? Math.round(nsAvg(ds.map(x => x.fc))) : null, m: nsAvg(ds.map(x => x.r.price - x.cost)), c: nsAvg(ds.map(x => x.cost)), p: nsAvg(ds.map(x => +x.r.price)) };
+};
+/* Số chớp sáng khi giá trị đổi (không chớp lúc mới hiện) */
+function NsNum({ v, children }) {
+  const prev = useRef(v);
+  const [n, setN] = useState(0);
+  useEffect(() => { if (prev.current !== v) { prev.current = v; setN(x => x + 1); } }, [v]);
+  return <span key={n} className={'nx-num' + (n ? ' nx-fl' : '')}>{children}</span>;
+}
+
 function NormSheet({ onQuick, onImport }) {
   const { recipes, cfg, user, saveRecipe, saveCfg, toast } = useApp();
   const admin = roleOf(user.role).manage || user.role === 'ADMIN' || (roleOf(user.role).level || 0) >= 60;
-  const wide = useNsWide();
-  const [view, setView] = useState('mon');
+  const [view, setView] = useState(() => { try { return localStorage.getItem('nx_view') || 'mon'; } catch (e) { return 'mon'; } });
+  const [mode, setMode] = useState('card');
   const [q, setQ] = useState('');
   const [nq, setNq] = useState('');
   const [grp, setGrp] = useState('');
@@ -48896,23 +49155,32 @@ function NormSheet({ onQuick, onImport }) {
   const [ok, setOk] = useState('');
   const [dr, setDr] = useState({});
   const [bomImp, setBomImp] = useState(false);
+  const [stack, setStack] = useState([]);
+  const [flowId, setFlowId] = useState('');
+  const [log, setLog] = useState([]);
+  const [, setBaseVer] = useState(0);
+  const [target, setTarget] = useState(() => { try { return +localStorage.getItem('nx_fc_target') || 35; } catch (e) { return 35; } });
   const drRef = useRef({});
   drRef.current = dr;
+  const tmr = useRef({});
+  const fnRef = useRef({});
+  const silent = useRef(false);
   const setD = (k, v) => { drRef.current = { ...drRef.current, [k]: v }; setDr(drRef.current); };
-  const dropD = (ks) => { const n = { ...drRef.current }; ks.forEach(k => delete n[k]); drRef.current = n; setDr(n); };
+  const dropD = (ks) => { const n = { ...drRef.current }; ks.forEach(k => { delete n[k]; clearTimeout(tmr.current[k]); }); drRef.current = n; setDr(n); };
   const flash = (k) => { setOk(k); setTimeout(() => setOk(o => o === k ? '' : o), 1400); };
-  const vw = wide && view === 'nvl' ? 'mon' : view;
+  const go = (v) => { setView(v); try { localStorage.setItem('nx_view', v); } catch (e) {} };
+  const setTg = (t) => { setTarget(t); try { localStorage.setItem('nx_fc_target', String(t)); } catch (e) {} };
+  const tone = (fc) => fc == null ? 'na' : fc <= target ? 'ok' : fc <= target + 10 ? 'warn' : 'bad';
 
   const cat0 = cfg.items || [];
   const rec0 = recipes || [];
-  /* ---- Bản "đang gõ": danh mục + công thức phủ nháp lên, mọi con số bên dưới tính từ đây ---- */
+  /* Bản "đang gõ": danh mục + công thức phủ nháp lên, mọi con số bên dưới tính từ đây */
   const catL = useMemo(() => cat0.map(m => {
     const p = dr['p|' + m.code], b = dr['b|' + m.code];
     if (p != null) return { ...m, price: bqNum(p) };
     if (b != null && +m.convRatio > 0) return { ...m, price: bqNum(b) / +m.convRatio };
     return m;
   }), [cat0, dr]);
-  const cfgL = useMemo(() => ({ ...cfg, items: catL }), [cfg, catL]);
   const recL = useMemo(() => rec0.map(r => {
     let ch = false;
     const items = (r.items || []).map((it, i) => { const v = dr['q|' + r.id + '|' + (it.id || '#' + i)]; if (v == null) return it; ch = true; return { ...it, qty: bqNum(v) }; });
@@ -48920,74 +49188,43 @@ function NormSheet({ onQuick, onImport }) {
     if (!ch && bk == null && sk == null) return r;
     return { ...r, items, ...(bk != null ? { batch: { ...(r.batch || {}), qty: bqNum(bk) } } : {}), ...(sk != null ? { price: bqNum(sk) } : {}) };
   }), [rec0, dr]);
+  const hasDr = Object.keys(dr).length > 0;
+  const C0 = useMemo(() => nsCalc(cfg, cat0, rec0), [cfg, cat0, rec0]);
+  const C = useMemo(() => hasDr ? nsCalc(cfg, catL, recL) : C0, [hasDr, cfg, catL, recL, C0]);
 
-  const C = useMemo(() => {
-    const F = nsCostFn(cfgL, recL);
-    const { matBy, btpBy } = F;
-    /* Bộ mã NVL "chạm tới" của 1 BTP (kể cả qua BTP con) — để lọc "món nào dùng mã này" */
-    const reach = {};
-    const reachOf = (b, depth) => {
-      if (reach[b.code]) return reach[b.code];
-      const s = new Set();
-      (b.items || []).forEach(it => { if (!it.sku) return; s.add(it.sku); const sub = btpBy[it.sku]; if (sub && sub !== b && depth < 4) reachOf(sub, depth + 1).forEach(x => s.add(x)); });
-      return (reach[b.code] = s);
-    };
-    const row = {};
-    let drift = 0;
-    recL.forEach(r => {
-      const b = isBtp(r);
-      const lines = (r.items || []).map((it, i) => {
-        const u = F.uc(it, 0);
-        const src = F.src(it);
-        const lc = it.noStock ? 0 : (+it.qty || 0) * u;
-        if ((src === 'nvl' || src === 'btp') && Math.abs((+it.cost || 0) - bqR(u)) >= 0.005) drift++;
-        const m = matBy[it.sku] || null;
-        return { it, i, lk: it.id || '#' + i, u, lc, src, m, f: m ? nsUF(it.unit, m.unit) : null, b: btpBy[it.sku] || null };
-      });
-      const cost = lines.reduce((a, l) => a + l.lc, 0);
-      const bq = b ? +((r.batch || {}).qty) || 0 : 0;
-      const all = new Set();
-      lines.forEach(l => { if (!l.it.sku) return; all.add(l.it.sku); if (l.b) reachOf(l.b, 0).forEach(x => all.add(x)); });
-      const fc = !b && +r.price > 0 && cost > 0 ? Math.round(cost / r.price * 100) : null;
-      const warn = lines.filter(l => !l.it.noStock && (l.src === 'miss' || l.src === 'unit' || (l.src === 'nvl' && !(+l.m.price > 0)) || (l.src === 'btp' && !(l.u > 0)))).length;
-      row[r.id] = { r, lines, cost, unit: b && bq ? cost / bq : 0, bq, all, fc, warn };
-    });
-    /* Mã -> những công thức dùng tới (trực tiếp hoặc qua BTP) */
-    const used = {};
-    recL.forEach(r => row[r.id].all.forEach(s => { (used[s] = used[s] || []).push(r.id); }));
-    /* Mã có dùng ở dòng TÍNH TIỀN (bỏ dòng nước lọc / không trừ kho) — để đếm "NVL chưa có giá" */
-    const paid = new Set();
-    recL.forEach(r => (r.items || []).forEach(it => { if (it.sku && !it.noStock) paid.add(it.sku); }));
-    return { matBy, btpBy, row, used, paid, drift };
-  }, [catL, recL, cfgL]);
+  /* MỐC so sánh: chụp lúc mở trang (có dữ liệu), bấm "Đặt mốc mới" để chụp lại */
+  const baseRef = useRef(null);
+  const snap = (X) => { const o = { c: {}, f: {}, p: {}, s: nsSum(X) }; Object.values(X.row).forEach(x => { o.c[x.r.id] = nsVal(x); o.f[x.r.id] = x.fc; }); Object.values(X.matBy).forEach(m => { o.p[m.code] = +m.price || 0; }); return o; };
+  if (!baseRef.current && rec0.length) baseRef.current = snap(C0);
+  const B = baseRef.current || { c: {}, f: {}, p: {}, s: {} };
+  const resetBase = () => { baseRef.current = snap(C0); setBaseVer(v => v + 1); toast('Đã đặt mốc so sánh mới'); };
 
+  const S = (r) => C.row[r.id];
   const dishes = recL.filter(r => !isBtp(r));
   const btps = recL.filter(isBtp);
   const cats = [...new Set(dishes.slice().sort(rcpOrder).map(r => r.cat || 'Khác'))];
   const ql = mlKey(q);
   const hitQ = (r) => !ql || mlKey([r.name, r.kvCode, r.code, r.cat, ...(r.items || []).map(i => i.name + ' ' + i.sku)].join(' ')).includes(ql);
-  const pool = (vw === 'btp' ? btps : dishes)
-    .filter(r => hitQ(r) && (vw === 'btp' || !grp || (r.cat || 'Khác') === grp) && (!useSku || C.row[r.id].all.has(useSku)));
-  const S = (r) => C.row[r.id];
-  const sorted = pool.slice().sort(
-    sort === 'fc' ? (a, b) => (S(b).fc || 0) - (S(a).fc || 0) || rcpOrder(a, b)
-      : sort === 'cost' ? (a, b) => (vw === 'btp' ? S(b).unit - S(a).unit : S(b).cost - S(a).cost)
-      : sort === 'name' ? (a, b) => String(a.name).localeCompare(String(b.name))
-      : vw === 'btp' ? (a, b) => String(a.code || '').localeCompare(String(b.code || ''), undefined, { numeric: true })
-      : rcpOrder);
+  const chgOf = (r) => { const x0 = C0.row[r.id]; const b = B.c[r.id]; return Math.abs(nsVal(S(r)) - (b == null ? nsVal(x0) : b)); };
+  const sortFn = (isB) => sort === 'fc' && !isB ? (a, b) => (S(b).fc || 0) - (S(a).fc || 0) || rcpOrder(a, b)
+    : sort === 'cost' ? (a, b) => nsVal(S(b)) - nsVal(S(a))
+    : sort === 'chg' ? (a, b) => chgOf(b) - chgOf(a)
+    : sort === 'name' ? (a, b) => String(a.name).localeCompare(String(b.name))
+    : isB ? (a, b) => String(a.code || '').localeCompare(String(b.code || ''), undefined, { numeric: true })
+    : rcpOrder;
+  const vIsB = view === 'btp';
+  const pool = (vIsB ? btps : dishes).filter(r => hitQ(r) && (vIsB || !grp || (r.cat || 'Khác') === grp) && (!useSku || S(r).all.has(useSku)));
+  const sorted = pool.slice().sort(sortFn(vIsB));
+  const dishOrder = dishes.slice().sort(rcpOrder);
 
-  /* KPI toàn thực đơn */
   const withBom = dishes.filter(r => S(r).lines.some(l => l.it.sku && +l.it.qty > 0));
-  const fcs = withBom.map(r => S(r).fc).filter(x => x != null);
-  const fcAvg = fcs.length ? Math.round(fcs.reduce((a, b) => a + b, 0) / fcs.length) : null;
-  const nHigh = fcs.filter(x => x > 50).length;
   const noPrice = catL.filter(m => !(+m.price > 0) && C.paid.has(m.code));
-  const nWarn = recL.filter(r => S(r).warn).length;
+  const sum = nsSum(C), sum0 = nsSum(C0);
 
   /* ---- LƯU ---- */
   const now = () => new Date().toISOString();
+  const logIt = (e) => { if (silent.current) return; setLog(L => [{ id: uid('L'), at: Date.now(), ...e }, ...L].slice(0, 50)); };
   const sv = (r) => { const p = saveRecipe(r); if (p && p.catch) p.catch(e => toast('Lưu lỗi: ' + ((e && e.message) || e))); return p; };
-  /* Kéo giá chụp trong công thức theo giá sống; skip = id vừa tự lưu */
   const syncFrom = (cfgN, recsN, skip) => {
     const F = nsCostFn(cfgN, recsN);
     const jobs = [];
@@ -49016,19 +49253,20 @@ function NormSheet({ onQuick, onImport }) {
   };
   const commitPx = (k) => {
     const v = drRef.current[k]; if (v == null) return;
-    const [mode, code] = [k.slice(0, 1), k.slice(2)];
+    const [mode2, code] = [k.slice(0, 1), k.slice(2)];
     dropD([k]);
     const i = cat0.findIndex(x => x.code === code); if (i < 0) return;
     const m = cat0[i], conv = +m.convRatio || 0, n = bqNum(v);
     if (!(n > 0)) return toast('Giá phải > 0');
-    const price = bqR(mode === 'b' && conv > 0 ? n / conv : n);
-    const buy = conv > 0 ? (mode === 'b' ? Math.round(n) : Math.round(price * conv)) : null;
+    const price = bqR(mode2 === 'b' && conv > 0 ? n / conv : n);
+    const buy = conv > 0 ? (mode2 === 'b' ? Math.round(n) : Math.round(price * conv)) : null;
     if (Math.abs(price - (+m.price || 0)) < 0.005 && (buy == null || buy === Math.round(+m.buyPrice || 0))) return;
     const merged = cat0.slice();
     merged[i] = { ...m, price, ...(buy != null ? { buyPrice: buy } : {}) };
     saveCfg({ items: merged });
     const jobs = syncFrom({ ...cfg, items: merged }, rec0);
     flash(k);
+    logIt({ label: 'Giá ' + m.name, from: numFmt(bqR(+m.price || 0)) + 'đ/' + (m.unit || ''), to: numFmt(price) + 'đ/' + (m.unit || ''), up: price > (+m.price || 0), u: { k: 'p|' + code, v: numFmt(bqR(+m.price || 0)) } });
     toast('Đã lưu giá ' + m.name + (jobs.length ? ' · cập nhật giá vốn ' + jobs.length + ' công thức' : ''));
   };
   const commitR = (k) => {
@@ -49039,20 +49277,25 @@ function NormSheet({ onQuick, onImport }) {
     const n = bqNum(v);
     if (k[0] === 's') {
       if (Math.round(n) === Math.round(+r.price || 0)) return;
-      sv({ ...r, price: Math.round(n), at: now(), by: user.id }); flash(k); return toast('Đã lưu giá bán ' + r.name);
+      sv({ ...r, price: Math.round(n), at: now(), by: user.id }); flash(k);
+      logIt({ label: 'Giá bán ' + r.name, from: numFmt(+r.price || 0) + 'đ', to: numFmt(Math.round(n)) + 'đ', up: false, u: { k, v: numFmt(+r.price || 0) } });
+      return toast('Đã lưu giá bán ' + r.name);
     }
     if (!(n > 0)) return toast(k[0] === 'm' ? 'Mẻ ra phải > 0' : 'Định mức phải > 0 — muốn bỏ dòng thì bấm ×');
     if (k[0] === 'm') {
-      if (nsQ(n) === nsQ((r.batch || {}).qty)) return;
+      const o = nsQ((r.batch || {}).qty);
+      if (nsQ(n) === o) return;
+      logIt({ label: 'Mẻ ' + r.name, from: numFmt(o) + ' ' + ((r.batch || {}).unit || ''), to: numFmt(nsQ(n)) + ' ' + ((r.batch || {}).unit || ''), up: n < o, u: { k, v: numFmt(o) } });
       return putRec({ ...r, batch: { ...(r.batch || {}), qty: nsQ(n) } }, 'Đã lưu mẻ ' + r.name, k);
     }
     const lk = k.split('|')[2];
     const items = (r.items || []).map((it, i) => (it.id || '#' + i) === lk ? { ...it, qty: nsQ(n) } : it);
     const old = (r.items || []).find((it, i) => (it.id || '#' + i) === lk);
     if (!old || nsQ(old.qty) === nsQ(n)) return;
+    logIt({ label: (old.name || old.sku) + ' · ' + r.name, from: numFmt(nsQ(old.qty)) + ' ' + (old.unit || ''), to: numFmt(nsQ(n)) + ' ' + (old.unit || ''), up: n > old.qty, u: { k, v: numFmt(nsQ(old.qty)) } });
     putRec({ ...r, items }, 'Đã lưu ' + (old.name || old.sku) + ' · ' + r.name, k);
   };
-  const commit = (k) => (k[0] === 'p' || k[0] === 'b') ? commitPx(k) : commitR(k);
+  const commit = (k) => { clearTimeout(tmr.current[k]); return (k[0] === 'p' || k[0] === 'b') ? commitPx(k) : commitR(k); };
 
   const resolve = (s) => {
     const t = String(s || '').trim(); if (!t) return '';
@@ -49075,6 +49318,7 @@ function NormSheet({ onQuick, onImport }) {
     if ((r.items || []).some(i => i.sku === s)) return toast((m || b).name + ' đã có trong ' + r.name + ' — sửa số ở dòng đó');
     const name = m ? m.name : b.name, unit = m ? m.unit || '' : (b.batch || {}).unit || '';
     const it = { id: uid(isBtp(r) ? 'BI' : 'I'), sku: s, name, qty: nsQ(qn), unit, cost: 0 };
+    logIt({ label: 'Thêm ' + name + ' · ' + r.name, from: '—', to: numFmt(nsQ(qn)) + ' ' + unit, up: true, u: { type: 'rm', rid: r.id, id: it.id } });
     putRec({ ...r, items: [...(r.items || []), { ...it, kind: bomKind(it, m, b), color: bomColor(name), ...(b ? { btp: true } : {}) }], todo: '' }, 'Đã thêm ' + name + ' vào ' + r.name);
     setAdd(o => ({ ...o, [r.id]: { sku: '', qty: '' } }));
     setTimeout(() => { const el = document.querySelector('[data-nsadd="' + r.id + '"]'); if (el) el.focus(); }, 30);
@@ -49082,6 +49326,7 @@ function NormSheet({ onQuick, onImport }) {
   const rmLine = async (r, l) => {
     if (!(await zsAsk('Bỏ ' + (l.it.name || l.it.sku) + ' khỏi ' + r.name + '?'))) return;
     const items = (r.items || []).filter((_, i) => i !== l.i);
+    logIt({ label: 'Bỏ ' + (l.it.name || l.it.sku) + ' · ' + r.name, from: numFmt(nsQ(l.it.qty)) + ' ' + (l.it.unit || ''), to: '—', up: false, u: { type: 'add', rid: r.id, item: l.it, idx: l.i } });
     putRec({ ...r, items, steps: (r.steps || []).map(s => ({ ...s, use: (s.use || []).filter(u => u !== l.it.id) })) }, 'Đã bỏ ' + (l.it.name || l.it.sku));
   };
   const syncAll = async () => {
@@ -49095,11 +49340,121 @@ function NormSheet({ onQuick, onImport }) {
       l.it.sku || '', l.it.name || '', l.it.qty, l.it.unit || '', bqR(l.u), Math.round(l.lc), Math.round(S(r).cost), S(r).fc == null ? '' : S(r).fc])),
   ]);
 
-  const P = { dr, setD, dropD, onCommit: commit, ok, ro: !admin };
-  const pickUse = (s) => { setUseSku(u => u === s ? '' : s); setView('mon'); };
-  const nameOf = (s) => (C.matBy[s] || {}).name || (C.btpBy[s] || {}).name || s;
+  /* −/+ : đổi nháp ngay (cả màn tính lại), tự lưu sau 0,9s không bấm nữa */
+  const bump = (k, cur, dir, kind) => {
+    const v0 = drRef.current[k] != null ? bqNum(drRef.current[k]) : (+cur || 0);
+    const st = kind === 'p' ? nsStepP(v0) : nsStepQ(v0);
+    let nv = Math.round((v0 + dir * st) / st) * st;
+    if (nv <= 0) nv = kind === 's' ? 0 : st;
+    setD(k, numFmt(kind === 'p' ? bqR(nv) : nsQ(nv)));
+    clearTimeout(tmr.current[k]);
+    tmr.current[k] = setTimeout(() => fnRef.current.commit(k), 900);
+  };
+  const holdT = (k) => clearTimeout(tmr.current[k]);
+  const saveAll = () => {
+    const ae = document.activeElement; if (ae && ae.blur) ae.blur();
+    setTimeout(() => Object.keys(drRef.current).forEach(k => fnRef.current.commit(k)), 0);
+  };
+  const cancelAll = () => { dropD(Object.keys(drRef.current)); const ae = document.activeElement; if (ae && ae.blur) ae.blur(); };
+  const undo = (e) => {
+    const F = fnRef.current;
+    silent.current = true;
+    try {
+      if (e.u.k) { F.setD(e.u.k, e.u.v); F.commit(e.u.k); }
+      else {
+        const r = F.rec0.find(x => x.id === e.u.rid);
+        if (r && e.u.type === 'rm') F.putRec({ ...r, items: (r.items || []).filter(i => i.id !== e.u.id) }, 'Đã hoàn tác');
+        if (r && e.u.type === 'add') { const items = (r.items || []).slice(); items.splice(Math.min(e.u.idx, items.length), 0, e.u.item); F.putRec({ ...r, items }, 'Đã hoàn tác'); }
+      }
+    } finally { silent.current = false; }
+    setLog(L => L.filter(x => x.id !== e.id));
+  };
+  fnRef.current = { commit, putRec, setD, rec0 };
+  useEffect(() => () => { Object.keys(tmr.current).forEach(k => clearTimeout(tmr.current[k])); Object.keys(drRef.current).forEach(k => { try { fnRef.current.commit(k); } catch (e) {} }); }, []);
+  useEffect(() => {
+    const f = (e) => { if (e.key === 'Escape' && Object.keys(drRef.current).length && !(document.activeElement && document.activeElement.classList.contains('ns-in'))) cancelAll(); };
+    window.addEventListener('keydown', f); return () => window.removeEventListener('keydown', f);
+  }, []);
 
-  /* ---- Bảng dòng nguyên liệu của 1 món / BTP ---- */
+  const P = { dr, setD, dropD, onCommit: commit, ok, ro: !admin, onFoc: holdT };
+  const pickUse = (s) => { setUseSku(u => u === s ? '' : s); go('mon'); setStack([]); };
+  const nameOf = (s) => (C.matBy[s] || {}).name || (C.btpBy[s] || {}).name || s;
+  const selId = stack[stack.length - 1] || '';
+  const openSel = (id) => setStack([id]);
+  const pushSel = (id) => setStack(s => [...s, id]);
+  const closeSel = () => setStack([]);
+
+  const stepEl = (k, cur, kind, title) => {
+    const val = numFmt(kind === 'p' || kind === 's' ? bqR(cur || 0) : nsQ(cur));
+    if (!admin) return <span className="mono nx-ro">{val}</span>;
+    return (
+      <span className={'nx-step' + (dr[k] != null ? ' dirty' : '')}>
+        <button type="button" tabIndex={-1} aria-label="Giảm" onMouseDown={e => e.preventDefault()} onClick={() => bump(k, cur, -1, kind)}>−</button>
+        <NsIn {...P} k={k} val={val} title={title} />
+        <button type="button" tabIndex={-1} aria-label="Tăng" onMouseDown={e => e.preventDefault()} onClick={() => bump(k, cur, 1, kind)}>+</button>
+      </span>
+    );
+  };
+  const fmtV = (v, b) => b ? numFmt(nsPx(v)) + 'đ' : numFmt(Math.round(v)) + 'đ';
+  const sgn = (d, b) => (d > 0 ? '+' : '−') + (b ? numFmt(nsPx(Math.abs(d))) : numFmt(Math.round(Math.abs(d)))) + 'đ';
+  /* Chênh lệch của 1 món/BTP: đang gõ (so với bản đã lưu) hoặc đã lưu (so với mốc) */
+  const dEl = (r) => {
+    const x = C.row[r.id], x0 = C0.row[r.id]; if (!x || !x0) return null;
+    const b = isBtp(r);
+    const pd = nsVal(x) - nsVal(x0);
+    if (Math.abs(pd) >= 0.005) return <div className={'nx-d pend ' + (pd > 0 ? 'up' : 'dn')}><b>Đang sửa</b> {fmtV(nsVal(x0), b)} → {fmtV(nsVal(x), b)} <em>{sgn(pd, b)}</em>{!b && x.fc != null && x0.fc !== x.fc ? <> · FC {x0.fc}% → {x.fc}%</> : null}</div>;
+    const bv = B.c[r.id]; if (bv == null) return null;
+    const sd = nsVal(x0) - bv;
+    if (Math.abs(sd) < 0.005) return null;
+    return <div className={'nx-d ' + (sd > 0 ? 'up' : 'dn')}>{sd > 0 ? '▲' : '▼'} <em>{sgn(sd, b)}</em> so với mốc{!b && B.f[r.id] != null && x0.fc != null && B.f[r.id] !== x0.fc ? <> · FC {B.f[r.id]}% → {x0.fc}%</> : null}</div>;
+  };
+  const barEl = (x) => { const t = (x.seg.nvl + x.seg.btp + x.seg.pk) || 1; return <div className="nx-bar">{NS_SEG.map(s => x.seg[s.k] > 0 ? <i key={s.k} style={{ width: (x.seg[s.k] / t * 100) + '%', background: s.c }} /> : null)}</div>; };
+  const legEl = (x) => <div className="nx-leg">{NS_SEG.filter(s => x.seg[s.k] > 0).map(s => <span key={s.k}><i style={{ background: s.c }} />{s.l} {nsK(x.seg[s.k])}</span>)}</div>;
+  const cardCls = (r) => { const x0 = C0.row[r.id]; const pd = Math.abs(nsVal(S(r)) - nsVal(x0)) >= 0.005; const bv = B.c[r.id]; const sd = bv != null && Math.abs(nsVal(x0) - bv) >= 0.005; return pd ? ' pend' : sd ? ' chg' : ''; };
+  const kbd = (fn) => (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } };
+
+  /* ================= THẺ ================= */
+  const dishCard = (r) => {
+    const x = S(r);
+    return (
+      <div key={r.id} role="button" tabIndex={0} className={'nx-card' + cardCls(r) + (selId === r.id ? ' on' : '')} onClick={() => openSel(r.id)} onKeyDown={kbd(() => openSel(r.id))}>
+        <div className="nx-ch">
+          <div className="nx-cn"><b>{r.name}</b><small>{(r.cat || 'Khác') + ' · ' + (r.kvCode || 'chưa gắn mã KiotViet')}</small></div>
+          {x.fc != null ? <span className={'nx-fc ' + tone(x.fc)}><NsNum v={x.fc}>{x.fc}%</NsNum></span> : <span className="nx-fc na">{r.price ? 'chưa có vốn' : 'chưa có giá bán'}</span>}
+        </div>
+        <div className="nx-cm">
+          <div className="nx-big"><span>Giá vốn</span><NsNum v={Math.round(x.cost)}><b>{numFmt(Math.round(x.cost))}đ</b></NsNum></div>
+          <div><span>Bán</span><NsNum v={r.price || 0}><b>{r.price ? numFmt(r.price) + 'đ' : '—'}</b></NsNum></div>
+          <div><span>Lãi gộp</span><NsNum v={Math.round((r.price || 0) - x.cost)}><b className="g">{r.price ? numFmt(Math.round(r.price - x.cost)) + 'đ' : '—'}</b></NsNum></div>
+        </div>
+        {barEl(x)}{legEl(x)}
+        {dEl(r)}
+        {x.warn > 0 && <small className="nx-warn">⚠ {x.warn} dòng thiếu giá</small>}
+      </div>
+    );
+  };
+  const btpCard = (r) => {
+    const x = S(r), u = (r.batch || {}).unit || 'ĐVT';
+    const nUse = (C.used[r.code] || []).filter(id => C.row[id] && !isBtp(C.row[id].r)).length;
+    return (
+      <div key={r.id} role="button" tabIndex={0} className={'nx-card' + cardCls(r) + (selId === r.id ? ' on' : '')} onClick={() => openSel(r.id)} onKeyDown={kbd(() => openSel(r.id))}>
+        <div className="nx-ch">
+          <div className="nx-cn"><b>{r.name}</b><small>{[r.code, r.cat].filter(Boolean).join(' · ')}</small></div>
+          <span className="nx-fc na">{nUse} món dùng</span>
+        </div>
+        <div className="nx-cm">
+          <div className="nx-big"><span>Vốn / {u}</span><NsNum v={bqR(x.unit)}><b>{numFmt(nsPx(x.unit))}đ</b></NsNum></div>
+          <div><span>1 mẻ ra</span><NsNum v={x.bq}><b>{numFmt(nsQ(x.bq))} {u}</b></NsNum></div>
+          <div><span>Vốn cả mẻ</span><NsNum v={Math.round(x.cost)}><b>{nsK(x.cost)}</b></NsNum></div>
+        </div>
+        {barEl(x)}{legEl(x)}
+        {dEl(r)}
+        {x.warn > 0 && <small className="nx-warn">⚠ {x.warn} dòng thiếu giá</small>}
+      </div>
+    );
+  };
+
+  /* ================= BẢNG (kiểu cũ, xem dồn mọi thứ) ================= */
   const linesEl = (r) => {
     const x = S(r);
     const a = add[r.id] || { sku: '', qty: '' };
@@ -49109,210 +49464,448 @@ function NormSheet({ onQuick, onImport }) {
         <div className="ns-l ns-lh"><span className="ns-hm">Mã</span><span>Nguyên liệu</span><span className="r">Định mức</span><span className="ns-hm">ĐVT</span><span className="r">Giá/ĐVT</span><span className="r">Tiền</span><span className="ns-hm r">%</span><span /></div>
         {x.lines.map(l => {
           const it = l.it;
-          const kq = 'q|' + r.id + '|' + l.lk;
           const pct = x.cost ? Math.round(l.lc / x.cost * 100) : 0;
           return (
-            <div key={l.lk} className={'ns-l' + (useSku && x.all.has(useSku) && (it.sku === useSku || (l.b && S(l.b).all.has(useSku))) ? ' hit' : '') + (it.noStock ? ' mute' : '')}>
+            <div key={l.lk} className={'ns-l' + (it.noStock ? ' mute' : '')}>
               <span className="ns-hm mono ns-code">{it.sku || '—'}</span>
-              <span className="ns-nm">
-                {l.src === 'btp' ? <button type="button" className="ns-lk" onClick={() => { setView('btp'); setOpen(o => ({ ...o, [l.b.id]: true })); setQ(''); setUseSku(''); setTimeout(() => { const el = document.getElementById('ns-' + l.b.id); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); }}>
-                  <span className="tag t-violet">BTP</span> {it.name}</button>
-                  : <button type="button" className="ns-lk" title="Lọc các món dùng mã này" onClick={() => it.sku && pickUse(it.sku)}>{it.name || it.sku || 'chưa đặt tên'}</button>}
-                {l.src === 'miss' && <span className="tag t-amber" title="Mã không có trong danh mục — đang dùng giá chụp">mã lạ</span>}
-                {l.src === 'unit' && <span className="tag t-amber" title={'Danh mục tính giá theo ' + (l.m.unit || '?') + ', định mức ghi ' + (it.unit || '?') + ' — không quy đổi được nên đang dùng giá chụp. Sửa ĐVT ở danh mục mã hàng cho khớp.'}>ĐVT lệch</span>}
-                {it.noStock && <span className="tag t-gray">không trừ kho</span>}
-                <small className="ns-sm">{[it.sku, it.unit].filter(Boolean).join(' · ')}</small>
-              </span>
-              <NsIn {...P} k={kq} val={numFmt(nsQ(it.qty))} title={'Định mức ' + (it.unit || '') + (isBtp(r) ? ' cho cả mẻ' : ' cho 1 ly')} />
+              <span className="ns-nm">{l.src === 'btp' && <span className="tag t-violet">BTP</span>} {it.name || it.sku}
+                {l.src === 'miss' && <span className="tag t-amber">mã lạ</span>}{l.src === 'unit' && <span className="tag t-amber">ĐVT lệch</span>}
+                <small className="ns-sm">{[it.sku, it.unit].filter(Boolean).join(' · ')}</small></span>
+              <NsIn {...P} k={'q|' + r.id + '|' + l.lk} val={numFmt(nsQ(it.qty))} />
               <span className="ns-hm ns-u">{it.unit}</span>
-              {l.src === 'nvl' && l.f === 1
-                ? <NsIn {...P} k={'p|' + it.sku} val={numFmt(bqR(l.m.price))} ph="giá?" title={'Giá ' + l.m.name + ' / ' + (l.m.unit || 'ĐVT') + ' — sửa là đổi ở mọi món'} />
-                : <span className={'mono ns-ro' + (l.u > 0 ? '' : ' bad')} title={l.src === 'btp' ? 'Giá vốn BTP tự tính theo định mức của nó' : l.src === 'nvl' ? 'Quy đổi từ giá ' + numFmt(bqR(l.m.price)) + 'đ/' + l.m.unit + ' — sửa giá ở cột Giá nguyên liệu' : 'Giá chụp'}>{l.u > 0 ? numFmt(bqR(l.u)) : '—'}</span>}
+              {l.src === 'nvl' && l.f === 1 ? <NsIn {...P} k={'p|' + it.sku} val={numFmt(bqR(l.m.price))} ph="giá?" />
+                : <span className={'mono ns-ro' + (l.u > 0 ? '' : ' bad')}>{l.u > 0 ? numFmt(nsPx(l.u)) : '—'}</span>}
               <span className="mono r ns-lc" style={{ backgroundSize: Math.round(l.lc / max * 100) + '% 100%' }}>{numFmt(Math.round(l.lc))}</span>
               <span className="ns-hm mono r ns-pc">{pct}%</span>
               {admin ? <button type="button" className="ns-x" title="Bỏ dòng này" onClick={() => rmLine(r, l)}>×</button> : <span />}
             </div>
           );
         })}
-        {!x.lines.length && <div className="hint" style={{ padding: '8px 10px' }}>Chưa có dòng nào — thêm ở dưới.</div>}
-        {admin && (
-          <div className="ns-add">
-            <input className="inp ns-addc" data-nsadd={r.id} list="ns-codes" placeholder="+ Mã / tên NVL hoặc BTP" value={a.sku}
-              onChange={e => setAdd(o => ({ ...o, [r.id]: { ...a, sku: e.target.value } }))}
-              onKeyDown={e => { if (e.key === 'Enter') { const el = e.target.parentNode.querySelector('.ns-addq'); if (el) el.focus(); } }} />
-            <input className="inp mono ns-addq" inputMode="decimal" placeholder="Định mức" value={a.qty}
-              onChange={e => setAdd(o => ({ ...o, [r.id]: { ...a, qty: e.target.value } }))}
-              onKeyDown={e => { if (e.key === 'Enter') addLine(r); }} />
-            <span className="hint ns-hm">{(() => { const s = resolve(a.sku); const m = C.matBy[s], b = C.btpBy[s]; return m ? m.name + ' · ' + (m.unit || '') + ' · ' + numFmt(bqR(m.price)) + 'đ' : b ? 'BTP ' + b.name + ' · ' + ((b.batch || {}).unit || '') : ''; })()}</span>
-            <button className="btn btn-o btn-sm" onClick={() => addLine(r)}><Ic.plus size={13} /> Thêm</button>
+        {admin && addEl(r, a)}
+      </div>
+    );
+  };
+  const addEl = (r, a) => (
+    <div className="ns-add">
+      <input className="inp ns-addc" data-nsadd={r.id} list="ns-codes" placeholder="+ Mã / tên NVL hoặc BTP" value={a.sku}
+        onChange={e => setAdd(o => ({ ...o, [r.id]: { ...a, sku: e.target.value } }))}
+        onKeyDown={e => { if (e.key === 'Enter') { const el = e.target.parentNode.querySelector('.ns-addq'); if (el) el.focus(); } }} />
+      <input className="inp mono ns-addq" inputMode="decimal" placeholder="Định mức" value={a.qty}
+        onChange={e => setAdd(o => ({ ...o, [r.id]: { ...a, qty: e.target.value } }))}
+        onKeyDown={e => { if (e.key === 'Enter') addLine(r); }} />
+      <span className="hint ns-hm">{(() => { const s = resolve(a.sku); const m = C.matBy[s], b = C.btpBy[s]; return m ? m.name + ' · ' + (m.unit || '') + ' · ' + numFmt(nsPx(m.price)) + 'đ' : b ? 'BTP ' + b.name + ' · ' + ((b.batch || {}).unit || '') : ''; })()}</span>
+      <button className="btn btn-o btn-sm" onClick={() => addLine(r)}><Ic.plus size={13} /> Thêm</button>
+    </div>
+  );
+  const rowEl = (r) => {
+    const x = S(r), b = isBtp(r), on = !!open[r.id];
+    return (
+      <div key={r.id} className={'ns-item' + (on ? ' on' : '')}>
+        <button type="button" className={'ns-r' + (b ? ' btp' : '') + cardCls(r)} onClick={() => setOpen(o => ({ ...o, [r.id]: !o[r.id] }))}>
+          <span className={'ns-car' + (on ? ' on' : '')}>›</span>
+          <span className="ns-rn"><b>{r.name}</b><small>{[b ? r.code : r.kvCode, x.lines.length + ' NVL', x.warn ? '⚠ ' + x.warn + ' thiếu giá' : ''].filter(Boolean).join(' · ')}</small></span>
+          {b ? <>
+            <span className="mono r ns-hm">{numFmt(nsQ(x.bq))} {(r.batch || {}).unit}</span>
+            <span className="mono r">{money(Math.round(x.cost))}</span>
+            <span className="mono r"><b><NsNum v={bqR(x.unit)}>{numFmt(nsPx(x.unit))}</NsNum></b></span>
+            <span className="mono r ns-hm">{(C.used[r.code] || []).length} món</span>
+          </> : <>
+            <span className="mono r ns-hm">{r.price ? numFmt(r.price) : '—'}</span>
+            <span className="mono r"><b><NsNum v={Math.round(x.cost)}>{x.cost ? numFmt(Math.round(x.cost)) : '—'}</NsNum></b></span>
+            <span className="r">{x.fc != null ? <span className={'nx-fc ' + tone(x.fc)}>{x.fc}%</span> : <span className="hint">—</span>}</span>
+            <span className="mono r ns-hm">{r.price && x.cost ? numFmt(Math.round(r.price - x.cost)) : '—'}</span>
+          </>}
+        </button>
+        {on && <div className="ns-body">{dEl(r)}{linesEl(r)}</div>}
+      </div>
+    );
+  };
+
+  /* ================= TỔNG QUAN ================= */
+  const tqEl = () => {
+    const ds = dishes.filter(r => S(r).fc != null && (!grp || (r.cat || 'Khác') === grp)).sort((a, b) => S(b).fc - S(a).fc);
+    const allFc = dishes.filter(r => S(r).fc != null);
+    const over = allFc.filter(r => S(r).fc > target).sort((a, b) => S(b).fc - S(a).fc);
+    const scale = Math.max(60, ...ds.map(r => S(r).fc + 5));
+    const tops = dishes.filter(r => /topping/i.test(r.cat || '') && +r.price > 0 && S(r).cost > 0)
+      .sort((a, b) => (b.price - S(b).cost) - (a.price - S(a).cost));
+    const bs = B.s || {};
+    const dd = (a, b2, rev) => a == null || b2 == null || Math.abs(a - b2) < 0.5 ? null
+      : <small className={'nx-kd ' + ((rev ? a < b2 : a > b2) ? 'up' : 'dn')}>{a > b2 ? '▲' : '▼'} {numFmt(Math.round(Math.abs(a - b2)))}{rev === 'pct' ? '%' : 'đ'} so với mốc</small>;
+    return (
+      <>
+        <div className="nx-hero">
+          <h2>{sum.n ? <>Mỗi ly lời trung bình <NsNum v={Math.round(sum.m)}>{nsK(sum.m)}</NsNum>, food cost <NsNum v={sum.fc}>{sum.fc}%</NsNum></> : 'Chưa có món nào đủ giá bán và định mức'}</h2>
+          <p>{over.length} món vượt mục tiêu {target}%{over.length ? ' — cao nhất là ' + over[0].name + ' (' + S(over[0]).fc + '%)' : ''}. {noPrice.length} nguyên liệu đang dùng mà chưa có giá. {withBom.length}/{dishes.length} món có định mức.</p>
+        </div>
+        <div className="nx-kpis">
+          <div className="nx-kpi dark"><span>Lãi gộp TB / ly</span><b><NsNum v={Math.round(sum.m || 0)}>{sum.m != null ? numFmt(Math.round(sum.m)) + 'đ' : '—'}</NsNum></b>
+            <small>{sum.n}/{dishes.length} món có giá bán & vốn</small>{dd(sum.m, bs.m, true)}</div>
+          <div className="nx-kpi"><span>Giá vốn TB / ly</span><b><NsNum v={Math.round(sum.c || 0)}>{sum.c != null ? numFmt(Math.round(sum.c)) + 'đ' : '—'}</NsNum></b>
+            <small>Giá bán TB {sum.p != null ? numFmt(Math.round(sum.p)) + 'đ' : '—'}</small>{dd(sum.c, bs.c)}</div>
+          <div className="nx-kpi"><span>Food cost trung bình</span><b className={'t-' + tone(sum.fc)}><NsNum v={sum.fc}>{sum.fc != null ? sum.fc + '%' : '—'}</NsNum></b>
+            <div className="nx-tg"><small>Mục tiêu</small>{[30, 35, 40].map(t => <button key={t} type="button" className={target === t ? 'on' : ''} onClick={() => setTg(t)}>{t}%</button>)}</div></div>
+          <div className={'nx-kpi' + (noPrice.length ? ' warn' : '')} role="button" tabIndex={0} onClick={() => go('nvl')} onKeyDown={kbd(() => go('nvl'))}>
+            <span>NVL chưa có giá</span><b>{noPrice.length}</b><small>{noPrice.length ? noPrice.slice(0, 3).map(m => m.name).join(', ') + (noPrice.length > 3 ? '…' : '') : 'Đủ giá hết'}</small></div>
+        </div>
+        <div className="nx-tq">
+          <div className="card nx-pad">
+            <div className="nx-ct"><h3>Food cost từng món</h3><span className="nx-lg2"><i className="ok" /> Trong mục tiêu <i className="bad" /> Vượt {target}% <i className="was" /> Mốc cũ</span></div>
+            {chipsEl()}
+            <div className="nx-fcs">
+              {ds.map(r => {
+                const fc = S(r).fc, bf = B.f[r.id];
+                const moved = bf != null && bf !== fc;
+                return (
+                  <button key={r.id} type="button" className={'nx-fr' + (moved ? ' mv' : '')} onClick={() => openSel(r.id)} title={r.name + ' — vốn ' + numFmt(Math.round(S(r).cost)) + 'đ / bán ' + numFmt(r.price) + 'đ'}>
+                    <span className="n">{r.name}</span>
+                    <span className="t">
+                      <i className={fc > target ? 'o' : ''} style={{ width: Math.min(100, fc / scale * 100) + '%' }} />
+                      {moved && <u style={{ left: Math.min(100, bf / scale * 100) + '%' }} />}
+                      <em style={{ left: (target / scale * 100) + '%' }} />
+                    </span>
+                    <b><NsNum v={fc}>{fc}%</NsNum></b>
+                    {moved ? <small className={fc > bf ? 'up' : 'dn'}>{fc > bf ? '▲' : '▼'}{Math.abs(fc - bf)}</small> : <small />}
+                  </button>
+                );
+              })}
+              {!ds.length && <div className="hint">Chưa có món nào có giá bán và định mức.</div>}
+            </div>
+          </div>
+          <div className="nx-side">
+            {logEl()}
+            {tops.length > 0 && (
+              <div className="card nx-pad">
+                <div className="nx-ct"><h3>Topping bán lẻ lời bao nhiêu</h3><span className="tag t-gray">giá KiotViet</span></div>
+                <div className="nx-tops">
+                  {tops.slice(0, 12).map(r => { const x = S(r), l = x.lines[0]; return (
+                    <button key={r.id} type="button" className="nx-tp" onClick={() => openSel(r.id)}>
+                      <span><b>{r.name}</b><small>vốn {numFmt(Math.round(x.cost))}đ{l ? ' · ' + numFmt(nsQ(l.it.qty)) + ' ' + (l.it.unit || '') : ''}</small></span>
+                      <span className="r"><b className={r.price - x.cost > 0 ? 'g' : 'bad'}><NsNum v={Math.round(r.price - x.cost)}>{(r.price - x.cost > 0 ? '+' : '') + nsK(r.price - x.cost)}</NsNum></b><small>bán {nsK(r.price)}</small></span>
+                    </button>); })}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </>
+    );
+  };
+  const logEl = () => (
+    <div className="card nx-pad">
+      <div className="nx-ct"><h3>Thay đổi trong phiên</h3>{admin && <button className="btn btn-o btn-sm" onClick={resetBase} title="Lấy số hiện tại làm mốc so sánh">Đặt mốc mới</button>}</div>
+      {log.length ? (
+        <div className="nx-log">{log.map(e => (
+          <div key={e.id} className="nx-lgi">
+            <span className={'dot ' + (e.up ? 'up' : 'dn')} />
+            <span className="t"><b>{e.label}</b><small>{e.from} → {e.to}</small></span>
+            {admin && <button type="button" className="btn btn-o btn-sm" onClick={() => undo(e)}>↶ Hoàn tác</button>}
+          </div>))}</div>
+      ) : <div className="hint">Chưa sửa gì. Sửa một con số bất kỳ — mọi món liên quan tự tính lại, thẻ nào đổi sẽ sáng lên và ghi chênh lệch so với mốc.</div>}
+    </div>
+  );
+  const chipsEl = () => cats.length > 1 ? (
+    <div className="nx-chips">
+      <button type="button" className={!grp ? 'on' : ''} onClick={() => setGrp('')}>Tất cả</button>
+      {cats.map(c => <button key={c} type="button" className={grp === c ? 'on' : ''} onClick={() => setGrp(g => g === c ? '' : c)}>{c}</button>)}
+    </div>
+  ) : null;
+
+  /* ================= MÓN / BTP ================= */
+  const listEl = () => {
+    const groups = !vIsB && sort === 'cat' ? cats.map(c => ({ c, rs: sorted.filter(r => (r.cat || 'Khác') === c) })).filter(g => g.rs.length) : [{ c: '', rs: sorted }];
+    return (
+      <>
+        <div className="nx-hero sm">
+          <h2>{vIsB ? 'Bán thành phẩm' : 'Định mức từng món'}</h2>
+          <p>{vIsB ? btps.length + ' BTP — sửa mẻ ra hoặc định lượng là mọi món dùng nó tính lại theo.' : withBom.length + '/' + dishes.length + ' món có định mức. Bấm thẻ để sửa từng dòng — thẻ nào đổi giá vốn sẽ sáng lên.'}</p>
+        </div>
+        <div className="nx-tool">
+          <input className="inp nx-q" placeholder={vIsB ? 'Tìm BTP, nguyên liệu…' : 'Tìm món, mã KiotViet, nguyên liệu…'} value={q} onChange={e => setQ(e.target.value)} />
+          <select className="inp nx-sel" value={sort} onChange={e => setSort(e.target.value)}>
+            <option value="cat">{vIsB ? 'Theo mã' : 'Theo nhóm'}</option>
+            {!vIsB && <option value="fc">FC% cao trước</option>}
+            <option value="cost">Vốn cao trước</option>
+            <option value="chg">Đổi nhiều trước</option>
+            <option value="name">Theo tên</option>
+          </select>
+          {!vIsB && <div className="nx-mode"><button type="button" className={mode === 'card' ? 'on' : ''} onClick={() => setMode('card')}>Thẻ</button><button type="button" className={mode === 'table' ? 'on' : ''} onClick={() => setMode('table')}>Bảng</button></div>}
+          {mode === 'table' && !vIsB && <button className="btn btn-o btn-sm" onClick={() => setOpen(o => { const all = sorted.every(r => o[r.id]); const n = { ...o }; sorted.forEach(r => { n[r.id] = !all; }); return n; })}>Mở / thu hết</button>}
+        </div>
+        {!vIsB && chipsEl()}
+        {useSku && <div className="nx-filter">Đang lọc món dùng <b>{nameOf(useSku)}</b> <span className="mono hint">{useSku}</span> · {pool.length} món<button className="btn btn-o btn-sm" onClick={() => setUseSku('')}>Bỏ lọc ×</button></div>}
+        {mode === 'table' && !vIsB ? (
+          <div className="card ns-list">
+            <div className="ns-r ns-rh"><span /><span>Món</span><span className="r ns-hm">Giá bán</span><span className="r">Vốn/ly</span><span className="r">FC%</span><span className="r ns-hm">Lãi gộp</span></div>
+            {groups.map(g => <React.Fragment key={g.c || '_'}>{g.c && <div className="ns-grp"><b>{g.c}</b><span>{g.rs.length} món</span></div>}{g.rs.map(rowEl)}</React.Fragment>)}
+          </div>
+        ) : groups.map(g => (
+          <React.Fragment key={g.c || '_'}>
+            {g.c && (() => { const f = g.rs.map(r => S(r).fc).filter(x => x != null); return <div className="nx-gh"><b>{g.c}</b><span>{g.rs.length} món{f.length ? ' · FC TB ' + Math.round(nsAvg(f)) + '%' : ''}</span></div>; })()}
+            <div className="nx-cards">{g.rs.map(vIsB ? btpCard : dishCard)}</div>
+          </React.Fragment>
+        ))}
+        {!sorted.length && <div className="card"><div className="card-b"><Empty title={rec0.length ? 'Không có gì khớp' : 'Chưa có công thức'} desc={rec0.length ? 'Bỏ bớt bộ lọc.' : 'Bấm "Nạp bộ BOM" để nạp file định mức, hoặc khai ở tab Nhập nhanh.'} /></div></div>}
+      </>
+    );
+  };
+
+  /* ================= NGUYÊN LIỆU & GIÁ ================= */
+  const nvlEl = () => {
+    const nql = mlKey(nq);
+    const list = catL.filter(m => (!onlyUsed || (C.used[m.code] || []).length) && (!nql || mlKey(m.code + ' ' + m.name + ' ' + (m.group || '')).includes(nql)))
+      .sort((a, b) => String(a.group || 'zz').localeCompare(String(b.group || 'zz')) || String(a.code).localeCompare(String(b.code), undefined, { numeric: true }));
+    return (
+      <>
+        <div className="nx-hero sm"><h2>Nguyên liệu &amp; giá mua</h2>
+          <p>Sửa giá mua (theo thùng/lon/bịch) hoặc giá theo đơn vị dùng — món nào dùng nó đổi giá vốn ngay, xem ở thanh Ảnh hưởng bên dưới.</p></div>
+        <div className="nx-tool">
+          <input className="inp nx-q" placeholder="Tìm nguyên liệu, mã, nhóm…" value={nq} onChange={e => setNq(e.target.value)} />
+          <label className="hint nx-ck"><input type="checkbox" checked={onlyUsed} onChange={e => setOnlyUsed(e.target.checked)} /> Chỉ mã đang dùng</label>
+        </div>
+        <div className="card nx-nvl">
+          <div className="nx-nv nx-nvh"><span>Nguyên liệu</span><span className="r">Giá mua</span><span className="r">Giá / ĐVT dùng</span><span className="r">Dùng ở</span></div>
+          {list.map((m, i) => {
+            const conv = +m.convRatio || 0, n = (C.used[m.code] || []).filter(id => C.row[id] && !isBtp(C.row[id].r)).length;
+            const g = m.group || 'Chưa phân nhóm';
+            const gh = i === 0 || (list[i - 1].group || 'Chưa phân nhóm') !== g;
+            const bp = B.p[m.code];
+            const pend = dr['p|' + m.code] != null || dr['b|' + m.code] != null;
+            const moved = bp != null && Math.abs(bp - (+cat0.find(x => x.code === m.code).price || 0)) >= 0.005;
+            return (<React.Fragment key={m.code}>
+              {gh && <div className="nx-ng">{g}</div>}
+              <div className={'nx-nv' + (pend ? ' pend' : moved ? ' chg' : '') + (+m.price > 0 ? '' : ' nop') + (useSku === m.code ? ' hit' : '')}>
+                <span className="nx-nvn"><b>{m.name}</b><small className="mono">{m.code} · {m.unit || '?'}{conv && m.buyUnit ? ' · 1 ' + m.buyUnit + ' = ' + numFmt(conv) + (m.unit || '') : ''}</small>
+                  {moved && !pend && <small className="nx-was">mốc {numFmt(nsPx(bp))}đ → {numFmt(nsPx(+cat0.find(x => x.code === m.code).price || 0))}đ</small>}</span>
+                <span className="r">{conv > 0 ? <>{stepEl('b|' + m.code, Math.round(+m.buyPrice || bqR(m.price * conv)), 'p', 'Giá 1 ' + (m.buyUnit || ''))}<small className="nx-u">/{m.buyUnit}</small></> : <span className="hint">—</span>}</span>
+                <span className="r">{stepEl('p|' + m.code, m.price, 'p', 'Giá 1 ' + (m.unit || 'ĐVT'))}<small className="nx-u">/{m.unit}</small></span>
+                <span className="r"><button type="button" className={'nx-use' + (n ? '' : ' z')} disabled={!n} onClick={() => pickUse(m.code)}>{n} món</button></span>
+              </div>
+            </React.Fragment>);
+          })}
+          {!list.length && <div className="card-b hint">Không có mã nào.</div>}
+        </div>
+      </>
+    );
+  };
+
+  /* ================= SƠ ĐỒ ================= */
+  const flowEl = () => {
+    const r = recL.find(x => x.id === flowId && !isBtp(x)) || dishOrder.find(x => S(x).lines.length) || dishOrder[0];
+    if (!r) return <div className="card"><div className="card-b"><Empty title="Chưa có món" desc="Nạp bộ BOM trước." /></div></div>;
+    const x = S(r);
+    const NW = 232, NH = 56, GY = 12, CW = 336;
+    const c1 = [];
+    x.lines.forEach((l, i) => { if (l.b) S(l.b).lines.forEach(bl => c1.push({ p: i, l: bl, b: l.b })); });
+    const has1 = c1.length > 0;
+    const X1 = 0, X2 = has1 ? CW : 0, X3 = X2 + CW;
+    const H = Math.max(c1.length, x.lines.length, 1) * (NH + GY) + 40;
+    const y2 = (i) => 30 + (H - 30 - x.lines.length * (NH + GY)) / 2 + i * (NH + GY);
+    const y1 = (j) => 30 + (H - 30 - c1.length * (NH + GY)) / 2 + j * (NH + GY);
+    const yD = 30 + (H - 30) / 2 - NH / 2;
+    const W = X3 + NW + 20;
+    const path = (ax, ay, bx, by) => { const m = (bx - ax) / 2; return 'M' + ax + ' ' + ay + ' C' + (ax + m) + ' ' + ay + ',' + (bx - m) + ' ' + by + ',' + bx + ' ' + by; };
+    const nodeEl = (l, xx, yy, key, owner) => {
+      const it = l.it, m = l.m;
+      const pend = (m && dr['p|' + m.code] != null) || (l.b && Math.abs(nsVal(S(l.b)) - nsVal(C0.row[l.b.id])) >= 0.005);
+      const moved = m && B.p[m.code] != null && Math.abs(B.p[m.code] - (+(cat0.find(z => z.code === m.code) || {}).price || 0)) >= 0.005;
+      return (
+        <div key={key} className={'nx-node' + (pend ? ' pend' : moved ? ' chg' : '') + (it.noStock ? ' mute' : '')} style={{ left: xx, top: yy, width: NW, height: NH }}>
+          <span className={'nx-nb ' + (l.src === 'btp' ? 'b' : l.g === 'pk' ? 'k' : 'n')}>{l.src === 'btp' ? 'BTP' : 'NVL'}</span>
+          <span className="nx-nt">
+            {l.src === 'btp' ? <button type="button" className="ns-lk" onClick={() => openSel(l.b.id)}><b>{it.name}</b></button> : <b title={it.name}>{it.name || it.sku}</b>}
+            <small>{l.src === 'nvl' && l.f === 1 && admin ? <>{stepEl('p|' + it.sku, m.price, 'p', 'Giá ' + m.name)}đ/{it.unit}</> : it.noStock ? 'không tính tiền' : l.u > 0 ? numFmt(nsPx(l.u)) + 'đ / ' + (it.unit || '') : 'chưa có giá'}</small>
+          </span>
+          {owner && <span className="nx-nc"><NsNum v={Math.round(l.lc)}>{nsK(l.lc)}</NsNum></span>}
+        </div>
+      );
+    };
+    const lbl = (k, l, lx, ly) => (
+      <div key={'e' + k} className={'nx-el' + (dr[k] != null ? ' pend' : '')} style={{ left: lx, top: ly }}>
+        <NsIn {...P} k={k} val={numFmt(nsQ(l.it.qty))} title={'Định lượng ' + (l.it.name || '')} /><small>{l.it.unit}</small>
+      </div>
+    );
+    return (
+      <>
+        <div className="nx-hero sm"><h2>Sơ đồ định mức</h2>
+          <p>Nguyên liệu → bán thành phẩm → món. Sửa số trên đường nối (định lượng) hoặc giá trong nút — cả sơ đồ, giá vốn và FC tính lại ngay.</p></div>
+        <div className="nx-tool">
+          <select className="inp nx-q" value={r.id} onChange={e => setFlowId(e.target.value)}>
+            {cats.map(c => <optgroup key={c} label={c}>{dishOrder.filter(d => (d.cat || 'Khác') === c).map(d => <option key={d.id} value={d.id}>{d.name}</option>)}</optgroup>)}
+          </select>
+          <button className="btn btn-o btn-sm" onClick={() => openSel(r.id)}>Mở thẻ sửa</button>
+          <span className="hint">{x.lines.length + c1.length + 1} nút · giá vốn <b><NsNum v={Math.round(x.cost)}>{numFmt(Math.round(x.cost))}đ</NsNum></b>{x.fc != null ? ' · FC ' + x.fc + '%' : ''}</span>
+        </div>
+        <div className="card nx-flowc">
+          <div className="nx-flow" style={{ width: W, height: H + 20 }}>
+            <svg width={W} height={H + 20} className="nx-svg">
+              {c1.map((c, j) => <path key={'a' + j} d={path(X1 + NW, y1(j) + NH / 2, X2, y2(c.p) + NH / 2)} className={dr['q|' + c.b.id + '|' + c.l.lk] != null ? 'pend' : ''} />)}
+              {x.lines.map((l, i) => <path key={'b' + i} d={path(X2 + NW, y2(i) + NH / 2, X3, yD + NH / 2)} className={dr['q|' + r.id + '|' + l.lk] != null ? 'pend' : ''} />)}
+            </svg>
+            {has1 && <div className="nx-colh" style={{ left: X1 }}>Nguyên liệu trong BTP</div>}
+            <div className="nx-colh" style={{ left: X2 }}>{has1 ? 'Nguyên liệu & BTP của món' : 'Nguyên liệu'}</div>
+            <div className="nx-colh" style={{ left: X3 }}>Món</div>
+            {c1.map((c, j) => nodeEl(c.l, X1, y1(j), 'n1' + j, false))}
+            {c1.map((c, j) => lbl('q|' + c.b.id + '|' + c.l.lk, c.l, X1 + NW + 6, y1(j) + NH / 2 - 15))}
+            {x.lines.map((l, i) => nodeEl(l, X2, y2(i), 'n2' + i, true))}
+            {x.lines.map((l, i) => lbl('q|' + r.id + '|' + l.lk, l, X2 + NW + 6, y2(i) + NH / 2 - 15))}
+            <div className={'nx-node dish' + cardCls(r)} style={{ left: X3, top: yD, width: NW, height: NH + 10 }}>
+              <span className="nx-nb d">Ly</span>
+              <span className="nx-nt"><b>{r.name}</b><small>Vốn <NsNum v={Math.round(x.cost)}>{numFmt(Math.round(x.cost))}đ</NsNum> · bán {r.price ? nsK(r.price) : '—'}{x.fc != null ? ' · ' + x.fc + '%' : ''}</small></span>
+            </div>
+          </div>
+        </div>
+        {dEl(r)}
+      </>
+    );
+  };
+
+  /* ================= THẺ SỬA (ngăn kéo bên phải / toàn màn trên điện thoại) ================= */
+  const drawerEl = () => {
+    const r = recL.find(z => z.id === selId); if (!r) return null;
+    const x = S(r), b = isBtp(r), u = (r.batch || {}).unit || 'ĐVT';
+    const list = b ? btps.slice().sort(sortFn(true)) : (pool.some(z => z.id === r.id) ? sorted : dishOrder);
+    const idx = list.findIndex(z => z.id === r.id);
+    const nav = (d) => { const n = list[idx + d]; if (n) setStack([n.id]); };
+    const a = add[r.id] || { sku: '', qty: '' };
+    const usedBy = b ? (C.used[r.code] || []).map(id => C.row[id]).filter(z => z && !isBtp(z.r)) : [];
+    return (
+      <>
+        <div className="nx-ovl" onClick={closeSel} />
+        <aside className="nx-dw" role="dialog" aria-label={r.name}>
+          <div className="nx-dwh">
+            {stack.length > 1 && <button type="button" className="nx-ib" onClick={() => setStack(s => s.slice(0, -1))} title="Quay lại">‹</button>}
+            <div className="nx-dwt"><small>{b ? 'Bán thành phẩm · ' + (r.code || '') : (r.cat || '') + (r.kvCode ? ' · ' + r.kvCode : ' · chưa gắn mã KiotViet')}</small><b>{r.name}</b></div>
+            <button type="button" className="nx-ib" disabled={idx <= 0} onClick={() => nav(-1)} title="Món trước">↑</button>
+            <button type="button" className="nx-ib" disabled={idx < 0 || idx >= list.length - 1} onClick={() => nav(1)} title="Món sau">↓</button>
+            <button type="button" className="nx-ib" onClick={closeSel} title="Đóng">×</button>
+          </div>
+          <div className="nx-dwb">
+            <div className="nx-dm">
+              {b ? <>
+                <div><span>1 mẻ ra ({u})</span>{stepEl('m|' + r.id, x.bq, 'q', 'Sản lượng 1 mẻ')}</div>
+                <div className="nx-big"><span>Vốn / {u}</span><NsNum v={bqR(x.unit)}><b>{numFmt(nsPx(x.unit))}đ</b></NsNum></div>
+                <div><span>Vốn cả mẻ</span><NsNum v={Math.round(x.cost)}><b>{numFmt(Math.round(x.cost))}đ</b></NsNum></div>
+              </> : <>
+                <div><span>Giá bán</span>{stepEl('s|' + r.id, r.price || 0, 'p', 'Giá bán (theo KiotViet)')}</div>
+                <div className="nx-big"><span>Giá vốn</span><NsNum v={Math.round(x.cost)}><b>{numFmt(Math.round(x.cost))}đ</b></NsNum></div>
+                <div><span>Food cost</span><NsNum v={x.fc}><b className={'t-' + tone(x.fc)}>{x.fc != null ? x.fc + '%' : '—'}</b></NsNum>
+                  {x.fc != null && <span className="nx-fcb"><i className={tone(x.fc)} style={{ width: Math.min(100, x.fc / 60 * 100) + '%' }} /><em style={{ left: (target / 60 * 100) + '%' }} /></span>}</div>
+                <div><span>Lãi gộp</span><NsNum v={Math.round((r.price || 0) - x.cost)}><b className="g">{r.price ? numFmt(Math.round(r.price - x.cost)) + 'đ' : '—'}</b></NsNum></div>
+              </>}
+            </div>
+            {dEl(r)}
+            {barEl(x)}{legEl(x)}
+            <div className="nx-lns">
+              <div className="nx-ln nx-lnh"><span>Nguyên liệu</span><span>Định mức{b ? ' (cả mẻ)' : ' / ly'}</span><span>Giá / ĐVT</span><span className="r">Thành tiền</span><span /></div>
+              {x.lines.map(l => {
+                const it = l.it, kq = 'q|' + r.id + '|' + l.lk;
+                const pct = x.cost ? Math.round(l.lc / x.cost * 100) : 0;
+                const l0 = (C0.row[r.id].lines.find(z => z.lk === l.lk) || {}).lc;
+                const pend = l0 != null && Math.abs(l0 - l.lc) >= 0.5;
+                return (
+                  <div key={l.lk} className={'nx-ln' + (pend ? ' pend' : '') + (it.noStock ? ' mute' : '')}>
+                    <span className="nx-lnn">
+                      {l.src === 'btp' ? <button type="button" className="ns-lk" onClick={() => pushSel(l.b.id)} title="Mở định mức BTP này"><span className="tag t-violet">BTP</span> <b>{it.name}</b> ›</button> : <b>{it.name || it.sku}</b>}
+                      {l.src === 'miss' && <span className="tag t-amber" title="Mã không có trong danh mục — đang dùng giá chụp">mã lạ</span>}
+                      {l.src === 'unit' && <span className="tag t-amber" title={'Danh mục tính theo ' + (l.m.unit || '?') + ', định mức ghi ' + (it.unit || '?')}>ĐVT lệch</span>}
+                      {it.noStock && <span className="tag t-gray">không tính tiền</span>}
+                      <small className="mono">{it.sku}</small>
+                    </span>
+                    <span className="nx-lnq">{stepEl(kq, it.qty, 'q', 'Định mức ' + (it.unit || ''))}<small className="nx-u">{it.unit}</small></span>
+                    <span className="nx-lnp">{l.src === 'nvl' && l.f === 1 ? stepEl('p|' + it.sku, l.m.price, 'p', 'Giá ' + l.m.name + ' — đổi ở mọi món') : <span className={'mono nx-ro' + (l.u > 0 ? '' : ' bad')}>{l.u > 0 ? numFmt(nsPx(l.u)) : '—'}</span>}<small className="nx-u">đ/{it.unit}</small></span>
+                    <span className="nx-lnc r"><NsNum v={Math.round(l.lc)}><b>{numFmt(Math.round(l.lc))}đ</b></NsNum>
+                      {pend && <em className={l.lc > l0 ? 'up' : 'dn'}>{sgn(l.lc - l0)}</em>}
+                      <span className="nx-sh"><i style={{ width: pct + '%' }} /></span><small>{pct}%</small></span>
+                    {admin ? <button type="button" className="ns-x" title="Bỏ dòng này" onClick={() => rmLine(r, l)}>×</button> : <span />}
+                  </div>
+                );
+              })}
+              {!x.lines.length && <div className="hint" style={{ padding: 12 }}>Chưa có dòng nào — thêm ở dưới.</div>}
+              {admin && addEl(r, a)}
+            </div>
+            {b && (
+              <div className="nx-ub">
+                <h4>Dùng ở {usedBy.length} món — giá vốn đổi theo BTP này</h4>
+                {usedBy.map(z => (
+                  <button key={z.r.id} type="button" className="nx-ubr" onClick={() => pushSel(z.r.id)}>
+                    <span>{z.r.name}</span>
+                    <span className="r"><NsNum v={Math.round(z.cost)}><b>{numFmt(Math.round(z.cost))}đ</b></NsNum>{z.fc != null && <span className={'nx-fc ' + tone(z.fc)}>{z.fc}%</span>}
+                      {(() => { const d0 = C0.row[z.r.id]; const d = d0 ? z.cost - d0.cost : 0; return Math.abs(d) >= 0.5 ? <em className={d > 0 ? 'up' : 'dn'}>{sgn(d)}</em> : null; })()}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+            {!b && <button className="btn btn-o btn-sm" style={{ marginTop: 12 }} onClick={() => { setFlowId(r.id); go('flow'); closeSel(); }}>Xem sơ đồ món này →</button>}
+          </div>
+        </aside>
+      </>
+    );
+  };
+
+  /* ================= THANH ẢNH HƯỞNG (khi đang sửa, chưa lưu) ================= */
+  const descOf = (k) => {
+    const p = k.split('|');
+    if (p[0] === 'p' || p[0] === 'b') { const m = cat0.find(z => z.code === p[1]); const m2 = catL.find(z => z.code === p[1]); return m ? 'Giá ' + m.name + ': ' + numFmt(nsPx(m.price)) + ' → ' + numFmt(nsPx(m2.price)) + 'đ/' + (m.unit || '') : ''; }
+    const r = rec0.find(z => z.id === p[1]); if (!r) return '';
+    if (p[0] === 's') return 'Giá bán ' + r.name + ': ' + numFmt(r.price || 0) + ' → ' + dr[k];
+    if (p[0] === 'm') return 'Mẻ ' + r.name + ': ' + numFmt(nsQ((r.batch || {}).qty)) + ' → ' + dr[k] + ' ' + ((r.batch || {}).unit || '');
+    const it = (r.items || []).find((z, i) => (z.id || '#' + i) === p[2]);
+    return it ? (it.name || it.sku) + ' (' + r.name + '): ' + numFmt(nsQ(it.qty)) + ' → ' + dr[k] + ' ' + (it.unit || '') : '';
+  };
+  const impEl = () => {
+    if (!hasDr) return null;
+    const imp = recL.map(r => { const a0 = C0.row[r.id], b0 = C.row[r.id]; return { r, d: nsVal(b0) - nsVal(a0), a: nsVal(a0), b: nsVal(b0), fa: a0.fc, fb: b0.fc }; })
+      .filter(z => Math.abs(z.d) >= 0.005).sort((p1, p2) => Math.abs(p2.d) - Math.abs(p1.d));
+    const desc = Object.keys(dr).map(descOf).filter(Boolean);
+    return (
+      <div className={'nx-imp' + (selId ? ' dw' : '')} onMouseDown={e => { if (e.target.closest('button')) e.preventDefault(); }}>
+        <div className="nx-imph">
+          <span className="nx-pulse" />
+          <span className="nx-impt"><b>{desc.join(' · ') || 'Đang sửa'}</b>
+            <small>{imp.length ? imp.length + ' món / BTP đổi giá vốn' : 'Chưa đổi giá vốn món nào'}{sum0.fc != null && sum.fc != null && sum0.fc !== sum.fc ? ' · FC trung bình ' + sum0.fc + '% → ' + sum.fc + '%' : ''}</small></span>
+          <button type="button" className="btn btn-o btn-sm" onClick={cancelAll}>Huỷ</button>
+          <button type="button" className="btn btn-p btn-sm" onClick={saveAll}><Ic.check size={13} /> Lưu</button>
+        </div>
+        {imp.length > 0 && (
+          <div className="nx-impl">
+            {imp.slice(0, 14).map(z => {
+              const bb = isBtp(z.r);
+              return (
+                <button key={z.r.id} type="button" className={'nx-ic ' + (z.d > 0 ? 'up' : 'dn')} onClick={() => setStack([z.r.id])}>
+                  <b>{z.r.name}</b> {fmtV(z.a, bb)} → {fmtV(z.b, bb)} <em>{sgn(z.d, bb)}</em>{!bb && z.fb != null && z.fa !== z.fb ? <> · {z.fa}→{z.fb}%</> : null}
+                </button>
+              );
+            })}
+            {imp.length > 14 && <span className="hint">+{imp.length - 14} nữa</span>}
           </div>
         )}
       </div>
     );
   };
 
-  const headEl = (r) => {
-    const x = S(r), b = isBtp(r);
-    return (
-      <div className="ns-hd">
-        {b ? <>
-          <label>1 mẻ ra <span className="ns-inl"><NsIn {...P} k={'m|' + r.id} val={numFmt(nsQ(x.bq))} w={84} title="Sản lượng 1 mẻ" /> {(r.batch || {}).unit}</span></label>
-          <span>Vốn mẻ <b className="mono">{money(Math.round(x.cost))}</b></span>
-          <span>= <b className="mono">{numFmt(bqR(x.unit))}đ</b>/{(r.batch || {}).unit || 'ĐVT'}</span>
-          <button type="button" className="ns-lk" onClick={() => pickUse(r.code)}>Dùng ở {(C.used[r.code] || []).filter(id => C.row[id] && !isBtp(C.row[id].r)).length} món →</button>
-        </> : <>
-          <label>Giá bán <span className="ns-inl"><NsIn {...P} k={'s|' + r.id} val={numFmt(r.price || 0)} w={96} title="Giá bán (theo KiotViet)" /></span></label>
-          <span>Vốn <b className="mono">{money(Math.round(x.cost))}</b></span>
-          <span>Lãi gộp <b className="mono">{r.price ? money(Math.round(r.price - x.cost)) : '—'}</b></span>
-          {x.fc != null && <span className={'gap-pill ' + nsFc(x.fc)}>FC {x.fc}%</span>}
-          {r.kvCode && <span className="tag t-gray mono">KV {r.kvCode}</span>}
-        </>}
-      </div>
-    );
-  };
-
-  const rowEl = (r) => {
-    const x = S(r), b = isBtp(r), on = !!open[r.id];
-    const nUse = b ? (C.used[r.code] || []).length : 0;
-    return (
-      <div className={'ns-item' + (on ? ' on' : '')} id={'ns-' + r.id}>
-        <button type="button" className={'ns-r' + (b ? ' btp' : '')} onClick={() => setOpen(o => ({ ...o, [r.id]: !o[r.id] }))}>
-          <span className={'ns-car' + (on ? ' on' : '')}>›</span>
-          <span className="ns-rn"><b>{r.name}</b>
-            <small>{[b ? r.code : r.kvCode, b ? r.cat : '', x.lines.length + ' NVL', x.warn ? '⚠ ' + x.warn + ' dòng thiếu giá' : ''].filter(Boolean).join(' · ')}</small></span>
-          {b ? <>
-            <span className="mono r ns-hm">{numFmt(nsQ(x.bq))} {(r.batch || {}).unit}</span>
-            <span className="mono r">{money(Math.round(x.cost))}</span>
-            <span className="mono r"><b>{numFmt(bqR(x.unit))}</b><small className="hint">/{(r.batch || {}).unit}</small></span>
-            <span className="mono r ns-hm">{nUse} món</span>
-          </> : <>
-            <span className="mono r ns-hm">{r.price ? numFmt(r.price) : '—'}</span>
-            <span className="mono r"><b>{x.cost ? numFmt(Math.round(x.cost)) : '—'}</b></span>
-            <span className="r">{x.fc != null ? <span className={'gap-pill ' + nsFc(x.fc)}>{x.fc}%</span> : <span className="hint">—</span>}</span>
-            <span className="mono r ns-hm">{r.price && x.cost ? numFmt(Math.round(r.price - x.cost)) : '—'}</span>
-          </>}
-        </button>
-        {on && <div className="ns-body">{headEl(r)}{linesEl(r)}</div>}
-      </div>
-    );
-  };
-
-  const groups = vw === 'mon' && sort === 'cat' ? cats.map(c => ({ c, rs: sorted.filter(r => (r.cat || 'Khác') === c) })).filter(g => g.rs.length) : [{ c: '', rs: sorted }];
-  const allOpen = sorted.length && sorted.every(r => open[r.id]);
-  const toggleAll = () => setOpen(o => { const n = { ...o }; sorted.forEach(r => { n[r.id] = !allOpen; }); return n; });
-
-  /* ---- Bảng giá nguyên liệu ---- */
-  const nql = mlKey(nq);
-  const nvl = catL.filter(m => (!onlyUsed || (C.used[m.code] || []).length) && (!nql || mlKey(m.code + ' ' + m.name + ' ' + (m.group || '')).includes(nql)))
-    .sort((a, b) => String(a.group || 'zz').localeCompare(String(b.group || 'zz')) || String(a.code).localeCompare(String(b.code), undefined, { numeric: true }));
-  const NvlPanel = (
-    <div className="card ns-side-c">
-      <div className="card-h" style={{ flexWrap: 'wrap', gap: 6 }}>
-        <div><h3>Giá nguyên liệu</h3><p>Sửa giá là mọi món bên cạnh tính lại ngay</p></div>
-      </div>
-      <div className="ns-nvl-tool">
-        <input className="inp" placeholder="Tìm NVL…" value={nq} onChange={e => setNq(e.target.value)} />
-        <label className="hint"><input type="checkbox" checked={onlyUsed} onChange={e => setOnlyUsed(e.target.checked)} /> Chỉ mã đang dùng</label>
-      </div>
-      <div className="ns-nvl">
-        <div className="ns-n ns-nh"><span>Nguyên liệu</span><span className="r">Giá mua</span><span className="r">Giá/ĐVT</span><span className="r">Món</span></div>
-        {nvl.map((m, i) => {
-          const conv = +m.convRatio || 0, n = (C.used[m.code] || []).length;
-          const g = m.group || 'Chưa phân nhóm';
-          const gh = i === 0 || (nvl[i - 1].group || 'Chưa phân nhóm') !== g;
-          return (<React.Fragment key={m.code}>
-            {gh && <div className="ns-ng">{g}</div>}
-            <div className={'ns-n' + (useSku === m.code ? ' hit' : '') + (+m.price > 0 ? '' : ' nop')}>
-              <span className="ns-nm"><b>{m.name}</b><small className="mono">{m.code} · {m.unit || '?'}{conv && m.buyUnit ? ' · 1 ' + m.buyUnit + ' = ' + numFmt(conv) + (m.unit || '') : ''}</small></span>
-              {conv > 0 ? <NsIn {...P} k={'b|' + m.code} val={numFmt(Math.round(+m.buyPrice || bqR(m.price * conv)))} title={'Giá 1 ' + (m.buyUnit || '') + ' (mua vào)'} />
-                : <span className="hint r">—</span>}
-              <NsIn {...P} k={'p|' + m.code} val={numFmt(bqR(m.price))} ph="giá?" title={'Giá 1 ' + (m.unit || 'ĐVT dùng')} />
-              <button type="button" className={'ns-use' + (n ? '' : ' z')} disabled={!n} title="Lọc các món dùng mã này" onClick={() => pickUse(m.code)}>{n}</button>
-            </div>
-          </React.Fragment>);
-        })}
-        {!nvl.length && <div className="hint" style={{ padding: 10 }}>Không có mã nào.</div>}
-      </div>
-    </div>
-  );
-
+  const TABS = [['tq', 'Tổng quan'], ['mon', 'Món', dishes.length], ['btp', 'Bán thành phẩm', btps.length], ['nvl', 'Nguyên liệu & giá', noPrice.length ? '⚠' + noPrice.length : null], ['flow', 'Sơ đồ']];
   return (
-    <div className="grid" style={{ gap: 12 }}>
+    <div className={'nx' + (hasDr ? ' has-imp' : '')}>
       <datalist id="ns-codes">
         {cat0.map(m => <option key={'m' + m.code} value={m.code}>{m.name}{m.unit ? ' · ' + m.unit : ''}</option>)}
         {rec0.filter(r => isBtp(r) && r.code).map(b => <option key={'b' + b.code} value={b.code}>BTP · {b.name}</option>)}
       </datalist>
-      <div className="ns-kpi">
-        <div><span>Món có định mức</span><b>{withBom.length}<small>/{dishes.length}</small></b></div>
-        <div><span>FC% trung bình</span><b className={fcAvg != null && fcAvg > 35 ? 'warn' : ''}>{fcAvg != null ? fcAvg + '%' : '—'}</b></div>
-        <div className={nHigh ? 'bad' : ''} onClick={() => { setView('mon'); setSort('fc'); }} role="button"><span>Món FC &gt; 50%</span><b>{nHigh}</b></div>
-        <div><span>Bán thành phẩm</span><b>{btps.length}</b></div>
-        <div className={noPrice.length ? 'bad' : ''} onClick={() => { if (!noPrice.length) return; setNq(''); setOnlyUsed(true); if (!wide) setView('nvl'); }} role="button"><span>NVL chưa có giá</span><b>{noPrice.length}</b></div>
-        <div className={C.drift ? 'warn' : ''}><span>Giá chụp lệch</span><b>{C.drift}</b>{admin && C.drift > 0 && <button className="btn btn-o btn-sm" onClick={syncAll}>Áp giá</button>}</div>
-      </div>
-
-      <div className={'ns-wrap' + (vw === 'nvl' ? ' v-nvl' : '')}>
-        <div className="ns-main">
-          <div className="card">
-            <div className="ns-tool">
-              <Seg value={vw} onChange={setView} options={[
-                { v: 'mon', l: 'Món', n: dishes.length },
-                { v: 'btp', l: 'Bán thành phẩm', n: btps.length },
-                ...(wide ? [] : [{ v: 'nvl', l: 'Giá NVL', n: catL.length }]),
-              ]} />
-              {vw !== 'nvl' && <>
-                <input className="inp ns-q" placeholder="Tìm món, BTP, nguyên liệu…" value={q} onChange={e => setQ(e.target.value)} />
-                <select className="inp ns-sel" value={sort} onChange={e => setSort(e.target.value)}>
-                  <option value="cat">{vw === 'btp' ? 'Theo mã' : 'Theo nhóm'}</option>
-                  {vw === 'mon' && <option value="fc">FC% cao trước</option>}
-                  <option value="cost">Vốn cao trước</option>
-                  <option value="name">Theo tên</option>
-                </select>
-                <button className="btn btn-o btn-sm" onClick={toggleAll}>{allOpen ? 'Thu hết' : 'Mở hết'}</button>
-                <div className="ns-tool-r">
-                  {admin && onQuick && <button className="btn btn-o btn-sm" onClick={onQuick}><Ic.plus size={13} /> Món / mã mới</button>}
-                  {admin && <button className="btn btn-o btn-sm" onClick={() => setBomImp(true)} title="Nạp file BOM chuẩn hoá: danh mục NVL + BTP + định mức món"><Ic.sheet size={13} /> Nạp bộ BOM</button>}
-                  {admin && onImport && <button className="btn btn-o btn-sm" onClick={onImport}><Ic.upload size={13} /> Nhập Excel</button>}
-                  <button className="btn btn-o btn-sm" onClick={exportCsv}><Ic.sheet size={13} /> CSV</button>
-                </div>
-              </>}
-            </div>
-            {vw === 'mon' && cats.length > 1 && (
-              <div className="ns-chips">
-                <button type="button" className={'ns-chip' + (!grp ? ' on' : '')} onClick={() => setGrp('')}>Tất cả</button>
-                {cats.map(c => <button key={c} type="button" className={'ns-chip' + (grp === c ? ' on' : '')} onClick={() => setGrp(g => g === c ? '' : c)}>{c}</button>)}
-              </div>
-            )}
-            {useSku && vw !== 'nvl' && (
-              <div className="ns-filter">Đang lọc món dùng <b>{nameOf(useSku)}</b> <span className="mono hint">{useSku}</span> · {pool.length} {vw === 'btp' ? 'BTP' : 'món'}
-                <button className="btn btn-o btn-sm" onClick={() => setUseSku('')}>Bỏ lọc ×</button></div>
-            )}
-            {vw !== 'nvl' && (
-              <div className="ns-list">
-                <div className={'ns-r ns-rh' + (vw === 'btp' ? ' btp' : '')}>
-                  <span /><span>{vw === 'btp' ? 'Bán thành phẩm' : 'Món'}</span>
-                  {vw === 'btp' ? <><span className="r ns-hm">Mẻ ra</span><span className="r">Vốn mẻ</span><span className="r">Vốn/ĐVT</span><span className="r ns-hm">Dùng ở</span></>
-                    : <><span className="r ns-hm">Giá bán</span><span className="r">Vốn/ly</span><span className="r">FC%</span><span className="r ns-hm">Lãi gộp</span></>}
-                </div>
-                {groups.map(g => (
-                  <React.Fragment key={g.c || '_'}>
-                    {g.c && (() => {
-                      const f = g.rs.map(r => S(r).fc).filter(x => x != null);
-                      return <div className="ns-grp"><b>{g.c}</b><span>{g.rs.length} món{f.length ? ' · FC TB ' + Math.round(f.reduce((a, b) => a + b, 0) / f.length) + '%' : ''}</span></div>;
-                    })()}
-                    {g.rs.map(r => <React.Fragment key={r.id}>{rowEl(r)}</React.Fragment>)}
-                  </React.Fragment>
-                ))}
-                {!sorted.length && <div className="card-b"><Empty title={rec0.length ? 'Không có dòng nào khớp' : 'Chưa có công thức'} desc={rec0.length ? 'Bỏ bớt bộ lọc.' : 'Khai món ở tab Nhập nhanh.'} /></div>}
-              </div>
-            )}
-          </div>
-          {!admin && <div className="banner" style={{ marginTop: 12 }}><Ic.alert size={15} /> Bạn chỉ xem được — sửa định mức cần quyền quản lý.</div>}
+      <div className="nx-top">
+        <div className="nx-tabs">{TABS.map(([k, l, n]) => <button key={k} type="button" className={view === k ? 'on' : ''} onClick={() => go(k)}>{l}{n != null && <span>{n}</span>}</button>)}</div>
+        <div className="nx-topr">
+          {admin && log.length > 0 && <button className="btn btn-o btn-sm" onClick={() => undo(log[0])} title={'Hoàn tác: ' + log[0].label}>↶ Hoàn tác</button>}
+          {admin && C.drift > 0 && <button className="btn btn-o btn-sm" onClick={syncAll} title="Giá vốn chụp trong công thức lệch với giá danh mục">Áp giá ({C.drift})</button>}
+          {admin && <button className="btn btn-o btn-sm" onClick={() => setBomImp(true)}><Ic.sheet size={13} /> Nạp bộ BOM</button>}
+          {admin && onQuick && <button className="btn btn-o btn-sm" onClick={onQuick}><Ic.plus size={13} /> Mã mới</button>}
+          <button className="btn btn-o btn-sm" onClick={exportCsv}><Ic.sheet size={13} /> CSV</button>
         </div>
-        <div className="ns-side">{NvlPanel}</div>
       </div>
+      {view === 'tq' ? tqEl() : view === 'nvl' ? nvlEl() : view === 'flow' ? flowEl() : listEl()}
+      {!admin && <div className="banner" style={{ marginTop: 12 }}><Ic.alert size={15} /> Bạn chỉ xem được — sửa định mức cần quyền quản lý.</div>}
+      {drawerEl()}
+      {impEl()}
       {bomImp && <BomImport onClose={() => setBomImp(false)} />}
-      {admin && <div className="hint">Gõ số là cả bảng tính lại ngay · Enter hoặc bấm ra ngoài là lưu · Esc huỷ ô đang gõ · Bấm tên nguyên liệu để xem những món dùng nó.</div>}
     </div>
   );
 }
@@ -59921,7 +60514,7 @@ const TITLES = {
   prep: ['Sơ chế bán thành phẩm', 'Định mức từng mẻ nấu, giá vốn và quy trình làm từng bước'],
   layout: ['Thiết kế quán 3D', 'Tự vẽ mặt bằng, quầy, lát sàn và đặt đồ'],
   mats: ['Danh mục nguyên liệu', 'Tên đầy đủ, quy cách, xuất xứ và giá thị trường — AI tra trên Google'],
-  norms: ['Định mức', 'Bàn pha chế, giá vốn từng ly và lượng nguyên liệu phải xuất'],
+  norms: ['Định mức', 'Giá vốn từng ly, định mức món & BTP — sửa là thấy ảnh hưởng ngay'],
   stock: ['Hàng hóa', 'Đếm tồn theo ngày, nhiều người đếm cùng lúc, chốt cuối ngày'],
   purchase: ['Mua hàng', 'Phiếu mua hàng, công nợ và thanh toán nhà cung cấp'],
   poreceipt: ['Nghiệm thu mua hàng', 'Đơn của bộ phận bạn — hàng về thì ký nhận kèm ảnh'],
