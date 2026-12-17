@@ -13591,6 +13591,7 @@ function VoucherImport({ onClose }) {
 
    Loại thứ ba (17/12/2026) — gift: MÃ ĐỔI QUÀ CHO KHÁCH (Free 1 ly). Cùng kho mã / hạn mức / hạn giờ /
    đối soát như hai loại trên, nhưng luồng khác:
+     · KHÔNG có kho riêng: rút chung kho mã Free 1 ly (cùng mã giảm 100% 1 ly bên KiotViet) — SVC_POOL_OF.
      · Người xin PHẢI chụp ảnh thẻ tích điểm của khách đính kèm (ảnh nằm ở ops_vphoto/{mã lượt}, không
        nhét vào lượt cho nhẹ — bot Zalo và các màn lịch sử đọc ops_vreq rất nhiều).
      · Gửi thẳng cho SM (người được bật "Duyệt mã đổi quà (SM)" trong hồ sơ) — SM không cần đang trong
@@ -13607,6 +13608,10 @@ const SVC_DEF = {
 const SVC_TYPES = ['free1', 'pct20', 'gift'];
 /* Loại cần SM duyệt qua ảnh (mã về máy người xin) — khác loại thu ngân xác minh tại quầy (mã ở máy thu ngân) */
 const svcIsGift = (t) => t === 'gift';
+/* Mã đổi quà rút CHUNG kho với Free 1 ly — cùng chiến dịch voucher giảm 100% 1 ly bên KiotViet, không có kho riêng */
+const SVC_POOL_OF = { gift: 'free1' };
+const svcPoolType = (t) => SVC_POOL_OF[t] || t;
+const SVC_POOL_TYPES = SVC_TYPES.filter(t => !SVC_POOL_OF[t]);
 /* Nhân viên ĐANG TRONG CA cũng dùng được voucher — bỏ hẳn hạn chế "chỉ dùng ngoài ca" (kể cả cấu hình cũ đã lưu offShift) */
 const svcCfg = (cfg) => { const c = (cfg && cfg.svc) || {}; const o = {}; SVC_TYPES.forEach(t => { o[t] = { ...SVC_DEF[t], ...(c[t] || {}), offShift: false }; }); return o; };
 const svcYm = (d) => { const x = d ? new Date(d) : new Date(); return x.getFullYear() + '-' + pad(x.getMonth() + 1); };
@@ -13703,8 +13708,8 @@ const svcGiftDoc = (req, code, me, now) => ({ id: req.id, code, empId: req.empId
 const svcVerify = async (req, me) => {
   const now = new Date().toISOString();
   if (cloud && db) {
-    const free = await db.collection(SVC_COL.pool).where('type', '==', req.type).where('used', '==', false).limit(6).get();
-    if (free.empty) throw new Error('Kho mã "' + req.type + '" đã hết — báo quản lý nạp thêm mã');
+    const free = await db.collection(SVC_COL.pool).where('type', '==', svcPoolType(req.type)).where('used', '==', false).limit(6).get();
+    if (free.empty) throw new Error('Kho mã "' + svcPoolType(req.type) + '" đã hết — báo quản lý nạp thêm mã');
     for (const d of free.docs) {
       try {
         return await db.runTransaction(async (tx) => {
@@ -13724,7 +13729,7 @@ const svcVerify = async (req, me) => {
     }
     throw new Error('Mã vừa bị người khác lấy — bấm Xác minh lại');
   }
-  const p = Object.values(SVC_MEM.pool).find(x => x.type === req.type && !x.used);
+  const p = Object.values(SVC_MEM.pool).find(x => x.type === svcPoolType(req.type) && !x.used);
   if (!p) throw new Error('Kho mã đã hết — báo quản lý nạp thêm mã');
   if (!svcLive(SVC_MEM.req[req.id])) throw new Error('Lượt này đã hết hạn hoặc vừa bị huỷ');
   Object.assign(p, { used: true, reqId: req.id, empId: req.empId, usedBy: me.id, usedAt: now });
@@ -13738,8 +13743,8 @@ const svcVerify = async (req, me) => {
 const svcSwap = async (req, me) => {
   const now = new Date().toISOString();
   if (cloud && db) {
-    const free = await db.collection(SVC_COL.pool).where('type', '==', req.type).where('used', '==', false).limit(6).get();
-    if (free.empty) throw new Error('Kho mã "' + req.type + '" đã hết — báo quản lý nạp thêm mã');
+    const free = await db.collection(SVC_COL.pool).where('type', '==', svcPoolType(req.type)).where('used', '==', false).limit(6).get();
+    if (free.empty) throw new Error('Kho mã "' + svcPoolType(req.type) + '" đã hết — báo quản lý nạp thêm mã');
     for (const d of free.docs) {
       try {
         return await db.runTransaction(async (tx) => {
@@ -13762,7 +13767,7 @@ const svcSwap = async (req, me) => {
     throw new Error('Mã vừa bị người khác lấy — bấm lại');
   }
   const r = SVC_MEM.req[req.id];
-  const p = Object.values(SVC_MEM.pool).find(x => x.type === req.type && !x.used);
+  const p = Object.values(SVC_MEM.pool).find(x => x.type === svcPoolType(req.type) && !x.used);
   if (!p) throw new Error('Kho mã đã hết — báo quản lý nạp thêm mã');
   if (r.poolId && SVC_MEM.pool[r.poolId]) Object.assign(SVC_MEM.pool[r.poolId], { bad: true, badAt: now, badBy: me.id });
   Object.assign(p, { used: true, reqId: req.id, empId: req.empId, usedBy: me.id, usedAt: now });
@@ -14302,7 +14307,7 @@ function SvcGiftWatch({ jobs, oks, wait }) {
         <Field label="Lý do nếu từ chối (không bắt buộc)">
           <input className="inp" value={why} onChange={e => setWhy(e.target.value)} placeholder="VD: thẻ chưa đủ dấu, ảnh mờ — chụp lại" />
         </Field>
-        <p className="hint">Bấm <b>Duyệt</b> thì app rút một mã từ kho “Đổi quà” và hiện <b>trên máy {job.empName}</b> để nhập vào POS. Máy bạn không hiện mã.</p>
+        <p className="hint">Bấm <b>Duyệt</b> thì app rút một mã từ kho Free 1 ly (dùng chung) và hiện <b>trên máy {job.empName}</b> để nhập vào POS. Máy bạn không hiện mã.</p>
       </Modal>
     )}
     {sw && (
@@ -14435,7 +14440,8 @@ function SvcPool() {
   };
   return (
     <div className="grid" style={{ gap: 10 }}>
-      <Seg value={type} onChange={setType} options={SVC_TYPES.map(t => ({ v: t, l: C[t].label, n: rows && t === type ? free.length : undefined }))} />
+      <Seg value={type} onChange={setType} options={SVC_POOL_TYPES.map(t => ({ v: t, l: C[t].label + (SVC_TYPES.some(x => SVC_POOL_OF[x] === t) ? ' + đổi quà' : ''), n: rows && t === type ? free.length : undefined }))} />
+      {SVC_TYPES.some(x => SVC_POOL_OF[x] === type) && <p className="hint" style={{ margin: 0 }}>Kho này dùng chung cho <b>{SVC_TYPES.filter(x => SVC_POOL_OF[x] === type).map(x => C[x].label).join(', ')}</b> — mỗi lượt đổi quà SM duyệt cũng rút một mã ở đây.</p>}
       {err ? <div className="svc-warn">Không đọc được kho mã: {err}. Bạn cần được admin bật “Được xác minh voucher” và bấm Cập nhật danh sách.</div> : (<>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <span className={'tag ' + (free.length < 10 ? 't-red' : 't-green')}>Còn trống: <b>{free.length}</b></span>
@@ -14458,7 +14464,7 @@ function SvcPool() {
 
 /* Demo: kho mã mẫu để thử luồng xin — xác minh */
 if (typeof DEMO !== 'undefined' && DEMO) {
-  ['free1', 'pct20', 'gift'].forEach(t => { for (let i = 1; i <= 6; i++) { const id = 'VPDEMO' + t + i; SVC_MEM.pool[id] = { id, type: t, code: ({ free1: 'HHFREE', pct20: 'HH20P', gift: 'HHQUA' })[t] + String(1000 + i), used: false, at: '2026-11-01T00:00:00Z' }; } });
+  ['free1', 'pct20'].forEach(t => { for (let i = 1; i <= 6; i++) { const id = 'VPDEMO' + t + i; SVC_MEM.pool[id] = { id, type: t, code: (t === 'free1' ? 'HHFREE' : 'HH20P') + String(1000 + i), used: false, at: '2026-11-01T00:00:00Z' }; } });
 }
 
 function VoucherView() {
