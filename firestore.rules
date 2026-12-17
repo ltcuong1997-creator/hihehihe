@@ -5,7 +5,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
     /* ops_stock (bản ghi đếm kho từng ngày) đi luật riêng bên dưới — không qua luật chung */
     match /{collection}/{docId=**} {
-      allow read, write: if request.auth != null && !(collection in ['ops_stock', 'ops_vpool', 'ops_vacl',
+      allow read, write: if request.auth != null && !(collection in ['ops_stock', 'ops_vpool', 'ops_vacl', 'ops_vgift',
         'ops_zlink', 'ops_zcode', 'ops_zmsg', 'ops_zquota', 'ops_zguard', 'ops_zgroup']);
     }
 
@@ -21,6 +21,16 @@ service cloud.firestore {
     }
     match /ops_vpool/{id} {
       allow read, write: if request.auth != null
+        && request.auth.token.email in get(/databases/$(database)/documents/ops_vacl/main).data.emails;
+    }
+    /* Mã đổi quà cho khách (17/12/2026): SM duyệt ảnh thẻ tích điểm -> app rút mã khỏi kho và ghi vào
+       ops_vgift/{mã lượt} cho NGƯỜI XIN đọc. Chỉ chính người xin (so email, chữ thường) và người cầm kho đọc;
+       chỉ người cầm kho ghi (ghi trong cùng giao dịch rút mã). Ảnh thẻ ở ops_vphoto đi luật chung. */
+    match /ops_vgift/{id} {
+      allow read: if request.auth != null && request.auth.token.email != null
+        && (request.auth.token.email.lower() == resource.data.empEmail
+          || request.auth.token.email in get(/databases/$(database)/documents/ops_vacl/main).data.emails);
+      allow write: if request.auth != null
         && request.auth.token.email in get(/databases/$(database)/documents/ops_vacl/main).data.emails;
     }
 
