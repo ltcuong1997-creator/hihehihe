@@ -6034,6 +6034,17 @@ html.zs-min .qr-c{animation:qr-in .7s var(--zs-spring) forwards;animation-delay:
 .svc-left{font-size:20px;font-weight:800;color:#7A4A00}
 .svc-code{font-size:34px;font-weight:900;letter-spacing:.12em;text-align:center;padding:18px 10px;margin:4px 0 10px;border:2px dashed var(--brand,#18484A);border-radius:16px;color:var(--brand-dark,#123a3b);user-select:all}
 .svc-replay{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:80;border:0;border-radius:999px;background:#1A1A1A;color:#fff;font:inherit;font-weight:700;font-size:13px;padding:10px 16px;box-shadow:0 8px 22px rgba(0,0,0,.25);cursor:pointer}
+/* Mã đổi quà cho khách (17/12/2026) */
+.svc-card.gift .svc-badge{font-size:14px;background:linear-gradient(140deg,#2E9E6A,#1F5E3A)}
+.svc-replay.svc-replay-gift{bottom:calc(132px + env(safe-area-inset-bottom));background:#1F5E3A}
+.svc-gift-ok{display:grid;gap:6px}
+.svc-gift-ok .svc-code{margin:2px 0;padding:12px 8px;font-size:28px;background:#fff;cursor:pointer}
+.svc-gift-ok .btn{margin-left:0}
+.svc-gift-act{display:flex;gap:6px;flex-wrap:wrap}
+.svc-gift-prev{background-size:contain;background-repeat:no-repeat;background-position:center}
+.svc-gift-photo{margin:12px 0 6px;border-radius:14px;background:#F4F1EE;display:flex;align-items:center;justify-content:center;min-height:120px;overflow:auto}
+.svc-gift-photo img{display:block;max-width:100%;max-height:46vh;object-fit:contain;cursor:zoom-in}
+.svc-gift-photo.big img{max-height:none;cursor:zoom-out}
 .kvs-help p{margin:0}
 .kvs-help ol{margin:0;padding-left:20px;display:grid;gap:4px}
 .kvs-help a{color:var(--brand);font-weight:600}
@@ -13576,13 +13587,26 @@ function VoucherImport({ onClose }) {
      · Kho mã (ops_vpool) khoá bằng luật Firestore: chỉ email trong ops_vacl/main.emails đọc/ghi được
        (người được admin bật "Được xác minh voucher" + admin). Xem firestore.rules.
      · Lượt xin (ops_vreq) KHÔNG chứa mã — chỉ giữ poolId — để ai đọc lượt cũng không thấy mã.
-     · Đối soát: robot KiotViet tìm mã đã cấp trong hoá đơn thật rồi ghi inv* vào lượt (sync.mjs). */
-const SVC_COL = { req: 'ops_vreq', pool: 'ops_vpool', acl: 'ops_vacl' };
+     · Đối soát: robot KiotViet tìm mã đã cấp trong hoá đơn thật rồi ghi inv* vào lượt (sync.mjs).
+
+   Loại thứ ba (17/12/2026) — gift: MÃ ĐỔI QUÀ CHO KHÁCH (Free 1 ly). Cùng kho mã / hạn mức / hạn giờ /
+   đối soát như hai loại trên, nhưng luồng khác:
+     · Người xin PHẢI chụp ảnh thẻ tích điểm của khách đính kèm (ảnh nằm ở ops_vphoto/{mã lượt}, không
+       nhét vào lượt cho nhẹ — bot Zalo và các màn lịch sử đọc ops_vreq rất nhiều).
+     · Gửi thẳng cho SM (người được bật "Duyệt mã đổi quà (SM)" trong hồ sơ) — SM không cần đang trong
+       ca, chỉ cần xem ảnh thẻ thấy hợp lệ là bấm Duyệt.
+     · Duyệt xong mã hiện trên MÁY NGƯỜI XIN (để nhập vào POS cho khách), không hiện trên máy SM. Mã ghi
+       vào ops_vgift/{mã lượt} ngay trong giao dịch rút mã — luật Firestore chỉ cho chính người xin (theo
+       email) và người cầm kho đọc. KiotViet không nhận mã thì người xin bấm báo, máy SM hiện hỏi đổi mã. */
+const SVC_COL = { req: 'ops_vreq', pool: 'ops_vpool', acl: 'ops_vacl', gift: 'ops_vgift', photo: 'ops_vphoto' };
 const SVC_DEF = {
   free1: { on: true, label: 'Free 1 ly nước', short: 'FREE 1 LY', quota: 8, week: 2, mins: 60, offShift: false, desc: 'Tặng 1 ly nước bất kỳ' },
   pct20: { on: true, label: 'Giảm 20% tổng bill', short: '20%', quota: 0, week: 0, mins: 60, offShift: false, desc: 'Giảm 20% tổng hoá đơn của bàn' },
+  gift: { on: true, label: 'Đổi quà cho khách (Free 1 ly)', short: 'ĐỔI QUÀ', quota: 0, week: 0, mins: 60, offShift: false, desc: 'Khách đổi thẻ tích điểm lấy 1 ly nước' },
 };
-const SVC_TYPES = ['free1', 'pct20'];
+const SVC_TYPES = ['free1', 'pct20', 'gift'];
+/* Loại cần SM duyệt qua ảnh (mã về máy người xin) — khác loại thu ngân xác minh tại quầy (mã ở máy thu ngân) */
+const svcIsGift = (t) => t === 'gift';
 /* Nhân viên ĐANG TRONG CA cũng dùng được voucher — bỏ hẳn hạn chế "chỉ dùng ngoài ca" (kể cả cấu hình cũ đã lưu offShift) */
 const svcCfg = (cfg) => { const c = (cfg && cfg.svc) || {}; const o = {}; SVC_TYPES.forEach(t => { o[t] = { ...SVC_DEF[t], ...(c[t] || {}), offShift: false }; }); return o; };
 const svcYm = (d) => { const x = d ? new Date(d) : new Date(); return x.getFullYear() + '-' + pad(x.getMonth() + 1); };
@@ -13623,7 +13647,7 @@ const svcOnDuty = (cfg, sched, att, employees, now) => {
 };
 
 /* ---- Kho dữ liệu: Firestore khi chạy thật, bộ nhớ trong máy khi chạy demo ---- */
-const SVC_MEM = { req: {}, pool: {}, acl: {}, subs: new Set() };
+const SVC_MEM = { req: {}, pool: {}, acl: {}, gift: {}, photo: {}, subs: new Set() };
 const svcMemFire = () => SVC_MEM.subs.forEach(f => { try { f(); } catch (e) {} });
 const svcPut = (k, id, data) => {
   if (cloud && db) return db.collection(SVC_COL[k]).doc(id).set(data, { merge: true }).catch(e => { wErr('putDoc', SVC_COL[k], id, e); throw e; });
@@ -13665,6 +13689,15 @@ const svcPoolGet = async (id) => {
   if (cloud && db) { const s = await db.collection(SVC_COL.pool).doc(id).get(); return s.exists ? s.data() : null; }
   return SVC_MEM.pool[id] || null;
 };
+/* Đọc một doc theo mã lượt ở ops_vgift (mã đổi quà — chỉ người xin + người cầm kho đọc được) hoặc
+   ops_vphoto (ảnh thẻ tích điểm) */
+const svcDocGet = async (k, id) => {
+  if (!id) return null;
+  if (cloud && db) { const s = await db.collection(SVC_COL[k]).doc(id).get(); return s.exists ? s.data() : null; }
+  return SVC_MEM[k][id] || null;
+};
+/* Bản ghi mã đổi quà giao cho người xin — viết trong cùng giao dịch rút mã */
+const svcGiftDoc = (req, code, me, now) => ({ id: req.id, code, empId: req.empId, empEmail: String(req.empEmail || '').trim().toLowerCase(), by: me.id, at: now });
 /* Xác minh: rút MỘT mã còn trống và chốt lượt trong cùng một giao dịch — hai thu ngân bấm cùng lúc
    không thể lấy trùng mã, lượt đã hết hạn / bị huỷ giữa chừng thì không rút. */
 const svcVerify = async (req, me) => {
@@ -13681,6 +13714,7 @@ const svcVerify = async (req, me) => {
           if (!p.exists || p.data().used) throw new Error('TAKEN');
           tx.update(pr, { used: true, reqId: req.id, empId: req.empId, usedBy: me.id, usedAt: now });
           tx.update(rr, { status: 'ok', okAt: now, poolId: d.id });
+          if (svcIsGift(req.type)) tx.set(db.collection(SVC_COL.gift).doc(req.id), svcGiftDoc(req, p.data().code, me, now));
           return p.data().code;
         });
       } catch (e) {
@@ -13695,6 +13729,7 @@ const svcVerify = async (req, me) => {
   if (!svcLive(SVC_MEM.req[req.id])) throw new Error('Lượt này đã hết hạn hoặc vừa bị huỷ');
   Object.assign(p, { used: true, reqId: req.id, empId: req.empId, usedBy: me.id, usedAt: now });
   Object.assign(SVC_MEM.req[req.id], { status: 'ok', okAt: now, poolId: p.id });
+  if (svcIsGift(req.type)) SVC_MEM.gift[req.id] = svcGiftDoc(req, p.code, me, now);
   svcMemFire();
   return p.code;
 };
@@ -13715,7 +13750,8 @@ const svcSwap = async (req, me) => {
           const old = r.data().poolId;
           if (old) tx.set(db.collection(SVC_COL.pool).doc(old), { bad: true, badAt: now, badBy: me.id }, { merge: true });
           tx.update(pr, { used: true, reqId: req.id, empId: req.empId, usedBy: me.id, usedAt: now });
-          tx.update(rr, { poolId: d.id, swaps: (+r.data().swaps || 0) + 1, badPools: [...(r.data().badPools || []), ...(old ? [old] : [])] });
+          tx.update(rr, { poolId: d.id, swaps: (+r.data().swaps || 0) + 1, badPools: [...(r.data().badPools || []), ...(old ? [old] : [])], swapAsk: false });
+          if (svcIsGift(req.type)) tx.set(db.collection(SVC_COL.gift).doc(req.id), svcGiftDoc({ ...r.data(), id: req.id }, p.data().code, me, now));
           return p.data().code;
         });
       } catch (e) {
@@ -13730,7 +13766,8 @@ const svcSwap = async (req, me) => {
   if (!p) throw new Error('Kho mã đã hết — báo quản lý nạp thêm mã');
   if (r.poolId && SVC_MEM.pool[r.poolId]) Object.assign(SVC_MEM.pool[r.poolId], { bad: true, badAt: now, badBy: me.id });
   Object.assign(p, { used: true, reqId: req.id, empId: req.empId, usedBy: me.id, usedAt: now });
-  Object.assign(r, { poolId: p.id, swaps: (+r.swaps || 0) + 1 });
+  Object.assign(r, { poolId: p.id, swaps: (+r.swaps || 0) + 1, swapAsk: false });
+  if (svcIsGift(req.type)) SVC_MEM.gift[req.id] = svcGiftDoc(r, p.code, me, now);
   svcMemFire();
   return p.code;
 };
@@ -13738,14 +13775,15 @@ const svcSwap = async (req, me) => {
 const svcRelease = async (req, me, why) => {
   const now = new Date().toISOString();
   await svcPut('req', req.id, { status: 'cancel', endAt: now, cancelBy: me.id, cancelWhy: why || '' });
-  if (req.poolId) await svcPut('pool', req.poolId, { used: false, reqId: '', empId: '', usedBy: '', usedAt: '', freedAt: now, freedBy: me.id }).catch(() => {});
+  /* Mã đổi quà đã hiện trên máy người xin rồi -> KHÔNG trả về kho (người đó vẫn cầm mã, trả về là một mã hai người dùng) */
+  if (req.poolId && !svcIsGift(req.type)) await svcPut('pool', req.poolId, { used: false, reqId: '', empId: '', usedBy: '', usedAt: '', freedAt: now, freedBy: me.id }).catch(() => {});
 };
-/* Danh sách được cầm mã = người bật "Được xác minh voucher" + admin (email chữ thường) */
+/* Danh sách được cầm mã = người bật "Được xác minh voucher" + SM duyệt mã đổi quà + admin (email chữ thường) */
 const svcAclWant = (employees) => {
   const ok = (e) => e && e.status !== 'off' && e.email;
   const em = (e) => String(e.email).trim().toLowerCase();
   return {
-    emails: [...new Set((employees || []).filter(e => ok(e) && (e.vcVerify || e.role === 'ADMIN')).map(em))].sort(),
+    emails: [...new Set((employees || []).filter(e => ok(e) && (e.vcVerify || e.vcGift || e.role === 'ADMIN')).map(em))].sort(),
     admins: [...new Set((employees || []).filter(e => ok(e) && e.role === 'ADMIN').map(em))].sort(),
   };
 };
@@ -13778,8 +13816,9 @@ function SvcCards() {
   const wk0 = svcWeekStart(), prevYm = svcYm(wk0) !== ym ? svcYm(wk0) : null;
   const prev = useSvcReqs({ empId: user.id, ym: prevYm || '-' }, !!prevYm);
   const [ask, setAsk] = useState(null);
-  const pend = (mine || []).find(r => svcLive(r));
-  useSvcTick(!!pend || (mine || []).some(r => r.status === 'ok' && new Date(r.expireAt) > new Date()));
+  /* Lượt chờ của mã đổi quà (chờ SM) và của voucher nhân viên (chờ thu ngân) không chặn lẫn nhau */
+  const pendOf = (t) => (mine || []).find(r => svcLive(r) && svcIsGift(r.type) === svcIsGift(t));
+  useSvcTick((mine || []).some(r => svcLive(r)) || (mine || []).some(r => r.status === 'ok' && new Date(r.expireAt) > new Date()));
   const types = SVC_TYPES.filter(t => C[t].on);
   if (!types.length) return null;
   const cancel = (r) => svcPut('req', r.id, { status: 'cancel', endAt: new Date().toISOString() }).then(() => toast('Đã huỷ lượt — không bị trừ lượt'));
@@ -13787,10 +13826,12 @@ function SvcCards() {
     <div className="svc-wrap">
       {types.map(t => {
         const T = C[t];
+        const pend = pendOf(t);
         const used = (mine || []).filter(r => r.type === t && r.status === 'ok').length;
         const left = T.quota > 0 ? Math.max(0, T.quota - used) : null;
         const usedW = [...(mine || []), ...(prev || [])].filter(r => r.type === t && r.status === 'ok' && new Date(r.okAt || r.at) >= wk0).length;
         const leftW = T.week > 0 ? Math.max(0, T.week - usedW) : null;
+        if (svcIsGift(t)) return <SvcGiftCard key={t} T={T} t={t} mine={mine} left={left} leftW={leftW} loading={mine == null || (!!prevYm && prev == null)} onAsk={() => setAsk(t)} onCancel={cancel} />;
         const cur = (mine || []).filter(r => r.type === t).sort((a, b) => String(b.at).localeCompare(String(a.at)))[0];
         const live = cur && svcLive(cur);
         const okFresh = cur && cur.status === 'ok' && new Date(cur.expireAt) > new Date();
@@ -13826,8 +13867,202 @@ function SvcCards() {
           </div>
         );
       })}
-      {ask && <SvcAskModal type={ask} onClose={() => setAsk(null)} />}
+      {ask && (svcIsGift(ask) ? <SvcGiftAsk type={ask} onClose={() => setAsk(null)} /> : <SvcAskModal type={ask} onClose={() => setAsk(null)} />)}
     </div>
+  );
+}
+
+/* ---- Thẻ "Đổi quà cho khách" ----
+   Khác thẻ voucher nhân viên: một người có thể phục vụ nhiều khách liên tiếp, nên mã đã duyệt KHÔNG khoá
+   nút lấy mã mới — mỗi mã còn hạn hiện thành một dòng riêng cho tới khi bấm "Đã nhập xong" hoặc hết giờ. */
+function SvcGiftCard({ T, t, mine, left, leftW, loading, onAsk, onCancel }) {
+  const { employees } = useApp();
+  const list = (mine || []).filter(r => r.type === t).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  const pend = list.find(r => svcLive(r));
+  const fresh = list.filter(r => r.status === 'ok' && !r.doneAt && new Date(r.expireAt) > new Date());
+  const last = list[0];
+  const lastSt = last && svcStOf(last);
+  const sm = pend && employees.find(e => e.id === pend.cashierId);
+  return (
+    <div className={'svc-card ' + t}>
+      <div className="svc-badge">{T.short}</div>
+      <div className="svc-body">
+        <b>{T.label}</b>
+        <span>{T.desc} · chụp ảnh thẻ tích điểm, SM duyệt là mã hiện trên máy bạn · {T.week > 0 && <>tuần này còn <em>{leftW}</em>/{T.week} · </>}{T.quota > 0 ? <>tháng này còn <em>{left}</em>/{T.quota} lượt</> : (T.week > 0 ? 'không giới hạn tháng' : 'không giới hạn lượt')} · hiệu lực {T.mins} phút</span>
+        {pend && (
+          <div className="svc-st wait">
+            Đang chờ SM <b>{sm ? sm.name : pend.cashierName}</b> duyệt ảnh thẻ · còn <b className="mono">{svcMmss(new Date(pend.expireAt) - Date.now())}</b>
+            <button className="btn btn-o btn-sm" onClick={() => onCancel(pend)}>Huỷ</button>
+            {Date.now() - new Date(pend.at) > 180000 && <div className="hint" style={{ width: '100%' }}>SM chưa duyệt? Gọi nhắc SM mở app, hoặc bấm <b>Huỷ</b> (không bị trừ lượt) rồi gửi cho SM khác.</div>}
+          </div>
+        )}
+        {fresh.map(r => <SvcGiftCode key={r.id} req={r} />)}
+        {!pend && last && ['no', 'exp'].includes(lastSt) && last.at && (Date.now() - new Date(last.at) < 3 * 3600e3) && (
+          <div className="svc-st no">
+            {lastSt === 'no' ? <>SM đã từ chối lượt vừa rồi{last.noWhy ? <> — lý do: <b>{last.noWhy}</b></> : null}</> : 'Lượt vừa rồi đã hết hạn mà SM chưa duyệt'} — không bị trừ lượt, gửi lại được.
+          </div>
+        )}
+      </div>
+      <button className="btn btn-p" disabled={loading || !!pend || left === 0 || leftW === 0}
+        title={pend ? 'Đang có một lượt chờ SM duyệt' : left === 0 ? 'Đã hết lượt tháng này' : leftW === 0 ? 'Đã hết lượt tuần này' : ''}
+        onClick={onAsk}><Ic.camera size={15} /> Lấy mã đổi quà</button>
+    </div>
+  );
+}
+
+/* Mã đổi quà đã duyệt — hiện TRÊN MÁY NGƯỜI XIN để nhập vào POS. Đọc ops_vgift/{lượt} (luật chỉ cho chính
+   người xin đọc); SM đổi mã thì lượt tăng `swaps` -> đọc lại. */
+function SvcGiftCode({ req }) {
+  const { toast } = useApp();
+  const [code, setCode] = useState(null);
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    let dead = false; setErr('');
+    svcDocGet('gift', req.id).then(d => { if (!dead) { if (d && d.code) setCode(d.code); else setErr('Chưa đọc được mã — đợi vài giây hoặc tải lại trang'); } })
+      .catch(e => { if (!dead) setErr('Không đọc được mã: ' + (e.message || e)); });
+    return () => { dead = true; };
+  }, [req.id, req.swaps || 0, req.poolId]);
+  const copy = () => { try { navigator.clipboard.writeText(code); toast('Đã chép mã'); } catch (e) {} };
+  const askSwap = async () => {
+    if (!(await zsAsk('KiotViet không nhận mã ' + code + '? App sẽ báo SM ' + (req.cashierName || '') + ' cấp mã khác cho lượt này.'))) return;
+    setBusy(true);
+    try { await svcPut('req', req.id, { swapAsk: true, swapAskAt: new Date().toISOString() }); toast('Đã báo SM — chờ SM bấm đổi mã'); }
+    catch (e) { toast(svcErrVi(e)); } finally { setBusy(false); }
+  };
+  const done = () => svcPut('req', req.id, { doneAt: new Date().toISOString() }).then(() => toast('Đã cất mã khỏi màn hình'));
+  return (
+    <div className="svc-st ok svc-gift-ok">
+      <div style={{ width: '100%' }}><b>SM {req.cashierName} đã duyệt</b> — nhập mã này vào POS cho khách. Còn <b className="mono">{svcMmss(new Date(req.expireAt) - Date.now())}</b></div>
+      {code ? <div className="svc-code mono" onClick={copy} title="Bấm để chép mã">{code}</div>
+        : <div className="hint" style={{ width: '100%' }}>{err || 'Đang lấy mã…'}</div>}
+      {req.swapAsk
+        ? <div className="hint" style={{ width: '100%' }}>Đã báo KiotViet không nhận mã — đang chờ SM cấp mã khác…</div>
+        : <div className="svc-gift-act">
+            <button className="btn btn-o btn-sm" disabled={!code} onClick={copy}>Chép mã</button>
+            <button className="btn btn-o btn-sm" disabled={!code || busy} onClick={askSwap}>KiotViet không nhận mã</button>
+            <button className="btn btn-p btn-sm" disabled={!code} onClick={done}>Đã nhập xong</button>
+          </div>}
+    </div>
+  );
+}
+
+/* ---- Hộp thoại lấy mã đổi quà: chụp ảnh thẻ tích điểm -> chọn SM -> gửi ---- */
+function SvcGiftAsk({ type, onClose }) {
+  const { user, cfg, att, employees, sched, toast } = useApp();
+  const T = svcCfg(cfg)[type];
+  const [photo, setPhoto] = useState('');
+  const [photoFrom, setPhotoFrom] = useState('');
+  const [note, setNote] = useState('');
+  const [up, setUp] = useState(false);
+  const [step, setStep] = useState(1);
+  const [code, setCode] = useState('');
+  const [manual, setManual] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const camRef = useRef(null), libRef = useRef(null);
+  /* SM cùng chi nhánh với người xin lên trước, ai đang trong ca lên trước nữa */
+  const duty = svcOnDuty(cfg, sched, att, employees);
+  const myBr = user.branches || [];
+  const sms = employees.filter(e => e.vcGift && e.status !== 'off' && e.id !== user.id)
+    .map(e => ({ e, same: (e.branches || []).some(b => myBr.includes(b)), on: duty.some(x => x.e.id === e.id) }))
+    .sort((a, b) => (b.same - a.same) || (b.on - a.on) || String(a.e.name).localeCompare(String(b.e.name), 'vi'));
+  const pick = async (e, from) => {
+    const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+    setUp(true);
+    try {
+      if (driveCfg(cfg).gasUrl) {
+        try { const r = await uploadDrive(cfg, file, { name: 'DOIQUA-' + (user.code || user.id) + '-' + Date.now(), sub: 'The tich diem doi qua' }); setPhoto(r.url); setPhotoFrom(from); return; }
+        catch (err) { toast(err.message || 'Lỗi tải Drive — lưu ảnh trong app'); }
+      }
+      /* Ảnh thẻ phải đọc được số điểm / con dấu -> giữ 1100px như ảnh bằng chứng chấm công */
+      setPhoto(await shrinkImage(file, 1100, 0.62)); setPhotoFrom(from);
+    } catch (err) { toast('Không đọc được ảnh — chụp lại'); }
+    finally { setUp(false); }
+  };
+  const send = async (pickSm) => {
+    const k = code.trim().toUpperCase();
+    const c = pickSm || employees.find(e => String(e.code || '').toUpperCase() === k && e.status !== 'off');
+    if (!photo) return toast('Chụp ảnh thẻ tích điểm của khách trước');
+    if (!c) return toast('Không có nhân viên nào mang mã ' + k);
+    if (c.id === user.id) return toast('Không tự duyệt cho chính mình được');
+    if (!c.vcGift) return toast(c.name + ' chưa được bật quyền duyệt mã đổi quà (SM)');
+    setBusy(true);
+    const now = new Date(), id = uid('VR');
+    const r = { id, type, empId: user.id, empName: user.name, empCode: user.code || '', empEmail: String(user.email || '').trim().toLowerCase(),
+      ym: svcYm(now), at: now.toISOString(), expireAt: new Date(now.getTime() + T.mins * 60000).toISOString(),
+      cashierId: c.id, cashierName: c.name, status: 'wait', hasPhoto: true, photoFrom, note: note.trim(),
+      branchId: myBr[0] || '' };
+    try {
+      /* Ảnh ghi TRƯỚC lượt: máy SM nhận lượt là đọc được ảnh ngay */
+      await svcPut('photo', id, { id, photo, empId: user.id, at: r.at });
+      await svcPut('req', id, r);
+      notifySend(cfg, c, 'Duyệt mã đổi quà', user.name + ' gửi ảnh thẻ tích điểm của khách — mở app để duyệt', '/');
+      toast('Đã gửi cho SM ' + c.name + ' — duyệt xong mã sẽ hiện ở đây');
+      onClose();
+    } catch (e) { toast('Chưa gửi được: ' + (e.message || e)); } finally { setBusy(false); }
+  };
+  return (
+    <Modal title="Lấy mã đổi quà cho khách" sub={T.desc + ' · SM duyệt ảnh thẻ xong mã hiện trên máy bạn · hiệu lực ' + T.mins + ' phút'} onClose={onClose}
+      footer={step === 1 ? <>
+        <button className="btn btn-o" onClick={onClose}>Để sau</button>
+        <button className="btn btn-p" disabled={!photo || up} onClick={() => setStep(2)}>Tiếp — chọn SM duyệt</button>
+      </> : <>
+        <button className="btn btn-o" onClick={() => setStep(1)}>Quay lại</button>
+        {(manual || !sms.length) && <button className="btn btn-p" disabled={!code.trim() || busy} onClick={() => send()}>Gửi cho SM</button>}
+      </>}>
+      {step === 1 ? (
+        <div className="svc-rules">
+          <p>Chụp <b>rõ nguyên thẻ tích điểm</b> khách đưa (thấy đủ số ô / con dấu). SM sẽ xem ảnh này để duyệt.</p>
+          <div className="if-photo">
+            {photo
+              ? <div className="if-photo-prev svc-gift-prev" style={{ backgroundImage: `url(${imgUrl(photo)})` }} />
+              : <div className="if-photo-empty"><Ic.camera size={26} /><span>Chưa có ảnh thẻ — bắt buộc</span></div>}
+            <div style={{ marginTop: 10, display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
+              <button type="button" className="btn btn-o btn-sm" disabled={up} onClick={() => camRef.current.click()}>
+                <Ic.camera size={15} /> {up ? 'Đang tải…' : (photo ? 'Chụp lại' : 'Chụp ảnh thẻ')}
+              </button>
+              <button type="button" className="btn btn-o btn-sm" disabled={up} onClick={() => libRef.current.click()}>
+                <Ic.upload size={15} /> Chọn từ máy
+              </button>
+            </div>
+            <input ref={camRef} type="file" accept="image/*" capture="environment" hidden onChange={e => pick(e, 'camera')} />
+            <input ref={libRef} type="file" accept="image/*" hidden onChange={e => pick(e, 'library')} />
+            {photo && <div className="hint" style={{ textAlign: 'center', marginTop: 6 }}>{photoFrom === 'library' ? 'Ảnh chọn từ máy' : 'Ảnh chụp tại chỗ'} — SM sẽ thấy thông tin này</div>}
+          </div>
+          <Field label="Ghi chú cho SM (không bắt buộc)">
+            <input className="inp" value={note} onChange={e => setNote(e.target.value)} placeholder="VD: khách tên Lan, bàn 5, thẻ đủ 10 dấu" />
+          </Field>
+          <ul>
+            <li>Mỗi thẻ đủ điều kiện chỉ đổi <b>một lần</b>. Đổi xong nhớ đóng dấu / thu thẻ theo quy định quán.</li>
+            <li>Hệ thống <b>đối chiếu ngược với hoá đơn KiotViet</b>. Lấy mã khống thì huỷ quyền và xử lý kỷ luật.</li>
+          </ul>
+        </div>
+      ) : (
+        <div className="svc-rules">
+          <p>Chọn <b>SM duyệt</b>. Máy của SM sẽ hiện ảnh thẻ — SM bấm Duyệt là mã hiện ngay trên máy bạn.</p>
+          {sms.length > 0 ? (
+            <div className="svc-pick">
+              {sms.map(x => (
+                <button key={x.e.id} type="button" disabled={busy} onClick={() => send(x.e)}>
+                  <Avatar name={x.e.name} src={x.e.avatar} size="lg" />
+                  <b>{x.e.name}</b>
+                  <small>{(x.e.branches || []).map(b => branchOf(b).code).filter(Boolean).join(' · ')}</small>
+                  {x.on && <i>Đang trong ca</i>}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="svc-warn">Chưa có ai được bật quyền <b>“Duyệt mã đổi quà (SM)”</b>. Báo quản lý bật trong hồ sơ nhân sự, hoặc nhập mã nhân viên của SM bên dưới.</div>
+          )}
+          {!manual && sms.length > 0 && <button type="button" className="btn btn-o btn-sm" style={{ justifySelf: 'start' }} onClick={() => setManual(true)}>Không thấy SM cần tìm? Nhập mã nhân viên</button>}
+          {(manual || !sms.length) && (
+            <Field label="Mã nhân viên của SM" hint="Hỏi trực tiếp, đừng đoán">
+              <input className="inp mono" autoFocus value={code} onChange={e => setCode(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && code.trim()) send(); }} placeholder="Mã nhân viên" />
+            </Field>
+          )}
+        </div>
+      )}
+    </Modal>
   );
 }
 
@@ -13913,12 +14148,13 @@ function SvcAskModal({ type, onClose }) {
 function SvcCashierWatch() {
   const { user, cfg, att, employees, sched, toast } = useApp();
   const jobs = useSvcReqs({ cashierId: user.id, status: 'wait' }, !!user.id);
-  const live = (jobs || []).filter(r => svcLive(r)).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  /* Lượt mã đổi quà (gửi cho SM) đi popup riêng — SvcGiftWatch ở cuối, dùng chung hai luồng nghe này */
+  const live = (jobs || []).filter(r => svcLive(r) && !svcIsGift(r.type)).sort((a, b) => String(a.at).localeCompare(String(b.at)));
   const [hide, setHide] = useState({});
   const [shown, setShown] = useState(null);    /* { name, label, code, expireAt } — mã vừa cấp */
   const [busy, setBusy] = useState(false);
   const mineOk = useSvcReqs({ cashierId: user.id, status: 'ok' }, !!user.id);
-  const recent = (mineOk || []).filter(r => new Date(r.expireAt) > new Date()).sort((a, b) => String(b.okAt).localeCompare(String(a.okAt)));
+  const recent = (mineOk || []).filter(r => !svcIsGift(r.type) && new Date(r.expireAt) > new Date()).sort((a, b) => String(b.okAt).localeCompare(String(a.okAt)));
   useSvcTick(live.length > 0 || !!shown || recent.length > 0);
   const seen = useRef({});
   useEffect(() => { live.forEach(r => { if (!seen.current[r.id]) { seen.current[r.id] = 1; toast('🎟️ ' + r.empName + ' xin dùng voucher — cần bạn xác minh'); } }); }, [live.map(r => r.id).join()]);
@@ -13995,7 +14231,92 @@ function SvcCashierWatch() {
     {!shown && recent.length > 0 && (
       <button className="svc-replay" onClick={() => replay(recent[0])}>🎟️ Xem lại mã · {recent[0].empName}</button>
     )}
+    <SvcGiftWatch jobs={jobs} oks={mineOk} wait={!!job || !!shown} />
     {user.role === 'ADMIN' && <SvcAclAuto />}
+  </>);
+}
+
+/* ---- Popup trên máy SM: duyệt mã đổi quà qua ảnh thẻ tích điểm + đổi mã khi KiotViet không nhận ----
+   SM KHÔNG cần đang trong ca (có thể duyệt từ xa) và KHÔNG thấy mã: duyệt xong mã về thẳng máy người xin.
+   `wait` = máy đang mở popup xác minh voucher nhân viên -> đợi xong cái đó rồi mới hiện, khỏi chồng hai hộp. */
+function SvcGiftWatch({ jobs, oks, wait }) {
+  const { user, employees, toast } = useApp();
+  const [hide, setHide] = useState({});
+  const [busy, setBusy] = useState(false);
+  const [why, setWhy] = useState('');
+  const [photo, setPhoto] = useState(null);   /* { id, url } | { id, err } */
+  const [big, setBig] = useState(false);
+  const all = (jobs || []).filter(r => svcIsGift(r.type) && svcLive(r)).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  const swaps = (oks || []).filter(r => svcIsGift(r.type) && r.swapAsk && new Date(r.expireAt) > new Date());
+  const job = all.find(r => !hide[r.id]);
+  const sw = !job ? swaps.find(r => !hide['s' + r.id]) : null;
+  const hidden = all.filter(r => hide[r.id]).length + swaps.filter(r => hide['s' + r.id]).length;
+  useSvcTick(all.length > 0);
+  const seen = useRef({});
+  useEffect(() => { all.forEach(r => { if (!seen.current[r.id]) { seen.current[r.id] = 1; toast('🎁 ' + r.empName + ' gửi ảnh thẻ tích điểm — cần SM duyệt mã đổi quà'); } }); }, [all.map(r => r.id).join()]);
+  useEffect(() => {
+    setWhy(''); setBig(false);
+    if (!job) { setPhoto(null); return; }
+    let dead = false; setPhoto(null);
+    svcDocGet('photo', job.id).then(d => { if (!dead) setPhoto(d && d.photo ? { id: job.id, url: d.photo } : { id: job.id, err: 'Lượt này không có ảnh thẻ' }); })
+      .catch(e => { if (!dead) setPhoto({ id: job.id, err: 'Không tải được ảnh: ' + (e.message || e) }); });
+    return () => { dead = true; };
+  }, [job && job.id]);
+  if (wait) return null;
+  const decide = async (ok) => {
+    if (!job) return;
+    setBusy(true);
+    try {
+      if (!ok) { await svcPut('req', job.id, { status: 'no', endAt: new Date().toISOString(), noWhy: why.trim() }); toast('Đã từ chối — ' + job.empName + ' không bị trừ lượt'); }
+      else { await svcVerify(job, user); toast('Đã duyệt — mã đổi quà đã hiện trên máy ' + job.empName); }
+    } catch (e) { toast(svcErrVi(e)); } finally { setBusy(false); }
+  };
+  const doSwap = async (ok) => {
+    if (!sw) return;
+    setBusy(true);
+    try {
+      if (!ok) { await svcPut('req', sw.id, { swapAsk: false }); toast('Đã bỏ qua yêu cầu đổi mã'); }
+      else { await svcSwap(sw, user); toast('Đã cấp mã khác — mã mới hiện trên máy ' + sw.empName); }
+    } catch (e) { toast(svcErrVi(e)); } finally { setBusy(false); }
+  };
+  const emp = job && employees.find(e => e.id === job.empId);
+  return (<>
+    {job && (
+      <Modal title="Duyệt mã đổi quà cho khách" sub={'Lượt xin của ' + job.empName + ' — xem kỹ ảnh thẻ tích điểm rồi mới bấm Duyệt'} onClose={() => setHide(h => ({ ...h, [job.id]: 1 }))}
+        footer={<>
+          <button className="btn btn-o" disabled={busy} onClick={() => decide(false)}>Từ chối</button>
+          <button className="btn btn-p" disabled={busy || !photo || !photo.url} onClick={() => decide(true)}><Ic.check size={15} /> {busy ? 'Đang xử lý…' : 'Duyệt — gửi mã'}</button>
+        </>}>
+        <div className="svc-who">
+          <Avatar name={job.empName} src={emp && emp.avatar} size="lg" />
+          <div><b>{job.empName}</b><span className="mono">{job.empCode}</span><span>{job.branchId ? branchOf(job.branchId).name + ' · ' : ''}gửi lúc {fmtTime(new Date(job.at))}</span></div>
+          <div className="svc-left mono">còn {svcMmss(new Date(job.expireAt) - Date.now())}</div>
+        </div>
+        <div className={'svc-gift-photo' + (big ? ' big' : '')}>
+          {!photo ? <div className="hint">Đang tải ảnh thẻ…</div>
+            : photo.err ? <div className="svc-warn">{photo.err}</div>
+            : <img src={imgUrl(photo.url)} alt="Ảnh thẻ tích điểm của khách" onClick={() => setBig(b => !b)} title="Bấm để phóng to / thu nhỏ" />}
+        </div>
+        <div className="hint" style={{ textAlign: 'center' }}>{job.photoFrom === 'library' ? 'Ảnh chọn từ máy (không phải chụp tại chỗ)' : 'Ảnh chụp tại chỗ'} · bấm vào ảnh để phóng to</div>
+        {job.note && <div className="svc-st no" style={{ marginTop: 8 }}>Ghi chú: <b>{job.note}</b></div>}
+        <Field label="Lý do nếu từ chối (không bắt buộc)">
+          <input className="inp" value={why} onChange={e => setWhy(e.target.value)} placeholder="VD: thẻ chưa đủ dấu, ảnh mờ — chụp lại" />
+        </Field>
+        <p className="hint">Bấm <b>Duyệt</b> thì app rút một mã từ kho “Đổi quà” và hiện <b>trên máy {job.empName}</b> để nhập vào POS. Máy bạn không hiện mã.</p>
+      </Modal>
+    )}
+    {sw && (
+      <Modal title="KiotViet không nhận mã đổi quà" sub={sw.empName + ' báo mã vừa cấp bị POS từ chối'} onClose={() => setHide(h => ({ ...h, ['s' + sw.id]: 1 }))}
+        footer={<>
+          <button className="btn btn-o" disabled={busy} onClick={() => doSwap(false)}>Bỏ qua</button>
+          <button className="btn btn-p" disabled={busy} onClick={() => doSwap(true)}>{busy ? 'Đang đổi…' : 'Cấp mã khác'}</button>
+        </>}>
+        <div className="svc-rules"><p>Bấm <b>Cấp mã khác</b>: app đánh dấu mã cũ là hỏng và rút một mã mới, mã mới hiện thẳng trên máy {sw.empName}.{sw.swaps ? ' Lượt này đã đổi mã ' + sw.swaps + ' lần.' : ''}</p></div>
+      </Modal>
+    )}
+    {!job && !sw && hidden > 0 && (
+      <button className="svc-replay svc-replay-gift" onClick={() => setHide({})}>🎁 {hidden} mã đổi quà chờ SM duyệt</button>
+    )}
   </>);
 }
 
@@ -14010,6 +14331,8 @@ function SvcAdmin() {
   const [ym, setYm] = useState(svcYm());
   const rows = useSvcReqs({ ym }, tab === 'hist');
   const C = svcCfg(cfg);
+  const [pic, setPic] = useState(null);   /* ảnh thẻ tích điểm của một lượt đổi quà: { r, url } | { r, err } */
+  const showPic = (r) => { setPic({ r }); svcDocGet('photo', r.id).then(d => setPic(d && d.photo ? { r, url: d.photo } : { r, err: 'Không còn ảnh' })).catch(e => setPic({ r, err: String(e.message || e) })); };
   /* Danh sách được cầm mã = người bật "Được xác minh voucher" + admin. Chỉ admin ghi. */
   const want = useMemo(() => svcAclWant(employees), [employees]);
   const aclOff = svcAclOff(acl, want);
@@ -14034,13 +14357,13 @@ function SvcAdmin() {
             {list.map(r => { const s = svcStOf(r); return (
               <tr key={r.id}>
                 <td className="mono">{fmtDT(r.at)}</td>
-                <td>{(C[r.type] || {}).short || r.type}</td>
+                <td>{(C[r.type] || {}).short || r.type}{r.hasPhoto && <button className="btn btn-o btn-sm" style={{ marginLeft: 6 }} onClick={() => showPic(r)}>Ảnh thẻ</button>}</td>
                 <td><b>{r.empName}</b> <span className="hint">{r.empCode}</span></td>
                 <td>{r.cashierName}{r.branchId ? <span className="hint"> · {branchOf(r.branchId).code}</span> : null}</td>
                 <td><span className={'tag ' + SVC_ST[s][1]}>{SVC_ST[s][0]}</span>{r.okAt ? <span className="hint"> {fmtTime(new Date(r.okAt))}</span> : null}
                   {r.swaps ? <span className="hint"> · đổi mã {r.swaps} lần</span> : null}{r.cancelWhy ? <span className="hint"> · {r.cancelWhy}</span> : null}
                   {isAdmin && (s === 'ok' || s === 'wait') && !r.invCode && <button className="btn btn-o btn-sm" style={{ marginLeft: 6 }}
-                    onClick={async () => { if (await zsAsk('Trả lượt cho ' + r.empName + '? Lượt này không tính vào hạn mức, mã chưa dùng trả về kho.')) svcRelease(r, user, 'Quản trị trả lượt').then(() => toast('Đã trả lượt')).catch(e => toast(svcErrVi(e))); }}>Trả lượt</button>}</td>
+                    onClick={async () => { if (await zsAsk('Trả lượt cho ' + r.empName + '? Lượt này không tính vào hạn mức' + (svcIsGift(r.type) ? ' (mã đổi quà đã hiện trên máy người xin nên KHÔNG trả về kho).' : ', mã chưa dùng trả về kho.'))) svcRelease(r, user, 'Quản trị trả lượt').then(() => toast('Đã trả lượt')).catch(e => toast(svcErrVi(e))); }}>Trả lượt</button>}</td>
                 <td>{s !== 'ok' ? '—' : r.invCode ? <span className="tag t-green">{r.invCode}{r.invAt ? ' · ' + fmtTime(new Date(r.invAt)) : ''}</span>
                   : (Date.now() - new Date(r.okAt) > 3 * 3600e3 ? <span className="tag t-red">Chưa thấy hoá đơn dùng mã</span> : <span className="hint">chờ robot đối soát</span>)}</td>
               </tr>); })}
@@ -14063,7 +14386,7 @@ function SvcAdmin() {
             </div></div>); })}
           <div className="card" style={{ boxShadow: 'none' }}><div className="card-b">
             <b>Ai được cầm mã (xác minh voucher)</b>
-            <p className="hint" style={{ margin: '4px 0 8px' }}>Bật “Được xác minh voucher” trong hồ sơ nhân sự cho thu ngân. Kho mã khoá bằng luật Firebase — chỉ những email dưới đây đọc được.</p>
+            <p className="hint" style={{ margin: '4px 0 8px' }}>Bật “Được xác minh voucher” trong hồ sơ nhân sự cho thu ngân, và “Duyệt mã đổi quà (SM)” cho SM. Kho mã khoá bằng luật Firebase — chỉ những email dưới đây đọc được.</p>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
               {want.emails.map(e => <span key={e} className="tag t-gray">{e}</span>)}
               {!want.emails.length && <span className="hint">Chưa có ai (cần có email trong hồ sơ).</span>}
@@ -14071,6 +14394,16 @@ function SvcAdmin() {
             <button className={'btn ' + (aclOff ? 'btn-p' : 'btn-o')} onClick={syncAcl}>{aclOff ? 'Cập nhật danh sách (đang lệch)' : 'Đồng bộ lại danh sách'}</button>
           </div></div>
         </div>
+      )}
+      {pic && (
+        <Modal title="Ảnh thẻ tích điểm" sub={pic.r.empName + ' · ' + fmtDT(pic.r.at) + (pic.r.cashierName ? ' · SM ' + pic.r.cashierName : '')} onClose={() => setPic(null)}
+          footer={<button className="btn btn-p" onClick={() => setPic(null)}>Đóng</button>}>
+          <div className="svc-gift-photo big">
+            {pic.url ? <img src={imgUrl(pic.url)} alt="Ảnh thẻ tích điểm" /> : pic.err ? <div className="svc-warn">{pic.err}</div> : <div className="hint">Đang tải ảnh…</div>}
+          </div>
+          {pic.r.note && <p className="hint">Ghi chú: {pic.r.note}</p>}
+          {pic.r.noWhy && <p className="hint">Lý do từ chối: {pic.r.noWhy}</p>}
+        </Modal>
       )}
     </div>
   );
@@ -14125,7 +14458,7 @@ function SvcPool() {
 
 /* Demo: kho mã mẫu để thử luồng xin — xác minh */
 if (typeof DEMO !== 'undefined' && DEMO) {
-  ['free1', 'pct20'].forEach(t => { for (let i = 1; i <= 6; i++) { const id = 'VPDEMO' + t + i; SVC_MEM.pool[id] = { id, type: t, code: (t === 'free1' ? 'HHFREE' : 'HH20P') + String(1000 + i), used: false, at: '2026-11-01T00:00:00Z' }; } });
+  ['free1', 'pct20', 'gift'].forEach(t => { for (let i = 1; i <= 6; i++) { const id = 'VPDEMO' + t + i; SVC_MEM.pool[id] = { id, type: t, code: ({ free1: 'HHFREE', pct20: 'HH20P', gift: 'HHQUA' })[t] + String(1000 + i), used: false, at: '2026-11-01T00:00:00Z' }; } });
 }
 
 function VoucherView() {
@@ -14133,7 +14466,7 @@ function VoucherView() {
   const { user, vouchers, employees, addVouchers, saveVoucher, cfg, toast } = useApp();
   const canIssue = !!roleOf(user.role).manage;
   const isBoss = roleOf(user.role).level >= 99;
-  const canSvc = canIssue || !!user.vcVerify || user.role === 'ADMIN';
+  const canSvc = canIssue || !!user.vcVerify || !!user.vcGift || user.role === 'ADMIN';
   const [tab, setTab] = useState('mine');
   const [imp, setImp] = useState(false);
   const [form, setForm] = useState(null);
@@ -40456,6 +40789,12 @@ function StaffModal({ emp, onClose }) {
               <div className="seg">
                 <button className={f.vcVerify ? 'on' : ''} onClick={() => set('vcVerify', true)}>Có</button>
                 <button className={!f.vcVerify ? 'on' : ''} onClick={() => set('vcVerify', false)}>Không</button>
+              </div>
+            </Field>
+            <Field label="Duyệt mã đổi quà (SM)" hint="SM: nhận ảnh thẻ tích điểm của khách do nhân viên gửi, bấm Duyệt là mã đổi quà hiện trên máy người gửi">
+              <div className="seg">
+                <button className={f.vcGift ? 'on' : ''} onClick={() => set('vcGift', true)}>Có</button>
+                <button className={!f.vcGift ? 'on' : ''} onClick={() => set('vcGift', false)}>Không</button>
               </div>
             </Field>
             <Field label="Loại hợp đồng">

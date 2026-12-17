@@ -40,7 +40,7 @@ const SRC = {
   kiem_kho: { col: 'ops_stock', date: 'date', br: 'branchId', page: 'stock', hint: 'date (ngày đếm kho), shift, status, by' },
   xuat_nhap_kho: { col: 'ops_stkmove', date: 'date', br: 'branchId', page: 'stock', hint: 'date, code, kind (dispose = huỷ, transfer = điều chuyển, adjin = nhập bổ sung), status, reason, items (số món), byName' },
   voucher_nhan_vien: { col: 'ops_vreq', date: null, br: 'branchId', page: 'vouchers', own: 'empId', seeAll: (R, u) => (R.roleOf(u.role).level || 0) >= 60,
-    hint: 'at, ym, type (free1 = free 1 ly, pct20 = giảm 20%), status (wait/ok/no/cancel), empName, cashierName' },
+    hint: 'at, ym, type (free1 = free 1 ly, pct20 = giảm 20%, gift = mã đổi quà cho khách qua thẻ tích điểm), status (wait/ok/no/cancel), empName, cashierName (với gift là SM duyệt)' },
   nhan_su: { col: 'ops_employees', date: null, br: 'branches', page: 'staff', keep: ['name', 'code', 'role', 'branches', 'status', 'posId', 'type', 'joined'],
     hint: 'name, code, role, branches, status (off = đã nghỉ), posId, type (Fulltime/Parttime), joined (ngày vào làm)' },
 };
