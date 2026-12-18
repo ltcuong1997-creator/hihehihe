@@ -1,6 +1,6 @@
 # CHẠY MỘT LẦN (17/12/2026): deploy firestore.rules (thêm luật ops_vgift cho mã đổi quà) lên project hihehihe.
-# An toàn: đọc luật ĐANG CHẠY trước — chỉ deploy khi nó khớp đúng bản firestore.rules trước khi thêm ops_vgift
-# (commit 2039769^). Khác thì DỪNG, không đè (có thể ai đó đã sửa tay trên Console). Chỉ đụng luật, không đụng index.
+# An toàn: đọc luật ĐANG CHẠY trước — chỉ deploy khi nó khớp đúng bản firestore.rules đã deploy lần cuối (16/11,
+# commit 8d7743e; lần chạy đầu đọc được đúng bản này). Bản mới thêm: ops_vgift + khoá ops_zgroup (534c97f, chưa từng deploy). Khác thì DỪNG, không đè (có thể ai đó đã sửa tay trên Console). Chỉ đụng luật, không đụng index.
 # Chạy xong file này bị xoá ở commit kế tiếp.
 name: Deploy luật Firestore (một lần)
 on:
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: git show 2039769^:firestore.rules > /tmp/old.rules && npm i --prefix /tmp/ga --no-save --silent google-auth-library@9
+      - run: git show 8d7743e:firestore.rules > /tmp/old.rules && npm i --prefix /tmp/ga --no-save --silent google-auth-library@9
       - name: Kiểm tra luật đang chạy
         id: chk
         env:
