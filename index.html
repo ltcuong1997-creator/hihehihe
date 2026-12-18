@@ -13611,6 +13611,9 @@ const svcIsGift = (t) => t === 'gift';
 /* Mã đổi quà rút CHUNG kho với Free 1 ly — cùng chiến dịch voucher giảm 100% 1 ly bên KiotViet, không có kho riêng */
 const SVC_POOL_OF = { gift: 'free1' };
 const svcPoolType = (t) => SVC_POOL_OF[t] || t;
+/* Loại KHÔNG giữ máy sau khi xác minh: lấy mã xong là lấy tiếp được ngay, không phải đợi hết hạn 60 phút
+   (giảm 20% không giới hạn lượt — một người có thể cần cho nhiều bill liên tiếp) */
+const SVC_NO_HOLD = ['pct20'];
 const SVC_POOL_TYPES = SVC_TYPES.filter(t => !SVC_POOL_OF[t]);
 /* Nhân viên ĐANG TRONG CA cũng dùng được voucher — bỏ hẳn hạn chế "chỉ dùng ngoài ca" (kể cả cấu hình cũ đã lưu offShift) */
 const svcCfg = (cfg) => { const c = (cfg && cfg.svc) || {}; const o = {}; SVC_TYPES.forEach(t => { o[t] = { ...SVC_DEF[t], ...(c[t] || {}), offShift: false }; }); return o; };
@@ -13840,6 +13843,7 @@ function SvcCards() {
         const cur = (mine || []).filter(r => r.type === t).sort((a, b) => String(b.at).localeCompare(String(a.at)))[0];
         const live = cur && svcLive(cur);
         const okFresh = cur && cur.status === 'ok' && new Date(cur.expireAt) > new Date();
+        const hold = okFresh && !SVC_NO_HOLD.includes(t);
         const cashier = cur && employees.find(e => e.id === cur.cashierId);
         return (
           <div key={t} className={'svc-card ' + t}>
@@ -13857,14 +13861,14 @@ function SvcCards() {
               {okFresh && (
                 <div className="svc-st ok">
                   <b>Đã xác minh</b> — {cashier ? cashier.name : 'thu ngân'} đang giữ mã trên máy, bạn chỉ cần ra quầy tính tiền. Còn <b className="mono">{svcMmss(new Date(cur.expireAt) - Date.now())}</b>
-                  <div className="hint" style={{ width: '100%' }}>Mã bị KiotViet từ chối thì nhờ thu ngân bấm <b>🎟️ Xem lại mã › KiotViet không nhận mã</b> để đổi mã khác; không dùng nữa thì bấm <b>trả lượt</b>.</div>
+                  <div className="hint" style={{ width: '100%' }}>Mã bị KiotViet từ chối thì nhờ thu ngân bấm <b>🎟️ Xem lại mã › KiotViet không nhận mã</b> để đổi mã khác; không dùng nữa thì bấm <b>trả lượt</b>.{!hold && <> Cần thêm mã cho bill khác thì bấm <b>Lấy voucher</b> luôn, không phải đợi.</>}</div>
                 </div>
               )}
               {cur && !live && !okFresh && ['no', 'exp'].includes(svcStOf(cur)) && cur.at && (Date.now() - new Date(cur.at) < 3 * 3600e3) && (
                 <div className="svc-st no">{svcStOf(cur) === 'no' ? 'Thu ngân đã từ chối lượt vừa rồi' : 'Lượt vừa rồi đã hết hạn'} — không bị trừ lượt, lấy lại được.</div>
               )}
             </div>
-            {!live && !okFresh && (
+            {!live && !hold && (
               <button className="btn btn-p" disabled={mine == null || (!!prevYm && prev == null) || !!pend || left === 0 || leftW === 0}
                 title={pend ? 'Đang có một lượt chờ xác minh' : left === 0 ? 'Đã hết lượt tháng này' : leftW === 0 ? 'Đã hết lượt tuần này — Thứ Hai tuần sau lấy lại được' : ''}
                 onClick={() => setAsk(t)}>Lấy voucher</button>
