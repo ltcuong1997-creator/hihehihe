@@ -6475,6 +6475,196 @@ html.zs-min .qr-c{animation:qr-in .7s var(--zs-spring) forwards;animation-delay:
 .xb-vn{margin:0 0 6px;display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--amber);padding:2px 10px;border-radius:99px;position:relative;z-index:1}
 .xb-kpi.odd .xb-k:first-child{grid-column:span 2}
 @media(min-width:761px) and (max-width:1099px){.xb-kpi.odd .xb-k:first-child{grid-column:auto}}
+
+/* =====================================================================
+   TRANG CÁ NHÂN (19/12/2026) — trang chủ mới thay màn Vào ca, theo bản demo v35.
+   Component ProfileHome / PhDigits / Dashboard dùng các class ph-*. Màu lấy từ biến thương hiệu
+   Hí Hế (--brand xanh mòng két, nền kem --canvas) nên đổi màu ở :root là trang này đổi theo.
+   Bấm Vào ca / Ra ca mở .ph-ck = màn CheckinCard cũ, thêm nút quay lại.
+   ===================================================================== */
+.page.page-home .ph{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:22px 28px 48px}
+.ph-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:start}
+.ph-colL,.ph-colR{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+.ph-in > *{animation:phUp .5s cubic-bezier(.22,1,.36,1) both}
+.ph-in > :nth-child(2){animation-delay:.04s}.ph-in > :nth-child(3){animation-delay:.08s}
+.ph-in > :nth-child(4){animation-delay:.12s}.ph-in > :nth-child(5){animation-delay:.16s}.ph-in > :nth-child(6){animation-delay:.2s}
+@keyframes phUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.ph-greet{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;padding:4px 2px 2px}
+.ph-greet h2{margin:0;font-size:34px;font-weight:500;letter-spacing:-.025em;line-height:1.15;color:var(--txt)}
+.ph-greet h2 b{font-weight:700}
+.ph-greet p{margin:4px 0 0;font-size:14px;color:var(--txt-2)}
+.ph-kpis{display:flex;gap:8px}
+.ph-kpis div{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:8px 14px;min-width:96px}
+.ph-kpis b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.ph-kpis b small{font-size:12px;font-weight:600;color:var(--txt-2);margin-left:2px}
+.ph-kpis span{font-size:12px;color:var(--txt-2)}
+
+/* ---- Thẻ màu hồ sơ ---- */
+.ph-hero{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;padding:18px 22px 22px;color:#fff;
+  background:radial-gradient(120% 90% at var(--sx) var(--sy),rgba(255,214,160,.34),rgba(255,214,160,0) 55%),linear-gradient(160deg,var(--brand-bright),var(--brand) 48%,var(--brand-dark));
+  box-shadow:0 24px 40px -28px rgba(18,58,59,.75)}
+.ph-hero.night{background:radial-gradient(90% 70% at 80% -10%,rgba(160,200,210,.16),transparent 60%),linear-gradient(165deg,#173f41,var(--brand-dark) 55%,#0b2526)}
+.ph-guil{position:absolute;right:-90px;top:-110px;width:340px;height:340px;z-index:-1;fill:none;stroke:#fff;stroke-opacity:.08;stroke-width:.6}
+.ph-stars{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.7;
+  background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 32% 8%,#fff,transparent),radial-gradient(1.4px 1.4px at 58% 22%,#fff,transparent),radial-gradient(1px 1px at 76% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 90% 30%,#fff,transparent),radial-gradient(1px 1px at 44% 36%,#fff,transparent);
+  animation:phTw 3.2s ease-in-out infinite alternate}
+@keyframes phTw{from{opacity:.35}to{opacity:.8}}
+.ph-hero-top{display:flex;align-items:center;gap:10px}
+.ph-me{display:flex;align-items:center;gap:11px;min-width:0;flex:1;text-align:left;color:#fff;padding:0}
+.ph-me .avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;font-size:16px;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+.ph-me span{min-width:0;display:flex;flex-direction:column}
+.ph-me b{font-size:17px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-me small{font-size:12.5px;color:rgba(255,255,255,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-hist{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;transition:background .15s}
+.ph-hist:hover{background:rgba(255,255,255,.24)}
+.ph-eyebrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.86)}
+.ph-shchip{letter-spacing:0;font-size:12.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 11px;border-radius:99px}
+.ph-clock{display:flex;align-items:flex-end;gap:2px;margin-top:6px;line-height:.9}
+.ph-dgs{display:inline-flex;font-variant-numeric:tabular-nums;overflow:hidden}
+.ph-clock > .ph-dgs:first-child{font-size:92px;font-weight:600;letter-spacing:-.05em}
+.ph-sec{font-size:22px;font-weight:500;color:rgba(255,255,255,.78);margin-bottom:10px}
+.ph-dg{display:inline-block;animation:phRoll .45s cubic-bezier(.2,.9,.3,1.15) both}
+.ph-sep{display:inline-block}
+.ph-clock > .ph-dgs:first-child .ph-sep{margin:0 -.04em;transform:translateY(-.05em)}
+@keyframes phRoll{from{transform:translateY(55%);opacity:0;filter:blur(2px)}to{transform:none;opacity:1;filter:none}}
+.ph-status{margin-top:10px;font-size:13.5px;color:rgba(255,255,255,.88)}
+.ph-status b{color:#fff;font-weight:700}
+.ph-rule{margin-top:18px}
+.ph-track{position:relative;height:30px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 1px,transparent 1px calc(100%/var(--n,8))) bottom/100% 8px no-repeat;
+  border-bottom:1px solid rgba(255,255,255,.35)}
+.ph-band{position:absolute;bottom:0;height:10px;border-radius:5px 5px 0 0;background:rgba(255,255,255,.22)}
+.ph-fill{position:absolute;bottom:0;height:10px;background:rgba(255,255,255,.7);border-radius:5px 0 0 0}
+.ph-now{position:absolute;bottom:-5px;top:2px;width:2px;margin-left:-1px;background:#fff;border-radius:2px}
+.ph-now::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.ph-ticks{display:flex;justify-content:space-between;margin:6px -4px 0;font-size:11px;font-weight:600;color:rgba(255,255,255,.78)}
+.ph-ticks span{width:16px;text-align:center}
+.ph-go{margin-top:20px;width:100%;display:flex;align-items:center;gap:12px;padding:7px 18px 7px 7px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;text-align:left;transition:background .15s,transform .15s}
+.ph-go:hover{background:rgba(255,255,255,.24)}
+.ph-go:active{transform:scale(.985)}
+.ph-go-k{width:50px;height:50px;border-radius:50%;background:#fff;color:var(--brand);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 6px 14px -6px rgba(0,0,0,.4);animation:phNudge 2.4s ease-in-out infinite}
+@keyframes phNudge{0%,70%,100%{transform:none}80%{transform:translateX(6px)}90%{transform:translateX(0)}}
+.ph-go-t{display:flex;flex-direction:column;line-height:1.25}
+.ph-go-t b{font-size:16.5px;font-weight:700}
+.ph-go-t small{font-size:12px;color:rgba(255,255,255,.82)}
+.ph-go.out .ph-go-k{background:#FFE9DC;color:#8E3A22}
+
+/* ---- Khối chung ---- */
+.ph-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.ph-h h3{margin:0;font-size:18px;font-weight:700;letter-spacing:-.015em}
+.ph-link{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--brand);padding:6px 2px;min-height:32px}
+.ph-note{font-size:12.5px;color:var(--txt-2)}
+.ph-card{background:var(--card);border:1px solid var(--line-soft);border-radius:24px;padding:16px 18px;box-shadow:var(--sh-1)}
+.ph-empty{font-size:13.5px;color:var(--txt-2);padding:14px 4px}
+
+/* ---- Tháng của bạn ---- */
+.ph-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ph-tile{position:relative;text-align:left;background:var(--card);border:1px solid var(--line-soft);border-radius:20px;padding:13px 14px 12px;display:flex;flex-direction:column;gap:6px;min-height:132px;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s}
+.ph-tile:hover{transform:translateY(-1px);box-shadow:0 8px 20px -14px rgba(46,32,25,.35)}
+.ph-tl{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-2)}
+.ph-tl .ic{color:var(--brand)}
+.ph-tv{font-size:34px;font-weight:600;letter-spacing:-.035em;line-height:1;color:var(--txt)}
+.ph-tv small{font-size:13px;font-weight:600;letter-spacing:0;color:var(--txt-2);margin-left:4px}
+.ph-ts{font-size:12px;color:var(--txt-2);margin-top:auto}
+.ph-ring{position:absolute;right:14px;top:38px;width:38px;height:38px;border-radius:50%;
+  background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line-soft) 0);-webkit-mask:radial-gradient(circle,transparent 13px,#000 14px);mask:radial-gradient(circle,transparent 13px,#000 14px)}
+.ph-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;height:42px;align-items:end}
+.ph-bars span{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px}
+.ph-bars i{width:7px;border-radius:4px;background:var(--brand);max-height:28px}
+.ph-bars i.plan{background:none;border:1.5px dashed var(--brand);opacity:.55}
+.ph-bars i.off{background:var(--line)}
+.ph-bars em{font-style:normal;font-size:9.5px;font-weight:600;color:var(--txt-2)}
+.ph-bars span.on em{color:var(--brand);font-weight:800}
+.ph-ticksbar{display:flex;gap:2px;height:14px;margin-top:4px}
+.ph-ticksbar i{flex:1;border-radius:2px;background:var(--line-soft)}
+.ph-ticksbar i.on{background:var(--brand)}
+.ph-prog{height:6px;border-radius:3px;background:var(--line-soft);overflow:hidden;margin-top:6px}
+.ph-prog i{display:block;height:100%;border-radius:3px;background:var(--brand)}
+
+/* ---- Hôm nay ---- */
+.ph-row{width:100%;display:grid;grid-template-columns:48px 14px minmax(0,1fr) auto;align-items:center;gap:8px;padding:11px 2px;border-top:1px solid var(--line-soft);text-align:left}
+.ph-row:first-of-type{border-top:0}
+.ph-rt{font-size:13px;font-weight:700;color:var(--txt-2);font-variant-numeric:tabular-nums}
+.ph-rd{width:10px;height:10px;border-radius:50%;border:2px solid var(--line)}
+.ph-rx{min-width:0;display:flex;flex-direction:column}
+.ph-rx b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-rx small{font-size:12px;color:var(--txt-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-rtag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--line-soft);color:var(--txt-2)}
+.ph-row.on .ph-rd{border-color:var(--brand);background:var(--brand);box-shadow:0 0 0 4px var(--brand-wash)}
+.ph-row.on .ph-rt{color:var(--brand)}
+.ph-row.on .ph-rtag{background:var(--brand);color:#fff}
+.ph-row.done .ph-rx b{color:var(--txt-2);text-decoration:line-through}
+.ph-row.done .ph-rd{border-color:var(--brand);background:var(--brand-wash)}
+.ph-row.warn .ph-rtag{background:var(--amber-wash);color:#8A5A08}
+.ph-row.task .ph-rt{color:var(--red)}
+.ph-row.task .ph-rd{border-color:var(--red)}
+.ph-row.task .ph-rtag{background:var(--brand-wash);color:var(--brand)}
+.ph-more{font-size:12.5px;color:var(--txt-2);padding:8px 2px 2px;border-top:1px solid var(--line-soft)}
+
+/* ---- Chức năng ---- */
+.ph-search{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:15px;background:var(--canvas);border:1px solid var(--line);color:var(--txt-2)}
+.ph-search:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-wash)}
+.ph-search input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:16px;color:var(--txt);height:100%}
+.ph-search button{width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--txt-2)}
+.ph-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px -18px 4px;padding:0 18px}
+.ph-tabs::-webkit-scrollbar{display:none}
+.ph-tabs button{position:relative;flex:none;height:36px;padding:0 14px;border-radius:99px;font-size:13.5px;font-weight:600;color:var(--txt-2);background:var(--canvas);border:1px solid var(--line-soft);transition:.15s}
+.ph-tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.ph-tabs button i{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px 4px;margin-top:10px}
+.ph-fi{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 4px 8px;border-radius:16px;text-align:center;transition:background .15s}
+.ph-fi:hover{background:var(--canvas)}
+.ph-fic{position:relative;width:50px;height:50px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 6px -3px rgba(46,32,25,.2);display:flex;align-items:center;justify-content:center;color:var(--brand)}
+.ph-fi.hot .ph-fic{background:var(--brand);border-color:var(--brand);color:#fff}
+.ph-fic em{position:absolute;top:-6px;right:-8px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;font-style:normal;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--card)}
+.ph-fl{font-size:12.5px;font-weight:500;line-height:1.25;color:var(--txt)}
+
+/* ---- Tài khoản ---- */
+.ph-acc{grid-column:1/-1;padding:4px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));column-gap:24px}
+.ph-ai{display:flex;align-items:center;gap:12px;min-height:62px;text-align:left;border-top:1px solid var(--line-soft);color:var(--txt)}
+.ph-acc .ph-ai:first-child{border-top:0}
+@media(min-width:961px){.ph-acc .ph-ai{border-top:0}}
+.ph-ai > span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}
+.ph-ai b{font-size:14.5px;font-weight:600}
+.ph-ai small{font-size:12px;color:var(--txt-2)}
+.ph-ai > .ic:last-child{color:var(--txt-3)}
+.ph-aic{width:38px;height:38px;border-radius:12px;background:var(--brand-wash);color:var(--brand);display:flex;align-items:center;justify-content:center;flex:none}
+.ph-ai.out b{color:var(--red)}
+.ph-ai.out .ph-aic{background:var(--red-wash);color:var(--red)}
+
+/* ---- Màn chấm công mở từ trang cá nhân ---- */
+.ph-ck{position:absolute;inset:0}
+.ph-back{position:absolute;z-index:600;left:14px;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 14px 0 10px;border-radius:99px;display:flex;align-items:center;gap:4px;font-size:13.5px;font-weight:700;color:var(--txt);background:rgba(255,255,255,.92);border:1px solid var(--line);box-shadow:var(--sh-1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ph-ck .ck-top{top:calc(62px + env(safe-area-inset-top))}
+@media(min-width:961px){.ph-back{left:24px;top:22px}.ph-ck .ck-top{top:74px}}
+@media(max-width:960px){.ph-back{top:calc(36px + env(safe-area-inset-top))}.ph-ck .ck-top{top:calc(86px + env(safe-area-inset-top))}}
+
+/* ---- Máy tính vừa ---- */
+@media(max-width:1180px) and (min-width:961px){
+  .ph-in{display:flex;flex-direction:column;align-items:stretch}
+  .ph-colL,.ph-colR{display:contents}
+  .ph-greet{order:0}.ph-hero{order:1}.ph-month{order:2}.ph-today{order:3}.ph-fn{order:4}.ph-acc{order:5}
+}
+/* ---- Điện thoại ---- */
+@media(max-width:960px){
+  .page.page-home .ph{padding:0 0 calc(118px + env(safe-area-inset-bottom))}
+  .ph-in{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  .ph-colL,.ph-colR{display:contents}
+  .ph-hero{order:1}.ph-month{order:2}.ph-today{order:3}.ph-fn{order:4}.ph-acc{order:5}
+  .ph-greet{display:none}
+  .ph-hero{border-radius:0 0 32px 32px;padding:calc(18px + env(safe-area-inset-top)) 18px 20px}
+  .ph-clock > .ph-dgs:first-child{font-size:84px}
+  .ph-month,.ph-today,.ph-fn,.ph-acc{margin:0 12px}
+  .ph-month .ph-h{padding:6px 4px 0}
+  .ph-card{border-radius:22px;padding:14px 14px}
+  .ph-tabs{margin:12px -14px 4px;padding:0 14px}
+  .ph-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ph-acc{padding:2px 14px;display:block}
+  .ph-acc .ph-ai{border-top:1px solid var(--line-soft)}
+  .ph-acc .ph-ai:first-child{border-top:0}
+}
 </style>
 </head>
 <body>
@@ -9599,12 +9789,339 @@ function OnboardCard({ compact }) {
   );
 }
 
-function Dashboard() {
+/* ===================== TRANG CÁ NHÂN — trang chủ mới (theo bản demo v35) =====================
+   Thay màn "Vào ca" (bản đồ chiếm cả màn) bằng trang cá nhân:
+   - Thẻ màu thương hiệu: tên, chức danh, đồng hồ số lăn, ca hôm nay trên thước giờ, nút vào/ra ca.
+     Nền thẻ có vệt sáng đi theo giờ trong ngày (sáng bên trái, trưa trên đỉnh, chiều bên phải, tối trầm xuống có sao).
+   - Tháng của bạn: đúng giờ, giờ tuần, ngày công, lương tạm tính — tính từ chính bản ghi chấm công.
+   - Hôm nay: các ca của hôm nay + việc đang chờ (lấy từ chuông thông báo).
+   - Chức năng: ô tìm, nhóm, lưới biểu tượng theo quyền (cùng nguồn NAV với menu).
+   - Hồ sơ / Cấu hình / Đăng xuất.
+   VÀO CA / RA CA KHÔNG viết lại: nút trên thẻ mở đúng màn CheckinCard cũ (bản đồ, xác minh GPS/Wi-Fi,
+   lý do đi trễ, thanh trượt). Mọi quy tắc chấm công vẫn nằm một chỗ ở CheckinCard. */
+const phMoney = (n) => n >= 1e6
+  ? { v: (Math.round(n / 1e5) / 10).toLocaleString('vi-VN'), u: 'triệu' }
+  : { v: Math.round(n / 1000).toLocaleString('vi-VN'), u: 'nghìn' };
+const phDur = (m) => m >= 60 ? Math.floor(m / 60) + ' giờ' + (m % 60 ? ' ' + (m % 60) + ' phút' : '') : m + ' phút';
+const phHours = (m) => (Math.round(m / 6) / 10).toLocaleString('vi-VN');
+
+/* Số lăn kiểu iOS: mỗi chữ số mang key theo giá trị, đổi số là span mới gắn vào -> chạy animation trồi lên */
+function PhDigits({ s, cls }) {
   return (
-    <div className="grid" style={{ gap: 14 }}>
-      <CheckinCard />
+    <span className={'ph-dgs ' + (cls || '')} aria-label={s}>
+      {String(s).split('').map((c, i) => (
+        <span key={i + '-' + c} aria-hidden="true" className={/\d/.test(c) ? 'ph-dg' : 'ph-sep'}>{c}</span>
+      ))}
+    </span>
+  );
+}
+
+function ProfileHome({ onCheckin }) {
+  const { user, att, sched, cfg, go, logout, ftlogs, needSchedRange, badgeBy = {}, bellItems = [] } = useApp();
+  const now = useClock();
+  const [q, setQ] = useState('');
+  const [grp, setGrp] = useState('');
+  const tk = todayKey();
+  const myAtt = att[user.id] || {};
+
+  /* ---- Tuần này (T2 -> CN) ---- */
+  const week = useMemo(() => {
+    const t = new Date(); t.setHours(0, 0, 0, 0);
+    const mon = new Date(t); mon.setDate(t.getDate() - ((t.getDay() + 6) % 7));
+    return Array.from({ length: 7 }, (_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); return dKey(d); });
+  }, [tk]);
+  useEffect(() => { if (needSchedRange) needSchedRange(week[0], week[6]); }, [week[0]]);
+
+  /* ---- Ca hôm nay ---- */
+  const recsOn = (k) => Object.entries(myAtt).filter(([rk, r]) => (rk === k || rk.startsWith(k + '~')) && r && r.inAt).map(([, r]) => r);
+  const todayRecs = recsOn(tk);
+  /* Ca đang mở: có giờ vào, chưa có giờ ra, vào trong vòng 20 tiếng (gồm cả ca đêm vắt từ hôm qua) */
+  const open = Object.values(myAtt).find(r => r && r.inAt && !r.outAt && (now - new Date(r.inAt)) < 20 * 3600e3) || null;
+  const win = (date, s) => ({ st: lateAtOf(date, s.start, s), en: lateEndAt(date, s) });
+  const mine = myShiftsOn(cfg, sched, user, tk).map(x => ({ ...x, ...win(tk, x.shift) })).sort((a, b) => a.st - b.st);
+  const doneOf = (x) => todayRecs.some(r => r.shift === x.shift.id && r.outAt);
+  const cur = open
+    ? (() => { const s = shiftOf(open.shift); const d = open.date || tk; return s ? { shift: s, branchId: open.branchId, ...win(d, s) } : null; })()
+    : (mine.find(x => !doneOf(x) && x.en > now) || null);
+  const inShift = !!open;
+
+  /* ---- Thước giờ: 8 tiếng quanh ca (hoặc quanh bây giờ nếu không có ca) ---- */
+  const mid = new Date(now); mid.setHours(0, 0, 0, 0);
+  const hOf = (d) => Math.floor((d - mid) / 3600e3);
+  const h0 = cur ? Math.min(hOf(now), hOf(cur.st)) - 1 : hOf(now) - 3;
+  const t0 = new Date(mid.getTime() + h0 * 3600e3);
+  const span = cur ? Math.min(14, Math.max(7, Math.ceil((cur.en - t0) / 3600e3) + 1)) : 7;
+  const pct = (d) => Math.max(0, Math.min(100, (d - t0) / (span * 3600e3) * 100));
+  const ticks = Array.from({ length: span + 1 }, (_, i) => ((h0 + i) % 24 + 24) % 24);
+
+  /* ---- Ánh sáng theo giờ trên nền thẻ ---- */
+  const hh = now.getHours() + now.getMinutes() / 60;
+  const night = hh < 5.5 || hh >= 18.5;
+  const sunX = night ? 50 : Math.max(0, Math.min(100, (hh - 6) / 12 * 100));
+  const sunY = night ? -40 : 60 - Math.sin(Math.max(0, Math.min(1, (hh - 6) / 12)) * Math.PI) * 70;
+
+  /* ---- Tháng này ---- */
+  const mo = tk.slice(0, 7);
+  const monthRecs = Object.entries(myAtt).filter(([k, r]) => k.startsWith(mo) && r && r.inAt).map(([, r]) => r);
+  const workDays = new Set(Object.entries(myAtt).filter(([k, r]) => k.startsWith(mo) && r && r.inAt).map(([k]) => k.slice(0, 10))).size;
+  const lateRecs = monthRecs.filter(r => attLate(r) > 0);
+  const onTime = monthRecs.length ? Math.round((monthRecs.length - lateRecs.length) / monthRecs.length * 100) : null;
+  const lateMins = lateRecs.reduce((a, r) => a + attLate(r), 0);
+  const monthMins = monthRecs.reduce((a, r) => a + attMinsOf(r, cfg), 0);
+  const std = stdDaysOf(ftlogs, cfg, mo);
+  const rate = hourRateOf(user, std);
+  const pay = rate > 0 ? minsPay(monthMins, rate, 1) : 0;
+  const pm = phMoney(pay);
+
+  const liveMins = open ? Math.max(0, Math.round((now - new Date(open.inAt)) / 60000)) : 0;
+  const weekBars = week.map(k => {
+    const m = recsOn(k).reduce((a, r) => a + attMinsOf(r, cfg), 0) + (k === tk ? liveMins : 0);
+    const planned = myShiftsOn(cfg, sched, user, k).reduce((a, x) => { const w = win(k, x.shift); return a + (w.en - w.st) / 60000; }, 0);
+    return { k, m, planned, today: k === tk, wd: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'][week.indexOf(k)] };
+  });
+  const weekMins = weekBars.reduce((a, b) => a + b.m, 0);
+  const weekPlan = weekBars.reduce((a, b) => a + b.planned, 0);
+  const barMax = Math.max(8 * 60, ...weekBars.map(b => Math.max(b.m, b.planned)));
+
+  /* ---- Hôm nay ---- */
+  const todayRows = [
+    ...mine.map(x => {
+      const done = doneOf(x), live = open && open.shift === x.shift.id;
+      return {
+        key: 'sh' + x.shift.id + x.branchId, t: x.shift.start,
+        title: (x.shift.name || x.shift.code) + ' · ' + x.shift.start + '–' + x.shift.end,
+        sub: branchOf(x.branchId).name + (x.away ? ' · đi hỗ trợ' : ''),
+        tag: live ? 'Đang làm' : done ? 'Xong' : x.st > now ? 'Sắp tới' : 'Chưa vào',
+        tone: live ? 'on' : done ? 'done' : x.st > now ? '' : 'warn',
+        act: live || !done ? onCheckin : () => go('attendance'),
+      };
+    }),
+    ...bellItems.map((b, i) => ({
+      key: 'b' + i, t: typeof b.n === 'number' ? b.n : <Ic.bell size={15} />, title: b.title, sub: b.desc, tag: 'Mở', tone: 'task', act: () => go(b.page),
+    })),
+  ];
+
+  /* ---- Chức năng theo quyền ---- */
+  const allow = roleOf(user.role).pages || [];
+  const items = NAV.filter(n => n.k !== 'home' && allow.includes(n.k) && navPerm(user, n.k));
+  const groups = NAV_GROUPS.filter(g => items.some(i => i.g === g));
+  const qq = q.trim().toLowerCase();
+  const shown = items.filter(n => (!grp || n.g === grp) && (!qq || n.l.toLowerCase().includes(qq) || n.g.toLowerCase().includes(qq)));
+  const pendingIn = (g) => items.filter(i => i.g === g).reduce((a, i) => a + (badgeBy[i.k] || 0), 0);
+
+  const posName = (() => { const p = posOf(user.posId); return p && p.name && p.name !== '—' ? p.name : roleOf(user.role).short; })();
+  const brName = user.branches.length > 1 ? user.branches.length + ' chi nhánh' : branchOf(user.branches[0]).name;
+  const first = ((user.name || '').trim().split(/\s+/).slice(-2).join(' ')) || user.code;
+  const greet = hh < 11 ? 'Chào buổi sáng' : hh < 13 ? 'Chào buổi trưa' : hh < 18 ? 'Chào buổi chiều' : 'Chào buổi tối';
+  const untilM = cur ? Math.round((cur.st - now) / 60000) : null;
+  const leftM = cur ? Math.round((cur.en - now) / 60000) : null;
+  const askOut = async () => { if (await zsAsk('Đăng xuất khỏi Hí Hế?')) logout(); };
+
+  const statusLine = inShift
+    ? <>Vào lúc <b>{fmtTime(new Date(open.inAt))}</b>{attLate(open) ? ` (trễ ${attLate(open)}′)` : ''} · đã làm <b>{phDur(liveMins)}</b>{leftM != null ? (leftM >= 0 ? <> · còn <b>{phDur(leftM)}</b></> : <> · quá giờ <b>{phDur(-leftM)}</b></>) : null}</>
+    : cur
+      ? <>Vào ca <b>{cur.shift.start}</b> · {untilM > 0 ? <>còn <b>{phDur(untilM)}</b></> : <>đã qua giờ vào <b>{phDur(-untilM)}</b></>} · {branchOf(cur.branchId).name}</>
+      : mine.length ? <>Đã xong {mine.length} ca hôm nay</> : <>Hôm nay bạn không có ca nào được xếp</>;
+
+  return (
+    <div className="ph">
+      <div className="ph-in">
+        <div className="ph-greet">
+          <div>
+            <h2>{greet}, <b>{first}</b></h2>
+            <p>{WD[now.getDay()]}, {fmtDate(now)} · {posName} · {brName}</p>
+          </div>
+          <div className="ph-kpis">
+            <div><b>{onTime == null ? '—' : onTime + '%'}</b><span>đúng giờ</span></div>
+            <div><b>{workDays}<small>/{std}</small></b><span>ngày công</span></div>
+            <div><b>{phHours(weekMins)}<small>giờ</small></b><span>tuần này</span></div>
+          </div>
+        </div>
+
+        <div className="ph-colL">
+        {/* ---- Thẻ màu hồ sơ + vào ca ---- */}
+        <section className={'ph-hero' + (night ? ' night' : '') + (inShift ? ' live' : '')}
+          style={{ '--sx': sunX + '%', '--sy': sunY + '%' }}>
+          <svg className="ph-guil" viewBox="0 0 200 200" aria-hidden="true">
+            {[22, 34, 46, 58, 70, 82, 94].map(r => <circle key={r} cx="100" cy="100" r={r} />)}
+            {[0, 30, 60, 90, 120, 150].map(a => <ellipse key={a} cx="100" cy="100" rx="94" ry="34" transform={`rotate(${a} 100 100)`} />)}
+          </svg>
+          {night && <i className="ph-stars" aria-hidden="true" />}
+          <div className="ph-hero-top">
+            <button className="ph-me" onClick={() => go('profile')} title="Hồ sơ của tôi">
+              <Avatar name={user.name} src={user.avatar} />
+              <span><b>{user.name || user.code}</b><small>{posName} · {brName}</small></span>
+            </button>
+            <button className="ph-hist" onClick={() => go('attendance')} title="Lịch sử chấm công" aria-label="Lịch sử chấm công"><Ic.history size={19} /></button>
+          </div>
+          <div className="ph-eyebrow">
+            <span>{inShift ? 'ĐANG TRONG CA' : 'BÂY GIỜ'} · {WD[now.getDay()].toUpperCase()}</span>
+            {cur && <span className="ph-shchip">{cur.shift.name || cur.shift.code} · {cur.shift.start} – {cur.shift.end}</span>}
+          </div>
+          <div className="ph-clock">
+            <PhDigits s={fmtTime(now)} />
+            <PhDigits s={':' + pad(now.getSeconds())} cls="ph-sec" />
+          </div>
+          <div className="ph-status">{statusLine}</div>
+          <div className="ph-rule" aria-hidden="true">
+            <div className="ph-track" style={{ '--n': span }}>
+              {cur && <i className="ph-band" style={{ left: pct(cur.st) + '%', width: (pct(cur.en) - pct(cur.st)) + '%' }} />}
+              {inShift && <i className="ph-fill" style={{ left: pct(new Date(open.inAt)) + '%', width: Math.max(0, pct(now) - pct(new Date(open.inAt))) + '%' }} />}
+              <i className="ph-now" style={{ left: pct(now) + '%' }} />
+            </div>
+            <div className="ph-ticks">{ticks.map((h, i) => <span key={i}>{h}</span>)}</div>
+          </div>
+          <button className={'ph-go' + (inShift ? ' out' : '')} onClick={onCheckin}>
+            <span className="ph-go-k"><Ic.arrowR size={20} sw={2.2} /></span>
+            <span className="ph-go-t">
+              <b>{inShift ? 'Ra ca' : 'Vào ca'}</b>
+              <small>{inShift ? 'Xác minh vị trí rồi trượt để ra ca' : 'Xác minh vị trí rồi trượt để vào ca'}</small>
+            </span>
+          </button>
+        </section>
+
+        {/* ---- Chức năng ---- */}
+        <section className="ph-card ph-fn">
+          <div className="ph-h">
+            <h3>Chức năng</h3>
+            <span className="ph-note">{items.length} mục theo quyền</span>
+          </div>
+          <label className="ph-search">
+            <Ic.search size={18} />
+            <input value={q} onChange={e => setQ(e.target.value)} placeholder="Tìm: lương, ca, sự cố…" aria-label="Tìm chức năng" />
+            {q && <button onClick={() => setQ('')} aria-label="Xoá tìm"><Ic.close size={15} /></button>}
+          </label>
+          <div className="ph-tabs" role="tablist">
+            <button role="tab" aria-selected={!grp} className={!grp ? 'on' : ''} onClick={() => setGrp('')}>Tất cả</button>
+            {groups.map(g => (
+              <button key={g} role="tab" aria-selected={grp === g} className={grp === g ? 'on' : ''} onClick={() => setGrp(grp === g ? '' : g)}>
+                {g}{pendingIn(g) > 0 && <i />}
+              </button>
+            ))}
+          </div>
+          {shown.length ? (
+            <div className="ph-grid">
+              {shown.map(n => (
+                <button key={n.k} className={'ph-fi' + (badgeBy[n.k] ? ' hot' : '')} onClick={() => go(n.k)}>
+                  <span className="ph-fic"><n.ic size={20} />{badgeBy[n.k] > 0 && <em>{badgeBy[n.k] > 99 ? '99+' : badgeBy[n.k]}</em>}</span>
+                  <span className="ph-fl">{n.l}</span>
+                </button>
+              ))}
+            </div>
+          ) : <div className="ph-empty">Không có chức năng nào khớp “{q}”.</div>}
+        </section>
+
+        </div>
+
+        <div className="ph-colR">
+        {/* ---- Tháng của bạn ---- */}
+        <section className="ph-month">
+          <div className="ph-h">
+            <h3>Tháng {+mo.slice(5)} của bạn</h3>
+            <button className="ph-link" onClick={() => go('payroll')}>Kỳ lương <Ic.chevron size={14} /></button>
+          </div>
+          <div className="ph-tiles">
+            <button className="ph-tile" onClick={() => go('attendance')}>
+              <span className="ph-tl"><Ic.check size={14} sw={2.2} /> Đúng giờ</span>
+              <span className="ph-tv">{onTime == null ? '—' : onTime}<small>{onTime == null ? '' : '%'}</small></span>
+              <span className="ph-ring" style={{ '--p': (onTime || 0) }} aria-hidden="true" />
+              <span className="ph-ts">{lateRecs.length ? `Trễ ${lateRecs.length} lần · ${lateMins} phút` : monthRecs.length ? 'Chưa trễ lần nào' : 'Chưa có công tháng này'}</span>
+            </button>
+            <button className="ph-tile" onClick={() => go('shifts')}>
+              <span className="ph-tl"><Ic.clock size={14} /> Giờ tuần</span>
+              <span className="ph-tv">{phHours(weekMins)}<small>giờ</small></span>
+              <span className="ph-bars" aria-hidden="true">
+                {weekBars.map(b => (
+                  <span key={b.k} className={b.today ? 'on' : ''}>
+                    <i style={{ height: Math.max(b.m || b.planned ? 8 : 3, (b.m || b.planned) / barMax * 100) + '%' }} className={b.m ? '' : b.planned ? 'plan' : 'off'} />
+                    <em>{b.wd}</em>
+                  </span>
+                ))}
+              </span>
+              {weekPlan > 0 && <span className="ph-ts">Lịch tuần {phHours(weekPlan)} giờ</span>}
+            </button>
+            <button className="ph-tile" onClick={() => go('attendance')}>
+              <span className="ph-tl"><Ic.calendar size={14} /> Ngày công</span>
+              <span className="ph-tv">{workDays}<small>/ {std}</small></span>
+              <span className="ph-ticksbar" aria-hidden="true">
+                {Array.from({ length: std }, (_, i) => <i key={i} className={i < workDays ? 'on' : ''} />)}
+              </span>
+            </button>
+            {rate > 0 ? (
+              <button className="ph-tile" onClick={() => go('payslip')}>
+                <span className="ph-tl"><Ic.wallet size={14} /> Lương tạm tính</span>
+                <span className="ph-tv">{pm.v}<small>{pm.u}</small></span>
+                <span className="ph-prog" aria-hidden="true"><i style={{ width: Math.min(100, workDays / std * 100) + '%' }} /></span>
+                <span className="ph-ts">{phHours(monthMins)} giờ · chưa trừ khấu trừ</span>
+              </button>
+            ) : (
+              <button className="ph-tile" onClick={() => go('payroll')}>
+                <span className="ph-tl"><Ic.wallet size={14} /> Giờ công tháng</span>
+                <span className="ph-tv">{phHours(monthMins)}<small>giờ</small></span>
+                <span className="ph-prog" aria-hidden="true"><i style={{ width: Math.min(100, workDays / std * 100) + '%' }} /></span>
+                <span className="ph-ts">{monthRecs.length} lượt chấm công</span>
+              </button>
+            )}
+          </div>
+        </section>
+
+        {/* ---- Hôm nay ---- */}
+        <section className="ph-card ph-today">
+          <div className="ph-h">
+            <h3>Hôm nay</h3>
+            {allow.includes('checklist') && <button className="ph-link" onClick={() => go('checklist')}>Checklist <Ic.chevron size={14} /></button>}
+          </div>
+          {todayRows.length ? todayRows.slice(0, 6).map(r => (
+            <button key={r.key} className={'ph-row ' + r.tone} onClick={r.act}>
+              <span className="ph-rt">{r.t}</span>
+              <span className="ph-rd" aria-hidden="true" />
+              <span className="ph-rx"><b>{r.title}</b><small>{r.sub}</small></span>
+              <span className="ph-rtag">{r.tag}</span>
+            </button>
+          )) : <div className="ph-empty">Hôm nay không có ca hay việc nào đang chờ bạn.</div>}
+          {todayRows.length > 6 && <div className="ph-more">và {todayRows.length - 6} việc nữa — xem ở chuông thông báo</div>}
+        </section>
+        </div>
+
+        {/* ---- Tài khoản ---- */}
+        <section className="ph-card ph-acc">
+          {allow.includes('profile') && (
+            <button className="ph-ai" onClick={() => go('profile')}>
+              <span className="ph-aic"><Ic.user size={18} /></span>
+              <span><b>Hồ sơ của tôi</b><small>Giấy tờ · tài khoản ngân hàng · ảnh đại diện</small></span>
+              <Ic.chevron size={16} />
+            </button>
+          )}
+          {allow.includes('settings') && (
+            <button className="ph-ai" onClick={() => go('settings')}>
+              <span className="ph-aic"><Ic.settings size={18} /></span>
+              <span><b>Cấu hình</b><small>Chi nhánh · ca · vai trò · giao diện</small></span>
+              <Ic.chevron size={16} />
+            </button>
+          )}
+          <button className="ph-ai out" onClick={askOut}>
+            <span className="ph-aic"><Ic.logout size={18} /></span>
+            <span><b>Đăng xuất</b><small>{user.name} · {user.code}</small></span>
+            <Ic.chevron size={16} />
+          </button>
+        </section>
+      </div>
     </div>
   );
+}
+
+/* Trang chủ: mặc định là trang cá nhân; bấm Vào ca / Ra ca thì mở màn chấm công bản đồ như cũ */
+function Dashboard() {
+  const [ck, setCk] = useState(false);
+  if (ck) {
+    return (
+      <div className="ph-ck">
+        <button className="ph-back" onClick={() => setCk(false)}><Ic.chevron size={16} style={{ transform: 'rotate(180deg)' }} /> Trang cá nhân</button>
+        <CheckinCard />
+      </div>
+    );
+  }
+  return <ProfileHome onCheckin={() => setCk(true)} />;
 }
 
 /* ===================== CA LÀM ===================== */
@@ -64309,6 +64826,24 @@ function App() {
     if (DEMO) setAtt(seedDemoAtt(emps));
     if (DEMO) setRevenue(seedDemoRev());
     if (DEMO) setSales(seedDemoSales());
+    /* Lịch xếp ca mẫu tuần này cho demo — để trang cá nhân có ca hôm nay, thước giờ và giờ tuần mà xem */
+    if (DEMO) {
+      const t = new Date(); t.setHours(0, 0, 0, 0);
+      const mon = new Date(t); mon.setDate(t.getDate() - ((t.getDay() + 6) % 7));
+      const o = {};
+      emps.forEach((e, ix) => {
+        const b = (e.branches || [])[0]; if (!b) return;
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(mon); d.setDate(mon.getDate() + i);
+          const k = dKey(d), today = k === dKey(t);
+          if (!today && (ix + i) % 4 === 3) continue;
+          const sid = today ? 'S1' : (i + ix) % 3 === 2 ? 'S2' : 'S1';
+          const key = schedKey(b, k, sid);
+          o[key] = (o[key] || []).concat(e.id);
+        }
+      });
+      setSched(o);
+    }
     /* Phải bật cờ này, không thì màn hình nhân viên báo đỏ "Chưa tải được lịch xếp ca".
        Chạy dữ liệu mẫu thì đúng là KHÔNG có lịch, chứ không phải đang chờ mạng — hai chuyện
        khác nhau, mà cờ tắt là app hiểu nhầm thành cái thứ hai. */
@@ -64843,7 +65378,7 @@ function App() {
     recipes, saveRecipe, delRecipe,
     saveEmp, delEmp, wipeDemo, saveTicket, addTickets, delTicket, saveCfg, saveAtt, delAtt, saveReg, saveCheck, seedAll,
     stocks, saveStock, saveStockLive, closeStock, pos, savePo, delPo, preqs, savePreq, delPreq, sales, saveSales, moves, saveMove, delMove,
-    msReviews, saveMs, needData, toast, go, logout, tkOpen, setTkOpen, staffModal, setStaffModal, branchView, setBranchView, fetchAttMonth, fetchAttRange, fetchRevMonth, fetchRevRange, fetchBkMonth, fetchVisMonth, fetchSchedMonth, fetchRunMonth, gpsSignal, setGpsSignal,
+    msReviews, saveMs, needData, toast, go, logout, badgeBy, bellItems, tkOpen, setTkOpen, staffModal, setStaffModal, branchView, setBranchView, fetchAttMonth, fetchAttRange, fetchRevMonth, fetchRevRange, fetchBkMonth, fetchVisMonth, fetchSchedMonth, fetchRunMonth, gpsSignal, setGpsSignal,
     needSchedRange, needSchedMonth,
   };
   const V = {
