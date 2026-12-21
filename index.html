@@ -6481,7 +6481,7 @@ html.zs-min .qr-c{animation:qr-in .7s var(--zs-spring) forwards;animation-delay:
    GIAO DIỆN v35 (19/12/2026) — dựng lại đúng khuôn bản demo v35, màu thương hiệu Hí Hế.
    Mọi class của bản demo mang tiền tố z- để không đụng class cũ (.card, .on, .big… app đã dùng).
    Biến --zx-* là bảng màu của bản demo, gán sang màu Hí Hế: đỏ gạch -> xanh mòng két --brand,
-   nền kem như --canvas. Component: PhoneHome, WebHome, WebNav, MobHead, ZvHomeBtn.
+   nền kem như --canvas. Component: PhoneHome, WebHome, WebNav, MobHead, ZvTabBar.
    Phần "KHUNG APP" ở cuối khối: web bỏ cột menu trái (thay bằng thanh viên WebNav), điện thoại bỏ
    thanh tab dưới (thay bằng nút Trang chủ nổi) và thanh tiêu đề (thay bằng đầu trang màu MobHead).
    ===================================================================== */
@@ -7465,7 +7465,7 @@ svg.z-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;st
 /* =====================================================================
    KHUNG APP theo v35
    ===================================================================== */
-.zv-hp,.z-mh{display:none}
+.zv-hp,.zv-tb,.z-mh{display:none}
 /* ---- Trang chủ cuộn theo trang (không còn khung cố định của màn bản đồ cũ) ---- */
 .page.page-home:has(> .zv-home){height:auto;overflow:visible;min-height:0}
 .zv-home{position:relative}
@@ -7530,8 +7530,10 @@ svg.z-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;st
 @media(max-width:960px){
   .page.page-home:has(> .z-v61){background:#fff}
   .zv-hp{display:none !important}
-  .zv-ph.z-v61{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
-  .page:not(.page-home){padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+  .zv-tb{display:block}
+  html[data-zvck] .zv-tb{display:none}
+  .zv-ph.z-v61{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+  .page:not(.page-home){padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 }
 /* đầu trang */
 .z-k11-hd{display:flex;align-items:center;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 16px 0 18px}
@@ -7816,6 +7818,36 @@ svg.z-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .z-k7-more svg.z-i:first-child{color:var(--zx-rust)}
 .z-k7-x.z-ping{animation:zping 1s .35s cubic-bezier(.3,1.4,.5,1)}
 @keyframes zping{30%{transform:scale(1.04)}60%{transform:scale(.98)}}
+.z-tb{position:fixed;z-index:80;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:center;
+  padding:8px 28px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);
+  box-shadow:0 -1px 0 var(--zx-line),0 -10px 24px -20px rgba(46,32,25,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.z-tb button{position:relative;width:52px;height:38px;border-radius:13px;display:grid;place-items:center;color:var(--zx-mut);transition:background .25s,color .25s}
+.z-tb button svg.z-i{width:21px;height:21px;stroke-width:1.7}
+.z-tb button.z-on{background:var(--zx-cell);color:var(--zx-ink)}
+.z-tb button:active{transform:scale(.92)}
+.z-tb .z-dt{position:absolute;top:7px;right:12px;width:7px;height:7px;border-radius:50%;background:#D24B36;box-shadow:0 0 0 2px #fff}
+.z-tbs-bg{position:fixed;inset:0;z-index:78;background:rgba(46,32,25,.28);animation:zfade .25s ease both}
+@keyframes zfade{from{opacity:0}}
+.z-tbs{position:fixed;z-index:79;left:0;right:0;bottom:0;max-height:min(82vh,calc(100dvh - 40px));overflow-y:auto;overscroll-behavior:contain;
+  padding:10px 16px calc(78px + env(safe-area-inset-bottom));background:#fff;border-radius:28px 28px 0 0;
+  box-shadow:0 -20px 40px -20px rgba(46,32,25,.35);animation:ztbs .38s cubic-bezier(.22,1,.36,1) both}
+@keyframes ztbs{from{transform:translateY(40px);opacity:0}}
+.z-tbs-gr{display:block;width:38px;height:5px;border-radius:99px;background:var(--zx-line);margin:0 auto 12px}
+.z-tbs-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 12px}
+.z-tbs-h h2{font-size:22px;font-weight:700;letter-spacing:-.04em;color:var(--zx-ink)}
+.z-tbs-h span{font-size:12px;color:var(--zx-mut)}
+.z-tbs .z-srch{height:44px;background:var(--zx-cell);box-shadow:none}
+.z-tbs-g{margin-top:16px}
+.z-tbs-g h6{display:flex;align-items:center;gap:6px;margin:0 4px 8px;font-size:12px;font-weight:700;color:var(--zx-mut);letter-spacing:.02em}
+.z-tbs-g h6 svg.z-i{width:15px;height:15px;color:var(--zx-rust)}
+.z-tbs .z-apps{border-radius:24px;box-shadow:inset 0 0 0 1px var(--zx-line)}
+.z-tbs .z-app .z-o{background:var(--zx-cell);box-shadow:none}
+.z-tbs .z-app.z-hot .z-o{background:var(--zx-rust-l)}
+.z-tbs .z-app.z-cur .z-o{background:var(--zx-rust);color:#fff}
+.z-tbs .z-empty{padding:24px 0;text-align:center;color:var(--zx-mut);font-size:13px}
+.z-tbs-lo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;height:46px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--zx-line);font-size:13.5px;font-weight:600;color:var(--zx-rust-d)}
+.z-tbs-lo svg.z-i{width:17px;height:17px}
+html.zv-lock,html.zv-lock body{overflow:hidden}
 /* thắng các luật vòng chung của .z-h20 */
 .z-h57 .z-k11-rg .z-tr,.z-h57 .z-k11-rg .z-ar{stroke-width:4}
 .z-h57 .z-k11-rg .z-tr,.z-h57 .z-k10-rg .z-tr{stroke:color-mix(in srgb,var(--zx-rust) 12%,#fff)}
@@ -10965,7 +10997,7 @@ function OnboardCard({ compact }) {
    Dựng lại đúng khuôn bản demo v35, đổi màu đỏ gạch sang màu thương hiệu Hí Hế (xanh mòng két).
    - Web: thanh menu viên trên cùng (WebNav) thay cột menu trái; trang chủ = WebHome.
    - Điện thoại: trang chủ = PhoneHome (đầu trang màu, đồng hồ, thước giờ, trượt vào ca, tháng của bạn,
-     hôm nay, chức năng); trang con có đầu trang màu (MobHead); nút "Trang chủ" nổi ở đáy (ZvHomeBtn)
+     hôm nay, chức năng); trang con có đầu trang màu (MobHead); thanh menu 3 nút ở đáy (ZvTabBar)
      thay thanh tab dưới.
    Mọi class của bản demo mang tiền tố z- (CSS khối "GIAO DIỆN v35") để không đụng class cũ của app.
    Số liệu lấy thật từ chấm công, lịch ca, checklist, voucher, hồ sơ — không có số mẫu.
@@ -11018,6 +11050,7 @@ const ZP = {
   inf: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>',
   ne: '<path d="M7 17 17 7M8.5 7H17v8.5"/>', cup: '<path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2M11 3.5v2"/>',
   swp: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>', crd: '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/>',
+  smi: '<circle cx="12" cy="12" r="8.5"/><path d="M8.6 14.2a4.2 4.2 0 0 0 6.8 0"/><circle cx="9.3" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="14.7" cy="10" r=".9" fill="currentColor" stroke="none"/>',
   hom: '<path d="M4.5 10.2 12 4.2l7.5 6V19a1.5 1.5 0 0 1-1.5 1.5h-3.5v-5h-5v5H6A1.5 1.5 0 0 1 4.5 19z"/>',
   pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
   rld: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/>',
@@ -11879,33 +11912,62 @@ function MobHead({ page, go, badge, setBell }) {
   );
 }
 
-/* ===================== ĐIỆN THOẠI: NÚT "TRANG CHỦ" NỔI + TIÊU ĐỀ KÍNH KHI CUỘN =====================
-   Ở trang chủ: bấm là xuống phần Chức năng; đã cuộn xuống thì bấm về đầu trang.
-   Ở trang con: nút nở chữ "Trang chủ", bấm là về trang chủ. */
-function ZvHomeBtn({ page, go, badge }) {
-  const [y, setY] = useState(0);
+/* ===================== ĐIỆN THOẠI: THANH MENU DƯỚI ĐÁY (21/12/2026) =====================
+   Gọn 3 nút: Trang chủ · Hồ sơ của tôi (mặt cười) · Chức năng (lưới — mở bảng mọi trang theo quyền,
+   chấm đỏ khi có việc chờ). Thay nút "Trang chủ" nổi cũ. */
+function ZvTabBar({ page, go, badge, badgeBy = {}, user, logout }) {
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState('');
+  useEffect(() => { setOpen(false); }, [page]);
   useEffect(() => {
-    let raf = 0;
-    const f = () => { raf = 0; setY(window.scrollY || document.documentElement.scrollTop || 0); };
-    const h = () => { if (!raf) raf = requestAnimationFrame(f); };
-    window.addEventListener('scroll', h, { passive: true }); f();
-    return () => window.removeEventListener('scroll', h);
-  }, [page]);
-  const home = page === 'home';
-  const band = home ? document.querySelector('.zv-ph .z-band') : null;
-  const nb = home && band && y > band.offsetTop + band.offsetHeight - 100;
-  const click = () => {
-    if (!home) return go('home');
-    if (y > 40) return window.scrollTo({ top: 0, behavior: 'smooth' });
-    const fn = document.getElementById('allh');
-    if (fn) window.scrollTo({ top: fn.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' });
-  };
+    if (!open) return;
+    const k = (e) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('keydown', k);
+    document.documentElement.classList.add('zv-lock');
+    return () => { document.removeEventListener('keydown', k); document.documentElement.classList.remove('zv-lock'); };
+  }, [open]);
+  const allow = roleOf(user.role).pages || [];
+  const items = NAV.filter(n => n.k !== 'home' && allow.includes(n.k) && navPerm(user, n.k));
+  const qq = zvFold(q.trim());
+  const shown = items.filter(n => !qq || zvFold(n.l).includes(qq) || zvFold(n.g).includes(qq));
+  const groups = NAV_GROUPS.filter(g => shown.some(n => n.g === g));
+  const nav = (k) => { setOpen(false); setQ(''); if (k === page) window.scrollTo({ top: 0, behavior: 'smooth' }); else go(k); };
+  const on = open ? 'fn' : page === 'home' ? 'home' : page === 'profile' ? 'me' : 'fn';
+  const askOut = async () => { if (await zsAsk('Đăng xuất khỏi Hí Hế?')) logout(); };
   return (
-    <div className="zv zv-hp">
-      <div className={'z-nb32' + (nb ? ' z-on' : '')}><b>Trang chủ</b></div>
-      <button className={'z-hp' + (!home || y > 40 ? ' z-x' : '')} aria-label="Trang chủ" onClick={click}>
-        <ZI k="hom" f /><span>Trang chủ</span>{badge > 0 && <i className="z-dt" />}
-      </button>
+    <div className="zv zv-tb">
+      {open && <>
+        <div className="z-tbs-bg" onClick={() => setOpen(false)} />
+        <div className="z-tbs" role="dialog" aria-label="Chức năng">
+          <i className="z-tbs-gr" />
+          <div className="z-tbs-h"><h2>Chức năng</h2><span>{items.length} mục theo quyền</span></div>
+          <label className="z-srch"><ZI k="src" /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Tìm: lương, ca, sự cố…" aria-label="Tìm chức năng" /></label>
+          {groups.length ? groups.map(g => {
+            const its = shown.filter(n => n.g === g);
+            return (
+              <div key={g} className="z-tbs-g">
+                <h6><ZI k={ZV_GIC[g] || 'grd'} />{g}</h6>
+                <div className="z-apps">
+                  {its.map(n => (
+                    <button key={n.k} className={'z-app' + (badgeBy[n.k] > 0 ? ' z-hot' : '') + (n.k === page ? ' z-cur' : '')} onClick={() => nav(n.k)}>
+                      <div className="z-o"><ZI k={ZV_IC[n.k]} /></div><span>{NAV_SHORT[n.l] || n.l}</span>
+                      {badgeBy[n.k] > 0 && <b>{badgeBy[n.k] > 99 ? '99+' : badgeBy[n.k]}</b>}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            );
+          }) : <div className="z-empty">Không có chức năng nào khớp</div>}
+          <button className="z-tbs-lo" onClick={askOut}><ZI k="out" />Đăng xuất · {user.name}</button>
+        </div>
+      </>}
+      <nav className="z-tb" aria-label="Menu chính">
+        <button className={on === 'home' ? 'z-on' : ''} aria-label="Trang chủ" onClick={() => nav('home')}><ZI k="hom" /></button>
+        <button className={on === 'me' ? 'z-on' : ''} aria-label="Hồ sơ của tôi" onClick={() => nav('profile')}><ZI k="smi" /></button>
+        <button className={on === 'fn' ? 'z-on' : ''} aria-label="Chức năng" aria-expanded={open} onClick={() => setOpen(v => !v)}>
+          <ZI k="grd" />{badge > 0 && <i className="z-dt" />}
+        </button>
+      </nav>
     </div>
   );
 }
@@ -67291,9 +67353,9 @@ function App() {
         <TableDrill />
       {/* Menu vuốt lên đã gộp luôn phần "Tất cả chức năng" nên không cần popup MoreMenu nữa.
           `extra` = cụm định vị/chuông/tải lại dời từ thanh trên xuống, ẩn hiện chung với menu. */}
-      {/* Thanh tab dưới (MobileTabs) đã thay bằng nút "Trang chủ" nổi theo bản demo v35. Định vị / chuông /
-          tải lại / đăng xuất: chuông ở đầu trang màu, còn lại ở cuối trang chủ (Hồ sơ, Tải lại, Đăng xuất). */}
-      <ZvHomeBtn page={shown} go={go} badge={badge} />
+      {/* Điện thoại: thanh menu 3 nút ở đáy (Trang chủ · Hồ sơ · Chức năng). Chuông ở đầu trang;
+          Tải lại / Đăng xuất ở cuối trang chủ và trong bảng Chức năng. */}
+      <ZvTabBar page={shown} go={go} badge={badge} badgeBy={badgeBy} user={scoped} logout={logout} />
         {moreOpen && <MoreMenu user={scoped} page={page} go={go} logout={logout} badgeBy={badgeBy} onClose={() => setMoreOpen(false)} />}
         {staffModal && <StaffModal emp={staffModal} onClose={() => setStaffModal(null)} />}
         {/* Điện thoại: cụm .top-right (chứa BellPanel gốc) bị ẩn, nên bảng thông báo dựng thêm một bản ở đây */}
