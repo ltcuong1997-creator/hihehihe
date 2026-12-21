@@ -7818,14 +7818,17 @@ svg.z-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .z-k7-more svg.z-i:first-child{color:var(--zx-rust)}
 .z-k7-x.z-ping{animation:zping 1s .35s cubic-bezier(.3,1.4,.5,1)}
 @keyframes zping{30%{transform:scale(1.04)}60%{transform:scale(.98)}}
-.z-tb{position:fixed;z-index:80;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:center;
-  padding:8px 28px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);
-  box-shadow:0 -1px 0 var(--zx-line),0 -10px 24px -20px rgba(46,32,25,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.z-tb{--tbbg:var(--canvas,#FAF6F1);position:fixed;z-index:80;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:center;
+  padding:6px 28px calc(8px + env(safe-area-inset-bottom));background:var(--tbbg)}
+/* Liền một khối với trang: không viền, không bóng — phía trên chỉ là dải mờ dần cùng màu nền để nội dung cuộn xuống tan vào */
+.z-tb::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:28px;pointer-events:none;
+  background:linear-gradient(to top,var(--tbbg),color-mix(in srgb,var(--tbbg) 0%,transparent))}
+.z-tb.z-hm{--tbbg:#fff}
 .z-tb button{position:relative;width:52px;height:38px;border-radius:13px;display:grid;place-items:center;color:var(--zx-mut);transition:background .25s,color .25s}
 .z-tb button svg.z-i{width:21px;height:21px;stroke-width:1.7}
 .z-tb button.z-on{background:var(--zx-cell);color:var(--zx-ink)}
 .z-tb button:active{transform:scale(.92)}
-.z-tb .z-dt{position:absolute;top:7px;right:12px;width:7px;height:7px;border-radius:50%;background:#D24B36;box-shadow:0 0 0 2px #fff}
+.z-tb .z-dt{position:absolute;top:7px;right:12px;width:7px;height:7px;border-radius:50%;background:#D24B36;box-shadow:0 0 0 2px var(--tbbg)}
 .z-tbs-bg{position:fixed;inset:0;z-index:78;background:rgba(46,32,25,.28);animation:zfade .25s ease both}
 @keyframes zfade{from{opacity:0}}
 .z-tbs{position:fixed;z-index:79;left:0;right:0;bottom:0;max-height:min(82vh,calc(100dvh - 40px));overflow-y:auto;overscroll-behavior:contain;
@@ -11961,7 +11964,7 @@ function ZvTabBar({ page, go, badge, badgeBy = {}, user, logout }) {
           <button className="z-tbs-lo" onClick={askOut}><ZI k="out" />Đăng xuất · {user.name}</button>
         </div>
       </>}
-      <nav className="z-tb" aria-label="Menu chính">
+      <nav className={'z-tb' + (page === 'home' ? ' z-hm' : '')} aria-label="Menu chính">
         <button className={on === 'home' ? 'z-on' : ''} aria-label="Trang chủ" onClick={() => nav('home')}><ZI k="hom" /></button>
         <button className={on === 'me' ? 'z-on' : ''} aria-label="Hồ sơ của tôi" onClick={() => nav('profile')}><ZI k="smi" /></button>
         <button className={on === 'fn' ? 'z-on' : ''} aria-label="Chức năng" aria-expanded={open} onClick={() => setOpen(v => !v)}>
