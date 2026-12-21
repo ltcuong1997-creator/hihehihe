@@ -7793,6 +7793,28 @@ svg.z-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .z-mh .z-band .z-cb .z-d{background:var(--zx-rust);box-shadow:0 0 0 2px #fff}
 .z-mh .z-band .z-mh-t{color:var(--zx-ink)}
 .z-mh .z-band .z-sub2{color:var(--zx-ink2);opacity:1}
+.z-k7-wk{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:18px -4px 0;cursor:pointer}
+.z-k7-wk > span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--zx-line);min-width:0}
+.z-k7-wk small{font-size:10px;font-weight:600;color:var(--zx-mut)}
+.z-k7-wk b{font-size:16px;line-height:1.1;font-weight:600;letter-spacing:-.02em;color:var(--zx-ink)}
+.z-k7-wk em{font-style:normal;font-size:10px;line-height:1.25;font-weight:600;color:var(--zx-rust-d);text-align:center;font-variant-numeric:tabular-nums;margin-top:3px}
+.z-k7-wk u{text-decoration:none;font-size:9px;font-weight:700;color:var(--zx-rust);margin-top:1px}
+.z-k7-wk i{width:5px;height:5px;border-radius:50%;margin-top:3px;background:transparent}
+.z-k7-wk .z-ok i{background:var(--zx-rust)}
+.z-k7-wk .z-off{background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--zx-ink) 6%,transparent)}
+.z-k7-wk .z-off b{color:var(--zx-mut)}
+.z-k7-wk .z-off em{color:var(--zx-mut2);font-weight:500;margin-top:5px}
+.z-k7-wk .z-on{background:var(--zx-rust);box-shadow:0 10px 20px -12px color-mix(in srgb,var(--zx-rust) 85%,transparent)}
+.z-k7-wk .z-on small,.z-k7-wk .z-on em{color:rgba(255,255,255,.8)}
+.z-k7-wk .z-on b{color:#fff}
+.z-k7-wk .z-on u{color:#fff}
+.z-k7-wk .z-on.z-off em{color:rgba(255,255,255,.7)}
+.z-k7-wk .z-on i{background:#fff}
+.z-k7-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;padding:8px 0 2px;font-size:12px;font-weight:600;color:var(--zx-mut)}
+.z-k7-more svg.z-i{width:14px;height:14px;color:var(--zx-mut2)}
+.z-k7-more svg.z-i:first-child{color:var(--zx-rust)}
+.z-k7-x.z-ping{animation:zping 1s .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes zping{30%{transform:scale(1.04)}60%{transform:scale(.98)}}
 /* thắng các luật vòng chung của .z-h20 */
 .z-h57 .z-k11-rg .z-tr,.z-h57 .z-k11-rg .z-ar{stroke-width:4}
 .z-h57 .z-k11-rg .z-tr,.z-h57 .z-k10-rg .z-tr{stroke:color-mix(in srgb,var(--zx-rust) 12%,#fff)}
@@ -10149,7 +10171,11 @@ const CK_PIN = '<svg width="40" height="52" viewBox="0 0 40 52" xmlns="http://ww
    - Qua được khi Trong vùng GPS HOẶC đang dùng Wi-Fi quán (xem ipOnWifi).
    - Ngoài vùng / không lấy được vị trí: KHOÁ thanh trượt, không còn đường "vào ca không định vị" như
      trước; thay vào đó là Chỉ đường, Định vị lại và Gửi yêu cầu chấm công ngoài vùng (đơn bổ sung công). */
-function CheckinCard() {
+function useCheckin(opt = {}) {
+  /* ---- LOGIC CHẤM CÔNG DÙNG CHUNG (21/12/2026) ----
+     Tách nguyên văn từ CheckinCard để trang chủ (ô giữ vào ca) và màn bản đồ dùng CÙNG một bộ quy tắc:
+     chọn ca, khoá e-learning, xác minh Wi-Fi / GPS, hỏi lý do đi trễ, ghi bản ghi. Không có bản sao thứ hai.
+     opt.watch: bật GPS liên tục ngay khi mở (màn bản đồ); trang chủ để false. */
   /* Đơn xin đi trễ của chính mình — vào ca trễ mà có đơn hợp lệ thì không tính trễ, không hỏi lý do */
   useNeed('lreq');
   const { user, att, reg, sched, saveAtt, saveReg, toast, cfg, setGpsSignal, schedLoaded, go, elearn, lateReqs } = useApp();
@@ -10278,6 +10304,8 @@ function CheckinCard() {
     watchRef.current = navigator.geolocation.watchPosition(onFix, onFail, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
   };
   useEffect(() => {
+    /* Trang chủ không bật GPS liên tục lúc mở trang — chỉ định vị khi người dùng bấm (bản đồ mini / giữ vào ca) */
+    if (!opt.watch) return () => stopWatch();
     startWatch();
     /* Trang bị ẩn (khoá màn hình, chuyển app) thì dừng GPS cho đỡ pin, mở lại thì định vị tiếp */
     const onVis = () => { if (document.hidden) stopWatch(); else startWatch(); };
@@ -10473,7 +10501,7 @@ function CheckinCard() {
       setLocating(true);
       navigator.geolocation.getCurrentPosition(onFix, onFail, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
     }
-    startWatch(); if (ips.length) loadIp(); setTimeout(frame, 50);
+    startWatch(); if (ips.length) loadIp();
   };
 
   /* ---- Gửi yêu cầu chấm công ngoài vùng = đơn bổ sung công điền sẵn ----
@@ -10495,6 +10523,13 @@ function CheckinCard() {
       offZone: { geo: geoSnap(pos, dist), ip: net.ip || '', err: geoErr || '' },
     });
   };
+  return { user, att, reg, sched, saveAtt, saveReg, toast, cfg, setGpsSignal, schedLoaded, go, elearn, lateReqs, lateRq, setLateRq, now, elLock, yd, today0, recsOn, yEntries, yOpenEntry, todayEntries, allToday, openEntry, openRec0, lapsedRec, openRec, openYesterday, busy, setBusy, myAtt, assigns, myReg, nowM0, yUsed, nightCarry, attFree, isManager, needSched, multiBranch, mgrBid, setMgrBid, activeBid, scopedAssigns, selId, setSelId, doneShifts, schedOpts, options, chosen, shift, bid, br, dk, myKey, hol, pickShift, gpsRequired, hasPin, limit, ips, pos, setPos, geoErr, setGeoErr, locating, setLocating, posRef, canGeo, watchRef, onFix, onFail, stopWatch, startWatch, dist, inGeo, net, setNet, loadIp, ipSig, onWifi, zone, zoneBlock, geoSnap, netSnap, verify, doIn, onSwipeTimeout, checkIn, checkOut, inShiftNow, relocate, reqItem, setReqItem, openReq };
+}
+
+function CheckinCard() {
+  const ck = useCheckin({ watch: true });
+  const { user, att, reg, sched, saveAtt, saveReg, toast, cfg, setGpsSignal, schedLoaded, go, elearn, lateReqs, lateRq, setLateRq, now, elLock, yd, today0, recsOn, yEntries, yOpenEntry, todayEntries, allToday, openEntry, openRec0, lapsedRec, openRec, openYesterday, busy, setBusy, myAtt, assigns, myReg, nowM0, yUsed, nightCarry, attFree, isManager, needSched, multiBranch, mgrBid, setMgrBid, activeBid, scopedAssigns, selId, setSelId, doneShifts, schedOpts, options, chosen, shift, bid, br, dk, myKey, hol, pickShift, gpsRequired, hasPin, limit, ips, pos, setPos, geoErr, setGeoErr, locating, setLocating, posRef, canGeo, watchRef, onFix, onFail, stopWatch, startWatch, dist, inGeo, net, setNet, loadIp, ipSig, onWifi, zone, zoneBlock, geoSnap, netSnap, verify, doIn, onSwipeTimeout, checkIn, checkOut, inShiftNow, reqItem, setReqItem, openReq } = ck;
+  const relocate = () => { ck.relocate(); setTimeout(frame, 50); };
 
   /* ================= BẢN ĐỒ TRÀN MÀN (Leaflet) ================= */
   const [libOk, setLibOk] = useState(typeof L !== 'undefined');
@@ -11194,29 +11229,26 @@ function ZvCount({ n }) {
   return <>{v.toLocaleString('vi-VN')}</>;
 }
 
-/* Ô bản đồ mini: chi nhánh ở giữa, bấm để lấy định vị và đo khoảng cách (chỉ để xem — chấm công vẫn xác minh ở CheckinCard) */
-function ZvMiniMap({ br, toast }) {
-  const ok = br && br.lat != null && br.lng != null;
-  const rad = (br && br.radius) || 120;
-  const [s, setS] = useState({ c: '', b: ok ? 'Bấm định vị' : 'Chưa có toạ độ', t: ok ? rad + ' m' : '', me: null });
-  useEffect(() => { setS({ c: '', b: ok ? 'Bấm định vị' : 'Chưa có toạ độ', t: ok ? rad + ' m' : '', me: null }); }, [br && br.id]);
-  const loc = () => {
-    if (!ok || s.c === 'z-busy') return;
-    if (!navigator.geolocation) { setS(x => ({ ...x, c: 'z-err', b: 'Máy không có GPS', t: '' })); return; }
-    setS(x => ({ ...x, c: 'z-busy', b: 'Đang định vị', t: '…' }));
-    navigator.geolocation.getCurrentPosition((p) => {
-      const m = zvDist(p.coords.latitude, p.coords.longitude, br.lat, br.lng), inside = m <= rad;
-      /* đặt chấm "bạn" theo hướng thật, ép vào khung */
-      const dx = (p.coords.longitude - br.lng) * 111320 * Math.cos(br.lat * Math.PI / 180), dy = (p.coords.latitude - br.lat) * 110540;
-      const hyp = Math.max(1, Math.hypot(dx, dy)), k = Math.min(1, 34 / hyp * (inside ? hyp / rad : 1.6));
-      setS({ c: inside ? 'z-ok' : 'z-far', b: inside ? 'Trong vùng' : 'Ngoài vùng', t: zvM(m), me: { x: 46 + dx * k / 1.7, y: 46 - dy * k / 1.4 } });
-      if (toast) toast((inside ? 'Bạn đang trong vùng chấm công' : 'Bạn đang ở ngoài vùng chấm công') + ' · cách ' + br.name + ' ' + zvM(m));
-    }, (er) => setS(x => ({ ...x, c: 'z-err', b: er.code === 1 ? 'Chưa cho phép' : 'Chưa lấy được', t: 'bấm lại' })),
-    { enableHighAccuracy: true, timeout: 9000, maximumAge: 30000 });
-  };
+/* Ô bản đồ mini: chi nhánh ở giữa, bấm để định vị. Dùng CHUNG vị trí / Wi-Fi với logic chấm công
+   (useCheckin) nên "Trong vùng" ở đây đúng là điều kiện để giữ vào ca. */
+function ZvMiniMap({ ck }) {
+  const { br, pos, dist, inGeo, onWifi, hasPin, limit, locating, geoErr, relocate } = ck;
+  const st = locating ? ['z-busy', 'Đang định vị', '…']
+    : onWifi ? ['z-ok', 'Wi-Fi quán', '']
+    : dist != null ? (inGeo ? ['z-ok', 'Trong vùng', zvM(dist)] : ['z-far', 'Ngoài vùng', zvM(dist)])
+    : geoErr ? ['z-err', geoErr === 'denied' ? 'Chưa cho phép' : 'Chưa lấy được', 'bấm lại']
+    : !hasPin ? ['', 'Chưa có toạ độ', '']
+    : ['', 'Bấm định vị', limit + ' m'];
+  let me = null;
+  if (pos && hasPin) {
+    /* đặt chấm "bạn" theo hướng thật, ép vào khung */
+    const dx = (pos.lng - br.lng) * 111320 * Math.cos(br.lat * Math.PI / 180), dy = (pos.lat - br.lat) * 110540;
+    const hyp = Math.max(1, Math.hypot(dx, dy)), k = Math.min(1, 34 / hyp * (hyp <= limit ? hyp / limit : 1.6));
+    me = { left: (46 + dx * k / 1.7).toFixed(1) + '%', top: (46 - dy * k / 1.4).toFixed(1) + '%' };
+  }
   const B = [[8, 8, 40, 28], [56, 8, 42, 28], [8, 48, 40, 36], [112, 54, 50, 30], [58, 98, 42, 44], [112, 96, 50, 46]];
   return (
-    <button className={'z-k7-x z-k9-map ' + s.c} aria-label="Lấy định vị của tôi" onClick={loc}>
+    <button className={'z-k7-x z-k9-map ' + st[0]} aria-label="Lấy định vị của tôi" onClick={() => !locating && relocate()}>
       <svg className="z-k9-mp" viewBox="0 0 170 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <rect width="170" height="150" className="z-bg" />
         <g className="z-sh">{B.map((r, i) => <rect key={i} x={r[0] + 2} y={r[1] + 3} width={r[2]} height={r[3]} rx="5" />)}</g>
@@ -11226,17 +11258,20 @@ function ZvMiniMap({ br, toast }) {
         <circle className="z-fc" cx="78" cy="66" r="28" />
       </svg>
       <span className="z-k9-shop" style={{ left: '46%', top: '46%' }}><i>{((br && br.name) || 'H').replace(/^Hí Hế\s*/, '').charAt(0) || 'H'}</i></span>
-      <span className="z-k9-me" style={s.me ? { left: s.me.x.toFixed(1) + '%', top: s.me.y.toFixed(1) + '%' } : { left: '62%', top: '38%', opacity: 0 }} />
+      <span className="z-k9-me" style={me || { left: '62%', top: '38%', opacity: 0 }} />
       <span className="z-k9-chip">{(br && br.name) || 'Chi nhánh'}</span>
       <span className="z-k9-loc" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /><circle cx="12" cy="12" r="8" /></svg></span>
-      <span className="z-k9-st"><i /><b>{s.b}</b>{s.t && <small>{s.t}</small>}</span>
+      <span className="z-k9-st"><i /><b>{st[1]}</b>{st[2] && <small>{st[2]}</small>}</span>
     </button>
   );
 }
 
 function PhoneHome({ onCheckin }) {
   const d = useZvHome();
-  const { user, go, logout, now, tk, inShift, inAt, cur, mine, items, badgeBy, bellItems, logo, posName, brName, att, cfg } = d;
+  /* Chấm công ngay trên trang chủ: cùng một logic với màn bản đồ (useCheckin) */
+  const ck = useCheckin();
+  const { user, go, logout, now, tk, cur, mine, items, badgeBy, bellItems, logo, posName, brName, att, cfg } = d;
+  const inShift = ck.inShiftNow, inAt = inShift ? new Date(ck.myAtt.inAt) : null;
   const [all, setAll] = useState(false);
   const [q, setQ] = useState('');
   const [ani, setAni] = useState(false);
@@ -11269,11 +11304,8 @@ function PhoneHome({ onCheckin }) {
   }
   const subLine = cur ? zvCa(cur.shift) + ' · ' + cur.shift.start + ' – ' + cur.shift.end + ' · ' + branchOf(cur.branchId).name
     : mine.length ? 'Đã xong ' + mine.length + ' ca hôm nay' : 'Hôm nay bạn không có ca nào';
-  /* sơ đồ chấm: 14 ngày, mỗi cột 4 chấm, mỗi chấm ≈ 2 giờ */
-  const days14 = Array.from({ length: 14 }, (_, i) => { const x = new Date(mid); x.setDate(mid.getDate() - 13 + i); return dKey(x); });
-  const h14 = days14.map(k => minsOn(k) / 60);
-  const worked14 = h14.filter(v => v > 0);
-  const avg14 = worked14.length ? worked14.reduce((a, v) => a + v, 0) / worked14.length : 0;
+  /* lịch tuần này dưới đồng hồ */
+  const wkShifts = weekBars.reduce((a, b) => a + b.shifts.length, 0);
 
   /* ---- Ô giữ để vào / ra ca ---- */
   const holdT = useRef(null), ckRef = useRef(null);
@@ -11282,23 +11314,35 @@ function PhoneHome({ onCheckin }) {
     if (e.button != null && e.button !== 0) return;
     ckRef.current.classList.add('z-hd');
     clearTimeout(holdT.current);
-    holdT.current = setTimeout(() => { holdT.current = null; try { navigator.vibrate && navigator.vibrate([12, 60, 18]); } catch (_) {} onCheckin(); }, 1000);
+    holdT.current = setTimeout(() => { holdT.current = null; try { navigator.vibrate && navigator.vibrate([12, 60, 18]); } catch (_) {} doCk(); }, 1000);
+  };
+  /* Giữ đủ 1 giây: vào / ra ca ngay tại đây — xác minh Wi-Fi/GPS, hỏi lý do đi trễ y như màn bản đồ */
+  const doCk = () => {
+    if (ck.busy) return;
+    if (ck.inShiftNow) return ck.checkOut();
+    if (ck.elLock) { ck.toast('Cần hoàn thành bài học bắt buộc trước khi vào ca'); return go('sop'); }
+    ck.checkIn();
   };
   useEffect(() => () => clearTimeout(holdT.current), []);
   const pr = inShift && cur ? Math.min(1, Math.max(0, (now - Math.max(+cur.st, +inAt)) / (cur.en - Math.max(+cur.st, +inAt)))) : 0;
   const el = inShift ? Math.max(0, Math.floor((now - inAt) / 1000)) : 0;
 
-  /* ---- Thời tiết chi nhánh ---- */
-  const br = branchOf(d.bid);
+  /* ---- Thời tiết chi nhánh (chi nhánh của ca đang / sắp làm) ---- */
+  const br = ck.br;
   const wx = useZvWeather(br);
   const hhNow = now.getHours(), isDay = wx ? !!wx.day : (hhNow >= 6 && hhNow < 18);
 
   /* ---- Hôm nay: ca của tôi + đầu việc checklist có giờ + việc đang chờ ---- */
+  /* Dòng Vào ca / Ra ca: cuộn lên ô giữ vào ca (không mở trang khác) */
+  const toTile = () => { window.scrollTo({ top: 0, behavior: 'smooth' }); const el = ckRef.current; if (el) { el.classList.remove('z-ping'); void el.offsetWidth; el.classList.add('z-ping'); } };
   const rows = [];
+  /* Ca đã bấm vào rồi thì bỏ dòng Vào ca; ca đã ra rồi thì bỏ luôn dòng Ra ca */
+  const recOf = (x) => Object.entries(myAtt).filter(([rk, r]) => (rk === tk || rk.startsWith(tk + '~')) && r && r.inAt && r.shift === x.shift.id).map(([, r]) => r);
   mine.forEach(x => {
-    const mt = d.mates(x);
-    rows.push({ k: 'i' + x.shift.id + x.branchId, at: x.st, t: x.shift.start, b: 'Vào ca', s: zvCa(x.shift) + ' · ' + branchOf(x.branchId).name + (mt.length ? ' · cùng ca ' + mt[0] + (mt.length > 1 ? ' +' + (mt.length - 1) : '') : ''), act: onCheckin });
-    rows.push({ k: 'o' + x.shift.id + x.branchId, at: x.en, t: x.shift.end, b: 'Ra ca', s: 'Bàn giao ca · chấm công ra', act: onCheckin });
+    const mt = d.mates(x), rs = recOf(x);
+    if (rs.some(r => r.outAt)) return;
+    if (!rs.length) rows.push({ k: 'i' + x.shift.id + x.branchId, at: x.st, t: x.shift.start, b: 'Vào ca', s: zvCa(x.shift) + ' · ' + branchOf(x.branchId).name + (mt.length ? ' · cùng ca ' + mt[0] + (mt.length > 1 ? ' +' + (mt.length - 1) : '') : ''), act: toTile });
+    rows.push({ k: 'o' + x.shift.id + x.branchId, at: x.en, t: x.shift.end, b: 'Ra ca', s: 'Bàn giao ca · chấm công ra', act: toTile });
   });
   d.ckItems.filter(c => !d.ckState[c.id] && c.due && c.due !== '—' && (c.role || 'NV') === user.role).forEach(c => {
     /* Hạn 00:00 – 04:59 là cuối ca đêm, tức rạng sáng hôm sau — không xếp lên đầu ngày */
@@ -11367,30 +11411,34 @@ function PhoneHome({ onCheckin }) {
             </div>
             <span className="z-k7-lg"><span className="z-bl"><img src={logo.src} alt={logo.name} /></span></span>
           </div>
-          <div className="z-k7-dm" aria-label="Giờ làm 2 tuần qua">
-            {h14.map((v, c) => {
-              const L = c === 13, n = Math.min(4, Math.max(L && inShift ? 1 : 0, Math.round(v / 2)));
+          <div className="z-k7-wk" role="button" aria-label="Lịch ca tuần này" onClick={() => go('shifts')}>
+            {weekBars.map(b => {
+              const s = b.shifts[0], more = b.shifts.length - 1;
               return (
-                <span key={days14[c]} className={L ? 'z-tdy' : ''} title={days14[c].slice(8) + '/' + days14[c].slice(5, 7) + ' · ' + (v ? zvNum(v) + ' giờ' : 'không làm')}>
-                  {[0, 1, 2, 3].map(r => <i key={r} className={3 - r < n ? (L ? 'z-a' : v >= 6 ? 'z-k' : 'z-m') : (r === 3 ? 'z-l' : '')} />)}
+                <span key={b.k} className={(b.today ? 'z-on' : '') + (s ? '' : ' z-off') + (b.past && b.m > 0 ? ' z-ok' : '')}
+                  title={s ? b.shifts.map(x => zvCa(x.shift) + ' ' + x.shift.start + '–' + x.shift.end).join(', ') : 'Nghỉ'}>
+                  <small>{b.wd}</small><b>{+b.k.slice(8)}</b>
+                  {s ? <em>{s.shift.start}<br />{s.shift.end}</em> : <em>Nghỉ</em>}
+                  {more > 0 ? <u>+{more} ca</u> : <i />}
                 </span>
               );
             })}
           </div>
-          <div className="z-k7-cap"><span>2 tuần qua</span>{worked14.length ? <span>TB <b>{zvNum(avg14)}</b> giờ/ngày</span> : <span>Chưa có công</span>}</div>
+          <div className="z-k7-cap"><span>Lịch tuần này · <b>{wkShifts}</b> ca</span><span>Đã làm <b>{zvNum(d.weekMins / 60)}</b> / {zvNum(d.weekPlan / 60)} giờ</span></div>
           <div className="z-k7-tl">
-            <button ref={ckRef} className={'z-k7-x z-k7-dk' + (inShift ? ' z-in' : '')} style={{ '--lv': inShift ? Math.max(.16, pr).toFixed(3) : 0 }}
+            <button ref={ckRef} className={'z-k7-x z-k7-dk' + (inShift ? ' z-in' : '') + (ck.busy ? ' z-hd' : '')} style={{ '--lv': inShift ? Math.max(.16, pr).toFixed(3) : 0 }}
               aria-label={inShift ? 'Giữ để ra ca' : 'Giữ để vào ca'}
               onPointerDown={holdStart} onPointerUp={holdEnd} onPointerLeave={holdEnd} onPointerCancel={holdEnd}
               onContextMenu={e => e.preventDefault()}
               onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onCheckin(); } }}>
               <span className="z-k7-sea" aria-hidden="true"><i className="z-c" /><i className="z-b" /><i className="z-a" /></span>
-              <span className="z-k7-tt"><span className="z-k7-sq"><ZI k={inShift ? 'chk' : 'arr'} /></span><em>{inShift ? 'từ ' + zvHm(inAt) : 'giữ 1 giây'}</em></span>
-              {inShift
-                ? <><b>{Math.floor(el / 3600)}:{pad(Math.floor(el / 60) % 60)}:{pad(el % 60)}</b><small>{cur ? Math.round(pr * 100) + '% ca · ra ' + zvHm(cur.en) : 'đang trong ca'} · giữ để ra ca</small></>
+              <span className="z-k7-tt"><span className="z-k7-sq"><ZI k={inShift ? 'chk' : 'arr'} /></span><em>{inShift ? 'giữ để ra ca' : 'giữ 1 giây'}</em></span>
+              {ck.busy ? <><b>{inShift ? 'Ra ca' : 'Vào ca'}</b><small>Đang xác minh vị trí…</small></>
+                : inShift
+                ? <><b>{Math.floor(el / 3600)}:{pad(Math.floor(el / 60) % 60)}:{pad(el % 60)}</b><small>{cur ? Math.round(pr * 100) + '% ca · ra ' + zvHm(cur.en) : 'vào lúc ' + zvHm(inAt)}</small></>
                 : <><b>Vào ca</b><small>{cur ? zvCa(cur.shift) + ' · ' + cur.shift.start + ' – ' + cur.shift.end : 'Mở màn chấm công'}</small></>}
             </button>
-            <ZvMiniMap br={br} toast={d.toast} />
+            <ZvMiniMap ck={ck} />
           </div>
           <div className="z-k7-tl">
             <div className={'z-k7-x z-k10-wx' + (isDay ? '' : ' z-nt')} aria-label="Thời tiết">
@@ -11411,6 +11459,8 @@ function PhoneHome({ onCheckin }) {
               <span className="z-k10-nt">{nxRow ? <><b>{nxRow.b}</b><small>{nxRow.t} · {nxRow.s}</small></> : <><b>Hết việc có giờ</b><small>Hôm nay không còn việc nào</small></>}</span>
             </button>
           </div>
+          {/* Việc ít dùng (chọn ca khác, xin đi trễ, chấm công ngoài vùng) vẫn ở màn bản đồ đầy đủ */}
+          <button className="z-k7-more" onClick={onCheckin}><ZI k="pin" />Chọn ca khác · xin đi trễ · ngoài vùng<ZI k="arr" /></button>
         </section>
 
         <div className="z-td-h z-w31"><h2>Tháng {Mo + 1} của bạn</h2>{d.allow.includes('payroll') && <a onClick={() => go('payroll')}>Kỳ lương ›</a>}</div>
@@ -11466,9 +11516,6 @@ function PhoneHome({ onCheckin }) {
 
         <section className={'z-td' + (all ? ' z-all' : '')}>
           <div className="z-td-h"><h2>Hôm nay</h2>{d.allow.includes('checklist') && <a onClick={() => go('checklist')}>Checklist ›</a>}</div>
-          <div className="z-q5-wk" role="button" onClick={() => go('shifts')} aria-label="Lịch ca tuần này">
-            {weekBars.map(b => <span key={b.k} className={(b.today ? 'z-on' : '') + (b.shifts.length ? ' z-s' : '')}><small>{b.wd}</small><b>{+b.k.slice(8)}</b><i /></span>)}
-          </div>
           <div className="z-td-c">
             {rows.length ? rows.map((r, i) => (
               <button key={r.k} className={'z-td-r' + (i === nx ? ' z-now' : '') + (i > 2 ? ' z-mr' : '')} onClick={r.act}>
