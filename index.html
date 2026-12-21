@@ -11,18 +11,19 @@ if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIn
   if (vpm) vpm.content += ', maximum-scale=1';
 }
 </script>
-<!-- Màu vùng status-bar = ĐÚNG màu nền app (var(--canvas)), khoá cứng, không cho cấu hình.
+<!-- Màu vùng status-bar = trắng như trang chủ (useAppIcon cũng ghi đúng màu này), khoá cứng, không cho cấu hình.
      Nhờ vậy vùng giờ/sóng/pin và nội dung app liền một khối, không còn dải màu lạ cắt ngang đỉnh. -->
-<meta name="theme-color" content="#FAF6F1">
-<!-- iOS: cần 2 dòng này thì app cài về máy mới chạy dạng toàn màn hình.
-     Phải là black-translucent — đây là cách DUY NHẤT để nội dung chui lên dưới vùng giờ/sóng/pin.
-     Mọi giá trị khác đẩy web view xuống dưới status bar, chừa một dải đặc ở đỉnh mà không CSS nào
-     xoá được. Đổi lại iOS tô chữ đồng hồ màu TRẮNG, nền app lại sáng — nên cần dải mờ tối mỏng ở
-     đỉnh (.safe-scrim) thì mới đọc được giờ/pin. -->
+<meta name="theme-color" content="#FFFFFF">
+<!-- iOS: cần 2 dòng apple-mobile-web-app-* thì app cài về máy mới chạy dạng toàn màn hình.
+     Thanh trạng thái (21/12/2026): đổi từ black-translucent sang "default" — giao diện nay nền sáng, nên
+     để iOS tự vẽ thanh giờ/pin nền sáng chữ đen, nội dung app bắt đầu ngay dưới thanh đó. Không còn chồng
+     nội dung lên dưới vùng giờ/pin, không còn dải tối .safe-scrim (cao = safe-area = 0) và hết vệt mờ ở đỉnh
+     khi mở bằng icon. iOS đọc thẻ này lúc "Thêm vào Màn hình chính": máy đã cài từ trước có thể phải xoá
+     icon rồi thêm lại mới đổi. Máy chưa cài lại vẫn chạy kiểu cũ, .safe-scrim vẫn che cho đọc được giờ. -->
 <meta name="apple-mobile-web-app-title" content="Hí Hế">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Hí Hế — Quản trị nhân sự & vận hành</title>
 <!-- Icon tĩnh cho lúc app chưa chạy JS; sau đó useAppIcon() ghi đè theo logo trong Cấu hình -->
 <link rel="icon" href="/favicon.png" type="image/png">
@@ -64023,10 +64024,11 @@ function useAppIcon(brand) {
        tràn lên hết màn hình được — đúng thứ gây vướng. Nay khoá cứng theo nền app: một màu duy
        nhất, không ai chỉnh lệch đi được nữa. */
     const APP_BG = '#FAF6F1';   /* = var(--canvas), nền thật của app */
-    const TOP_WINE = '#0F3233'; /* dải status bar/tai thỏ trên điện thoại = đỏ rượu đậm đặc (khớp .safe-scrim) */
+    /* Thanh hệ thống nền sáng (21/12/2026) — khớp trang chủ nền trắng; máy tự tô chữ giờ/pin màu đen */
+    const TOP_BAR = '#FFFFFF';
     let tc = document.querySelector('meta[name="theme-color"]');
     if (!tc) { tc = document.createElement('meta'); tc.name = 'theme-color'; document.head.appendChild(tc); }
-    tc.content = TOP_WINE;
+    tc.content = TOP_BAR;
     const mf = {
       name: b.appName || 'Hí Hế', short_name: b.appName || 'Hí Hế',
       start_url: '/', display: 'standalone',
