@@ -8071,7 +8071,7 @@ html[data-zsea] .zv-tb:not(:has(.z-tbs)) .z-tb .z-dt{background:#fff;box-shadow:
   .g3:has(>.stat){grid-template-columns:repeat(2,minmax(0,1fr)) !important}
   .g3:has(>.stat) > .stat:last-child:nth-child(odd){grid-column:1/-1}
   .card-h > [style*="margin-left: auto"]{flex-wrap:wrap;min-width:0}
-  .page .grid.grid.grid.grid[style*="repeat(7"]{grid-template-columns:repeat(7,minmax(0,1fr)) !important}
+  .page .grid.day7.day7.day7.day7{grid-template-columns:repeat(7,minmax(0,1fr)) !important}   /* chỉ lịch chọn ngày ở Nộp tiền mặt */
   /* nút */
   .page .btn,.modal .btn,.drawer .btn{border-radius:14px;font-weight:600;box-shadow:none}
   .page .btn:not(.btn-sm){min-height:46px;font-size:15px}
@@ -22868,7 +22868,7 @@ function CashView() {
 
               {mode === 'day' && (
                 <Field label={`Chọn ngày nộp — đã chọn ${days.length} ngày`}>
-                  <div className="grid" style={{ gridTemplateColumns: 'repeat(7,1fr)', gap: 5 }}>
+                  <div className="grid day7" style={{ gridTemplateColumns: 'repeat(7,1fr)', gap: 5 }}>
                     {Array.from({ length: dim }, (_, i) => i + 1).map(d => {
                       const on = days.includes(d);
                       const wd = new Date(year, month - 1, d).getDay();
