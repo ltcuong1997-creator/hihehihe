@@ -7859,6 +7859,85 @@ html.zv-lock,html.zv-lock body{overflow:hidden}
 .z-h57 .z-fn26 .z-td-h h2{font-size:22px;letter-spacing:-.04em}
 .z-k9-shop i{font-style:normal;font-size:11px;font-weight:800;color:#fff}
 .z-k10-rg b svg.z-i{width:22px;height:22px;color:var(--zx-rust);stroke-width:2.2}
+/* ===================== MÀN CHÀO + ĐĂNG NHẬP ĐIỆN THOẠI (22/12/2026) =====================
+   Theo màn chào ZSpace (14/12): nền tối, logo trong vòng tròn trắng, 3 thẻ nổi, nút "Bắt đầu" ôm đáy,
+   bấm vào thì tấm trắng lượn sóng trượt lên chứa form đăng nhập. Đổi sang màu Hí Hế: nền teal thẫm,
+   màu nhấn đỏ gạch của logo. Chỉ áp cho điện thoại (≤760px); web giữ màn đăng nhập hai cột cũ. */
+html.zgl-on,html.zgl-on body{background:#0F2627}
+.zgl{--gbg:#0F2627;--gac:#C2513A;--gtx:#2E2019;position:fixed;inset:0;z-index:50;background:var(--gbg);color:#fff;overflow:hidden;font-family:var(--sans);-webkit-tap-highlight-color:transparent}
+.zgl button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.zgl svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.zgl-deco{position:absolute;inset:0;pointer-events:none}
+.zgl-deco b{position:absolute;width:240px;height:520px;border-radius:80px;background:#173436}
+.zgl-deco b:first-child{left:-170px;top:30%;transform:rotate(-16deg)}
+.zgl-deco b:nth-child(2){right:-170px;top:35%;transform:rotate(16deg)}
+.zgl-deco svg{position:absolute;inset:0;width:100%;height:100%;stroke:#fff;stroke-width:1;opacity:.1}
+.zgl-logo{position:absolute;top:calc(env(safe-area-inset-top,0px) + 22px);left:0;right:0;display:flex;justify-content:center;z-index:3;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.zgl-logo span{width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 14px 28px -12px rgba(0,0,0,.6)}
+.zgl-logo img{width:66px;height:66px;object-fit:contain}
+.zgl.lg .zgl-logo{transform:translateY(18px) scale(1.12)}
+.zgl-bk{position:absolute;z-index:4;top:calc(env(safe-area-inset-top,0px) + 36px);left:18px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1) !important;display:grid;place-items:center}
+.zgl-bk svg{width:20px;height:20px}
+.zgl-art{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 124px);transform:translateX(-50%);width:244px;height:min(316px,36vh);border-radius:44px;background:rgba(255,255,255,.07);z-index:2;animation:zglIn .5s both}
+.zgl-c{position:absolute;background:#fff;color:var(--gtx);border-radius:22px;box-shadow:0 22px 40px -18px rgba(0,0,0,.6)}
+.zgl-c.c1{left:-46px;top:12%;width:180px;padding:14px 16px}
+.zgl-c.c1 small{display:block;font-size:11px;color:#9E8B7B;font-weight:600;letter-spacing:.04em}
+.zgl-c.c1 b{display:block;font-size:40px;font-weight:300;line-height:1;margin-top:4px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.zgl-c.c1 span{font-size:12px;font-weight:600;color:var(--gac)}
+.zgl-c.c2{right:-40px;top:40%;width:170px;padding:12px;background:#1B3D3F;color:#fff}
+.zgl-c.c2 .t{display:flex;justify-content:space-between;align-items:center}
+.zgl-c.c2 .o{width:30px;height:30px;border-radius:50%;background:var(--gac);display:grid;place-items:center}
+.zgl-c.c2 .o svg{width:15px;height:15px;stroke-width:2}
+.zgl-c.c2 em{font-style:normal;font-size:11px;font-weight:700;color:#9FB9B8}
+.zgl-c.c2 p{font-size:15px;font-weight:700;margin:14px 0 0}.zgl-c.c2 p small{display:block;font-size:11px;color:#9FB9B8;font-weight:500}
+.zgl-c.c3{left:-34px;bottom:-16px;padding:10px 14px;display:flex;align-items:center;gap:10px;border-radius:99px}
+.zgl-c.c3 i{width:26px;height:26px;border-radius:50%;background:#F6DCD3;color:#833126;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800}
+.zgl-c.c3 span{font-size:12.5px;font-weight:700}.zgl-c.c3 small{display:block;font-size:10.5px;color:#9E8B7B;font-weight:500}
+/* Hơi nước bốc lên từ ly — thay cho cột nhạc nhảy của ZSpace */
+.zgl-st{position:absolute;right:30px;bottom:16px;width:58px;height:64px}
+.zgl-st svg{position:absolute;inset:0 0 auto;width:100%;height:46px;stroke:#fff;stroke-width:3;opacity:.85}
+.zgl-st svg path{animation:zglSt 2.4s ease-in-out infinite}
+.zgl-st svg path:nth-child(2){animation-delay:-.8s}.zgl-st svg path:nth-child(3){animation-delay:-1.6s}
+.zgl-st i{position:absolute;left:8px;right:8px;bottom:0;height:18px;border-radius:0 0 14px 14px;background:#fff;opacity:.9}
+.zgl-st i::after{content:"";position:absolute;right:-9px;top:3px;width:9px;height:9px;border:3px solid #fff;border-left:0;border-radius:0 8px 8px 0}
+@keyframes zglSt{0%{opacity:0;transform:translateY(10px)}35%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes zglIn{from{opacity:0;transform:translateX(-50%) translateY(14px)}}
+.zgl-hl{position:absolute;left:24px;right:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 118px);text-align:center;z-index:3;animation:zglUp .5s .08s both}
+.zgl-hl h1{font-size:min(38px,9.6vw);line-height:1.08;font-weight:700;letter-spacing:-.02em;margin:0;color:#fff}
+.zgl-hl h1 span{color:#E7836B}
+.zgl-hl p{font-size:15px;color:rgba(255,255,255,.68);margin:12px 0 0;font-weight:500;line-height:1.45}
+@keyframes zglUp{from{opacity:0;transform:translateY(16px)}}
+.zgl-cta{position:absolute !important;left:50%;bottom:0;transform:translateX(-50%);width:226px;height:calc(78px + env(safe-area-inset-bottom,0px));z-index:4;color:var(--gac) !important}
+.zgl-cta svg.s{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;stroke:none}
+.zgl-cta span{position:absolute;left:0;right:0;top:24px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:17px;font-weight:700;color:#fff}
+.zgl-cta span svg{width:18px;height:18px;stroke-width:2.2}
+.zgl-cta:active{filter:brightness(.92)}
+.zgl-ttl{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 136px);text-align:center;z-index:3;animation:zglUp .45s both}
+.zgl-ttl h2{font-size:28px;font-weight:700;margin:0;letter-spacing:-.01em;color:#fff}
+.zgl-ttl p{font-size:14px;color:rgba(255,255,255,.68);margin:6px 0 0;font-weight:500}
+.zgl-sh{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + 250px);background:#fff;color:var(--gtx);z-index:3;padding:18px 24px calc(env(safe-area-inset-bottom,0px) + 20px);overflow-y:auto;overflow-x:visible;animation:zglSh .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes zglSh{from{transform:translateY(60%)}}
+.zgl .zgl-wv{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 211px);width:100%;height:42px;fill:#fff;stroke:none !important;z-index:3;animation:zglSh .5s cubic-bezier(.2,.8,.2,1) both}
+.zgl-sh label{display:block;font-size:12.5px;font-weight:700;color:#6E5A4C;margin:10px 0 7px 6px}
+.zgl-f{height:54px;border-radius:18px;background:#F6F1EC;display:flex;align-items:center;gap:12px;padding:0 6px 0 16px;transition:box-shadow .15s,background .15s}
+.zgl-f:focus-within{background:#fff;box-shadow:inset 0 0 0 2px var(--gac)}
+.zgl-f > svg{width:20px;height:20px;flex:none;color:#9E8B7B}
+.zgl-f:focus-within > svg{color:var(--gac)}
+.zgl-f input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 16px var(--sans);color:var(--gtx);height:100%;padding:0}
+.zgl-f .ey{width:42px;height:42px;display:grid;place-items:center;color:#9E8B7B !important}
+.zgl-f .ey svg{width:20px;height:20px}
+.zgl-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 6px 0;min-height:22px}
+.zgl-row em{font-style:normal;font-size:13px;font-weight:600;color:#E0453F;line-height:1.35}
+.zgl-row em.cp{color:#B9770A}
+.zgl-row button{font-size:13px !important;font-weight:700 !important;color:var(--gac) !important;white-space:nowrap;padding:4px 0 !important}
+.zgl-ok{margin:10px 6px 0;padding:10px 12px;border-radius:14px;background:#E6F6EC;color:#0E7A3C;font-size:13px;font-weight:600;line-height:1.4}
+.zgl-btn{margin-top:22px;width:100%;height:58px;border-radius:99px;background:var(--gbg) !important;color:#fff !important;display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px !important;font-weight:700 !important}
+.zgl-btn svg{width:18px;height:18px;stroke-width:2.2}
+.zgl-btn:disabled{opacity:.6}
+.zgl-btn:active{transform:scale(.98)}
+.zgl-alt{margin:18px 0 0;text-align:center;font-size:13px;color:#9E8B7B;font-weight:500}
+.zgl-alt b{color:var(--gtx)}
+@media (prefers-reduced-motion:reduce){.zgl *{animation:none !important;transition:none !important}}
 </style>
 </head>
 <body>
@@ -47314,6 +47393,58 @@ function Login({ mode, brand, toast }) {
   const capsCheck = (e) => { if (e.getModifierState) setCaps(e.getModifierState('CapsLock')); };
   const onKey = (e) => { capsCheck(e); if (e.key === 'Enter') submit(); };
 
+  /* ---- Điện thoại 22/12/2026: màn chào + đăng nhập nền teal thẫm, logo trong vòng tròn trắng
+     (theo màn chào ZSpace 14/12, đổi sang màu Hí Hế). Web giữ màn hai cột cũ bên dưới. ---- */
+  const zglQ = () => !!(window.matchMedia && window.matchMedia('(max-width:760px)').matches);
+  const [mob, setMob] = useState(zglQ);
+  const [st, setSt] = useState(0);
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => { const r = () => setMob(zglQ()); window.addEventListener('resize', r); return () => window.removeEventListener('resize', r); }, []);
+  useEffect(() => {
+    if (!mob) return;
+    const t = setInterval(() => setNow(new Date()), 15000);
+    /* Nền + màu thanh hệ thống tối theo màn chào; rời màn (đăng nhập xong / sang web) thì trả lại nền sáng.
+       useAppIcon đọc lớp zgl-on nên lần chạy lại của nó cũng không tô trắng đè lên. */
+    const h = document.documentElement, tc = document.querySelector('meta[name="theme-color"]'), old = tc && tc.content;
+    h.classList.add('zgl-on'); if (tc) tc.content = '#0F2627';
+    return () => { clearInterval(t); h.classList.remove('zgl-on'); if (tc) tc.content = old && old !== '#0F2627' ? old : '#FFFFFF'; };
+  }, [mob]);
+  if (mob) {
+    const ZI = { cup: 'M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c-.8 1 .8 2 0 3M12 3.5c-.8 1 .8 2 0 3', arr: 'M5 12h14M13 6l6 6-6 6', back: 'M15 5l-7 7 7 7', mail: 'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM4 7l8 6 8-6', lock: 'M6 10.5h12a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19v-7A1.5 1.5 0 0 1 6 10.5zM8 10.5V8a4 4 0 0 1 8 0v2.5', eye: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', eyeX: 'M3 3l18 18M10.6 6.1A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-2.7 3.4M6.6 6.6A15.6 15.6 0 0 0 2.5 12S6 18 12 18a9 9 0 0 0 4.3-1.1' };
+    const Zi = ({ k }) => <svg viewBox="0 0 24 24"><path d={ZI[k]} /></svg>;
+    const logo = bd.logo ? imgUrl(bd.logo) : '/logo-mark.png';
+    return (
+      <div className={'zgl' + (st ? ' lg' : '')}>
+        <div className="zgl-deco"><b /><b /><svg viewBox="0 0 390 844" preserveAspectRatio="none">{['M-10 120C60 70 130 160 200 110S330 50 400 90', 'M-10 134C60 86 132 174 200 124S332 66 400 106', 'M-10 148C60 102 134 188 200 138S334 82 400 122', 'M-10 640C80 600 150 690 240 640S350 590 400 620', 'M-10 654C80 616 152 704 240 654S352 606 400 636', 'M-10 668C80 632 154 718 240 668S354 622 400 652'].map(d => <path key={d} d={d} />)}</svg></div>
+        {st === 1 && <button className="zgl-bk" aria-label="Quay lại" onClick={() => { setSt(0); setErr(''); setSent(''); }}><Zi k="back" /></button>}
+        <div className="zgl-logo"><span><img src={logo} alt={bd.appName || 'Hí Hế'} /></span></div>
+        {st === 0 ? (<>
+          <div className="zgl-art">
+            <div className="zgl-c c1"><small>BÂY GIỜ</small><b>{fmtTime(now)}</b><span>● {WD[now.getDay()]}, {pad(now.getDate())}/{pad(now.getMonth() + 1)}</span></div>
+            <div className="zgl-c c2"><div className="t"><span className="o"><Zi k="cup" /></span><em>mỗi ca</em></div><p>Chấm công<small>giữ 1 giây là xong</small></p></div>
+            <div className="zgl-c c3"><i>H</i><span>Lịch tuần này<small>ca làm · đổi ca · xin nghỉ</small></span></div>
+            <div className="zgl-st" aria-hidden="true"><svg viewBox="0 0 58 46"><path d="M17 44c-6-7 6-11 0-19s6-12 0-20" /><path d="M29 44c-6-7 6-11 0-19s6-12 0-20" /><path d="M41 44c-6-7 6-11 0-19s6-12 0-20" /></svg><i /></div>
+          </div>
+          <div className="zgl-hl"><h1>Vận hành <span>{bd.appName || 'Hí Hế'}</span><br />trong một chạm</h1><p>Chấm công, ca làm, công thức pha chế, lương — tất cả trên điện thoại.</p></div>
+          <button className="zgl-cta" onClick={() => setSt(1)}><svg className="s" viewBox="0 0 226 78" preserveAspectRatio="none"><path d="M0 78C14 78 18 70 20 56L24 26C27 10 38 0 56 0H170C188 0 199 10 202 26L206 56C208 70 212 78 226 78Z" /></svg><span>Bắt đầu<Zi k="arr" /></span></button>
+        </>) : (<>
+          <div className="zgl-ttl"><h2>Chào bạn trở lại</h2><p>Đăng nhập tài khoản nhân viên {bd.appName || 'Hí Hế'}</p></div>
+          <svg className="zgl-wv" viewBox="0 0 390 42" preserveAspectRatio="none"><path d="M0 42V24C64 0 126 2 196 20S326 42 390 8V42Z" /></svg>
+          <form className="zgl-sh" onSubmit={(e) => { e.preventDefault(); submit(); }}>
+            <label htmlFor="zgl-em">Email</label>
+            <div className="zgl-f"><Zi k="mail" /><input id="zgl-em" type="email" inputMode="email" autoComplete="username" autoCapitalize="none" placeholder="ten.ban@vinuong.vn" value={email} onChange={e => { setEmail(e.target.value); setErr(''); }} /></div>
+            <label htmlFor="zgl-pw">Mật khẩu</label>
+            <div className="zgl-f"><Zi k="lock" /><input id="zgl-pw" type={show ? 'text' : 'password'} autoComplete="current-password" placeholder="••••••••" value={pw} onChange={e => { setPw(e.target.value); setErr(''); }} onKeyDown={capsCheck} onKeyUp={capsCheck} onBlur={() => setCaps(false)} /><button type="button" className="ey" aria-label={show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'} onClick={() => setShow(v => !v)}><Zi k={show ? 'eyeX' : 'eye'} /></button></div>
+            <div className="zgl-row">{err ? <em>{err}</em> : caps ? <em className="cp">Đang bật Caps Lock.</em> : <span />}<button type="button" onClick={reset}>Quên mật khẩu?</button></div>
+            {sent && <p className="zgl-ok">{sent}</p>}
+            <button className="zgl-btn" type="submit" disabled={busy}>{busy ? 'Đang đăng nhập…' : <>Đăng nhập<Zi k="arr" /></>}</button>
+            <p className="zgl-alt">{mode === 'cloud' ? <>Chưa có tài khoản? <b>Hỏi quản lý cửa hàng</b></> : 'Chưa kết nối được máy chủ — kiểm tra mạng rồi tải lại trang.'}</p>
+          </form>
+        </>)}
+      </div>
+    );
+  }
+
   return (
     <div className="login">
       <div className="login-art" style={artStyle}>
@@ -64090,7 +64221,7 @@ function useAppIcon(brand) {
        nhất, không ai chỉnh lệch đi được nữa. */
     const APP_BG = '#FAF6F1';   /* = var(--canvas), nền thật của app */
     /* Thanh hệ thống nền sáng (21/12/2026) — khớp trang chủ nền trắng; máy tự tô chữ giờ/pin màu đen */
-    const TOP_BAR = '#FFFFFF';
+    const TOP_BAR = document.documentElement.classList.contains('zgl-on') ? '#0F2627' : '#FFFFFF';   /* màn chào điện thoại nền tối */
     let tc = document.querySelector('meta[name="theme-color"]');
     if (!tc) { tc = document.createElement('meta'); tc.name = 'theme-color'; document.head.appendChild(tc); }
     tc.content = TOP_BAR;
