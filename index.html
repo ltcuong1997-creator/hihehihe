@@ -8542,6 +8542,87 @@ html[data-zsea] .zv-tb:not(:has(.z-tbs)) .z-tb .z-dt{background:#fff;box-shadow:
   .zp .card-b h3{font-size:20px !important;letter-spacing:-.035em}
   .rq-sec.act .btn3d{flex:1}
 }
+/* ===================== MẶT BIỂN SỐ LIỆU ===================== */
+.zq{--w1:color-mix(in srgb,var(--brand) 68%,#fff);--w2:var(--brand);--w3:color-mix(in srgb,var(--brand) 66%,#04100f);position:relative;height:384px;margin:-6px -20px 2px;overflow:hidden;color:#2E2019;background:#fff;view-transition-name:zsea;isolation:isolate}
+.zq.z-warm{--w1:#C4735A;--w2:#8C3F2C;--w3:#3E1A13}
+.zq-t{position:absolute;inset:0;z-index:1;padding:14px 24px 0;pointer-events:none}
+.zq-t p{margin:0;min-height:44px;padding-right:56px;font-size:15.5px;line-height:1.35;color:#6F5D50;display:flex;align-items:center;text-wrap:balance}
+.zq-t p b{color:#A8432C;font-weight:600}
+.zq-t strong{display:flex;align-items:flex-start;margin-top:2px;font-weight:650;letter-spacing:-.075em;line-height:1.02;white-space:nowrap;font-variant-numeric:tabular-nums;margin-left:-.05em}
+.zq-t strong em{font-style:normal;font-size:18px;font-weight:600;letter-spacing:-.03em;line-height:1;margin:.62em 0 0;padding-left:10px}
+.zq-t.w{z-index:3;color:#fff}
+.zq-t.w p,.zq-t.w p b{color:#fff}
+.zq-b{position:absolute;left:0;bottom:0;width:3200px;z-index:0;animation:zqTroi 26s linear infinite;will-change:transform}
+.zq-b svg{display:block;width:3200px;height:400px}
+.zq-b path{fill:color-mix(in srgb,var(--w1) 34%,#fff)}
+.zq-b.b1{animation-duration:38s;animation-direction:reverse}
+.zq-b.b1 path{fill:color-mix(in srgb,var(--w1) 62%,#fff)}
+@keyframes zqTroi{to{transform:translate3d(-800px,0,0)}}
+.zq-f{position:absolute;inset:0;z-index:2;display:block}
+.zq.z-ok .zq-f{filter:drop-shadow(0 -8px 14px color-mix(in srgb,var(--w3) 26%,transparent))}
+.zq-f .a{stop-color:var(--w1)}.zq-f .b{stop-color:var(--w2)}.zq-f .c{stop-color:var(--w3)}
+.zq-f .l{fill:none;stroke:#fff;stroke-width:1.1}
+.zq-f .l:first-of-type{stroke-width:2}
+.zq-f .n{fill:none;stroke:#2E2019;stroke-opacity:.55;stroke-width:1.6;stroke-dasharray:2 6;stroke-linecap:round}
+.zq-f .x{fill:#FF9A7A;stroke:#fff;stroke-width:2}
+.zq-m{position:absolute;z-index:4;width:1.5px;margin-left:-.75px;background:linear-gradient(#fff,rgba(255,255,255,0));pointer-events:none}
+.zq-m i{position:absolute;left:50%;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--w2) 60%,transparent);transition:width .2s,height .2s,margin .2s}
+.zq.z-hi .zq-m i{width:20px;height:20px;margin:-10px 0 0 -10px;box-shadow:0 0 0 9px rgba(255,255,255,.26),0 3px 12px rgba(0,0,0,.3)}
+.zq-x{position:absolute;z-index:4;left:0;right:0;bottom:110px;height:20px;color:rgba(255,255,255,.82);font-size:13px;font-variant-numeric:tabular-nums;pointer-events:none}
+.zq-x span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.zq-x .on{color:#fff;font-weight:700}
+.zq-g{position:absolute;z-index:5;left:0;right:0;top:64px;bottom:100px;touch-action:pan-y;outline:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.zq-g[role=slider]{cursor:ew-resize}
+.zq-g:focus-visible{box-shadow:inset 0 0 0 2.5px #fff}
+.zq-mn{position:absolute;z-index:6;right:20px;top:14px}
+.zq-k{position:absolute;z-index:4;left:24px;right:24px;bottom:44px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;color:#fff;pointer-events:none}
+.zq-k b{display:block;font-size:21px;font-weight:600;letter-spacing:-.04em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.zq-k small{display:block;font-size:13px;line-height:1.3;color:rgba(255,255,255,.8)}
+.zq-k .bad b{color:#FFB79F}
+.zq::after{content:"";position:absolute;z-index:4;left:0;right:0;bottom:-1px;height:31px;border-radius:30px 30px 0 0;background:#fff}
+::view-transition-group(zsea){animation-duration:.7s;animation-timing-function:cubic-bezier(.45,.05,.15,1)}
+::view-transition-old(zsea),::view-transition-new(zsea){height:100%;object-fit:fill}
+::view-transition-old(zsea){animation-timing-function:cubic-bezier(.6,0,.6,1)}
+::view-transition-new(zsea){animation-timing-function:cubic-bezier(.4,0,.5,1)}
+.zq-t:not(.w){view-transition-name:ztx}.zq-t.w{view-transition-name:ztw}.zq-k{view-transition-name:zkk}.zq-x{view-transition-name:zxx}
+::view-transition-group(ztx),::view-transition-group(ztw),::view-transition-group(zkk),::view-transition-group(zxx){animation-duration:.01s}
+::view-transition-old(ztx),::view-transition-old(ztw),::view-transition-old(zkk),::view-transition-old(zxx){animation-duration:.16s}
+::view-transition-new(ztx),::view-transition-new(ztw),::view-transition-new(zkk),::view-transition-new(zxx){animation-duration:.34s;animation-delay:.24s;animation-fill-mode:both}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.26s}
+html.zq-vt .page{animation:none}
+@media(max-width:960px){
+  .zh .zh-sea{view-transition-name:zsea}
+  .page .zp > .ss{margin:8px 0 14px !important}
+  .zq + .zp-sc{margin-top:14px}
+  /* thẻ nhân viên nổi trên mặt nước, nghiêng theo tay */
+  .zp .zp-id{z-index:7;height:224px;margin-top:-96px;margin-bottom:22px;color:#2E2019;background:radial-gradient(130% 120% at 0 0,#fff 0 40%,#F6EFE6);box-shadow:0 24px 50px -18px rgba(8,34,34,.45),0 0 0 1px rgba(46,32,25,.05);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,1.4,.4,1);animation:zqNoi 6s ease-in-out infinite;touch-action:pan-y}
+  .zp .zp-id.z-on{transition-duration:.12s;animation-play-state:paused}
+  .zp-gl{position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .4s;background:radial-gradient(260px 200px at var(--gx,50%) var(--gy,0%),color-mix(in srgb,var(--brand) 22%,transparent),transparent 70%),linear-gradient(115deg,transparent 30%,rgba(120,200,190,.22) 46%,rgba(255,190,150,.2) 54%,transparent 70%)}
+  .zp-id.z-on .zp-gl{opacity:1}
+  .zp:has(.zp-id) .zq{height:460px}
+  .zp:has(.zp-id) .zq-k{bottom:122px}
+  @keyframes zqNoi{50%{translate:0 -5px}}
+}
+@media(min-width:961px){
+  .zq{height:440px;margin:-20px -28px 0;border-radius:0}
+  .zq-t{padding:10px 30px 0}
+  .zq-t p{min-height:34px;font-size:18px}
+  .zq-t strong{margin-top:-4px}
+  .zq-t strong em{font-size:27px;margin-top:.86em}
+  .zq-x{bottom:152px;font-size:14px}
+  .zq-g{bottom:140px;top:48px}
+  .zq-k{left:30px;right:30px;bottom:62px}
+  .zq-k b{font-size:32px}.zq-k small{font-size:15px}
+  .zq-s{position:absolute;z-index:4;left:30px;right:30px;bottom:46px;color:#fff}
+  .page .zq .zq-s > .g4,.page .zq .zq-s > .kpibar{display:grid !important;grid-template-columns:none !important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:24px !important;padding:0 !important;background:none;box-shadow:none;border:0;border-radius:0;overflow:visible}
+  .page .zq .zq-s .stat,.page .zq .zq-s .kpibar > div{padding:0 !important;border:0 !important;background:none !important;box-shadow:none !important;min-width:0;display:block}
+  .page .zq .zq-s :is(.k,.d){color:rgba(255,255,255,.8) !important;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .page .zq .zq-s .stat .v.v.v,.page .zq .zq-s .v.v.v,.page .zq .zq-s .v small{color:#fff !important}
+  .page .zq .zq-s .v{font-size:28px;font-weight:600;letter-spacing:-.04em;line-height:1.25}
+  .page .zq .zq-s :is(.ic,.k svg){display:none}
+  .page .zq .zq-s .dl{padding:0;background:none !important;color:rgba(255,255,255,.8) !important;font-size:14px;font-weight:400}
+}
+@media(prefers-reduced-motion:reduce){.zq-b,.zp .zp-id{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none !important}}
 /* ===================== WEB: NỀN TRẮNG (22/12/2026) ===================== */
 @media(min-width:961px){
   :root{--canvas:#fff;--zs-bg:#fff;--line:#EADFD3;--line-soft:#F1E8DE}
@@ -12943,10 +13024,10 @@ function ZpMenu({ items, title = 'Thao tác' }) {
   if (!its.length) return null;
   return <>
     <button type="button" className="zp-mo" aria-label="Thao tác khác" onClick={() => setO(true)}><i /><i /><i /></button>
-    {o && <Modal title={title} onClose={() => setO(false)} cls="zp-mn">
+    {o && ReactDOM.createPortal(<Modal title={title} onClose={() => setO(false)} cls="zp-mn">
       {its.map((x, i) => x.node ? <div key={i} className="zp-mnn" onClick={() => {}}>{x.node}</div>
         : <button key={i} type="button" disabled={x.dis} className={x.bad ? 'bad' : ''} onClick={() => { setO(false); x.on(); }}><span>{x.l}{x.s && <small>{x.s}</small>}</span>{x.on2 ? <ZI k="chk" /> : <ZI k="arr" />}</button>)}
-    </Modal>}
+    </Modal>, document.body)}
   </>;
 }
 const ZpHead = ({ t, s, bad, menu, act, children }) => (
@@ -13007,6 +13088,229 @@ const zpWk = (wk) => wk === 0 ? 'Tuần này' : wk === 1 ? 'Tuần sau' : wk ===
 const zpWkR = (days) => dShort(dKey(days[0])) + ' – ' + dShort(dKey(days[6]));
 const zpMo = (mo, n) => { const d = new Date(+mo.slice(0, 4), +mo.slice(5) - 1 + n, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); };
 const ZpMoNav = ({ mo, on }) => <ZpNav l={'T' + +mo.slice(5) + (mo.slice(0, 4) !== todayKey().slice(0, 4) ? '/' + mo.slice(2, 4) : '')} prev={() => on(zpMo(mo, -1))} next={mo < todayKey().slice(0, 7) ? () => on(zpMo(mo, 1)) : null} mid={() => on(todayKey().slice(0, 7))} />;
+/* ===================== MẶT BIỂN SỐ LIỆU (22/12/2026) =====================
+   Mỗi trang con mở ra bằng một mặt biển: đỉnh sóng là số liệu thật của trang (d), hoặc mực nước theo tiến độ (lv 0..1).
+   Con số lớn vẽ hai lần: lớp nâu nằm sau nước, lớp trắng cắt đúng theo mặt nước, nên phần chìm tự đổi màu.
+   Kéo ngón tay (hoặc rê chuột, phím mũi tên) trên sóng để đọc từng điểm; d[i] = { k, l, v, dot, say: [số, đơn vị, dòng phụ] }. */
+const zqSpl = (x) => { const m = /^([\d.,/:]+)\s*(.*)$/.exec(String(x)); return m ? [m[1], m[2]] : [String(x), '']; };
+const zqM = (n) => zqSpl(shortMoney(n || 0));
+const zqWid = (s) => [...String(s)].reduce((a, c) => a + (/[.,: ]/.test(c) ? .25 : c === '1' ? .42 : /[0-9]/.test(c) ? .6 : /[/–-]/.test(c) ? .38 : /[A-ZĐ]/.test(c) ? .7 : .55), 0);
+/* nội suy đơn điệu: sóng đi qua đúng từng điểm, không vọt quá số thật */
+const zqCurve = (P, W, step) => {
+  const n = P.length, o = [];
+  if (n === 1) { for (let x = 0; x <= W + step; x += step) o.push([x, P[0][1]]); return o; }
+  const m = P.map((p, i) => { if (!i || i === n - 1) return 0; const a = (p[1] - P[i - 1][1]) / (p[0] - P[i - 1][0]), b = (P[i + 1][1] - p[1]) / (P[i + 1][0] - p[0]); return a * b <= 0 ? 0 : 2 * a * b / (a + b); });
+  for (let x = 0, i = 0; x <= W + step; x += step) {
+    if (x <= P[0][0]) { o.push([x, P[0][1] + (P[0][0] - x) * .1]); continue; }
+    if (x >= P[n - 1][0]) { o.push([x, P[n - 1][1] + (x - P[n - 1][0]) * .1]); continue; }
+    while (i < n - 2 && x > P[i + 1][0]) i++;
+    const h = P[i + 1][0] - P[i][0], t = (x - P[i][0]) / h, t2 = t * t, t3 = t2 * t;
+    o.push([x, (2 * t3 - 3 * t2 + 1) * P[i][1] + (t3 - 2 * t2 + t) * h * m[i] + (3 * t2 - 2 * t3) * P[i + 1][1] + (t3 - t2) * h * m[i + 1]]);
+  }
+  return o;
+};
+const zqL = (o) => o.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+/* hai lớp sóng xa trôi chậm phía sau: hình sin tuần hoàn, chỉ chạy transform */
+const zqBack = [0, 1].map(k => { let p = 'M0 ' + 60; for (let x = 0; x <= 3200; x += 10) p += 'L' + x + ' ' + (46 + Math.sin(x / 800 * 6.2832 * (k ? 1 : 2) + k * 2) * (k ? 26 : 15) + Math.sin(x / 800 * 6.2832 * 3 + k) * 7).toFixed(1); return p; });
+function ZpSea({ big, unit, cap, bad, menu, d, need, lv, on, onPick, foot, stats, label, tone }) {
+  const box = useRef(null), fr = useRef(null), ln = useRef([]), cl = useRef(null), nd = useRef(null), st = useRef({ y: null, raf: 0 });
+  const [sz, setSz] = useState([0, 0]), [hi, setHi] = useState(null), [xy, setXy] = useState([]);
+  const D = d && d.length > 1 && d.some(x => x.v > 0) ? d : null, wide = sz[0] > 760;
+  useLayoutEffect(() => {
+    const b = box.current, f = () => setSz([b.clientWidth, b.clientHeight]);
+    f(); if (!window.ResizeObserver) return; const ro = new ResizeObserver(f); ro.observe(b); return () => ro.disconnect();
+  }, []);
+  const [W, H] = sz, pad0 = wide ? 30 : 24;
+  const ft = b0 => { const w = zqWid(typeof b0[0] === 'object' ? '00000' : b0[0]) + (b0[1] ? .1 : 0); return Math.min(wide ? 176 : 118, ((wide ? W * .6 : W - 2 * pad0 - (b0[1] ? b0[1].length * 11 + 8 : 0))) / w); };
+  const cur = hi != null && D && D[hi] ? D[hi].say : null, T = cur || [big, unit, cap], fs = W ? ft([typeof T[0] === 'object' ? T[0] : String(T[0]), T[1]]) : 90;
+  const top = wide ? 118 : 116, bot = H - (wide ? 204 : 160);
+  const sig = (D ? D.map(x => Math.round(x.v)).join() : 'lv' + lv) + '|' + (need || []).join() + '|' + W + '|' + H;
+  useLayoutEffect(() => {
+    if (!W || !H) return;
+    const s = st.current, N = D ? D.length : 0, mx = D ? Math.max(...D.map(x => x.v), ...(need || [0])) : 1;
+    const X = (i) => pad0 + (W - 2 * pad0) * i / (N - 1), Y = (v) => bot - (bot - top) * Math.pow(Math.max(0, v) / mx, .85);
+    const lvl = lv == null ? bot - 14 : bot + 6 - (bot - 76) * Math.max(0, Math.min(1, lv));
+    const step = wide ? 10 : 6, base = [];
+    if (D) zqCurve(D.map((x, i) => [X(i), Y(x.v)]), W, step).forEach(p => base.push(p[1]));
+    const n = Math.ceil(W / step) + 2, to = (x, t, a) => D ? base[Math.min(base.length - 1, x)] : lvl + Math.sin(x * step / W * 6.2832 * (wide ? 2.2 : 1.25) + t) * a + Math.sin(x * step / W * 6.2832 * 2.7 + 1 - t * 1.4) * a * .35;
+    setXy(D ? D.map((x, i) => [X(i), Y(x.v)]) : []);
+    if (nd.current) nd.current.setAttribute('d', D && need ? zqL(zqCurve(need.map((v, i) => [X(i), Y(v)]), W, step)) : '');
+    const from = s.y && s.y.length === n ? s.y : Array.from({ length: n }, (_, i) => bot - 26 + Math.sin(i / n * 9) * 10), calm = zvCalm(), first = !s.y, t0 = performance.now() + (first && !calm && document.documentElement.classList.contains('zq-vt') ? 260 : 0), dur = calm ? 1 : 1500;
+    cancelAnimationFrame(s.raf); box.current.classList.remove('z-ok');   /* bóng đổ chỉ bật khi sóng đã lặng, lúc đang chạy thì bỏ cho nhẹ máy */
+    const paint = (now) => {
+      const t = Math.max(0, Math.min(1, (now - t0) / dur)), y = new Array(n), slosh = D ? 9 * (1 - t) * (1 - t) : 0;
+      for (let i = 0; i < n; i++) {
+        const k = Math.max(0, Math.min(1, (t * 1.55 - i / n * .55))), e = 1 - Math.pow(1 - k, 4) * Math.cos(k * 5.2);   /* sóng chạy từ trái sang, dội nhẹ rồi lặng */
+        y[i] = from[i] + (to(i, 1.2 + t * 2.6, (wide ? 13 : 9) + 12 * (1 - t)) - from[i]) * e + Math.sin(i * step / 46 + now / 190) * slosh * Math.min(1, k * 3) * (1 - k * .6);
+      }
+      s.y = y;
+      const P = y.map((v, i) => [i * step, v]), L = zqL(P), area = L + 'V' + (H + 2) + 'H0Z';
+      fr.current.setAttribute('d', area);
+      if (cl.current) { cl.current.style.clipPath = 'path("' + area + '")'; cl.current.style.webkitClipPath = 'path("' + area + '")'; }
+      ln.current.forEach((g, i) => { if (!g) return; if (!i) return g.setAttribute('d', L); const q = i / 9, low = bot + (wide ? 34 : 20) + i * (wide ? 13 : 9); g.setAttribute('d', zqL(P.map(([x, v]) => [x, v + (low - v) * Math.pow(q, .72) + Math.sin(x / W * 7 + i) * 3 * q]))); });
+      if (t < 1) s.raf = requestAnimationFrame(paint); else if (box.current) box.current.classList.add('z-ok');
+    };
+    paint(t0 + (calm ? dur : 0));
+    /* máy tiết kiệm pin hoặc tab ẩn có thể không chạy khung hình nào: chốt hình cuối bằng hẹn giờ */
+    const fix = setTimeout(() => { cancelAnimationFrame(s.raf); if (fr.current) paint(t0 + dur); }, dur + 560);
+    return () => { cancelAnimationFrame(s.raf); clearTimeout(fix); };
+  }, [sig]);
+  const at = (e) => { const r = box.current.getBoundingClientRect(), x = e.clientX - r.left; let b = 0; xy.forEach((p, i) => { if (Math.abs(p[0] - x) < Math.abs(xy[b][0] - x)) b = i; }); return b; };
+  const dn = useRef(null), tm = useRef(0);
+  useEffect(() => () => clearTimeout(tm.current), []);
+  const back = (ms) => { clearTimeout(tm.current); tm.current = setTimeout(() => setHi(null), ms); };
+  const ev = D ? {
+    onPointerDown: e => { clearTimeout(tm.current); dn.current = at(e); setHi(dn.current); },
+    onPointerMove: e => { if (e.pointerType === 'mouse' || dn.current != null) { clearTimeout(tm.current); setHi(at(e)); } },
+    onPointerUp: e => { const i = at(e); dn.current = null; if (onPick) onPick(D[i].k); back(e.pointerType === 'mouse' ? 1200 : 2400); },
+    onPointerCancel: () => { dn.current = null; setHi(null); }, onPointerLeave: () => { dn.current = null; back(500); },
+    onKeyDown: e => { const g = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (g) { e.preventDefault(); clearTimeout(tm.current); setHi(h => Math.max(0, Math.min(D.length - 1, (h == null ? (g > 0 ? -1 : D.length) : h) + g))); } else if ((e.key === 'Enter' || e.key === ' ') && hi != null && onPick) { e.preventDefault(); onPick(D[hi].k); } },
+    onBlur: () => setHi(null), tabIndex: 0, role: 'slider', 'aria-label': label || 'Xem từng ngày', 'aria-valuemin': 0, 'aria-valuemax': D.length - 1, 'aria-valuenow': hi == null ? D.length - 1 : hi, 'aria-valuetext': (cur || [big, unit, cap]).filter(Boolean).join(' '),
+  } : {};
+  const ix = hi != null ? hi : D && on ? D.findIndex(x => x.k === on) : -1, M = ix >= 0 && xy[ix];
+  const n = D ? D.length : 0, every = n <= 12 ? 1 : Math.ceil(n / (wide ? 16 : 7));
+  const txt = <><p><span>{T[2]}{!cur && bad && <>{T[2] ? ', ' : ''}<b>{bad}</b></>}</span></p><strong style={{ fontSize: fs }}>{T[0]}{T[1] && <em>{T[1]}</em>}</strong></>;
+  return (
+    <section className={'zq' + (tone ? ' ' + tone : '') + (cur ? ' z-hi' : '') + (stats ? ' z-st' : '')} ref={box}>
+      {zqBack.map((p, i) => <i key={i} className={'zq-b b' + i} style={{ top: (lv == null ? top + (wide ? 34 : 22) : Math.max(64, bot + 6 - (bot - 76) * lv - 74)) + i * 26 }}><svg viewBox="0 0 3200 400" preserveAspectRatio="none" aria-hidden="true"><path d={p + 'V400H0Z'} /></svg></i>)}
+      <div className="zq-t">{txt}</div>
+      <svg className="zq-f" width={W || 1} height={H || 1} aria-hidden="true">
+        <defs><linearGradient id="zqg" gradientUnits="userSpaceOnUse" x1="0" y1={top} x2="0" y2={H}><stop offset="0" className="a" /><stop offset=".62" className="b" /><stop offset="1" className="c" /></linearGradient></defs>
+        <path ref={fr} fill="url(#zqg)" />{Array.from({ length: 9 }, (_, i) => <path key={i} ref={g => { ln.current[i] = g; }} className="l" style={{ strokeOpacity: i ? .3 - i * .026 : .55 }} />)}
+        <path ref={nd} className="n" />
+        {xy.map((p, i) => D && D[i] && D[i].dot ? <circle key={i} cx={p[0]} cy={p[1]} r="4" className="x" /> : null)}
+      </svg>
+      <div className="zq-t w" ref={cl} aria-hidden="true">{txt}</div>
+      {M && <span className="zq-m" style={{ left: M[0], top: M[1], height: bot + 34 - M[1] }}><i /></span>}
+      {D && <div className="zq-x" aria-hidden="true">{D.map((x, i) => (i % every === 0 && n - 1 - i >= every * .6) || i === n - 1 || i === ix ? (ix >= 0 && i !== ix && n > 12 && Math.abs(i - ix) < every * .7 ? null : <span key={x.k} className={i === ix ? 'on' : ''} style={{ left: (xy[i] || [0])[0] }}>{x.l}</span>) : null)}</div>}
+      <div className="zq-g" {...ev} />
+      {menu && <div className="zq-mn"><ZpMenu items={menu} /></div>}
+      {stats ? <div className="zq-s">{stats}</div> : foot && <div className="zq-k">{foot.filter(Boolean).map(([a, b, c]) => <span key={b} className={c ? 'bad' : ''}><b>{a}</b><small>{b}</small></span>)}</div>}
+    </section>
+  );
+}
+
+/* ---- Mặt biển của từng trang. Dùng chung cho điện thoại và web; stats là dải số liệu sẵn có của bản web ---- */
+const zqDays = (n, f) => Array.from({ length: n }, (_, i) => { const k = dAdd(todayKey(), i - n + 1); return { k, l: k === todayKey() ? 'Nay' : +k.slice(8), ...f(k) }; });
+const zqMin = (o) => { const x = (t) => +t.slice(0, 2) * 60 + +t.slice(3, 5), s = x(o.shift.start); let e = x(o.shift.end); if (e <= s) e += 1440; return e - s; };
+function ZqShift({ v }) {
+  const { user, cfg, sched } = useApp(), tk = todayKey();
+  const C = v.days.map(d => { const k = dKey(d), l = myShiftsOn(cfg, sched, user, k), m = l.reduce((a, o) => a + zqMin(o), 0); return { k, l: k === tk ? 'Nay' : WDS[d.getDay()], v: m, list: l, say: l.length ? [l[0].shift.start, 'vào ca', zpDay(k) + ', ' + l.map(o => o.shift.name).join(' + ') + ' tới ' + l[l.length - 1].shift.end] : ['Nghỉ', '', zpDay(k)] }; });
+  const w = C.filter(c => c.list.length), nx = C.find(c => c.k >= tk && c.list.length), off = C.filter(c => !c.list.length);
+  return <ZpSea label="Xem ca từng ngày" d={C} on={nx ? nx.k : null} big={nx ? nx.list[0].shift.start : w.length || 'Nghỉ'} unit={nx ? 'vào ca' : w.length ? 'ca đã qua' : ''}
+    cap={nx ? 'Ca tới ' + (nx.k === tk ? 'hôm nay' : zpDay(nx.k)) + ', ' + nx.list[0].shift.name : (zpWk(v.wk) || 'Tuần ' + zpWkR(v.days)) + (w.length ? '' : ' chưa có ca')}
+    foot={[[w.length, 'ca ' + (zpWk(v.wk) || 'tuần đó').toLowerCase()], [zvNum(C.reduce((a, c) => a + c.v, 0) / 60), 'giờ được xếp'], [off.length && off.length < 7 ? off.map(c => WDS[new Date(c.k + 'T00:00:00').getDay()]).slice(0, 3).join(', ') : off.length ? 'Cả tuần' : 'Không', 'ngày nghỉ']]} />;
+}
+const zqAttDays = (v, cfg) => {
+  const by = {}; v.allRows.forEach(r => { const o = by[r.k] = by[r.k] || { v: 0, dot: false, n: 0, in: null }; const m = attMinsOf(r.a, cfg); o.v += m; if (m) o.n++; if (r.a && r.a.inAt && !o.in) o.in = r.a.inAt; if (attStOf(r) !== 'ok' && r.k <= todayKey()) o.dot = true; });
+  const ks = Object.keys(by).sort(), o = []; if (!ks.length) return o;
+  for (let k = ks[0], i = 0; k <= ks[ks.length - 1] && i < 62; k = dAdd(k, 1), i++) { const x = by[k] || { v: 0 }; o.push({ k, l: k === todayKey() ? 'Nay' : +k.slice(8), v: x.v, dot: x.dot && !v.whoIsBranch, say: x.v ? [zvNum(x.v / 60), 'giờ', zpDay(k) + (v.whoIsBranch ? ', ' + x.n + ' ca' : x.in ? ', vào ' + fmtTime(new Date(x.in)) : '')] : ['0', 'giờ', zpDay(k) + (x.dot ? ', thiếu công' : by[k] ? ', chưa chấm' : ', nghỉ')] }); }
+  return o;
+};
+function ZqAtt({ v, stats, menu, day, setDay }) {
+  const { user, cfg } = useApp(), miss = v.missingRows.length;
+  const per = v.range === 'month' ? 'Tháng ' + +v.mo.slice(5) : v.range === 'custom' ? dShort(v.cFrom) + ' – ' + dShort(v.cTo) : v.range + ' ngày gần nhất';
+  const who = v.whoIsBranch ? (v.whoBranchId === 'all' ? 'Toàn hệ thống' : branchOf(v.whoBranchId).name) : v.emp && v.emp.id !== user.id ? v.emp.name : '';
+  return <ZpSea label="Giờ công từng ngày" d={zqAttDays(v, cfg)} on={day} onPick={setDay ? (k) => setDay(day === k ? null : k) : null} menu={menu} stats={stats}
+    big={zvNum(v.realMins / 60)} unit="giờ" cap={who ? who + ', ' + per.toLowerCase() : per} bad={miss ? miss + ' ca thiếu công' : null}
+    foot={[[v.worked, 'ca đã làm'], [v.worked ? Math.round((v.worked - v.lates) / v.worked * 100) + '%' : '—', 'đúng giờ'], v.otAll ? [zvNum(v.otAll / 60), 'giờ tăng ca'] : [v.lates, 'lần trễ', v.lates > 0]]} />;
+}
+function ZqSlip({ v }) {
+  const { att, cfg } = useApp(), { r, mo, emp } = v, cur = mo === todayKey().slice(0, 7), A = att[emp.id] || {};
+  const last = cur ? +todayKey().slice(8) : new Date(+mo.slice(0, 4), +mo.slice(5), 0).getDate(), by = {};
+  Object.keys(A).forEach(k => { if (k.slice(0, 7) === mo) by[+k.slice(8, 10)] = (by[+k.slice(8, 10)] || 0) + attMinsOf(A[k], cfg); });
+  const tot = Object.values(by).reduce((a, b) => a + b, 0); let c = 0;
+  const d = Array.from({ length: last }, (_, i) => { const m = by[i + 1] || 0; c += m; const x = tot ? r.net * c / tot : 0; return { k: mo + '-' + pad(i + 1), l: cur && i + 1 === last ? 'Nay' : i + 1, v: Math.max(0, x), say: [zpN(x), 'đ', 'Tính tới ' + (i + 1) + '/' + +mo.slice(5) + (m ? ', ngày đó làm ' + zpH(m) : ', ngày nghỉ')] }; });
+  return <ZpSea label="Lương dồn theo ngày" d={d} big={zpN(r.net)} unit="đ" cap={(cur ? 'Tạm tính tới hôm nay' : 'Thực nhận tháng ' + +mo.slice(5)) + (emp.id !== v.user.id ? ', ' + emp.name : '')}
+    foot={[[r.workDays, 'ngày công'], [zvNum((r.mins + r.leaveMins) / 60), 'giờ công'], [zpN(r.rate), 'đồng một giờ']]} />;
+}
+function ZqCheck({ v }) {
+  const { items, state, done, bid } = v, hm = zvHm(useClock()), left = items.filter(c => !state[c.id]);
+  const late = left.filter(c => c.due && c.due !== '—' && c.due < hm && c.due > '05:00'), nx = left.map(c => c.due).filter(d => d && d !== '—' && d >= hm).sort()[0];
+  return <ZpSea lv={items.length ? done / items.length : 0} tone={items.length && !left.length ? 'z-full' : ''} big={!items.length ? 'Trống' : left.length ? done + '/' + items.length : 'Xong'} unit={left.length ? 'việc' : ''}
+    cap={!items.length ? 'Chưa có việc nào' : left.length ? (nx ? 'Hạn gần nhất ' + nx : branchOf(bid).name) : 'Cả ' + items.length + ' việc đã làm hết'} bad={late.length ? late.length + ' việc trễ hạn' : null}
+    menu={v.canCfg && v.phone ? [{ l: 'Sửa checklist chi nhánh', s: v.own ? 'Đang dùng bộ riêng' : 'Đang dùng bộ chung', on: () => v.setCfgOpen(true) }] : null}
+    foot={CK_BLOCKS.map(b => { const l = items.filter(c => c.block === b); return l.length ? [l.filter(c => state[c.id]).length + '/' + l.length, b.toLowerCase()] : null; })} />;
+}
+function ZqMe({ v }) {
+  const { user, att, cfg } = useApp(), A = att[user.id] || {}, tk = todayKey();
+  const jd = user.joined ? Math.max(0, Math.floor((new Date(tk) - new Date(user.joined)) / 864e5)) : null, yr = jd == null ? 0 : Math.floor(jd / 365.25), toY = jd == null ? 0 : Math.ceil((yr + 1) * 365.25 - jd);
+  const n = Object.keys(A).length;
+  return <ZpSea lv={jd == null ? .4 : .34 + .3 * (1 - toY / 365.25)} big={jd == null ? n : jd.toLocaleString('vi-VN')} unit={jd == null ? 'ngày công' : 'ngày'} cap={jd == null ? user.name : 'Gắn bó với quán, còn ' + toY + ' ngày là tròn ' + (yr + 1) + ' năm'}
+    foot={v && v.nofoot ? null : [[n, 'ngày công'], [zpH(Object.keys(A).filter(k => k.slice(0, 7) === tk.slice(0, 7)).reduce((a, k) => a + attMinsOf(A[k], cfg), 0)), 'trong tháng này'], [user.code, 'mã nhân viên']]} />;
+}
+function ZqNotice({ v, stats, menu }) {
+  const all = v.mine.length, un = v.unread.length;
+  return <ZpSea lv={all ? .18 + .5 * (all - un) / all : .3} menu={menu} stats={stats} big={un || 'Đã đọc'} unit={un ? 'tin mới' : ''} cap={un ? 'Cần bạn đọc và xác nhận' : all ? 'Hết ' + all + ' tin đang hiệu lực' : 'Chưa có tin nào'}
+    foot={[[all, 'đang hiệu lực'], [all - un, 'đã xác nhận'], [v.mine.filter(n => n.level === 'urgent').length, 'tin khẩn', v.unread.some(n => n.level === 'urgent')]]} />;
+}
+function ZqReq({ v, stats, menu }) {
+  const L = v.lists, mo = todayKey().slice(0, 7), sum = (l) => l.reduce((a, r) => a + reqAmount(r), 0), n = L.mine.length;
+  const paid = sum(L.paid.filter(r => (r.paidAt || r.at || '').slice(0, 7) === mo)), by = {}; L.all.forEach(r => { const k = r.at ? dKey(new Date(r.at)) : ''; (by[k] = by[k] || []).push(r); });
+  return <ZpSea label="Phiếu lập từng ngày" menu={menu} stats={stats} d={zqDays(14, k => { const l = by[k] || []; return { v: l.length, say: [l.length, 'phiếu', zpDay(k) + (sum(l) ? ', tổng ' + shortMoney(sum(l)) : '')] }; })}
+    big={n || 'Trống'} unit={n ? 'phiếu' : ''} cap={n ? 'Đang chờ bạn duyệt' + (sum(L.mine) ? ', tổng ' + shortMoney(sum(L.mine)) : '') : 'Không có phiếu nào chờ bạn'}
+    foot={[[L.open.length, 'đang duyệt'], [L.pay.length, 'chờ chi', L.pay.length > 0], [shortMoney(paid), 'đã chi tháng ' + +mo.slice(5)]]} />;
+}
+function ZqIssue({ v, stats }) {
+  const o = v.lists.open, kh = o.filter(i => i.sev === 'KHAN').length, lt = v.lists.late.length, by = {}; v.scope.forEach(i => { const k = i.created ? dKey(new Date(i.created)) : ''; (by[k] = by[k] || []).push(i); });
+  return <ZpSea label="Sự cố báo từng ngày" stats={stats} tone={kh ? 'z-warm' : ''} d={zqDays(14, k => { const l = by[k] || []; return { v: l.length, dot: l.some(i => i.sev === 'KHAN' && !['DONG', 'HUY'].includes(i.status)), say: [l.length, 'sự cố', zpDay(k) + (l[0] ? ', ' + l[0].title.slice(0, 26) : ', yên ả')] }; })}
+    lv={.3} big={o.length || 'Êm'} unit={o.length ? 'sự cố' : ''} cap={o.length ? 'Đang mở' : 'Không có sự cố nào đang mở'} bad={kh ? kh + ' khẩn cấp' : null} foot={[[lt, 'quá hạn', lt > 0], [v.lists.mine.length, 'chờ bạn xử lý'], [shortMoney(v.monthCost), 'chi sửa tháng này']]} />;
+}
+function ZqSched({ v, stats, menu, on, onPick }) {
+  const { cfg, sched } = useApp(), tk = todayKey();
+  const nd = v.days.map(d => v.shifts.reduce((a, s) => a + needOf(cfg, v.bid, s.id, d.getDay()), 0));
+  const d = v.days.map((x, i) => { const k = dKey(x), h = v.shifts.reduce((a, s) => a + (sched[schedKey(v.bid, k, s.id)] || []).length, 0), lack = v.shifts.reduce((a, s) => a + Math.max(0, needOf(cfg, v.bid, s.id, x.getDay()) - (sched[schedKey(v.bid, k, s.id)] || []).length), 0); return { k, l: k === tk ? 'Nay' : WDS[x.getDay()] + (zpQ() ? '' : ' ' + x.getDate()), v: h, dot: lack > 0, say: [h + '/' + nd[i], 'người', zpDay(k) + (lack ? ', thiếu ' + lack : ', đủ người')] }; });
+  return <ZpSea label="Người đã xếp từng ngày" d={d} need={nd} on={on} onPick={onPick} menu={menu} stats={stats} big={v.gaps || 'Đủ'} unit={v.gaps ? 'ca thiếu người' : 'người'} cap={branchOf(v.bid).name + ', ' + (zpWk(v.wk) || zpWkR(v.days)).toLowerCase()}
+    foot={[[v.totalHave + '/' + v.totalNeed, 'lượt đã xếp'], [v.rowEmps.length, 'người trong bảng'], [v.shifts.length, 'ca áp dụng']]} />;
+}
+function ZqStaff({ v, stats, menu }) {
+  const mo = todayKey().slice(0, 7), noAc = v.active.filter(e => !e.authUid).length;
+  const d = Array.from({ length: 12 }, (_, i) => { const m = zpMo(mo, i - 11), n = v.inScopeAll.filter(e => (!e.joined || e.joined.slice(0, 7) <= m) && (e.status !== 'off' || (e.leftAt && e.leftAt.slice(0, 7) > m))).length; return { k: m, l: 'T' + +m.slice(5), n, v: n, say: [n, 'người', 'Cuối tháng ' + +m.slice(5) + '/' + m.slice(0, 4)] }; });
+  const lo = Math.min(...d.map(x => x.n)) * .8; d.forEach(x => { x.v = x.n - lo; });
+  return <ZpSea label="Quân số từng tháng" d={d} menu={menu} stats={stats} big={v.active.length} unit="người" cap="Đang làm việc" bad={v.canManage && noAc ? noAc + ' chưa có tài khoản' : null}
+    foot={[[v.active.filter(e => e.type === 'Parttime').length, 'parttime'], [v.cur.joiners, 'vào tháng này'], [v.cur.leavers, 'nghỉ tháng này', v.cur.leavers > 0]]} />;
+}
+function ZqPay({ v, stats, menu }) {
+  const l = v.rows.filter(r => r.net > 0).slice().sort((a, b) => b.net - a.net), noBk = v.rows.filter(r => !r.e.bankNo).length, [a, b] = zqM(v.S.net);
+  return <ZpSea label="Lương từng người" menu={menu} stats={stats} d={l.map((r, i) => ({ k: r.e.id, l: i + 1, v: r.net, say: [...zqM(r.net), r.e.name + ', ' + r.workDays + ' công'] }))} big={a} unit={b} cap={'Quỹ lương tháng ' + +v.mo.slice(5)} bad={noBk ? noBk + ' người thiếu tài khoản' : null}
+    foot={[[v.rows.length, 'người'], [zpN((v.S.mins + v.S.leaveMins) / 60), 'giờ công'], [v.stdDays, 'công chuẩn']]} />;
+}
+function ZqRev({ v, stats, menu }) {
+  const { mo, rows, T, TA, pctAll, expect, elapsed } = v, tk = todayKey(), [a, b] = zqM(T.amount);
+  const d = Array.from({ length: Math.max(1, elapsed) }, (_, i) => { const k = mo + '-' + pad(i + 1), x = rows.reduce((s, r) => s + ((r.days.find(y => y.date === k) || {}).amount || 0), 0); return { k, l: k === tk ? 'Nay' : i + 1, v: x, say: x ? [...zqM(x), zpDay(k) + (TA.ads ? (x >= TA.ads ? ', hơn ' : ', kém ') + Math.abs(Math.round((x / TA.ads - 1) * 100)) + '% bình quân' : '')] : ['0', 'đ', zpDay(k) + ', chưa có số'] }; });
+  return <ZpSea label="Doanh thu từng ngày" d={d} menu={menu} stats={stats} big={a} unit={b} cap={'Doanh thu tháng ' + +mo.slice(5) + (T.tg ? ', đạt ' + pctAll + '%' : '')} bad={T.tg && pctAll < expect ? 'chậm ' + (expect - pctAll) + '%' : null}
+    foot={[[shortMoney(T.run), 'dự phóng cuối tháng'], [shortMoney(TA.ads), 'bình quân ngày'], [T.tg ? shortMoney(T.tg) : 'Chưa đặt', 'mục tiêu']]} />;
+}
+function ZqCash({ v, stats }) {
+  const l = v.list.filter(d => d.status !== 'void'), w = l.filter(d => d.status === 'created'), s = w.reduce((a, d) => a + d.amount, 0), by = {}; l.forEach(d => { const k = d.created ? dKey(new Date(d.created)) : ''; by[k] = (by[k] || 0) + d.amount; });
+  const amt = v.tab === 'new' && v.amount > 0, [a, b] = zqM(s);
+  return <ZpSea label="Tiền nộp từng ngày" stats={stats} lv={amt ? Math.min(.75, .2 + v.amount / 4e7) : .24} d={amt ? null : zqDays(14, k => ({ v: by[k] || 0, say: [...zqM(by[k] || 0), zpDay(k)] }))} big={amt ? zpN(v.amount) : w.length ? a : '0'} unit={amt ? 'đ' : w.length ? b : 'đ'}
+    cap={amt ? 'Tiền mặt sắp nộp, ' + branchOf(v.bid).name : w.length ? w.length + ' phiếu đang chờ nộp' : 'Không còn phiếu nào chờ nộp'} foot={[[w.length, 'chờ nộp', w.length > 0], [l.filter(d => d.status === 'done').length, 'chờ đối chiếu'], [l.filter(d => d.status === 'checked').length, 'đã đối chiếu']]} />;
+}
+/* Trang chưa có biển riêng: đọc thẳng dải số liệu sẵn có của trang, số đầu tiên thành số lớn */
+function ZqAny({ stats }) {
+  const it = stats.type === KpiBar ? stats.props.items.map(x => ({ k: x.k, v: x.u && typeof x.v !== 'object' ? x.v + ' ' + x.u : x.v })) : React.Children.toArray(stats.props.children).map(x => x.props).filter(x => x && x.k), a = it[0] || { k: '', v: '' };
+  const low = (t) => t.charAt(0).toLowerCase() + t.slice(1), [big, unit] = typeof a.v === 'object' ? [a.v, ''] : zqSpl(a.v), n = parseFloat(String(big).replace(/\./g, '').replace(',', '.'));
+  return <ZpSea lv={n ? .42 : .24} big={big} unit={unit} cap={a.d && typeof a.d === 'string' ? a.k + ', ' + low(a.d) : a.k} stats={zpQ() ? null : stats} foot={it.slice(1, 4).map(x => [x.v, low(x.k)])} />;
+}
+/* thẻ nhân viên nghiêng theo ngón tay, vệt sáng chạy theo */
+const zqTilt = (e) => { const c = e.currentTarget, r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; if (zvCalm()) return; c.style.setProperty('--rx', ((.5 - y) * 12).toFixed(1) + 'deg'); c.style.setProperty('--ry', ((x - .5) * 14).toFixed(1) + 'deg'); c.style.setProperty('--gx', (x * 100).toFixed(0) + '%'); c.style.setProperty('--gy', (y * 100).toFixed(0) + '%'); c.classList.add('z-on'); };
+const zqTilt0 = (e) => { const c = e.currentTarget; c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); c.classList.remove('z-on'); };
+
+/* Đổi trang trên điện thoại: mặt biển trang cũ biến hình thành mặt biển trang mới (View Transitions).
+   Máy không hỗ trợ, đang giảm chuyển động, hoặc trang cũ không có biển thì đổi thẳng như trước. */
+const zqGo = (set, now) => {   /* now: vẽ trang mới ngay trong khung chụp, không qua nhịp mờ 150ms của App */
+  const sea = document.querySelectorAll('.zh, .zq');
+  if (!document.startViewTransition || document.hidden || !zpQ() || zvCalm() || sea.length !== 1 || document.querySelector('.modal, .ovl')) { document.documentElement.classList.remove('zq-vt'); return set(); }
+  const h = document.documentElement;   /* lớp zq-vt giữ tới lần đổi trang sau: gỡ ngay thì hiệu ứng vào trang cũ chạy lại, màn chớp trắng */
+  let ran = false; const once = () => { if (!ran) { ran = true; ReactDOM.flushSync(now); } };
+  try {
+    h.classList.add('zq-vt');
+    const t = document.startViewTransition(once);
+    t.ready.catch(() => {}); t.updateCallbackDone.catch(() => {}); t.finished.catch(() => {});
+  } catch (e) { h.classList.remove('zq-vt'); once(); }
+};
+
 /* ---- Ca làm ---- */
 function ZpShift({ v }) {
   const { user, cfg, sched, needSchedRange } = useApp();
@@ -13022,9 +13326,10 @@ function ZpShift({ v }) {
   const wT = (zpWk(wk) || 'tuần ' + zpWkR(days)).toLowerCase();
   return (
     <div className="zp">
+      {tab === 'me' && <ZqShift v={v} />}
       <ZpTabs v={tab} on={go} o={[{ v: 'me', l: 'Lịch của tôi' }, { v: 'reg', l: 'Đăng ký ca' }, isBoss && { v: 'team', l: 'Đội', n: team.length }]} />
       {tab === 'me' && <>
-        <ZpHead t={n ? n + ' ca ' + wT : 'Chưa có ca ' + wT} s={next ? 'Ca tới: ' + (next.k === tk ? 'hôm nay' : zpDay(next.k)) + ', ' + next.list[0].shift.start : zpWkR(days)}>{nav}</ZpHead>
+        <ZpHead t={n ? n + ' ca ' + wT : 'Chưa có ca ' + wT} s={zpWkR(days)}>{nav}</ZpHead>
         <div>{cells.map(c => { const hol = holidayOf(cfg, c.k), h = c.list.reduce((a, o) => { const x = (t) => +t.slice(0, 2) * 60 + +t.slice(3, 5); let e = x(o.shift.end); const s = x(o.shift.start); if (e <= s) e += 1440; return a + e - s; }, 0); return (
           <ZpRow key={c.k} off={!c.list.length || c.k < tk} now={c.k === tk}
             lead={<span className="zp-dt"><b>{c.d.getDate()}</b><small>{WDS[c.d.getDay()]}</small></span>}
@@ -13064,9 +13369,6 @@ function ZpAtt({ v }) {
     canFix, isBoss, whoIsBranch, whoBranchId, target, emp, branchTeam, who, setWho, empScope, setEmpScope, groups, resetAtt } = v;
   const [flt, setFlt] = useState(false), [sel, setSel] = useState(null), [day, setDay] = useState(null), [cap, setCap] = useState(40);
   const self = target === user.id, miss = missingRows.length;
-  const byDay = {}; allRows.forEach(r => { const o = byDay[r.k] = byDay[r.k] || { v: 0, dot: false }; o.v += attMinsOf(r.a, cfg); if (attStOf(r) !== 'ok' && r.k <= todayKey()) o.dot = true; });
-  const cols = !whoIsBranch && Object.keys(byDay).length ? (() => { const ks = Object.keys(byDay).sort(), o = []; for (let k = ks[0], i = 0; k <= ks[ks.length - 1] && i < 62; k = dAdd(k, 1), i++) o.push({ k, l: +k.slice(8), v: (byDay[k] || {}).v || 0, dot: (byDay[k] || {}).dot }); return o; })() : [];
-  const per = range === 'month' ? 'Tháng ' + +mo.slice(5) : range === 'custom' ? dShort(v.cFrom) + ' – ' + dShort(v.cTo) : range + ' ngày gần nhất';
   const list = day ? rows.filter(r => r.k === day) : rows;
   const stL = (r) => { const k = attRowSt(r, cfg), d = ATT_ST.find(x => x.v === k) || ATT_ST[0]; return { k, l: k === 'late' ? 'trễ ' + attLate(r.a, r.s) + ' phút' : (d.short || d.l).toLowerCase(), bad: k !== 'ok' }; };
   const t = (x) => x ? fmtTime(new Date(x)) : '—';
@@ -13075,13 +13377,9 @@ function ZpAtt({ v }) {
   const S = sel && rows.concat(allRows).find(r => r.k === sel.k && r.rk === sel.rk && r.shiftId === sel.shiftId && (r.e || emp).id === (sel.e || emp).id) || sel;
   return (
     <div className="zp">
-      <ZpHead t={zvNum(realMins / 60) + ' giờ, ' + worked + ' ca'} s={(whoIsBranch ? (whoBranchId === 'all' ? 'Toàn hệ thống' : branchOf(whoBranchId).name) + ', ' + branchTeam.length + ' người, ' : self ? '' : emp.name + ', ') + per.toLowerCase() + (otAll ? ', ' + zpH(otAll) + ' tăng ca' : '')}
-        bad={[lates && lates + ' lần trễ', miss && miss + ' ca thiếu công'].filter(Boolean).join(', ')}
-        menu={[self && { l: 'Xin đi trễ', s: 'Báo trước thì không tính trễ', on: v.onLate }, self && canFix && { l: 'Chấm bổ sung', s: 'Gửi phiếu làm thêm giờ', on: v.onExtra }, v.onAssign && { l: 'Thêm ca bổ sung', on: v.onAssign },
-          pages.includes('latelog') && { l: 'Nhật ký đi trễ', on: () => go('latelog') }, canFix && { l: 'Tải Excel thiếu công', s: miss + ' dòng', dis: !miss, on: v.onXls }, canFix && { l: 'Nhập Excel bổ sung', on: v.onImp }]} />
+      <ZqAtt v={v} day={day} setDay={setDay} menu={[self && { l: 'Xin đi trễ', s: 'Báo trước thì không tính trễ', on: v.onLate }, self && canFix && { l: 'Chấm bổ sung', s: 'Gửi phiếu làm thêm giờ', on: v.onExtra }, v.onAssign && { l: 'Thêm ca bổ sung', on: v.onAssign },
+          pages.includes('latelog') && { l: 'Nhật ký đi trễ', on: () => go('latelog') }, canFix && { l: 'Tải Excel thiếu công', s: miss + ' dòng', dis: !miss, on: v.onXls }, canFix && { l: 'Nhập Excel bổ sung', on: v.onImp }].filter(Boolean)} />
       {isBoss && <SearchSelect value={who} onChange={(x) => { setWho(x); setDay(null); }} ariaLabel="Chọn chi nhánh hoặc nhân viên" placeholder={emp ? emp.name : 'Chọn người'} style={{ width: '100%' }} groups={groups} />}
-      {cols.length > 1 && <ZpCols d={cols} on={day} onPick={(k) => setDay(day === k ? null : k)} h={132} wide fmt={(x) => zvNum(x / 60)} />}
-      {cols.length > 1 && cols.some(x => x.dot) && <p className="zp-lg"><i />ngày trễ hoặc thiếu công</p>}
       <ZpPills v={tab} on={setTab} o={ATT_TABS.map(x => ({ ...x, n: x.v === 'all' ? allRows.length : x.v === 'done' ? allRows.length - miss : miss }))}><button type="button" className={nF ? 'on' : ''} onClick={() => setFlt(true)}>Lọc{nF ? <i>{nF}</i> : null}</button></ZpPills>
       {day && <p className="zp-lg">Đang xem {zpDay(day)}. <button type="button" onClick={() => setDay(null)}>Xem tất cả</button></p>}
       <div>{list.slice(0, cap).map((r, i) => { const st = stL(r), m = attMinsOf(r.a, cfg), can = !canFix && self && r.k <= todayKey() && (!r.a || !r.a.inAt || !r.a.outAt); return (
@@ -13136,7 +13434,7 @@ function ZpSlip({ v }) {
   ].filter(x => x[3] || x[2]);
   return (
     <div className="zp">
-      <div className="zp-big"><div><strong>{zpN(r.net)}</strong><span>{'đồng, ' + (cur ? 'tạm tính tới hôm nay' : 'thực nhận tháng ' + +mo.slice(5)) + (emp.id !== v.user.id ? ', ' + emp.name : '')}</span></div></div>
+      <ZqSlip v={v} />
       {canPick && <SearchSelect value={v.who} onChange={v.setWho} ariaLabel="Chọn nhân viên xem phiếu lương" style={{ width: '100%', marginBottom: 6 }} groups={v.groups} />}
       {canPick && <ZpPills v={v.empScope} on={v.setEmpScope} o={EMP_SCOPES} />}
       <ZpSec t={'Tháng ' + +mo.slice(5)} r={<ZpMoNav mo={mo} on={setMo} />}>
@@ -13177,14 +13475,11 @@ function ZpVou({ v }) {
 function ZpCheck({ v }) {
   const { items, state, done, bid, pickBid, brs, canCfg, setCfgOpen, own, toggle, nameOf } = v;
   const hm = zvHm(useClock()), left = items.filter(c => !state[c.id]);
-  const late = left.filter(c => c.due && c.due !== '—' && c.due < hm && c.due > '05:00'), nx = left.map(c => c.due).filter(d => d && d !== '—' && d >= hm).sort()[0];
+  const late = left.filter(c => c.due && c.due !== '—' && c.due < hm && c.due > '05:00');
   return (
     <div className="zp">
-      <ZpHead t={left.length ? done + '/' + items.length + ' việc đã xong' : items.length ? 'Đã xong hết ' + items.length + ' việc' : 'Chưa có việc nào'}
-        s={left.length ? 'Còn ' + left.length + ' việc' + (nx ? ', hạn gần nhất ' + nx : '') : branchOf(bid).name} bad={late.length ? late.length + ' việc trễ hạn' : null}
-        menu={canCfg ? [{ l: 'Sửa checklist chi nhánh', s: own ? 'Đang dùng bộ riêng' : 'Đang dùng bộ chung', on: () => setCfgOpen(true) }] : null} />
+      <ZqCheck v={{ ...v, phone: 1 }} />
       {brs.length > 1 && <ZpPills v={bid} on={pickBid} o={brs.map(b => ({ v: b.id, l: b.name.replace(/^Hí Hế\s*/i, '') || b.name }))} />}
-      <div className="zp-ck">{CK_BLOCKS.map(bk => { const l = items.filter(c => c.block === bk); return l.length ? <div key={bk} style={{ flex: l.length }}><small>{l.filter(c => state[c.id]).length}/{l.length}</small><span>{l.map(c => <i key={c.id} className={state[c.id] ? 'on' : ''} />)}</span><small>{bk}</small></div> : null; })}</div>
       {CK_BLOCKS.map(bk => { const l = items.filter(c => c.block === bk); if (!l.length) return null; return (
         <ZpSec key={bk} t={bk} r={l.filter(c => state[c.id]).length + '/' + l.length}>{l.map(c => { const st = state[c.id], lt = late.includes(c); return (
           <button key={c.id} type="button" role="checkbox" aria-checked={!!st} className={'zp-ci' + (st ? ' on' : '')} onClick={() => toggle(c)}>
@@ -13200,8 +13495,6 @@ function ZpProfile({ v }) {
   const { user, att, reqs, logout, saveEmp, toast, brand } = useApp();
   const { rows, pw, setPw } = v;
   const [chg, setChg] = useState(false);
-  const jd = user.joined ? Math.max(0, Math.floor((new Date(todayKey()) - new Date(user.joined)) / 864e5)) : null;
-  const yr = jd == null ? 0 : Math.floor(jd / 365.25), toY = jd == null ? 0 : Math.ceil((yr + 1) * 365.25 - jd), mos = jd == null ? 0 : Math.floor(jd / 30.44), tot = Math.max(12, Math.ceil((mos + 1) / 12) * 12);
   const pos = posOf(user.posId).name, R = rows.filter(x => !['Mã nhân viên'].includes(x[0]) && x[1] && x[1] !== '—');
   const save = async () => {
     if ((pw || '').length < 6) return toast('Mật khẩu phải từ 6 ký tự');
@@ -13210,9 +13503,8 @@ function ZpProfile({ v }) {
   };
   return (
     <div className="zp">
-      {jd != null && <><ZpHead t={jd.toLocaleString('vi-VN') + ' ngày gắn bó'} s={'Còn ' + toY + ' ngày nữa là tròn ' + (yr + 1) + ' năm'} />
-        <div className="zp-ds" aria-hidden="true">{Array.from({ length: Math.min(60, tot) }, (_, i) => <i key={i} className={i < mos ? 'on' : i === mos ? 'nw' : ''} style={i < mos ? { opacity: .35 + .65 * i / Math.max(1, mos) } : null} />)}</div></>}
-      <div className="zp-id"><ZpWv />
+      <ZqMe />
+      <div className="zp-id" onPointerMove={zqTilt} onPointerLeave={zqTilt0} onPointerUp={zqTilt0} onPointerCancel={zqTilt0}><i className="zp-gl" />
         <AvatarPicker name={user.name} value={user.avatar} size="lg" onChange={(x) => { saveEmp({ ...user, avatar: x }); toast(x ? 'Đã cập nhật ảnh đại diện' : 'Đã xóa ảnh'); }} />
         <img className="zp-lo" src={zvLogo(brand).src} alt="" />
         <div><b>{user.name}</b><span>{pos !== '—' ? pos : roleOf(user.role).label}</span><small>{user.code}, {user.branches.length > 1 ? user.branches.length + ' chi nhánh' : branchOf(user.branches[0]).name}</small></div>
@@ -13238,7 +13530,7 @@ function ZpNotice({ v }) {
   const l = tab === 'un' ? unread : tab === 'urg' ? urg : mine;
   return (
     <div className="zp">
-      <ZpHead t={unread.length ? unread.length + ' tin chưa xác nhận' : 'Bạn đã đọc hết'} s={mine.length + ' tin đang hiệu lực' + (canPost && posted ? ', bạn đã đăng ' + posted : '')} menu={[canPush && { l: 'Gửi thông báo đẩy', s: 'Hiện ngay trên điện thoại nhân viên', on: onPush }]} />
+      <ZqNotice v={v} menu={[canPush && { l: 'Gửi thông báo đẩy', s: 'Hiện ngay trên điện thoại nhân viên', on: onPush }]} />
       <ZpTabs v={tab} on={setTab} o={[{ v: 'un', l: 'Chưa đọc', n: unread.length }, { v: 'all', l: 'Tất cả', n: mine.length }, { v: 'urg', l: 'Khẩn', n: urg.length }]} />
       <div className="zp-nl">{l.map(render)}</div>
       {!l.length && <ZpNone>{tab === 'un' && mine.length ? 'Bạn đã đọc hết thông báo. Bấm Tất cả để xem lại.' : canPost ? 'Chưa có thông báo nào. Bấm Đăng thông báo để gửi cho nhân sự.' : 'Khi công ty có thông báo mới sẽ hiện ở đây.'}</ZpNone>}
@@ -13252,11 +13544,10 @@ function ZpReq({ v }) {
   const { cfg, user, employees } = useApp();
   const { tab, setTab, lists, list, q, setQ, types, filter, nF, setForm, setOpen, setQuick, setQr, setPay, expCsv, clear } = v;
   const [flt, setFlt] = useState(false), [mk, setMk] = useState(false), [cap, setCap] = useState(40);
-  const mo = todayKey().slice(0, 7), paidM = lists.paid.filter(r => (r.paidAt || r.at || '').slice(0, 7) === mo).reduce((a, r) => a + reqAmount(r), 0), waitM = lists.pay.reduce((a, r) => a + reqAmount(r), 0);
   const nm = (id) => (employees.find(e => e.id === id) || {}).name || 'Hệ thống';
   return (
     <div className="zp">
-      <ZpHead t={lists.mine.length ? lists.mine.length + ' phiếu chờ bạn duyệt' : 'Không có phiếu chờ bạn'} s={'Tháng ' + +mo.slice(5) + ' đã chi ' + shortMoney(paidM)} bad={lists.pay.length ? 'còn ' + lists.pay.length + ' phiếu chờ chi ' + shortMoney(waitM) : null} menu={[{ l: 'Xuất Excel', s: list.length + ' phiếu đang lọc', on: expCsv }]} />
+      <ZqReq v={v} menu={[{ l: 'Xuất Excel', s: list.length + ' phiếu đang lọc', on: expCsv }]} />
       <ZpTabs v={tab} on={setTab} o={[{ v: 'mine', l: 'Chờ tôi', n: lists.mine.length }, { v: 'my', l: 'Tôi tạo', n: lists.my.length }, { v: 'open', l: 'Đang duyệt', n: lists.open.length }, { v: 'pay', l: 'Chờ chi', n: lists.pay.length }, { v: 'paid', l: 'Đã chi', n: lists.paid.length }, { v: 'all', l: 'Tất cả', n: lists.all.length }]} />
       <ZpSearch v={q} on={setQ} ph="Tìm nội dung, mã phiếu"><button type="button" className={'zp-b' + (nF ? ' k' : '')} onClick={() => setFlt(true)}>Lọc{nF ? ' ' + nF : ''}</button></ZpSearch>
       <div>{list.slice(0, cap).map(r => {
@@ -13288,10 +13579,10 @@ function ZpReq({ v }) {
 function ZpIssue({ v }) {
   const { cfg, user } = useApp();
   const { tab, setTab, lists, list, scope, q, setQ, cats, cf, setCf, bf, setBf, monthCost, isBoss, setForm, setOpen } = v;
-  const kh = lists.open.filter(i => i.sev === 'KHAN').length, brs = bizList(cfg).filter(b => user.branches.includes(b.id));
+  const brs = bizList(cfg).filter(b => user.branches.includes(b.id));
   return (
     <div className="zp">
-      <ZpHead t={lists.open.length ? lists.open.length + ' sự cố đang mở' : 'Không có sự cố nào'} s={lists.open.length ? null : 'Chi nhánh đang chạy êm'} bad={[kh && kh + ' khẩn cấp', lists.late.length && lists.late.length + ' quá hạn'].filter(Boolean).join(', ')} />
+      <ZqIssue v={v} />
       <ZpTabs v={tab} on={setTab} o={[{ v: 'open', l: 'Đang mở', n: lists.open.length }, { v: 'mine', l: 'Chờ tôi', n: lists.mine.length }, { v: 'late', l: 'Quá hạn', n: lists.late.length }, { v: 'my', l: 'Tôi báo', n: lists.my.length }, { v: 'closed', l: 'Đã đóng', n: lists.closed.length }, isBoss && { v: 'br', l: 'Theo chi nhánh' }]} />
       {tab === 'br' ? <>
         <p className="zp-lg">Chi phí sửa chữa tháng này {money(monthCost)}</p>
@@ -13315,15 +13606,14 @@ function ZpSched({ v }) {
   const [tab, setTab] = useState('day'), [dk, setDk] = useState(tk), [pick, setPick] = useState(null);
   const k = dks.includes(dk) ? dk : dks.includes(tk) ? tk : dks[0], wd = new Date(k + 'T00:00:00').getDay();
   const lack = (d) => shifts.reduce((a, s) => a + Math.max(0, needOf(cfg, bid, s.id, new Date(d + 'T00:00:00').getDay()) - (sched[schedKey(bid, d, s.id)] || []).length), 0);
-  const wT = (zpWk(wk) || 'tuần ' + zpWkR(days)).toLowerCase(), hol = holidayOf(cfg, k);
+  const hol = holidayOf(cfg, k);
   return (
     <div className="zp">
-      <ZpHead t={gaps ? wT.charAt(0).toUpperCase() + wT.slice(1) + ' còn ' + gaps + ' ca thiếu' : 'Đã đủ người ' + wT} s={branchOf(bid).name + ', ' + zpWkR(days) + ', đã xếp ' + totalHave + '/' + totalNeed + ' lượt'}
-        menu={[shifts.length > 0 && { l: 'Tạo ảnh lịch tuần', s: 'Để gửi qua Zalo', on: image }, push && { l: pushing ? 'Đang gửi…' : 'Đẩy lịch tuần cho nhân viên', dis: pushing, on: push }]} />
+      <ZqSched v={v} on={tab === 'day' ? k : null} onPick={(x) => { setDk(x); setTab('day'); }} menu={[shifts.length > 0 && { l: 'Tạo ảnh lịch tuần', s: 'Để gửi qua Zalo', on: image }, push && { l: pushing ? 'Đang gửi…' : 'Đẩy lịch tuần cho nhân viên', dis: pushing, on: push }]} />
       <ZpTabs v={tab} on={setTab} o={[{ v: 'day', l: 'Theo ngày' }, { v: 'tbl', l: 'Bảng tuần' }, { v: 'heat', l: 'Khung giờ' }]} />
       <div className="zp-pl"><ZpNav l={zpWk(wk) || zpWkR(days)} prev={() => setWk(w => w - 1)} next={() => setWk(w => w + 1)} mid={() => { setWk(0); setDk(tk); }} />{user.branches.length > 1 && <ZpSel label="Chi nhánh" v={bid} on={setBid} o={cfg.branches.filter(b => user.branches.includes(b.id)).map(b => ({ v: b.id, l: b.name }))} />}</div>
       {!shifts.length ? <ZpNone>Chi nhánh này chưa có ca nào. Vào Cấu hình, Ca làm để gán ca rồi đặt định biên.</ZpNone> : tab === 'tbl' ? table : tab === 'heat' ? heat : <>
-        <div className="zp-wd">{days.map((d, i) => <button key={dks[i]} type="button" aria-pressed={dks[i] === k} className={(dks[i] === k ? 'on' : '') + (lack(dks[i]) ? ' lk' : '')} onClick={() => setDk(dks[i])}><small>{dks[i] === tk ? 'Nay' : WDS[d.getDay()]}</small><b>{d.getDate()}</b></button>)}</div>
+        <ZpSec t={k === tk ? 'Hôm nay' : zpDay(k)} r={lack(k) ? 'thiếu ' + lack(k) + ' người' : 'đủ người'} />
         {hol && <p className="zp-lg">Ngày lễ {hol.name}, hệ số {hol.mult}</p>}
         {shifts.map(s => { const ids = sched[schedKey(bid, k, s.id)] || [], need = needOf(cfg, bid, s.id, wd), miss = need - ids.length, rg = rowEmps.filter(e => !ids.includes(e.id) && regGet(reg, e.id, k).shifts.includes(s.id)); return (
           <div key={s.id} className="zp-sh"><div><b>{s.name}</b><span>{s.start} – {s.end}</span><em className={miss > 0 ? 'bad' : need ? 'ok' : ''}>{miss > 0 ? 'thiếu ' + miss + ' người' : need ? 'đủ người' : 'không cần người'}</em></div>
@@ -13347,7 +13637,7 @@ function ZpStaff({ v }) {
   return (
     <div className="zp">
       {banner}
-      <ZpHead t={active.length + ' người đang làm'} s={'Tháng này ' + cur.joiners + ' vào mới, ' + cur.leavers + ' nghỉ'} bad={canManage && noAc ? noAc + ' chưa có tài khoản' : null} menu={[canManage && { l: many ? 'Thôi chọn nhiều' : 'Chọn nhiều hồ sơ', s: 'Sửa hoặc xoá một lượt', on: () => { setMany(!many); setSel([]); } }, ...menu]} />
+      <ZqStaff v={v} menu={[canManage && { l: many ? 'Thôi chọn nhiều' : 'Chọn nhiều hồ sơ', s: 'Sửa hoặc xoá một lượt', on: () => { setMany(!many); setSel([]); } }, ...menu]} />
       <ZpTabs v={tab} on={setTab} o={[{ v: 'l', l: 'Danh sách' }, { v: 'r', l: 'Biến động, sinh nhật' }]} />
       {tab === 'r' ? report : <>
         <ZpPills v={sf} on={setSf} o={[{ v: 'active', l: 'Đang làm', n: n('active') }, { v: 'leave', l: 'Tạm nghỉ', n: n('leave') }, { v: 'off', l: 'Đã nghỉ', n: n('off') }, { v: 'all', l: 'Tất cả', n: n('all') }]} />
@@ -13380,12 +13670,12 @@ function ZpPay({ v }) {
   const { rows, S, mo, setMo, stdDays, canEdit, runCalc, calc, warn, table, rep, aud, onSlip, menu } = v;
   const [grid, setGrid] = useState(false), tab = v.tab === 'tbl' ? (grid ? 'grid' : 'ppl') : v.tab;
   const setTab = (t) => { setGrid(t === 'grid'); v.setTab(t === 'grid' || t === 'ppl' ? 'tbl' : t); };
-  const [f, setF] = useState('all'), noBk = rows.filter(r => !r.e.bankNo).length;
+  const [f, setF] = useState('all');
   const l = rows.filter(r => f === 'all' || (f === 'pt' ? r.isPT : !r.isPT)).slice().sort((a, b) => b.net - a.net), mx = Math.max(1, ...l.map(r => r.net));
   return (
     <div className="zp">
+      <ZqPay v={v} menu={menu} />
       <ZpTabs v={tab} on={setTab} o={[{ v: 'ppl', l: 'Lương', n: rows.length }, { v: 'grid', l: 'Bảng công' }, { v: 'rep', l: 'Báo cáo' }, { v: 'aud', l: 'Rà soát' }]} />
-      <ZpHead t={'Quỹ lương ' + shortMoney(S.net)} s={rows.length + ' người, ' + zpH(S.mins + S.leaveMins) + ', công chuẩn ' + stdDays} bad={noBk ? noBk + ' thiếu tài khoản' : null} menu={menu} />
       <div className="zp-pl"><ZpMoNav mo={mo} on={setMo} />{tab === 'ppl' && [['all', 'Tất cả', rows.length], ['ft', 'Fulltime', rows.filter(r => !r.isPT).length], ['pt', 'Parttime', rows.filter(r => r.isPT).length]].map(([k, l, n]) => <button key={k} type="button" aria-pressed={f === k} className={f === k ? 'on' : ''} onClick={() => setF(k)}>{l}<i>{n}</i></button>)}</div>
       {warn}
       {tab === 'rep' ? rep : tab === 'aud' ? aud : tab === 'grid' ? table : <>
@@ -13399,16 +13689,13 @@ function ZpPay({ v }) {
 /* ---- Doanh thu ---- */
 function ZpRev({ v }) {
   const { mo, setMo, rows, T, TA, pctAll, expect, elapsed, dim, canEdit, saveTarget, more, menu } = v;
-  const [day, setDay] = useState(null), [tg, setTg] = useState(null);
-  const d = Array.from({ length: Math.max(1, elapsed) }, (_, i) => { const k = mo + '-' + pad(i + 1); return { k, l: i + 1, v: rows.reduce((a, r) => a + ((r.days.find(x => x.date === k) || {}).amount || 0), 0) }; });
-  const on = day && d.some(x => x.k === day) ? day : (d.filter(x => x.v).pop() || d[d.length - 1]).k, D = d.find(x => x.k === on), R = tg && rows.find(r => r.b.id === tg);
+  const [tg, setTg] = useState(null);
+  const R = tg && rows.find(r => r.b.id === tg);
   const mxB = Math.max(1, ...rows.map(r => r.amount));
   return (
     <div className="zp">
-      <ZpHead t={shortMoney(T.amount) + ' trong tháng ' + +mo.slice(5)} s={T.tg ? 'Đạt ' + pctAll + '% mục tiêu ' + shortMoney(T.tg) : 'Chưa đặt mục tiêu'} bad={T.tg && pctAll < expect ? 'chậm ' + (expect - pctAll) + '% so với ngày' : null} menu={menu} />
-      <div className="zp-pl"><ZpMoNav mo={mo} on={(m) => { setDay(null); setMo(m); }} /></div>
-      <ZpCols d={d} on={on} onPick={setDay} h={176} wide fmt={shortMoney} />
-      <p className="zp-lg">{D.v ? zpDay(on) + ' bán ' + money(D.v) : zpDay(on) + ' chưa có số'}</p>
+      <ZqRev v={v} menu={menu} />
+      <div className="zp-pl"><ZpMoNav mo={mo} on={setMo} /></div>
       <ZpSec t="Theo chi nhánh" r={canEdit ? 'chạm để đặt mục tiêu' : null}>{rows.map(r => <ZpRow key={r.b.id} t={r.b.name} r={shortMoney(r.amount)} onClick={canEdit ? () => setTg(r.b.id) : null}
         s={r.tg ? r.pct + '% của ' + shortMoney(r.tg) + ', dự phóng ' + shortMoney(r.run) : r.inv + ' hoá đơn, chưa có mục tiêu'} bad={r.tg && r.left && r.need ? 'cần ' + shortMoney(Math.round(r.need / r.left)) + ' mỗi ngày' : null} foot={<ZpBar p={r.tg ? r.pct : r.amount / mxB * 100} m={r.tg ? expect : null} />} />)}</ZpSec>
       <ZpSec t="Nhịp bán"><ZpRow t="Dự phóng cuối tháng" r={shortMoney(T.run)} rs={T.tg ? (T.run >= T.tg ? 'vượt mục tiêu' : 'hụt ' + shortMoney(T.tg - T.run)) : null} rbad={T.tg && T.run < T.tg} /><ZpRow t="Bình quân một ngày" r={money(TA.ads)} /><ZpRow t="Ngày thường" s="Thứ hai tới thứ sáu" r={money(TA.adsWd)} /><ZpRow t="Cuối tuần" s={TA.adsWd ? 'gấp ' + (TA.adsWe / TA.adsWd).toFixed(2).replace('.', ',') + ' lần ngày thường' : null} r={money(TA.adsWe)} /><ZpRow t="Tiền mặt" r={money(T.cash)} /><ZpRow t="Chuyển khoản" r={money(T.bank)} /></ZpSec>
@@ -13422,7 +13709,7 @@ function ZpRev({ v }) {
 function ZpCash({ v }) {
   const { cfg, user, employees } = useApp();
   const { tab, setTab, bid, setBid, mode, setMode, month, setMonth, year, setYear, days, setDays, toggleDay, dim, amount, setAmount, note, setNote, ready, qr, list, mark, canCheck, create } = v;
-  const [show, setShow] = useState(false), brs = bizList(cfg).filter(b => user.branches.includes(b.id)), wait = list.filter(d => d.status === 'created');
+  const [show, setShow] = useState(false), brs = bizList(cfg).filter(b => user.branches.includes(b.id));
   const dep = {}; list.filter(d => d.branchId === bid && d.mode === 'day' && d.month === month && d.year === year && d.status !== 'void').forEach(d => d.days.forEach(x => { dep[x] = d.status; }));
   const mv = (n) => { const d = new Date(year, month - 1 + n, 1); setMonth(d.getMonth() + 1); setYear(d.getFullYear()); setDays([]); };
   const lead = (new Date(year, month - 1, 1).getDay() + 6) % 7, now = new Date();
@@ -13430,7 +13717,7 @@ function ZpCash({ v }) {
   const ST = { checked: 'đã đối chiếu', done: 'đã nộp', void: 'đã huỷ', created: 'chờ nộp' };
   return (
     <div className="zp">
-      <ZpHead t={wait.length ? wait.length + ' phiếu chờ nộp' : 'Đếm tiền để nộp'} s={wait.length ? 'Tổng ' + money(wait.reduce((a, d) => a + d.amount, 0)) : branchOf(bid).name} />
+      <ZqCash v={v} />
       <ZpTabs v={tab} on={setTab} o={[{ v: 'new', l: 'Tạo mã nộp' }, { v: 'list', l: 'Lịch sử', n: list.length }]} />
       {tab === 'new' ? <>
         <div className="zp-pl"><ZpNav l={mode === 'year' ? 'Năm ' + year : 'T' + month + '/' + year} prev={() => mode === 'year' ? setYear(year - 1) : mv(-1)} next={() => mode === 'year' ? setYear(year + 1) : mv(1)} mid={() => { setMonth(now.getMonth() + 1); setYear(now.getFullYear()); setDays([now.getDate()]); }} />{brs.length > 1 && <ZpSel label="Chi nhánh" v={bid} on={setBid} o={brs.map(b => ({ v: b.id, l: b.name }))} />}</div>
@@ -13501,9 +13788,11 @@ function ShiftView() {
     toast('Đã chép nguyện vọng từ tuần trước');
   };
 
-  if (mob) return <ZpShift v={{ user, reg, att, days, wk, setWk, myB, setMyB, myShifts, pick, toggleAway, copyPrev, isBoss, team, iAmFloor }} />;
+  const zpV = { user, reg, att, days, wk, setWk, myB, setMyB, myShifts, pick, toggleAway, copyPrev, isBoss, team, iAmFloor };
+  if (mob) return <ZpShift v={zpV} />;
   return (
     <div className="grid" style={{ gap: 14 }}>
+      <ZqShift v={zpV} />
       <MyWeekTable />
       <div className="card">
         <div className="card-h" style={{ flexWrap: 'wrap' }}>
@@ -14195,7 +14484,7 @@ function AttendanceView() {
                     },
                   ];
   const zpReset = () => { setTab('all'); setShF('all'); setBrF('all'); setStF('all'); setRange('14'); };
-  if (mob) return <><ZpAtt v={{ rows, allRows, preSt, stCount, missingRows, mins, realMins, otAll, lates, worked, range, setRange, mo, setMo, rFrom, setRFrom, rTo, setRTo, cFrom, cTo, tab, setTab, shF, setShF, brF, setBrF, stF, setStF,
+  const zpV = { rows, allRows, preSt, stCount, missingRows, mins, realMins, otAll, lates, worked, range, setRange, mo, setMo, rFrom, setRFrom, rTo, setRTo, cFrom, cTo, tab, setTab, shF, setShF, brF, setBrF, stF, setStF,
     canFix, isBoss, whoIsBranch, whoBranchId, target, emp, branchTeam, who, setWho, empScope, setEmpScope, groups: zpG, resetAtt: zpReset, shiftOpts: zpSh,
     onLate: () => setLateRq(true), onExtra: () => setExtra(true), onAssign: !whoIsBranch && emp && canSchedule(user) ? () => setAssignShift(true) : null,
     onXls: () => exportAttXlsx(missingRows, 'thieu-cong-' + todayKey(), toast), onImp: () => setImp(true),
@@ -14203,16 +14492,17 @@ function AttendanceView() {
     onReq: (r) => setReq({ k: r.k, shiftId: r.shiftId, branchId: r.branchId }),
     onFix: (r) => setFix({ emp: r.e || emp, recKey: r.rk || attKeyForShift(att, (r.e || emp).id, r.k, r.shiftId), k: r.k, shiftHint: r.shiftId, branchHint: r.branchId }),
     onOther: (r) => setFix({ emp: r.e || emp, recKey: nextAttKey(att, (r.e || emp).id, r.k), k: r.k }),
-    onClear: zpClear, onDel: setDelRow, extra: <><AttReqPanel />{canFix && <DevAuditCard />}</> }} />{zpM}</>;
+    onClear: zpClear, onDel: setDelRow, extra: <><AttReqPanel />{canFix && <DevAuditCard />}</> };
+  if (mob) return <><ZpAtt v={zpV} />{zpM}</>;
   return (
     <div className="grid" style={{ gap: 14 }}>
-      <div className="grid g4" style={{ gap: 10 }}>
+      <ZqAtt v={zpV} stats={<div className="grid g4" style={{ gap: 10 }}>
         <Stat icon={<Ic.check size={13} />} k="Ngày công" v={worked} d={range === 'month' ? 'trong T' + mo.slice(5) : range === 'custom' ? dShort(cFrom) + ' – ' + dShort(cTo) : range + ' ngày gần nhất'} />
         <Stat icon={<Ic.alert size={13} />} k="Lượt đi trễ" v={lates} d="quá thời gian ân hạn" color={lates ? 'var(--amber)' : null} />
         <Stat icon={<Ic.clock size={13} />} k="Tổng giờ thực tế" v={hoursTxt(realMins)}
           d={otAll ? hoursTxt(mins - otAll) + ' thường ×1 + ' + hoursTxt(otAll) + ' tăng ca ×' + String(otMultOf(cfg)).replace('.', ',') : 'giờ thường ×1 · chưa có tăng ca'} />
         <Stat icon={<Ic.trend size={13} />} k="Tỷ lệ đúng giờ" v={worked ? Math.round((worked - lates) / worked * 100) + '%' : '—'} d="trong khoảng đang xem" color="var(--brand-dark)" />
-      </div>
+      </div>} />
       <div className="card">
         <div className="card-h" style={{ flexWrap: 'wrap', gap: 8 }}>
           <div><h3>Lịch sử chấm công</h3>
@@ -14601,6 +14891,12 @@ function LateLogView() {
   const cell = { whiteSpace: 'normal', minWidth: 160, maxWidth: 320, overflowWrap: 'anywhere' };
   return (
     <div className="grid lt-wrap" style={{ gap: 14 }}>
+      <ZqAny stats={<div className="grid g4" style={{ gap: 10 }}>
+        <Stat icon={<Ic.alert size={13} />} k="Lượt trễ bị tính" v={T.n} d={T.ppl + ' người · ' + T.shifts + ' ca đã vào'} color={T.n ? 'var(--amber)' : null} />
+        <Stat icon={<Ic.clock size={13} />} k="Tổng phút trễ" v={T.m} d={T.n ? 'TB ' + Math.round(T.m / T.n) + ' phút/lượt' : 'không có lượt trễ'} />
+        <Stat icon={<Ic.check size={13} />} k="Trễ có xin phép" v={T.exc} d="đã xin trước · không tính trễ" />
+        <Stat icon={<Ic.trend size={13} />} k="Tỷ lệ đúng giờ" v={T.ontime == null ? '—' : T.ontime + '%'} d={T.noWhy ? T.noWhy + ' lượt trễ chưa có lý do (dữ liệu cũ)' : 'trong tháng đang xem'} color="var(--brand-dark)" />
+      </div>} />
       <div className="card">
         <div className="card-b" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
@@ -14618,12 +14914,6 @@ function LateLogView() {
           <span style={{ flex: 1 }} />
           <button className="btn btn-o btn-sm" disabled={!byEmp.length} onClick={exportX}><Ic.upload size={14} style={{ transform: 'rotate(180deg)' }} /> Xuất Excel</button>
         </div>
-      </div>
-      <div className="grid g4" style={{ gap: 10 }}>
-        <Stat icon={<Ic.alert size={13} />} k="Lượt trễ bị tính" v={T.n} d={T.ppl + ' người · ' + T.shifts + ' ca đã vào'} color={T.n ? 'var(--amber)' : null} />
-        <Stat icon={<Ic.clock size={13} />} k="Tổng phút trễ" v={T.m} d={T.n ? 'TB ' + Math.round(T.m / T.n) + ' phút/lượt' : 'không có lượt trễ'} />
-        <Stat icon={<Ic.check size={13} />} k="Trễ có xin phép" v={T.exc} d="đã xin trước · không tính trễ" />
-        <Stat icon={<Ic.trend size={13} />} k="Tỷ lệ đúng giờ" v={T.ontime == null ? '—' : T.ontime + '%'} d={T.noWhy ? T.noWhy + ' lượt trễ chưa có lý do (dữ liệu cũ)' : 'trong tháng đang xem'} color="var(--brand-dark)" />
       </div>
       <div className="card">
         <div className="card-h" style={{ flexWrap: 'wrap', gap: 8 }}>
@@ -17179,18 +17469,18 @@ function PayrollView() {
 
       {adjFor && <AdjModal emp={adjFor} period={mo} onClose={() => setAdjFor(null)} />}
       {slipRow && <PayslipModal r={slipRow} mo={mo} days={days} onClose={() => setSlipFor(null)} />}</>;
-  if (mob) return <><ZpPay v={{ tab, setTab, rows, S, mo, setMo, stdDays, canEdit, runCalc, calc, warn: <div className="zp-wr">{zpW}</div>, table: <div className="zp-xt">{zpT}</div>, rep: <PayrollBranchReport mo={mo} rows={rows} canEdit={canEdit} />, aud: <PayAuditTab list={list} mo={mo} days={days} />, onSlip: setSlipFor,
+  const zpV = { tab, setTab, rows, S, mo, setMo, stdDays, canEdit, runCalc, calc, warn: <div className="zp-wr">{zpW}</div>, table: <div className="zp-xt">{zpT}</div>, rep: <PayrollBranchReport mo={mo} rows={rows} canEdit={canEdit} />, aud: <PayAuditTab list={list} mo={mo} days={days} />, onSlip: setSlipFor,
     menu: [canEdit && { l: 'Chọn người tính lương', s: chosen.length + '/' + pool.length + ' người', on: () => setPick(true) }, { l: 'Ảnh bảng công', s: 'Chỉ có giờ, không có lương', on: copyCong }, { l: 'Xuất Excel', on: expExcel }, { l: 'PDF trình ký', on: expPdf },
-      canEdit && { node: <label>Công chuẩn trong tháng<input className="inp mono" style={{ width: 84, textAlign: 'center' }} type="number" inputMode="numeric" min="1" value={stdDays} onChange={e => saveRun({ stdDays: Math.max(1, +e.target.value || 0) })} /></label> }] }} />{zpCv}{zpM}</>;
+      canEdit && { node: <label>Công chuẩn trong tháng<input className="inp mono" style={{ width: 84, textAlign: 'center' }} type="number" inputMode="numeric" min="1" value={stdDays} onChange={e => saveRun({ stdDays: Math.max(1, +e.target.value || 0) })} /></label> }] };
+  if (mob) return <><ZpPay v={zpV} />{zpCv}{zpM}</>;
   return (
     <div className="grid" style={{ gap: 14 }}>
-      <div className="grid g4" style={{ gap: 10 }}>
+      <ZqPay v={zpV} stats={<div className="grid g4" style={{ gap: 10 }}>
         <Stat icon={<Ic.money size={13} />} k="Tổng chi lương kỳ này" v={money(S.net)} d={rows.length + ' người được tính lương'} />
         <Stat icon={<Ic.clock size={13} />} k="Tổng giờ công" v={(hrsShort(S.mins + S.leaveMins) || '0') + ' giờ'} d={nFT + ' fulltime · ' + nPT + ' parttime'} color="var(--blue)" />
         <Stat icon={<Ic.users size={13} />} k="Công chuẩn" v={stdDays + ' ngày'} d={'= ' + stdDays * FT_DAY_HOURS + ' giờ / tháng cho fulltime'} color="var(--violet)" />
         <Stat icon={<Ic.alert size={13} />} k="Thiếu tài khoản NH" v={list.filter(e => !e.bankNo).length} d="không chuyển lương được" color={list.filter(e => !e.bankNo).length ? 'var(--red)' : 'var(--green)'} />
-      </div>
-
+      </div>} />
       <div className="card">
         <div className="card-h" style={{ flexWrap: 'wrap', gap: 8 }}>
           <Seg value={tab} onChange={setTab} options={[
@@ -17279,9 +17569,11 @@ function PayslipView() {
       sub: [e.code, ...(e.branches || []).map(b => branchOf(b).code)].filter(Boolean).join(' '),
     })),
   }];
-  if (mob) return <ZpSlip v={{ r, mo, setMo, emp, user, canPick, print, html, who, setWho, empScope, setEmpScope, groups: zpG }} />;
+  const zpV = { r, mo, setMo, emp, user, canPick, print, html, who, setWho, empScope, setEmpScope, groups: zpG };
+  if (mob) return <ZpSlip v={zpV} />;
   return (
     <div className="grid" style={{ gap: 14 }}>
+      <ZqSlip v={zpV} />
       <div className="card">
         <div className="card-h" style={{ flexWrap: 'wrap', gap: 8 }}>
           <div><h3>Phiếu lương tháng {mo.slice(5)}/{mo.slice(0, 4)}</h3><p>{emp.name} · thực nhận {money(r.net)}</p></div>
@@ -18369,14 +18661,13 @@ function VoucherView() {
   if (mob) return <><ZpVou v={{ tab, setTab, mine, team, list, canIssue, canSvc, expired, employees, use: zpUse, onImp: () => setImp(true), onNew: zpNew }} />{zpM}</>;
   return (
     <div className="grid" style={{ gap: 14 }}>
-      <SvcCards />
-      <div className="grid g4" style={{ gap: 10 }}>
+      <ZqAny stats={<div className="grid g4" style={{ gap: 10 }}>
         <Stat icon={<Ic.ticket size={13} />} k="Voucher của tôi" v={mine.filter(v => v.status !== 'used' && !expired(v)).length} d="đang còn dùng được" color="var(--brand-dark)" />
         <Stat icon={<Ic.money size={13} />} k="Tổng giá trị" v={money(mine.filter(v => v.status !== 'used' && !expired(v)).reduce((a, v) => a + (v.value || 0), 0))} d="voucher còn hiệu lực" />
         <Stat icon={<Ic.check size={13} />} k="Đã dùng" v={mine.filter(v => v.status === 'used').length} d="từ trước tới nay" />
         {canIssue && <Stat icon={<Ic.users size={13} />} k="Đã cấp cho đội" v={team.length} d={team.filter(v => v.status === 'used').length + ' đã dùng'} />}
-      </div>
-
+      </div>} />
+      <SvcCards />
       <div className="card">
         <div className="card-h" style={{ flexWrap: 'wrap', gap: 8 }}>
           <Seg value={tab} onChange={setTab} options={[
@@ -18697,16 +18988,16 @@ function NoticeView() {
           };
   const zpM = <>{form && <NoticeForm item={form} onClose={() => setForm(null)} />}
       {blast && <PushBlast preset={blast} onClose={() => setBlast(null)} />}</>;
-  if (mob) return <><ZpNotice v={{ mine, unread, render: zpCard, canPost, canPush: canPush && pushCfg(cfg).enabled, onNew: () => setForm({}), onPush: () => setBlast({}), posted: (notices || []).filter(n => n.by === user.id).length }} />{zpM}</>;
+  const zpV = { mine, unread, render: zpCard, canPost, canPush: canPush && pushCfg(cfg).enabled, onNew: () => setForm({}), onPush: () => setBlast({}), posted: (notices || []).filter(n => n.by === user.id).length };
+  if (mob) return <><ZpNotice v={zpV} />{zpM}</>;
   return (
     <div className="grid" style={{ gap: 14 }}>
-      <div className="grid g4" style={{ gap: 10 }}>
+      <ZqNotice v={zpV} stats={<div className="grid g4" style={{ gap: 10 }}>
         <Stat icon={<Ic.bell size={13} />} k="Chưa xác nhận" v={unread.length} d="cần bạn đọc và xác nhận" color={unread.length ? 'var(--red)' : 'var(--green)'} />
         <Stat icon={<Ic.file size={13} />} k="Đang hiệu lực" v={mine.length} d="thông báo dành cho bạn" />
         <Stat icon={<Ic.alert size={13} />} k="Khẩn" v={mine.filter(n => n.level === 'urgent').length} d="bắt buộc đọc" color="var(--red)" />
         {canPost && <Stat icon={<Ic.users size={13} />} k="Bạn đã đăng" v={(notices || []).filter(n => n.by === user.id).length} d="thông báo" />}
-      </div>
-
+      </div>} />
       <div className="card">
         <div className="card-h" style={{ flexWrap: 'wrap' }}>
           <div><h3>Thông tin nội bộ</h3><p>Đọc xong bấm xác nhận để quản lý biết bạn đã nắm</p></div>
@@ -20611,9 +20902,11 @@ function ChecklistView() {
           </div>
         </Modal>
       )}</>;
-  if (mob) return <>{zpM}<ZpCheck v={{ items, state, done, bid, pickBid, brs: (useGlobalBr || user.branches.length > 1) ? cfg.branches.filter(b => user.branches.includes(b.id)) : [], canCfg, setCfgOpen, own, toggle, nameOf }} /></>;
+  const zpV = { items, state, done, bid, pickBid, brs: (useGlobalBr || user.branches.length > 1) ? cfg.branches.filter(b => user.branches.includes(b.id)) : [], canCfg, setCfgOpen, own, toggle, nameOf };
+  if (mob) return <>{zpM}<ZpCheck v={zpV} /></>;
   return (
     <div className="grid" style={{ gap: 14 }}>
+      <ZqCheck v={zpV} />
       {zpM}
       <div className="card">
         <div className="card-b" style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
@@ -22809,17 +23102,17 @@ function ScheduleView() {
       )}</>;
   const zpM = <>{imgCv && <SchedImgModal canvas={imgCv} fileName={'lich-tuan-' + branchOf(bid).code + '-' + dKey(days[0]) + '.png'} onClose={() => setImgCv(null)} />}
       {open && <EmpDayModal branchId={bid} date={open.date} emp={open.emp} shifts={shifts} onClose={() => setOpen(null)} />}</>;
-  if (mob) return <><ZpSched v={{ days, wk, setWk, bid, setBid, shifts, rowEmps, canEdit: canEditSched, totalHave, totalNeed, gaps, push: canEditSched && pushCfg(cfg).enabled ? zpPush : null, pushing, image: zpImg,
-    table: <div className="scroll-x zp-xt">{zpT}</div>, heat: zpH1, openEmp: (k, e) => setOpen({ date: k, emp: e }) }} />{zpM}</>;
+  const zpV = { days, wk, setWk, bid, setBid, shifts, rowEmps, canEdit: canEditSched, totalHave, totalNeed, gaps, push: canEditSched && pushCfg(cfg).enabled ? zpPush : null, pushing, image: zpImg,
+    table: <div className="scroll-x zp-xt">{zpT}</div>, heat: zpH1, openEmp: (k, e) => setOpen({ date: k, emp: e }) };
+  if (mob) return <><ZpSched v={zpV} />{zpM}</>;
   return (
     <div className="grid" style={{ gap: 14 }}>
-      <div className="grid g4" style={{ gap: 10 }}>
+      <ZqSched v={zpV} stats={<div className="grid g4" style={{ gap: 10 }}>
         <Stat icon={<Ic.users size={13} />} k="Đã xếp / định biên" v={`${totalHave}/${totalNeed}`} d="lượt người trong tuần" color={totalHave >= totalNeed ? 'var(--green)' : 'var(--amber)'} />
         <Stat icon={<Ic.alert size={13} />} k="Ca còn thiếu người" v={gaps} d="cần bổ sung" color={gaps ? 'var(--red)' : null} />
         <Stat icon={<Ic.calendar size={13} />} k="Ca áp dụng" v={shifts.length} d={'tại ' + branchOf(bid).code} />
         <Stat icon={<Ic.org size={13} />} k="Lượt nhận hỗ trợ" v={helpersWeek} d="nhân sự chi nhánh khác" color="var(--violet)" />
-      </div>
-
+      </div>} />
       <div className="card">
         <div className="card-h" style={{ flexWrap: 'wrap' }}>
           <div>
@@ -23140,16 +23433,16 @@ function IssuesView() {
 
   const zpM = <>{form && <IssueForm onClose={() => setForm(false)} />}
       {open && <IssueDrawer id={open} onClose={() => setOpen(null)} />}</>;
-  if (mob) return <><ZpIssue v={{ tab, setTab, lists, list, scope, q, setQ, cats, cf, setCf, bf, setBf, monthCost, isBoss, setForm, setOpen }} />{zpM}</>;
+  const zpV = { tab, setTab, lists, list, scope, q, setQ, cats, cf, setCf, bf, setBf, monthCost, isBoss, setForm, setOpen };
+  if (mob) return <><ZpIssue v={zpV} />{zpM}</>;
   return (
     <div className="grid" style={{ gap: 14 }}>
-      <div className="grid g4" style={{ gap: 10 }}>
+      <ZqIssue v={zpV} stats={<div className="grid g4" style={{ gap: 10 }}>
         <Stat icon={<Ic.alert size={13} />} k="Đang mở" v={lists.open.length} d="chưa nghiệm thu xong" />
         <Stat icon={<Ic.alert size={13} />} k="Khẩn cấp" v={lists.open.filter(i => i.sev === 'KHAN').length} d="dừng kinh doanh" color="var(--red)" />
         <Stat icon={<Ic.clock size={13} />} k="Quá hạn SLA" v={lists.late.length} d="cần đốc thúc" color={lists.late.length ? 'var(--amber)' : null} />
         <Stat icon={<Ic.money size={13} />} k="Chi phí tháng này" v={money(monthCost)} d="sự cố đã đóng" />
-      </div>
-
+      </div>} />
       {isBoss && (
         <div className="card">
           <div className="card-h"><div><h3>Tổng hợp theo chi nhánh</h3><p>Đang mở / đã đóng trong tháng và chi phí</p></div></div>
@@ -23834,16 +24127,16 @@ function CashView() {
                     </div>
                   </>
                 )}</>;
-  if (mob) return <ZpCash v={{ tab, setTab, bid, setBid, mode, setMode, month, setMonth, year, setYear, days, setDays, toggleDay, dim, amount, setAmount, note, setNote, ready, qr: zpQ1, list, mark, canCheck, create }} />;
+  const zpV = { tab, setTab, bid, setBid, mode, setMode, month, setMonth, year, setYear, days, setDays, toggleDay, dim, amount, setAmount, note, setNote, ready, qr: zpQ1, list, mark, canCheck, create };
+  if (mob) return <ZpCash v={zpV} />;
   return (
     <div className="grid" style={{ gap: 14 }}>
-      <div className="grid g4" style={{ gap: 10 }}>
+      <ZqCash v={zpV} stats={<div className="grid g4" style={{ gap: 10 }}>
         <Stat icon={<Ic.money size={13} />} k="Đã tạo tháng này" v={money(list.filter(d => (d.created || '').slice(0, 7) === todayKey().slice(0, 7)).reduce((a, d) => a + d.amount, 0))} d={list.filter(d => (d.created || '').slice(0, 7) === todayKey().slice(0, 7)).length + ' phiếu'} />
         <Stat icon={<Ic.clock size={13} />} k="Chờ nộp" v={list.filter(d => d.status === 'created').length} d="mã đã tạo chưa nộp" color="var(--amber)" />
         <Stat icon={<Ic.check size={13} />} k="Đã nộp" v={list.filter(d => d.status === 'done').length} d="chờ đối chiếu" />
         <Stat icon={<Ic.check size={13} />} k="Đã đối chiếu" v={list.filter(d => d.status === 'checked').length} d="khớp sao kê" color="var(--green)" />
-      </div>
-
+      </div>} />
       <Seg value={tab} onChange={setTab} options={[{ v: 'new', l: 'Tạo mã nộp tiền' }, { v: 'list', l: 'Lịch sử', n: list.length }]} />
 
       {tab === 'new' && (
@@ -29282,10 +29575,11 @@ function RequestsView() {
         <PayQrModal r={reqs.find(x => x.id === qr)} onClose={() => setQr(null)} />}
       {pay && reqs.find(x => x.id === pay) &&
         <PayConfirmModal r={reqs.find(x => x.id === pay)} onClose={() => setPay(null)} />}</>;
-  if (mob) return <><ZpReq v={{ tab, setTab, lists, list, q, setQ, types: typeListOn(cfg).filter(t => !t.creators || !t.creators.length || t.creators.includes(user.role)), filter: zpF, nF: [tF, bF, sF, uF, pF].filter(x => x !== 'all').length + [d1, d2, m1, m2, idQ.trim()].filter(Boolean).length, setForm, setOpen, setQuick, setQr, setPay, expCsv, clear: zpClr }} />{zpM}</>;
+  const zpV = { tab, setTab, lists, list, q, setQ, types: typeListOn(cfg).filter(t => !t.creators || !t.creators.length || t.creators.includes(user.role)), filter: zpF, nF: [tF, bF, sF, uF, pF].filter(x => x !== 'all').length + [d1, d2, m1, m2, idQ.trim()].filter(Boolean).length, setForm, setOpen, setQuick, setQr, setPay, expCsv, clear: zpClr };
+  if (mob) return <><ZpReq v={zpV} />{zpM}</>;
   return (
     <div className="grid" style={{ gap: 14 }}>
-      <KpiBar items={[
+      <ZqReq v={zpV} stats={<KpiBar items={[
         { ic: <Ic.stamp size={18} />, k: 'Chờ bạn duyệt', v: lists.mine.length, u: 'phiếu',
           dl: 'vai trò ' + roleOf(user.role).short, tone: 't-brand' },
         { ic: <Ic.flow size={18} />, k: 'Đang trong luồng', v: lists.open.length, u: 'phiếu',
@@ -29294,7 +29588,7 @@ function RequestsView() {
           dl: shortMoney(lists.pay.reduce((a, r) => a + reqAmount(r), 0)), tone: 't-amber' },
         { ic: <Ic.receipt size={18} />, k: 'Đã chi', v: lists.paid.length, u: 'phiếu',
           dl: shortMoney(lists.paid.reduce((a, r) => a + reqAmount(r), 0)), tone: 't-green' },
-      ]} />
+      ]} />} />
       <div className="card">
         <div className="card-h" style={{ flexWrap: 'wrap', gap: 8 }}>
           <Seg value={tab} onChange={setTab} options={[
@@ -30875,20 +31169,20 @@ function RevenueView() {
 
   const zpM = <>{imp && <RevImport onClose={() => setImp(false)} />}
       {timp && <TargetImport onClose={() => setTimp(false)} />}</>;
-  if (mob) return <><ZpRev v={{ mo, setMo, rows, T, TA, pctAll, expect, elapsed, dim, canEdit: canEditRev, saveTarget,
+  const zpV = { mo, setMo, rows, T, TA, pctAll, expect, elapsed, dim, canEdit: canEditRev, saveTarget,
     menu: [canEditRev && { l: 'Nhập doanh thu', s: 'Từ file KiotViet', on: () => setImp(true) }, canEditRev && { l: 'Nhập mục tiêu tháng', on: () => setTimp(true) }, canKv && { node: <KvSyncButton revenue={revenue} /> }],
-    more: <><RevSource mo={mo} brs={brs} revenue={revenue} /><RevTrend mo={mo} brs={brs} revenue={revenue} targets={targets} /></> }} />{zpM}</>;
+    more: <><RevSource mo={mo} brs={brs} revenue={revenue} /><RevTrend mo={mo} brs={brs} revenue={revenue} targets={targets} /></> };
+  if (mob) return <><ZpRev v={zpV} />{zpM}</>;
   return (
     <div className="grid" style={{ gap: 14 }}>
-      <div className="grid g4" style={{ gap: 10 }}>
+      <ZqRev v={zpV} stats={<div className="grid g4" style={{ gap: 10 }}>
         <Stat icon={<Ic.money size={13} />} k="Doanh thu lũy kế" v={shortMoney(T.amount)} d={T.inv + ' hóa đơn · ' + elapsed + '/' + dim + ' ngày'} />
         <Stat icon={<Ic.trend size={13} />} k="Hoàn thành target" v={pctAll + '%'} d={'target ' + shortMoney(T.tg) + ' · tiến độ ngày ' + expect + '%'}
           color={pctAll >= expect ? 'var(--green)' : 'var(--red)'} />
         <Stat icon={<Ic.calendar size={13} />} k="Dự phóng cuối tháng" v={shortMoney(T.run)} d={T.tg ? (T.run >= T.tg ? 'vượt target' : 'hụt ' + shortMoney(T.tg - T.run)) : 'chưa có target'}
           color={T.tg && T.run < T.tg ? 'var(--amber)' : 'var(--green)'} />
         <Stat icon={<Ic.building size={13} />} k="Cơ sở đạt tiến độ" v={rows.filter(r => r.tg && r.pct >= expect).length} d={'/' + rows.filter(r => r.tg).length + ' cơ sở có target'} />
-      </div>
-
+      </div>} />
       <div className="grid g4" style={{ gap: 10 }}>
         <Stat icon={<Ic.trend size={13} />} k="Bình quân / ngày (ADS)" v={money(TA.ads)} d={allOpen.length + ' ngày có doanh thu'} />
         <Stat icon={<Ic.calendar size={13} />} k="Ngày thường (T2–T6)" v={money(TA.adsWd)} d={wdDays.length + ' ngày'} />
@@ -37430,13 +37724,12 @@ function PurchaseView() {
 
   return (
     <div className="grid" style={{ gap: 14 }}>
-      <div className="grid g4" style={{ gap: 10 }}>
+      <ZqAny stats={<div className="grid g4" style={{ gap: 10 }}>
         <Stat icon={<Ic.checklist size={13} />} k="Phiếu đang chạy" v={lists.open.length} d="chưa hoàn tất" />
         <Stat icon={<Ic.money size={13} />} k="Còn phải trả" v={shortMoney(owe)} d={lists.debt.length + ' phiếu chưa thanh toán'} color="var(--amber)" />
         <Stat icon={<Ic.alert size={13} />} k="Công nợ quá hạn" v={shortMoney(lateSum)} d={lists.late.length + ' phiếu trễ hạn trả'} color={lists.late.length ? 'var(--red)' : null} />
         <Stat icon={<Ic.check size={13} />} k="Chờ nghiệm thu" v={lists.recv.length} d="đã đặt, hàng chưa ký nhận" color={lists.recv.length ? 'var(--blue)' : null} />
-      </div>
-
+      </div>} />
       {lists.late.length > 0 && (
         <div className="pay-calc bad"><span>
           Có <b>{lists.late.length} phiếu công nợ quá hạn trả</b> — tổng <b>{money(lateSum)}</b>.
@@ -37837,13 +38130,12 @@ function PoReqView() {
 
   return (
     <div className="grid" style={{ gap: 14 }}>
-      <div className="grid g4" style={{ gap: 10 }}>
+      <ZqAny stats={<div className="grid g4" style={{ gap: 10 }}>
         <Stat icon={<Ic.clock size={13} />} k="Chờ phê duyệt" v={waitN} d="cấp trên chưa duyệt" color={waitN ? 'var(--amber)' : null} />
         <Stat icon={<Ic.check size={13} />} k="Chờ người mua nhận" v={apprN} d="đã duyệt, chưa ai nhận" color={apprN ? 'var(--blue)' : null} />
         <Stat icon={<Ic.ticket size={13} />} k="Đang đi mua" v={takenN} d="người mua đã tiếp nhận" />
         <Stat icon={<Ic.checklist size={13} />} k="Tổng đề xuất" v={mine.length} d={all ? 'toàn hệ thống' : 'trong phạm vi của bạn'} />
-      </div>
-
+      </div>} />
       <div className="card">
         <div className="card-h" style={{ flexWrap: 'wrap', gap: 8 }}>
           <div><h3>Đề xuất mua hàng theo cơ sở</h3>
@@ -39529,13 +39821,12 @@ function CustomerView() {
 
   return (
     <div className="grid" style={{ gap: 14 }}>
-      <div className="grid g4" style={{ gap: 10 }}>
+      <ZqAny stats={<div className="grid g4" style={{ gap: 10 }}>
         <Stat icon={<Ic.users size={13} />} k="Lượt khách" v={S.visits.toLocaleString('vi-VN')} d={`${S.uniq} khách riêng biệt · ${delta(S.visits, P.visits) >= 0 ? '+' : ''}${delta(S.visits, P.visits)}% so kỳ trước`} />
         <Stat icon={<Ic.plus size={13} />} k="Khách mới" v={S.newC.toLocaleString('vi-VN')} d={S.uniq ? Math.round(S.newC / S.uniq * 100) + '% tổng khách' : '—'} color="var(--blue)" />
         <Stat icon={<Ic.refresh size={13} />} k="Khách quay lại" v={S.backC.toLocaleString('vi-VN')} d={'tỉ lệ ' + S.rate + '% · kỳ trước ' + P.rate + '%'} color={S.rate >= P.rate ? 'var(--green)' : 'var(--red)'} />
         <Stat icon={<Ic.money size={13} />} k="Giá trị TB/lượt" v={shortMoney(S.avg)} d={'tần suất ' + S.freq + ' lượt/khách'} />
-      </div>
-
+      </div>} />
       {/* ---- KỲ TÍNH ----
           Không phải khoảng hiển thị — báo cáo vẫn một tháng. Đây là mốc lịch sử: coi như hệ thống
           bắt đầu từ mốc này, mọi lượt trước đó bỏ qua khi xác định ai là khách mới. */}
@@ -41452,8 +41743,7 @@ function PnlView() {
   );
   return (
     <div className="grid" style={{ gap: 14 }}>
-      {/* Thanh tổng nhỏ kiểu tab Đề nghị thanh toán — liếc là biết kỳ này lãi/lỗ và còn bao nhiêu sao kê chưa định khoản */}
-      <KpiBar items={[
+      <ZqAny stats={<KpiBar items={[
         { ic: <Ic.trend size={18} />, k: 'Tổng doanh thu', v: shortMoney(revTotal), dl: 'T' + mo.slice(5) + '/' + mo.slice(0, 4), tone: 't-gray' },
         { ic: <Ic.coins size={18} />, k: 'Tổng chi phí', v: shortMoney(costTotal),
           dl: pctDT(costTotal) + ' DT' + (planTotal ? ' · gồm dự chi' : ''), tone: 't-amber' },
@@ -41464,7 +41754,8 @@ function PnlView() {
             dl: pend.length ? shortMoney(pendLeft) : 'đã sạch', tone: pend.length ? 't-red' : 't-green' }
           : { ic: <Ic.box size={18} />, k: 'Giá vốn · ' + (PC.cogsMode === 'tt' ? 'thực tế' : 'định mức'), v: shortMoney(cogsTotal),
             dl: GV.cost.ok ? 'LN gộp ' + shortMoney(gross) : 'thiếu chốt tồn', tone: GV.cost.ok ? 't-gray' : 't-amber' },
-      ]} />
+      ]} />} />
+      {/* Thanh tổng nhỏ kiểu tab Đề nghị thanh toán — liếc là biết kỳ này lãi/lỗ và còn bao nhiêu sao kê chưa định khoản */}
       {/* ---- MỘT THẺ DUY NHẤT CHO CẢ ĐẦU TRANG LẪN MA TRẬN ----
           Trước đây đầu trang là một thẻ, thanh công cụ một dòng rời, bảng một khối nữa — ba tầng
           ăn mất hơn 200px chiều cao trước khi thấy được dòng đầu tiên của bảng. Mà bảng này người
@@ -46094,22 +46385,22 @@ function StaffView() {
       {bulk && <BulkStaffModal ids={sel} onDone={() => { setBulk(false); setSel([]); }} onClose={() => setBulk(false)} />}
       {guessOpen && <GuessBranchModal onClose={() => setGuessOpen(false)} />}
       {offer && <OfferModal emp={offer} onClose={() => setOffer(null)} />}</>;
-  if (mob) return <><ZpStaff v={{ list, active, inScopeAll, q, setQ, sf, setSf, canManage, sel, setSel, cur, report: zpR, setStaffModal, onOffer: setOffer, grant: zpGr, busy: busyAcct, onBulk: () => setBulk(true), onBulkDel: zpBd, banner: zpB,
+  const zpV = { list, active, inScopeAll, q, setQ, sf, setSf, canManage, sel, setSel, cur, report: zpR, setStaffModal, onOffer: setOffer, grant: zpGr, busy: busyAcct, onBulk: () => setBulk(true), onBulkDel: zpBd, banner: zpB,
     nF: [tf, df, rf, bf].filter(x => x !== 'all').length, clear: () => { setTf('all'); setDf('all'); setRf('all'); setBf('all'); setQ(''); },
     filters: [['Loại', tf, setTf, [['all', 'Fulltime và Parttime'], ...EMP_TYPES.map(t => [t, t])]], ['Phòng ban', df, setDf, [['all', 'Mọi phòng ban'], ...cfg.depts.map(d => [d.id, d.name])]],
       ['Vai trò', rf, setRf, [['all', 'Mọi vai trò'], ...roleList().map(r => [r.id, r.label])]], ['Chi nhánh', bf, setBf, [['all', 'Mọi chi nhánh'], ...cfg.branches.filter(b => seeAllAtt || user.branches.includes(b.id)).map(b => [b.id, b.name])]]],
-    menu: canManage ? [{ l: 'Nhập Excel', s: 'Thêm nhiều hồ sơ một lượt', on: () => setImp(true) }, { l: 'Tải danh sách', s: list.length + ' hồ sơ đang lọc', on: zpDl }, { l: 'Dò lại chi nhánh', on: () => setGuessOpen(true) }, { l: 'Khôi phục chi nhánh', on: () => setRecOpen(true) }] : [] }} />{zpB2}{zpM}</>;
+    menu: canManage ? [{ l: 'Nhập Excel', s: 'Thêm nhiều hồ sơ một lượt', on: () => setImp(true) }, { l: 'Tải danh sách', s: list.length + ' hồ sơ đang lọc', on: zpDl }, { l: 'Dò lại chi nhánh', on: () => setGuessOpen(true) }, { l: 'Khôi phục chi nhánh', on: () => setRecOpen(true) }] : [] };
+  if (mob) return <><ZpStaff v={zpV} />{zpB2}{zpM}</>;
   return (
     <div className="grid" style={{ gap: 14 }}>
-      {zpB}
-      {zpB2}
-
-      <div className="grid g4" style={{ gap: 10 }}>
+      <ZqStaff v={zpV} stats={<div className="grid g4" style={{ gap: 10 }}>
         <Stat icon={<Ic.users size={13} />} k="Đang làm việc" v={active.length} d={`${inScopeAll.filter(e => e.status === 'off').length} đã nghỉ việc`} />
         <Stat icon={<Ic.trend size={13} />} k="Turnover tháng này" v={cur.rate + '%'} d={`${cur.leavers} nghỉ · ${cur.joiners} vào mới`} color={cur.rate > 10 ? 'var(--red)' : cur.rate > 5 ? 'var(--amber)' : 'var(--green)'} />
         <Stat icon={<Ic.clock size={13} />} k="Parttime" v={active.filter(e => e.type === 'Parttime').length} d={`${active.filter(e => e.type === 'Fulltime').length} fulltime`} color="var(--violet)" />
         <Stat icon={<Ic.money size={13} />} k="Cọc đang giữ" v={money(depositHold.reduce((a, e) => a + (e.deposit || 0), 0))} d={`${depositHold.length} người · ${depositHold.filter(e => e.status === 'off').length} đã nghỉ chưa hoàn`} color={depositHold.filter(e => e.status === 'off').length ? 'var(--red)' : null} />
-      </div>
+      </div>} />
+      {zpB}
+      {zpB2}
 
       {zpR}
 
@@ -52335,6 +52626,13 @@ function NvlOutView() {
 
   return (
     <div className="grid" style={{ gap: 14 }}>
+      <ZqAny stats={<div className="grid g4" style={{ gap: 10 }}>
+        <KPI k="Ly / suất đã quy BOM" v={R.cups.toLocaleString('vi-VN')} d={R.dishes.filter(x => !x.noBom).length + ' món có định mức'} />
+        <KPI k="Giá vốn NVL theo định mức" v={shortMoney(R.cost)} d={R.rows.length + ' mã nguyên liệu gốc'} tone="var(--amber)" />
+        <KPI k="Doanh thu các món đó" v={shortMoney(R.rev)} d={R.rev ? '% vốn ' + Math.round(R.cost / R.rev * 1000) / 10 + '%' : 'chưa có số bán'} />
+        <KPI k="Chưa trừ được" v={R.noBom.reduce((a, x) => a + x.qty, 0) + R.plain.reduce((a, x) => a + x.qty, 0)}
+          d={R.noBom.length + ' món thiếu BOM · ' + R.plain.length + ' mã bán nguyên'} tone={R.noBom.length ? 'var(--red)' : null} />
+      </div>} />
       <div className="card"><div className="card-h" style={{ flexWrap: 'wrap', gap: 8 }}>
         <div><h3>Kỳ xem</h3><p>Số bán nạp từ KiotViet × định mức BOM của từng món</p></div>
         <div style={{ marginLeft: 'auto', display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -52353,14 +52651,6 @@ function NvlOutView() {
           <input className="inp" type="date" style={{ width: 'auto' }} value={to} min={from} onChange={e => e.target.value && setTo(e.target.value)} />
         </div>
       </div></div>
-
-      <div className="grid g4" style={{ gap: 10 }}>
-        <KPI k="Ly / suất đã quy BOM" v={R.cups.toLocaleString('vi-VN')} d={R.dishes.filter(x => !x.noBom).length + ' món có định mức'} />
-        <KPI k="Giá vốn NVL theo định mức" v={shortMoney(R.cost)} d={R.rows.length + ' mã nguyên liệu gốc'} tone="var(--amber)" />
-        <KPI k="Doanh thu các món đó" v={shortMoney(R.rev)} d={R.rev ? '% vốn ' + Math.round(R.cost / R.rev * 1000) / 10 + '%' : 'chưa có số bán'} />
-        <KPI k="Chưa trừ được" v={R.noBom.reduce((a, x) => a + x.qty, 0) + R.plain.reduce((a, x) => a + x.qty, 0)}
-          d={R.noBom.length + ' món thiếu BOM · ' + R.plain.length + ' mã bán nguyên'} tone={R.noBom.length ? 'var(--red)' : null} />
-      </div>
 
       {R.partial ? <div className="login-note warn" style={{ marginBottom: 0 }}><Ic.alert size={15} />
         <span>Có tháng nạp bằng file không có cột ngày nên không cắt được giữa tháng — phần đó chưa tính vào kỳ đang xem.</span></div> : null}
@@ -52659,6 +52949,13 @@ function NxtView() {
 
   return (
     <div className="grid" style={{ gap: 14 }}>
+      <ZqAny stats={<div className="grid g4" style={{ gap: 10 }}>
+        <KPI k="Giá trị tồn đầu" v={shortMoney(sum('open'))} d={R.anchor ? 'Từ bản chốt ' + fmtDate(new Date(R.anchor.date + 'T00:00:00')) : 'Chưa có bản chốt tồn'} />
+        <KPI k="Giá trị nhập" v={shortMoney(sum('inQty') + sum('adjIn'))} d={'Mua ' + shortMoney(sum('inQty')) + ' · bổ sung ' + shortMoney(sum('adjIn'))} tone="var(--green)" />
+        <KPI k="Giá trị xuất" v={shortMoney(sum('sold') + sum('outOther'))} d={'Bán ' + shortMoney(sum('sold')) + ' · hủy/chuyển ' + shortMoney(sum('outOther'))} tone="var(--amber)" />
+        <KPI k="Giá trị tồn hệ thống" v={shortMoney(sum('close'))} d={neg.length ? neg.length + ' mã đang ÂM' : low.length ? low.length + ' mã còn dưới 3 ngày dùng' : 'tới ' + toLbl}
+          tone={neg.length ? 'var(--red)' : null} />
+      </div>} />
       <div className="card"><div className="card-h" style={{ flexWrap: 'wrap', gap: 8 }}>
         <div><h3>Kỳ xem</h3><p>Tồn cuối là tồn hệ thống tính tới {toLbl}</p></div>
         <div style={{ marginLeft: 'auto', display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -52676,14 +52973,6 @@ function NxtView() {
           <input className="inp" type="date" style={{ width: 'auto' }} value={to} min={from} max={today} onChange={e => e.target.value && setTo(e.target.value)} />
         </div>
       </div></div>
-
-      <div className="grid g4" style={{ gap: 10 }}>
-        <KPI k="Giá trị tồn đầu" v={shortMoney(sum('open'))} d={R.anchor ? 'Từ bản chốt ' + fmtDate(new Date(R.anchor.date + 'T00:00:00')) : 'Chưa có bản chốt tồn'} />
-        <KPI k="Giá trị nhập" v={shortMoney(sum('inQty') + sum('adjIn'))} d={'Mua ' + shortMoney(sum('inQty')) + ' · bổ sung ' + shortMoney(sum('adjIn'))} tone="var(--green)" />
-        <KPI k="Giá trị xuất" v={shortMoney(sum('sold') + sum('outOther'))} d={'Bán ' + shortMoney(sum('sold')) + ' · hủy/chuyển ' + shortMoney(sum('outOther'))} tone="var(--amber)" />
-        <KPI k="Giá trị tồn hệ thống" v={shortMoney(sum('close'))} d={neg.length ? neg.length + ' mã đang ÂM' : low.length ? low.length + ' mã còn dưới 3 ngày dùng' : 'tới ' + toLbl}
-          tone={neg.length ? 'var(--red)' : null} />
-      </div>
 
       {!R.anchor && (
         <div className="login-note warn" style={{ marginBottom: 0 }}><Ic.alert size={15} />
@@ -67481,7 +67770,7 @@ function App() {
   useEffect(() => { cfgRef.current = cfg; }, [cfg]);
   /* Cho putDoc/rmDoc (nằm ngoài cây component) báo được lỗi ghi ra màn hình */
   useEffect(() => { window.__toast = toast; }, []);
-  const go = (k) => { setPage(k); if (window.scrollTo) try { window.scrollTo({ top: 0 }); } catch (e) {}
+  const go = (k) => { zqGo(() => setPage(k), () => { seenRef.current.add(k); setAgain(true); setPage(k); setShown(k); setLeaving(false); }); if (window.scrollTo) try { window.scrollTo({ top: 0 }); } catch (e) {}
     const m = document.querySelector('.shell > .main'); if (m) m.scrollTop = 0; };
   /* Chỉ ở ?demo=1: cho script kiểm tra giao diện mở thẳng một trang */
   if (DEMO) window.__go = go;
