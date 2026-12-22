@@ -8722,6 +8722,116 @@ html.zq-vt .page{animation:none}
 .page .grid > .hero.hero{background:linear-gradient(150deg,#4F8180,#2A6264 55%,#1F5355) !important}
 .page .grid > .hero.hero :is(p,small,.eyebrow,.eb,div):not(.btn){color:rgba(255,255,255,.92) !important}
 .page .grid > .hero.hero .mono{background:rgba(255,255,255,.16) !important;color:#fff !important;border-color:transparent !important}
+/* ==== CÔNG THỨC: bao bì, dấu đã lưu, bản in SOP ==== */
+.ml-bc-l em{flex:0 0 auto;min-width:44px}
+.ml-bc-l span{gap:7px}
+.ml-bc-l span.pk{color:#8A8078}.ml-bc-l span.pk em{color:#8A8078;font-weight:500}
+.ml-bc-l span.pk::before{content:'';width:3px;border-radius:2px;background:#CFC5BB;flex:0 0 auto}
+.mlq-b.pk{background:#EFEAE5;color:#6E645C}
+button.mlq-b{border:0;font-family:inherit;cursor:pointer}
+button.mlq-b:hover{box-shadow:inset 0 0 0 1px currentColor}
+.mlq-row.pk{background:#FAF8F6;border-left-color:#CFC5BB}
+.mlq-err{background:#FDECEA;color:#A3171E;border-radius:10px;padding:8px 11px;font-size:13px;line-height:1.4}
+.ml-bc.saved{animation:mlSaved 2.6s ease-out}
+.ml-bc.saved::after{content:'Đã lưu';position:absolute;right:8px;bottom:6px;font-size:11px;font-weight:600;color:#1F6B57;background:#E1F1EB;border-radius:999px;padding:1px 9px}
+@keyframes mlSaved{0%,55%{box-shadow:0 0 0 2px #2F8C74}100%{box-shadow:0 0 0 2px transparent}}
+.sopx{position:fixed;inset:0;z-index:2000;background:#E9EFEE;display:flex;flex-direction:column;font-family:K2D,system-ui,sans-serif;color:#1D2B2B}
+.sx-bar{flex:none;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;background:#fff}
+.sx-t{margin-right:auto;min-width:0}.sx-t b{display:block;font-size:17px;font-weight:500;line-height:1.2}.sx-t small{font-size:12.5px;color:#6B7B7A}
+.sx-opt{flex:none;display:flex;align-items:center;gap:8px 16px;padding:0 18px 11px;background:#fff;border-bottom:1px solid #DDE6E4;overflow-x:auto;scrollbar-width:none}
+.sx-opt::-webkit-scrollbar{display:none}
+.sx-opt select{flex:none;height:36px;border:1px solid #D3DEDC;border-radius:10px;background:#fff;padding:0 10px;font:400 14px K2D,sans-serif;color:inherit;max-width:190px}
+.sx-sel{display:flex;gap:8px;flex:none}
+.sx-tg{flex:none;display:flex;align-items:center;gap:7px;height:36px;font-size:14px;color:#5F6E6D;cursor:pointer;white-space:nowrap}
+.sx-tg input{position:absolute;opacity:0;pointer-events:none}
+.sx-tg i{width:32px;height:19px;border-radius:10px;background:#CBD6D4;position:relative;transition:background .18s}
+.sx-tg i::after{content:'';position:absolute;left:2px;top:2px;width:15px;height:15px;border-radius:50%;background:#fff;transition:transform .18s}
+.sx-tg.on{color:#153F41}.sx-tg.on i{background:#2F6C6D}.sx-tg.on i::after{transform:translateX(13px)}
+.sx-tg:focus-within i{outline:2px solid #2F6C6D;outline-offset:2px}
+.sx-stage{flex:1;min-height:0;overflow:auto;padding:18px 0 calc(24px + env(safe-area-inset-bottom));position:relative}
+.sx-fit{margin:0 auto}
+.sx-pages{transform-origin:0 0}
+.sx-none{text-align:center;padding:60px 20px;color:#6B7B7A}
+.sx-mea{position:absolute !important;left:-9999px;top:0;visibility:hidden;height:auto !important}
+.sp-pg{box-sizing:border-box;background:#fff;margin:0 0 16px;position:relative;overflow:hidden;color:#1D2B2B;--z:calc(1px*var(--k,1));font-size:calc(12*var(--z));line-height:1.25}
+.sp-pg.a4{width:1123px;height:794px;padding:30px 30px 0}
+.sp-pg.a5{width:794px;height:559px;padding:24px 24px 0}
+.sp-pg *{box-sizing:border-box}
+.sp-pg :is(p,h1,h3,h4,ol){margin:0;padding:0;font-weight:400}
+.sp-pg svg{flex:none;display:block}
+.sp-hd{display:flex;align-items:center;gap:13px;padding-bottom:12px}
+.sp-hd img{width:56px;height:40px;object-fit:contain}
+.sp-hd h1{font:500 25px/1.1 K2D,sans-serif;color:#153F41;letter-spacing:-.015em}
+.sp-hd p{font-size:13px;color:#566766}
+.sp-hd .rs-r{margin-left:auto;text-align:right;font-size:12px}.sp-hd .rs-r b{display:block;font-size:15px;font-weight:500;color:#1D2B2B}
+.a5 .sp-hd h1{font-size:20px}.a5 .sp-hd p{font-size:11.5px}.a5 .sp-hd{padding-bottom:9px}
+.rs-bd{display:flex;align-items:center;gap:5px 20px;background:var(--w);color:var(--c);border-radius:10px;padding:6px 13px 6px 10px}
+.rs-bd h3{display:flex;align-items:center;gap:8px;font-size:calc(17*var(--z));font-weight:600 !important;white-space:nowrap;line-height:1.2}
+.rs-bd h3 small{font-size:calc(12*var(--z));font-weight:400}
+.rs-bs{display:flex;flex-wrap:wrap;align-items:center;gap:3px 15px;margin-left:auto;color:#1D2B2B;font-size:calc(12.5*var(--z))}
+.rs-bs>b{font-weight:500;color:var(--c)}
+.rs-bs span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.rs-rw{display:grid;gap:8px}
+.rs-cd{border:1px solid color-mix(in srgb,var(--w) 78%,#8A9A98);border-radius:10px;padding:7px 11px 8px;min-width:0}
+.rs-cd h4{display:flex;align-items:baseline;gap:8px;margin-bottom:4px !important}
+.rs-cd h4 b{flex:1;min-width:0;font-size:calc(15.5*var(--z));font-weight:600;line-height:1.18;color:var(--c)}
+.rs-cd h4 i{font-style:normal;font-size:calc(12*var(--z));color:#566766;white-space:nowrap}
+.rs-cb{display:flex;gap:8px;align-items:center}
+.rs-sc{width:calc(58*var(--z));height:calc(83*var(--z))}
+.rs-ci{flex:1;min-width:0}
+.rs-ci p{display:flex;align-items:center;gap:5px;min-height:calc(22*var(--z));border-radius:6px;padding:0 5px 0 3px !important}
+.rs-ci p.rs-df{background:color-mix(in srgb,var(--w) 62%,#fff)}
+.rs-ci p>span{min-width:0;line-height:1.15;letter-spacing:-.012em}
+.rs-ci .rs-si{width:calc(20*var(--z));height:calc(20*var(--z))}
+.rs-q{display:inline-block;font-weight:600;font-size:calc(15*var(--z));font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+.rs-q small{font-size:.74em;font-weight:400;margin-left:2px;letter-spacing:0}
+.rs-ci .rs-q{flex:0 0 calc(47*var(--z))}
+.rs-df .rs-q{color:var(--c)}
+.rs-q.rs-blank{font-size:calc(11.5*var(--z));font-weight:400;letter-spacing:0}
+.rs-q.rs-blank i{display:inline-block;width:calc(32*var(--z));height:calc(16*var(--z));border:1px solid #93A3A1;border-radius:4px;background:#fff;vertical-align:-3px;margin-right:3px}
+.rs-ci p.rs-ms{min-height:0;padding:3px 5px 0 !important;font-size:calc(11.5*var(--z));color:#A0402A}
+.rs-cd .rs-pk{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:5px !important;padding-top:4px !important;border-top:1px dashed #D3DDDB;font-size:calc(10.8*var(--z));color:#566766}
+.rs-cd .rs-pk span{display:inline-flex;align-items:center;gap:3px}
+.rs-st{list-style:none;margin-top:6px !important;display:grid;gap:3px}
+.rs-st li{display:flex;gap:7px;margin:0;padding:0}
+.rs-st li>i{flex:none;width:calc(17*var(--z));height:calc(17*var(--z));border-radius:50%;background:var(--w);color:var(--c);font:600 calc(10.5*var(--z))/calc(17*var(--z)) K2D,sans-serif;text-align:center}
+.rs-st b{font-weight:500;margin-right:6px}
+.rs-st em{font-style:normal;display:inline-flex;align-items:center;gap:2px;font-weight:600;color:var(--c);margin-right:7px;white-space:nowrap}
+.rs-sm{width:1.15em;height:1.15em;display:inline-block !important;vertical-align:-.2em}
+.rs-st small{display:block;font-size:.92em;color:#4C5C5B;line-height:1.25}.rs-st small.rs-w{color:#A0402A}.rs-st .rs-sm{margin-right:2px}
+.rs-kp{margin-top:5px !important;font-size:.92em;color:#4C5C5B}.rs-kp .rs-sm{margin-right:4px}
+.rs-tr{display:grid;align-items:center;border-bottom:1px solid #DFE7E6;min-height:calc(25*var(--z));font-size:calc(12*var(--z))}
+.rs-tr>span{padding:2px 6px;min-width:0;text-align:center;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.rs-tr>span+span{border-left:1px solid #EDF2F1}
+.rs-tr .rs-nm{flex-direction:column;align-items:flex-start;text-align:left;padding-left:9px}
+.rs-tr .rs-nm b{font-size:calc(13.5*var(--z));font-weight:600;line-height:1.15;color:var(--c)}.rs-tr .rs-nm small{font-size:calc(10.5*var(--z));color:#566766}
+.rs-tr>span>b{font-size:calc(15*var(--z));font-weight:500;font-variant-numeric:tabular-nums}
+.rs-tr .rs-df{background:var(--w)}.rs-tr .rs-df>b{font-weight:600;color:var(--c)}
+.rs-tr .rs-no{background:#F7F9F9}
+.rs-tr .rs-bx{width:calc(34*var(--z));height:calc(17*var(--z));border:1px solid #93A3A1;border-radius:4px;background:#fff}
+.rs-tr .rs-ex{flex-wrap:wrap;justify-content:flex-start;gap:1px 12px;text-align:left}
+.rs-tr .rs-ex em{font-style:normal;display:inline-flex;align-items:center;gap:4px}
+.rs-tr .rs-ex .rs-q{font-size:calc(14*var(--z));color:var(--c)}
+.rs-tr.rs-th{border-bottom:1.5px solid var(--c);margin-top:4px}
+.rs-tr.rs-th>span{flex-direction:column;gap:2px;padding:4px 5px 5px;justify-content:flex-end;line-height:1.12}
+.rs-tr.rs-th>span>b{font-size:calc(11.3*var(--z));font-weight:500;color:#1D2B2B}.rs-tr.rs-th small{font-size:calc(10.5*var(--z));color:#566766}
+.rs-tr.rs-th .rs-nm,.rs-tr.rs-th .rs-ex{font-weight:500;color:var(--c);align-items:flex-start}
+.sp-ft{position:absolute;left:30px;right:30px;bottom:11px;display:flex;justify-content:space-between;font-size:10px;color:#6B7B7A}
+.a5 .sp-ft{left:24px;right:24px;bottom:8px;font-size:9px}
+@media(max-width:700px){.sx-bar{padding-left:14px;padding-right:14px}.sx-opt{padding-left:14px;padding-right:14px}.sx-opt select{font-size:16px;flex:1 1 0;min-width:0;max-width:none}
+  .sx-opt{flex-wrap:wrap;overflow:visible;gap:2px 18px}.sx-sel{flex:1 1 100%;min-width:0}.sx-opt .sx-sel select{padding:0 6px}
+  .mlq-row .mlq-n{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:12.5px;line-height:1.25}}
+@media print{
+  html body > .sopx.sopx{display:block !important;position:static;background:none;overflow:visible}
+  .sx-bar,.sx-opt,.sx-mea{display:none !important}
+  .sx-stage{padding:0;overflow:visible}
+  .sx-fit{width:auto !important;height:auto !important;margin:0}
+  .sx-pages{transform:none !important;width:auto}
+  .sx-pages{width:auto !important}
+  .sp-pg.a4{width:297mm;height:209.8mm}.sp-pg.a5{width:210mm;height:147.8mm}
+  .sp-pg{margin:0;break-after:page;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sp-pg:last-child{break-after:auto}
+}
 </style>
 </head>
 <body>
@@ -9610,6 +9720,23 @@ let _uidSeq = 0;
 const uid = (p) => p + (Date.now().toString(36).slice(-4) + (_uidSeq++).toString(36) + Math.random().toString(36).slice(2, 4)).toUpperCase();
 const money = (n) => (Number(n) || 0).toLocaleString('vi-VN') + '₫';
 const numFmt = (n) => (Number(n) || 0).toLocaleString('vi-VN');
+const qtyNum = (v) => {
+  let t = String(v == null ? '' : v).replace(/,/g, '.').replace(/[^\d.]/g, '');
+  const i = t.indexOf('.');
+  if (i > -1) t = t.slice(0, i + 1) + t.slice(i + 1).replace(/\./g, '');
+  return +t || 0;
+};
+/* Ô định lượng: giữ nguyên chữ đang gõ cho tới khi rời ô. Trước đây mỗi phím đều đổi ngay ra số nên dấu
+   phẩy vừa gõ là mất — "22,5" thành 225 mà vẫn báo đã lưu. Nhận cả "22,5" lẫn "22.5". */
+const QtyInput = ({ value, onChange, inputRef, onBlur, ...p }) => {
+  const [t, setT] = useState(null);
+  const shown = t != null && qtyNum(t) === (+value || 0) ? t : (+value ? String(+value).replace('.', ',') : '');
+  return (
+    <input {...p} ref={inputRef} inputMode="decimal" value={shown}
+      onChange={e => { const v = e.target.value.replace(/[^\d.,]/g, ''); setT(v); onChange(qtyNum(v)); }}
+      onBlur={e => { setT(null); onBlur && onBlur(e); }} />
+  );
+};
 /* Ô nhập số tiền: hiện dấu phân cách khi gõ, trả về số nguyên */
 const MoneyInput = ({ value, onChange, className, style, placeholder, readOnly }) => (
   <input className={'inp mono ' + (className || '')} style={style} placeholder={placeholder} readOnly={readOnly}
@@ -48945,14 +49072,24 @@ const wErr = (act, col, id, e) => {
   t('Lưu KHÔNG thành công (' + col + '): ' + msg + ' — thao tác vừa rồi chưa được ghi nhận.');
 };
 const putDoc = (col, id, data) => {
-  if (!cloud) return Promise.resolve();
+  if (!cloud) return Promise.resolve(true);
   try {
     return db.collection(col).doc(String(id)).set(data, { merge: true })
       /* Nuốt lỗi sau khi đã báo: hầu hết nơi gọi đều bắn-và-quên, ném tiếp chỉ tạo
-         unhandled rejection ngập console mà không ai xử lý */
-      .catch(e => { wErr('putDoc', col, id, e); });
-  } catch (e) { wErr('putDoc', col, id, e); return Promise.resolve(); }
+         unhandled rejection ngập console mà không ai xử lý.
+         Nơi nào cần biết ghi được hay chưa thì đọc giá trị trả về: true = máy chủ đã nhận, false = hỏng. */
+      .then(() => true)
+      .catch(e => { wErr('putDoc', col, id, e); return false; });
+  } catch (e) { wErr('putDoc', col, id, e); return Promise.resolve(false); }
 };
+/* Chờ kết quả ghi rồi mới được báo "Đã lưu". Mất mạng thì Firestore giữ lệnh ghi trong máy và promise
+   treo tới khi có mạng — quá 6 giây trả về 'wait' để người dùng không bị kẹt ở form. */
+const saveWait = async (p) => {
+  const r = await Promise.race([Promise.resolve(p).catch(() => false), new Promise(z => setTimeout(() => z('wait'), 6000))]);
+  return r === false ? 'err' : r === 'wait' ? 'wait' : 'ok';
+};
+const SAVE_ERR = 'Chưa lưu được lên máy chủ — số vừa sửa vẫn còn ở đây, bấm Lưu để thử lại';
+const SAVE_WAIT = 'Mạng đang chậm: đã giữ trên máy này, có mạng sẽ tự gửi lên. Đừng tắt app vội';
 /* Ghi ĐÈ HẲN cả document, không merge. Dùng cho những bản ghi mà việc BỎ một field cũng là dữ liệu
    — ví dụ checklist: bỏ tick một mục nghĩa là xoá key đó khỏi `items`, mà merge thì key cũ vẫn nằm
    nguyên trên server nên mục đã bỏ tick sẽ tự tick lại ở lần đồng bộ sau. */
@@ -50535,12 +50672,13 @@ function RcpEditor({ item, onClose }) {
   const cost = f.items.reduce((a, x) => a + (x.noStock ? 0 : (+x.qty || 0) * (+x.cost || 0)), 0);
   const pct = f.price ? Math.round(cost / f.price * 100) : null;
   const secs = f.steps.reduce((a, s) => a + (+s.sec || 0), 0);
-  const save = () => {
+  const save = async () => {
     if (!f.name.trim()) return toast('Đặt tên món đã');
     if (f.items.some(x => !String(x.name || '').trim())) return toast('Có nguyên liệu chưa đặt tên');
     /* Quản lý đã mở ra sửa và lưu = đã duyệt quy trình nháp -> gỡ nhãn "cần duyệt" */
-    saveRecipe({ ...f, name: f.name.trim(), draft: '', at: new Date().toISOString(), by: user.id });
-    toast('Đã lưu công thức');
+    const res = await saveWait(saveRecipe({ ...f, name: f.name.trim(), draft: '', at: new Date().toISOString(), by: user.id }));
+    if (res === 'err') return toast(SAVE_ERR);
+    toast(res === 'wait' ? SAVE_WAIT : 'Đã lưu công thức');
     onClose();
   };
 
@@ -50604,8 +50742,8 @@ function RcpEditor({ item, onClose }) {
                       onChange={e => { const v = e.target.value; const c = v.includes(' · ') ? findCat(v) : null; updIng(i, c ? fromCat(c, null) : { name: v }); }} />
                     <small className="mono">{x.sku ? x.sku + ' · vốn ' + money(Math.round((+x.qty || 0) * (+x.cost || 0))) : 'chưa nối mã kho'}</small>
                   </div>
-                  <input className="inp mono rce-q" inputMode="decimal" value={x.qty || ''} placeholder="0" autoFocus={x.id === focusId}
-                    onChange={e => updIng(i, { qty: +String(e.target.value).replace(',', '.') || 0 })} />
+                  <QtyInput className="inp mono rce-q" value={x.qty} placeholder="0" autoFocus={x.id === focusId}
+                    onChange={v => updIng(i, { qty: v })} />
                   <input className="inp rce-u" value={x.unit} onChange={e => updIng(i, { unit: e.target.value })} placeholder="ml" />
                   <button className="btn btn-o btn-sm rce-x" title="Tuỳ chỉnh" onClick={() => setOpenI(on ? null : i)}>⋯</button>
                 </div>
@@ -51057,6 +51195,8 @@ const ML_ING = [
   { a: ['tr'], n: 'Hồng trà', u: 'ml', re: /tra sua|hong tra|tra den|\btra\b/, layer: '#D49A6A', mix: '#A8572C' },
 ];
 const mlKey = (s) => noAccent(String(s || '')).toLowerCase().replace(/\s*\((m|l|size [ml])\)\s*$/, '').replace(/\s+/g, ' ').trim();
+/* Tên đầy đủ để soát trùng: khác mlKey ở chỗ GIỮ đuôi (M)/(L) — hai size là hai món */
+const mlFull = (s) => noAccent(String(s || '')).toLowerCase().replace(/\s+/g, ' ').trim();
 const mlMoney = (n) => numFmt(Math.round(+n || 0)) + 'đ';
 const mlPct = (n) => (Math.round(n * 10) / 10).toLocaleString('vi-VN') + '%';
 const mlUnit = (u) => String(u || '').toLowerCase();
@@ -51353,6 +51493,38 @@ const ML_SECS = [
   { id: 'top', l: 'Topping', hint: 'trân châu, thạch, kem phủ…' },
 ];
 const mlSec = (x) => (x.sec === 'top' || (!x.sec && ['topping', 'foam', 'garnish'].includes(x.kind))) ? 'top' : 'base';
+/* ---- TỰ NHẬN BAO BÌ ----
+   Thứ tự tin cậy: người dùng tự đổi nhãn (cfg.packs) > nhóm trong Danh mục nguyên liệu ("Bao bì"/"Vật tư")
+   > đoán theo tên. BTP và đá không bao giờ là bao bì; thứ gì cân đong bằng g/ml/kg/lít cũng không phải.
+   Tên có dấu so nguyên dấu, vì bỏ dấu thì "cốc" lẫn với "cóc", "đũa" lẫn với "dừa/dưa". */
+const ML_PK_HEAD = /^(ly|cốc|nắp|ống hút|que|muỗng|thìa|đũa|tem|nhãn (dán|ly|in|mác)|decal|sticker|màng|khay|quai|khăn|giấy|dây|băng keo|lót ly|đế ly|tô|chén|đĩa|dĩa)(\s|$)/;
+const ML_PK_BOX = /^(túi|hộp|bịch|bao|thùng|gói)(\s|$)/;
+const ML_PK_NOTBOX = /lọc|trà|sữa|cà phê|cafe|bột|đường|hạt|thạch|kem|trái|đào|vải|nhãn/;
+const ML_PK_ASCII = /^(ly (nhua|giay|pet|size)|nap (ly|cau|bang)|ong hut|tem dan|mang (co|dap|boc)|tui (dung|nilon|giay|xop|quai)|muong nhua)\b/;
+const mlPkGuess = (name, unit) => {
+  const u = noAccent(String(unit || '')).toLowerCase();
+  if (/^(g|gr|gram|kg|ml|l|lit|liter|kilogram|milliliter|mililit)\b|\((g|ml|kg|l)\)/.test(u)) return false;
+  const n = String(name || '').normalize('NFC').toLowerCase().trim();
+  if (ML_PK_HEAD.test(n) || ML_PK_ASCII.test(noAccent(n))) return true;
+  return ML_PK_BOX.test(n) && (/đựng|xách|mang (đi|về)|nilon|giấy/.test(n) || !ML_PK_NOTBOX.test(n));
+};
+const mlPkKey = (x) => String(x.sku || '').trim() || mlFull(x.name);
+const mlPackFn = (cfg, btpSet) => {
+  const by = {}; ((cfg || {}).items || []).forEach(m => { if (m.code) by[m.code] = m; });
+  const own = (cfg || {}).packs || {};
+  return (x) => {
+    const k = mlPkKey(x);
+    if (x.btp || (x.sku && btpSet && btpSet.has(x.sku))) return false;
+    if (own[k] != null) return !!own[k];
+    if (x.kind === 'ice') return false;
+    const m = by[x.sku];
+    if (m && m.group) { if (/bao b|vật tư/i.test(m.group)) return true; if (m.group !== 'Khác') return false; }
+    return mlPkGuess(x.name, x.unit);
+  };
+};
+const ML_PK_LS = 'ml_pack_hide';
+/* Tên gọn để in: bỏ quy cách mua trong ngoặc "(thùng 25kg)", giữ các ngoặc khác */
+const mlPrintName = (n) => String(n || '').replace(/\s*\((thùng|bao|bịch|gói|chai|can|hộp|túi|lon|hũ|xô|bình|cây|lốc)\b[^)]*\)/gi, '').replace(/\s*\((thùng|bịch|gói|hộp|túi|hũ|xô|bình|cây|lốc)[^)]*\)/gi, '').trim() || n;
 /* Đơn vị hiển thị gọn trên thẻ: 'Gram (g)' → g, 'Milliliter (ml)' → ml, 'Kilogram' → kg */
 const mlUShort = (u) => {
   const t = String(u || '').trim(), m = t.match(/\(([^)]+)\)\s*$/);
@@ -51420,6 +51592,12 @@ function MlInlineEdit({ r, onClose, onOpenFull }) {
   const srcOf = (x) => (x.sku && (btps.find(b => b.code === x.sku) || mats.find(c => c.code === x.sku)))
     || (x.btp && btps.find(b => mlKey(b.name) === mlKey(x.name))) || null;
   const isB = (x) => !!(x.btp || (x.sku && btpCodes.has(x.sku)));
+  const isPk = mlPackFn(cfg, btpCodes);
+  const flipPk = (x) => {
+    const to = !isPk(x);
+    saveCfg({ packs: { ...((cfg || {}).packs || {}), [mlPkKey(x)]: to } });
+    toast(x.name + (to ? ' giờ là bao bì' : ' giờ là nguyên liệu') + ', áp dụng cho mọi món');
+  };
   const [items, setItems] = useState(() => mlBySec((r.items || []).map(x => ({ ...x }))));
   const [add, setAdd] = useState({ sec: '', q: '' });
   const [hi, setHi] = useState(0);
@@ -51465,34 +51643,43 @@ function MlInlineEdit({ r, onClose, onOpenFull }) {
     else if (c) { const per = mlCostPer(c, u); updId(x.id, { unit: u, cost: per == null ? 0 : per, noConv: per == null }); }
     else updId(x.id, { unit: u });
   };
-  const save = () => {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const save = async () => {
+    if (busy) return;
     const name = info.name.trim();
-    if (!name) return toast('Nhập tên món');
-    if ((recipes || []).some(x => !isBtp(x) && x.id !== r.id && mlKey(x.name) === mlKey(name))) return toast('Đã có món “' + name + '”');
-    if (items.some(x => !String(x.name || '').trim())) return toast('Có nguyên liệu chưa có tên');
-    if (kvDup) return toast('Mã KiotViet ' + info.kvCode + ' đang gắn cho “' + kvDup.name + '” — mỗi mã chỉ gắn 1 món');
+    const code = (v) => String(v || '').trim().toUpperCase();
+    if (!name) return setErr('Nhập tên món');
+    /* Chỉ soát trùng khi TÊN / MÃ vừa đổi, và so cả đuôi (M)/(L): món đã có cặp size hay lỡ trùng mã từ trước
+       thì vẫn phải sửa được định lượng */
+    if ((r.isNew || mlFull(name) !== mlFull(r.name)) && (recipes || []).some(x => !isBtp(x) && x.id !== r.id && mlFull(x.name) === mlFull(name))) return setErr('Đã có món “' + name + '”');
+    if (items.some(x => !String(x.name || '').trim())) return setErr('Có nguyên liệu chưa có tên');
+    if (kvDup && code(info.kvCode) !== code(r.kvCode)) return setErr('Mã KiotViet ' + info.kvCode + ' đang gắn cho “' + kvDup.name + '”, mỗi mã chỉ gắn 1 món');
     const its = mlBySec(items);
     const { steps, simple } = mlStepsMerge(r, its);
     const { isNew, ...base } = r;
-    saveRecipe({
+    setErr(''); setBusy(true);
+    const res = await saveWait(saveRecipe({
       ...(isNew ? { glass: 'tall', size: 'M', desc: '', ai: {} } : {}), ...base,
       name, cat: info.cat, price, kvCode: info.kvCode.trim(), kvName: info.kvName,
       items: its, steps, quick: simple ? true : r.quick, draft: '', at: new Date().toISOString(), by: user.id,
-    });
-    toast((isNew ? 'Đã thêm món ' : 'Đã lưu công thức ') + name);
-    onClose();
+    }));
+    if (res === 'err') { setBusy(false); return setErr(SAVE_ERR); }
+    toast(res === 'wait' ? SAVE_WAIT : (isNew ? 'Đã thêm món ' : 'Đã lưu công thức ') + name);
+    onClose(r.id);
   };
   const row = (x) => {
     const b = isB(x), c = srcOf(x), sec = mlSec(x);
     const opts = c ? mlUnitOpts(isBtp(c) ? { unit: (c.batch || {}).unit } : c) : [];
     if (x.unit && !opts.some(u => stkUnitNorm(u) === stkUnitNorm(x.unit))) opts.unshift(x.unit);
     return (
-      <div key={x.id} className={'mlq-row ' + (sec === 'base' ? (b ? 'btp' : 'nvl') : sec)}>
-        <span className={'mlq-b ' + (b ? 'btp' : 'nvl')}>{b ? 'BTP' : 'NVL'}</span>
-        <span className="mlq-n" title={x.sku ? x.sku : 'chưa nối kho'}>{x.name}</span>
-        <input ref={el => { qtyRefs.current[x.id] = el; }} className="mlq-q" inputMode="decimal" aria-label={'Định lượng ' + x.name}
-          value={x.qty === 0 ? '' : x.qty} placeholder="0"
-          onChange={e => updId(x.id, { qty: +String(e.target.value).replace(',', '.').replace(/[^\d.]/g, '') || 0 })}
+      <div key={x.id} className={'mlq-row ' + (sec === 'base' ? (b ? 'btp' : isPk(x) ? 'pk' : 'nvl') : sec)}>
+        {b ? <span className="mlq-b btp">BTP</span>
+          : <button type="button" className={'mlq-b ' + (isPk(x) ? 'pk' : 'nvl')} onClick={() => flipPk(x)}
+              title={isPk(x) ? 'Đang tính là bao bì. Bấm để đổi thành nguyên liệu' : 'Đang tính là nguyên liệu. Bấm để đổi thành bao bì'}>{isPk(x) ? 'Bao bì' : 'NVL'}</button>}
+        <span className="mlq-n" title={x.name + (x.sku ? ' · ' + x.sku : ' · chưa nối kho')}>{mlPrintName(x.name)}</span>
+        <QtyInput inputRef={el => { qtyRefs.current[x.id] = el; }} className="mlq-q" aria-label={'Định lượng ' + x.name}
+          value={x.qty} placeholder="0" onChange={v => updId(x.id, { qty: v })}
           onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); const el = document.querySelector('.mlq-sec[data-sec="' + sec + '"] .mlq-add input'); el && el.focus(); } }} />
         <select className="mlq-u" aria-label={'Đơn vị ' + x.name} value={x.unit || ''} onChange={e => setUnit(x, e.target.value)} disabled={opts.length < 2}>
           {opts.map(u => <option key={u} value={u}>{u}</option>)}
@@ -51601,13 +51788,313 @@ function MlInlineEdit({ r, onClose, onOpenFull }) {
           );
         })}
       </div>
+      {err && <div className="mlq-err" role="alert">{err}</div>}
       <div className="mlq-foot">
         {r.isNew ? <span style={{ marginRight: 'auto' }} /> : <button className="mlq-link" onClick={onOpenFull}>Xem chi tiết</button>}
-        <button className="btn btn-o btn-sm" onClick={onClose}>Huỷ</button>
-        <button className="btn btn-p btn-sm" onClick={save}><Ic.check size={14} /> {r.isNew ? 'Thêm món' : 'Lưu'}</button>
+        <button className="btn btn-o btn-sm" onClick={() => onClose()}>Huỷ</button>
+        <button className="btn btn-p btn-sm" onClick={save} disabled={busy}><Ic.check size={14} /> {busy ? 'Đang lưu…' : r.isNew ? 'Thêm món' : 'Lưu'}</button>
       </div>
     </div>
   );
+}
+
+/* ================= IN SOP CÔNG THỨC — TỜ NGANG A4 / A5, HỌC CHO DỄ THUỘC =================
+   Ba thứ giúp nhớ: (1) hình ly xếp lớp + icon từng nguyên liệu, cùng một màu ở cả hai chỗ;
+   (2) "Nền chung" của nhóm rút tự động — học một lần, từng món chỉ nhớ dòng tô màu (khác nền);
+   (3) bản che số để tự kiểm tra. KHÔNG in giá vốn. Tự chia trang bằng chiều cao đo thật nên xem trước = bản in. */
+const RS_LS = 'ml_sop_opt2';
+const RS_IC = {
+  coffee: ['#8A5A3C', c => <><ellipse cx="12" cy="12" rx="6" ry="8.6" transform="rotate(35 12 12)" fill={c} /><path d="M16.6 5.6c-1.2 3.6-3 3.4-4.6 6.4s-3 3-4.6 6.4" /></>],
+  tea: ['#C98A3F', c => <><path d="M5.5 18.5C3 10 9 4 20 4c.6 10.5-5 17-14.5 14.5Z" fill={c} /><path d="M3.5 20.5 14 10M10 14v-4M8 16h4.5" /></>],
+  milk: ['#FFFFFF', c => <><path d="M6.5 9.5 9 4.5h6l2.5 5V20a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1Z" fill={c} /><path d="M6.5 9.5h11M9 3h6v1.5H9zM9 14c1.6-1.4 3.2 1.4 6 0" /></>],
+  cond: ['#F6E3B0', c => <><path d="M5.5 6.5v11c0 1.6 2.9 2.8 6.5 2.8s6.5-1.2 6.5-2.8v-11" fill={c} /><ellipse cx="12" cy="6.5" rx="6.5" ry="2.8" fill="#fff" /><path d="M5.5 11c0 1.6 2.9 2.8 6.5 2.8s6.5-1.2 6.5-2.8" /></>],
+  yogurt: ['#FBF3EA', c => <><path d="M6 8h12l-1.4 11.2a1.5 1.5 0 0 1-1.5 1.3H8.9a1.5 1.5 0 0 1-1.5-1.3Z" fill={c} /><path d="M5 5.5h14V8H5zM8 12.5h8" /></>],
+  syrup: ['#E9A94B', c => <><path d="M10 6.5h4l2.7 3.7V20a1 1 0 0 1-1 1H8.3a1 1 0 0 1-1-1v-9.8Z" fill={c} /><path d="M10 3h4v3.5h-4zM7.3 13h9.4v4H7.3z" fill="#fff" /></>],
+  ice: ['#CBE7F3', c => <><path d="M12 3.5 19.5 7.5v9L12 20.5l-7.5-4v-9Z" fill={c} /><path d="m4.5 7.5 7.5 4 7.5-4M12 11.5v9" /></>],
+  pearl: ['#5A4034', c => <>{[[8, 8.5], [15.5, 8], [6.8, 15.5], [12.5, 13], [17.3, 15.5], [11.8, 19]].map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r="2.7" fill={c} />)}</>],
+  jelly: ['#F2C96B', c => <><path d="M7.5 7h9l3 11.5h-15Z" fill={c} /><path d="M7.5 7c0 2 1 3 2.2 3s1.3-1.5 2.3-1.5 1.1 2.5 2.3 2.5S16.5 9 16.5 7M3 20.5h18" /></>],
+  powder: ['#DCC7A6', c => <><path d="M6 13.5c.8-5 3-7.5 6-7.5s5.2 2.5 6 7.5Z" fill={c} /><path d="M3.5 13.5h17c0 4-3.4 7-8.5 7s-8.5-3-8.5-7Z" fill="#fff" /></>],
+  citrus: ['#F7B33F', c => <><circle cx="12" cy="12" r="8.5" fill={c} /><circle cx="12" cy="12" r="6" fill="#fff" fillOpacity=".45" /><path d="M12 6v12M6.8 9l10.4 6M17.2 9 6.8 15" /></>],
+  berry: ['#E4576B', c => <><path d="M12 21c-4-1.5-7.5-6-7-10.5C5.3 7.5 9 7 12 8c3-1 6.7-.5 7 2.5.5 4.5-3 9-7 10.5Z" fill={c} /><path d="M7.5 5.5 12 8l4.5-2.5M12 8V3.5M9 12.5v.6M15 12.5v.6M12 16v.6" /></>],
+  fruit: ['#F4A57E', c => <><path d="M12 7.5c4-2.5 8.5.3 8 5.5-.4 4.5-4 7.8-8 7.8S4.4 17.5 4 13c-.5-5.2 4-8 8-5.5Z" fill={c} /><path d="M12 7.5c-1.5 3-1.5 6 0 9M12 7.5C12 5 13.5 3 17 3c0 2.8-2 4.5-5 4.5" /></>],
+  herb: ['#8CBF83', c => <><path d="M12 21V8" /><path d="M12 9c-3.5 0-5-2-5-5 3.5 0 5 2 5 5ZM12 14c-4 0-6-1.8-6.5-5 4 0 6.5 1.8 6.5 5ZM12 14c4 0 6-1.8 6.5-5-4 0-6.5 1.8-6.5 5Z" fill={c} /></>],
+  foam: ['#FFF1D2', c => <><path d="M5.5 12.5h13L17.2 20a1.2 1.2 0 0 1-1.2 1H8a1.2 1.2 0 0 1-1.2-1Z" fill="#fff" /><path d="M6 12.5c-3 0-3.2-4 0-4.2C6.3 5.5 9.5 5 10.7 7c1-2.8 5.3-2.3 5.5.7 3.9-.6 4.5 4.8 1.3 4.8Z" fill={c} /></>],
+  water: ['#BFE1F0', c => <><path d="M12 3.5c4 5 6.3 8 6.3 11A6.3 6.3 0 0 1 12 21a6.3 6.3 0 0 1-6.3-6.5c0-3 2.3-6 6.3-11Z" fill={c} /><path d="M9 15a3 3 0 0 0 3 3" /></>],
+  salt: ['#E6EEF0', c => <><path d="M8 9h8l1.5 10.5a1.3 1.3 0 0 1-1.3 1.5H7.8a1.3 1.3 0 0 1-1.3-1.5Z" fill={c} /><path d="M8 9c0-3.5 1.5-5.5 4-5.5S16 5.5 16 9M10.5 6.3h.1M13.4 6.3h.1M12 5h.1" /></>],
+  egg: ['#F8CE5D', c => <><path d="M12 3.5c3.6 0 6.5 5.5 6.5 10A6.5 6.5 0 0 1 12 20.5a6.5 6.5 0 0 1-6.5-7c0-4.5 2.9-10 6.5-10Z" fill="#fff" /><circle cx="12" cy="13.5" r="3.2" fill={c} /></>],
+  cup: ['#EDF3F2', c => <><path d="M6 7h12l-1.5 13a1.2 1.2 0 0 1-1.2 1H8.7a1.2 1.2 0 0 1-1.2-1Z" fill={c} /><path d="M5 7h14M7 11.5h10" /></>],
+  lid: ['#EDF3F2', c => <><path d="M6 15c0-5 2-7.5 6-7.5s6 2.5 6 7.5Z" fill={c} /><path d="M4 15h16v2.5H4z" /></>],
+  straw: ['#F2B8A6', c => <path d="M8.5 21 13 6.5 18 4l1 2-3.7 1.9L11 21.7Z" fill={c} />],
+  label: ['#FFE9B8', c => <><path d="M4 12.5V5a1 1 0 0 1 1-1h7.5l8 8-8.5 8.5Z" fill={c} /><circle cx="8.3" cy="8.3" r="1.4" fill="#fff" /></>],
+  bag: ['#E3EFE6', c => <><path d="M5.5 8.5h13L19.5 21h-15Z" fill={c} /><path d="M9 11V7a3 3 0 0 1 6 0v4" /></>],
+  box: ['#EFE6DB', c => <><path d="M4 8.5 12 4.5l8 4v8l-8 4-8-4Z" fill={c} /><path d="m4 8.5 8 4 8-4M12 12.5v8" /></>],
+  pot: ['#DCE8E6', c => <><path d="M5 10h14v7.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z" fill={c} /><path d="M3 10h18M2.5 13H5M19 13h2.5M9 6.5c-1-1.2 1-2 0-3.5M13 6.5c-1-1.2 1-2 0-3.5" /></>],
+  other: ['#E6E2DA', c => <><circle cx="12" cy="12" r="7.5" fill={c} /><path d="M9 12h6M12 9v6" /></>],
+};
+/* Loại icon của một nguyên liệu, đoán theo tên trước rồi mới tới loại đã khai. Thứ tự dòng là thứ tự ưu tiên. */
+const rsIcKind = (x, pk) => {
+  const k = mlKey(x.name), v = String(x.name || '').normalize('NFC').toLowerCase();
+  if (pk) return /^(ly|coc|to|chen)\b/.test(k) ? 'cup' : /^(nap|mang)/.test(k) ? 'lid' : /ong hut|^que/.test(k) ? 'straw' : /^(tem|nhan|decal|sticker)/.test(k) ? 'label' : /^(tui|bich|bao)/.test(k) ? 'bag' : 'box';
+  if (x.kind === 'ice' || /^đá(\s|$)/.test(v) || /da vien|da bi\b/.test(k)) return 'ice';
+  const T = [['pearl', /tran chau|boba|hat no|cu nang/], ['jelly', /thach|pudding|flan|suong sao|nha dam|\brau cau/], ['foam', /kem (muoi|cheese|trung|pho mai|sua)|foam|whip|macchiato|topping cream/],
+    ['cond', /sua dac/], ['yogurt', /sua chua|yaourt|yogurt|yakult/], ['milk', /^(sua|kem beo)\b/],
+    ['syrup', /syrup|siro|si ro|nuoc duong|\bduong\b|mat ong|\bsot\b|sauce|\bmut\b/], ['powder', /^bot|matcha|cacao|ca cao|so ?co ?la|chocolate|oreo|cookie/], ['coffee', /ca phe|cafe|coffee|espresso|cold brew/],
+    ['tea', /\btra\b|o ?long|\btea\b/], ['milk', /\bsua\b|milk|kem beo|cream|whipping|cot dua|nuoc dua/], ['egg', /trung/], ['salt', /\bmuoi\b/],
+    ['citrus', /\bcam\b|chanh|\btac\b|buoi|quyt/], ['herb', /bac ha|hung|\bsa\b|gung|la dua|hoa |hong nu/], ['water', /^nuoc (nong|loc|soi|am|lanh|da|suoi)?|soda|tonic/]];
+  if (/dâu/.test(v)) return /syrup|siro|sốt|mứt/.test(v) ? 'syrup' : /bột/.test(v) ? 'powder' : 'berry';
+  const h = T.find(t => t[1].test(k));
+  if (h) return h[0];
+  if (/\b(dao|vai|oi|xoai|thom|khom|dua|tao|mang|nhan|mit|kiwi|viet quat|sen|bo|chuoi|ca rot|trai cay|me|xi muoi)\b/.test(k)) return 'fruit';
+  return ({ espresso: 'coffee', milk: 'milk', syrup: 'syrup', powder: 'powder', foam: 'foam', topping: 'jelly' })[x.kind] || 'other';
+};
+/* Màu theo mùi vị đứng trước màu mặc định của loại, để hai syrup / hai loại bột không trùng màu nhau */
+const RS_TINT = [[/\b(matcha|tra xanh|luc tra|thai xanh)\b/, '#9DBF6B'], [/\b(so ?co ?la|cacao|ca cao|chocolate|oreo|cookie)\b/, '#7B5140'], [/\b(khoai mon|viet quat|nep cam)\b/, '#A48BCB'], [/\b(thai do|hong tra|dua hau|mang cut)\b/, '#D9705A'], [/\b(duong den|duong nau)\b/, '#6B4632'],
+  [/\b(xoai|thom|khom|chanh day|dua luoi)\b/, '#F5C451'], [/\b(chanh|tac|kiwi|bac ha|tao|bo)\b/, '#BFD36A'], [/\b(oi|vai|hong|sen)\b/, '#F3A9A6'], [/\b(dao)\b/, '#F6A46C'], [/\b(buoi|ca rot)\b/, '#F08F5A'], [/\b(dua)\b/, '#F3EFE4']];
+const rsIc = (x, pk) => {
+  const t = rsIcKind(x, pk), k = mlKey(x.name);
+  const own = !pk && /^#[0-9a-f]{6}$/i.test(x.color || '') ? x.color : null;
+  const tint = !own && ['syrup', 'powder', 'tea', 'fruit', 'citrus', 'jelly', 'pearl', 'other'].includes(t) ? (/dâu/.test(String(x.name || '').normalize('NFC').toLowerCase()) ? '#E4576B' : (RS_TINT.find(a => a[0].test(k)) || [])[1]) : null;
+  return { t, c: own || tint || RS_IC[t][0] };
+};
+const RsIc = ({ t, c, s = 20 }) => <svg className="rs-si" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="#2B3A3A" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{(RS_IC[t] || RS_IC.other)[1](c || (RS_IC[t] || RS_IC.other)[0])}</svg>;
+const RS_MINI = {
+  time: <><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M9.5 2.5h5" /></>,
+  temp: <><path d="M10 13.5V5a2 2 0 0 1 4 0v8.5a4.3 4.3 0 1 1-4 0Z" /><path d="M12 9v8" /></>,
+  warn: <><path d="M12 4 21 19.5H3Z" /><path d="M12 10v4M12 16.8v.1" /></>,
+  keep: <><path d="M4 9h16v10.5H4zM3 5.5h18V9H3zM9.5 12.5h5" /></>,
+};
+const RsMini = ({ k }) => <svg className="rs-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{RS_MINI[k]}</svg>;
+/* Ly vẽ theo định lượng: hạt topping nằm đáy, chất lỏng xếp theo thứ tự công thức, kem phủ trên cùng, đá nổi gần miệng */
+const RsCup = ({ items, w = 58 }) => {
+  const L = items.map(x => ({ ...rsIc(x), v: Math.max(0, rcpVol(x)) }));
+  const Y0 = 91, X = (y) => 6 + (y - 12) * .1;       /* mép trái của ly ở độ cao y (ly thuôn đáy) */
+  const poly = (a, b) => [[X(a), a], [70 - X(a), a], [70 - X(b), b], [X(b), b]].map(p => p.join(',')).join(' ');
+  const bot = L.find(x => x.t === 'pearl' || x.t === 'jelly'), foam = L.find(x => x.t === 'foam'), ice = L.some(x => x.t === 'ice');
+  const liq = L.filter(x => !['pearl', 'jelly', 'foam', 'ice'].includes(x.t) && x.v > 0);
+  const top = foam ? 32 : 24, y1 = Y0 - (bot && liq.length ? 13 : 0);
+  /* Vài gam bột / đường vẫn phải nhìn thấy trong ly: mỗi lớp tối thiểu 10% */
+  const tot = liq.reduce((a, x) => a + x.v, 0) || 1, ws = liq.map(x => Math.max(.1, x.v / tot)), W = ws.reduce((a, b) => a + b, 0) || 1;
+  let y = y1;
+  return (
+    <svg className="rs-sc" width={w} height={w * 100 / 70} viewBox="0 0 70 100" aria-hidden="true">
+      <polygon points={poly(12, Y0 + 3)} fill="#F6FAFA" />
+      {liq.map((x, i) => { const h = ws[i] / W * (y1 - top), a = y - h, b = y; y = a; return <polygon key={i} points={poly(a, b + (i ? 0 : bot ? 0 : 3))} fill={x.c} stroke="#2B3A3A" strokeOpacity=".28" strokeWidth=".7" />; })}
+      {bot && <><polygon points={poly(liq.length ? y1 : 60, Y0 + 3)} fill={liq.length ? liq[0].c : '#F6FAFA'} />
+        {[17, 25, 33, 41, 49].map((cx, i) => <circle key={i} cx={cx + 2} cy={i % 2 ? 90 : 88.5} r="3.7" fill={bot.c} stroke="#2B3A3A" strokeWidth=".7" />)}
+        {[21, 29, 37, 45].map((cx, i) => <circle key={'b' + i} cx={cx + 2} cy={i % 2 ? 82.5 : 83.5} r="3.5" fill={bot.c} stroke="#2B3A3A" strokeWidth=".7" />)}</>}
+      {foam && <path d={'M' + X(32) + ' 33 C10 ' + 20 + ' 19 21 23 24 C28 17 40 17 44 23 C52 19 60 22 ' + (70 - X(32)) + ' 33 Z'} fill={foam.c} stroke="#2B3A3A" strokeWidth=".9" />}
+      {ice && [[17, 37, -12], [37, 33, 10], [27, 49, 18]].map((p, i) => <rect key={i} x={p[0]} y={p[1]} width="13" height="12" rx="2.5" transform={'rotate(' + p[2] + ' ' + (p[0] + 6) + ' ' + (p[1] + 6) + ')'} fill="#EAF6FB" fillOpacity=".72" stroke="#5E8CA0" strokeWidth=".9" />)}
+      <polygon points={poly(12, Y0 + 3)} fill="none" stroke="#2B3A3A" strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="M3 12h64" stroke="#2B3A3A" strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
+  );
+};
+const rsKey = (x) => (String(x.sku || '').trim() || mlFull(x.name)) + '|' + mlUShort(x.unit);
+/* Nền chung: nguyên liệu có CÙNG định lượng ở từ 60% số món của nhóm (ít nhất 3 món) */
+const rsBase = (list, isPk) => {
+  const m = {};
+  list.forEach(r => { const seen = {}; (r.items || []).forEach(x => { if (isPk(x) || !(+x.qty > 0)) return; const k = rsKey(x) + '|' + (+x.qty); if (seen[k]) return; seen[k] = 1; (m[k] = m[k] || { k: rsKey(x), x, n: 0 }).n++; }); });
+  return Object.values(m).filter(a => a.n >= Math.max(3, Math.ceil(list.length * .6)));
+};
+/* Số định lượng; bản tự kiểm tra thì để ô trống cho điền */
+const RsQ = ({ x, quiz }) => quiz ? <b className="rs-q rs-blank"><i />{mlUShort(x.unit)}</b> : <b className="rs-q">{+x.qty ? numFmt(+x.qty) : '…'}<small>{mlUShort(x.unit)}</small></b>;
+const RsSteps = ({ steps, btp }) => (
+  <ol className="rs-st">{steps.map((s, i) => (
+    <li key={s.id || i}><i>{i + 1}</i><span><b>{s.label || (btp ? (BTP_ACTS.find(a => a.id === s.act) || {}).l : rcpAct(s.act).l)}</b>
+      {btp && +s.temp ? <em><RsMini k="temp" />{s.temp}°C</em> : null}{btp && +s.min ? <em><RsMini k="time" />{s.min} phút</em> : null}
+      {s.note ? <small>{s.note}</small> : null}{btp && s.warn ? <small className="rs-w"><RsMini k="warn" />{s.warn}</small> : null}</span></li>
+  ))}</ol>
+);
+const RsCard = ({ r, base, o, isPk, btp, c }) => {
+  const its = mlBySec(r.items), main = its.filter(x => !isPk(x)), pk = its.filter(isPk);
+  const st = btp ? (r.steps || []) : o.steps ? (r.steps || []).filter(s => s.label || s.note) : [];
+  const same = (x) => base.some(b => b.k === rsKey(x) && +b.x.qty === +x.qty);
+  const miss = btp ? [] : base.filter(b => !main.some(x => rsKey(x) === b.k));
+  return (
+    <div className={'rs-cd' + (btp ? ' rs-btp' : '')} style={{ '--w': c[0], '--c': c[1] }}>
+      <h4><b>{r.name}</b>{btp && +((r.batch || {}).qty) ? <i>Mẻ {numFmt(+r.batch.qty)} {mlUShort(r.batch.unit)}</i> : null}{!btp && o.price && r.price ? <i>{mlMoney(r.price)}</i> : null}</h4>
+      <div className="rs-cb">
+        {btp ? null : <RsCup items={main} />}
+        <div className="rs-ci">
+          {main.map((x, i) => { const I = rsIc(x), d = !btp && base.length && !same(x); return <p key={x.id || i} className={d ? 'rs-df' : ''}><RsIc {...I} /><RsQ x={x} quiz={o.quiz} /><span>{mlPrintName(x.name)}</span></p>; })}
+          {!!miss.length && <p className="rs-ms">Không có {miss.map(b => mlPrintName(b.x.name)).join(', ')}</p>}
+        </div>
+      </div>
+      {o.pack && !!pk.length && <p className="rs-pk">{pk.map((x, i) => <span key={x.id || i}><RsIc {...rsIc(x, true)} s={15} />{+x.qty && +x.qty !== 1 ? numFmt(+x.qty) + ' ' : ''}{mlPrintName(x.name)}</span>)}</p>}
+      {!!st.length && <RsSteps steps={st} btp={btp} />}
+      {btp && (r.shelf || r.store) && <p className="rs-kp"><RsMini k="keep" />{[...new Set([r.shelf, r.store].filter(Boolean))].join('. ')}</p>}
+    </div>
+  );
+};
+const rsCatIc = (cat, list) => {
+  const k = mlKey(cat);
+  const t = /ca phe|coffee/.test(k) ? 'coffee' : /matcha|cacao/.test(k) ? 'powder' : /trai cay|nuoc ep|\bep\b/.test(k) ? 'citrus' : /topping/.test(k) ? 'pearl' : /sua chua/.test(k) ? 'yogurt' : /da xay/.test(k) ? 'ice' : /tra sua/.test(k) ? 'cup' : /tra/.test(k) ? 'tea' : 'cup';
+  return t === 'cup' ? { t, c: '#E8C9A0' } : { t, c: t === 'powder' ? '#9DBF6B' : RS_IC[t][0] };
+};
+const RsBand = ({ g, o }) => (
+  <div className="rs-bd" style={{ '--w': g.c[0], '--c': g.c[1] }}>
+    <h3><RsIc {...g.ic} s={26} />{g.l}<small>{g.n}</small></h3>
+    {!!g.base.length && <div className="rs-bs"><b>Nền chung</b>{g.base.map(b => <span key={b.k}><RsIc {...rsIc(b.x)} s={18} /><RsQ x={b.x} quiz={o.quiz} />{mlPrintName(b.x.name)}</span>)}</div>}
+  </div>
+);
+/* Bảng tra: mỗi cột một nguyên liệu dùng ở từ 2 món trở lên, còn lại dồn vào cột "Riêng món này" */
+const rsCols = (list, isPk, max) => {
+  const m = {};
+  list.forEach((r, ri) => { const s = {}; (r.items || []).forEach((x, i) => { if (isPk(x)) return; const k = rsKey(x); if (s[k]) return; s[k] = 1; const a = m[k] = m[k] || { k, x, n: 0, o: 0, q: {} }; a.n++; a.o += i; a.q[+x.qty] = (a.q[+x.qty] || 0) + 1; }); });
+  const all = Object.values(m).filter(a => a.n > 1 || list.length === 1).sort((a, b) => b.n - a.n).slice(0, max).sort((a, b) => a.o / a.n - b.o / b.n);
+  all.forEach(a => { const t = Object.keys(a.q).sort((p, q) => a.q[q] - a.q[p])[0]; a.mode = a.n >= 3 && a.q[t] >= a.n * .6 ? +t : null; });
+  return all;
+};
+const RsTHead = ({ g }) => <div className="rs-tr rs-th" style={{ '--w': g.c[0], '--c': g.c[1], gridTemplateColumns: g.tpl }}><span className="rs-nm">Món</span>{g.cols.map(a => <span key={a.k}><RsIc {...rsIc(a.x)} s={22} /><b>{mlPrintName(a.x.name)}</b><small>{mlUShort(a.x.unit)}</small></span>)}{g.ext && <span className="rs-ex">Riêng món này</span>}</div>;
+const RsTRow = ({ g, r, o, isPk }) => {
+  const its = mlBySec(r.items), used = new Set();
+  const cell = g.cols.map(a => { const x = its.find(y => !isPk(y) && rsKey(y) === a.k); if (x) used.add(x); return x; });
+  const ext = its.filter(x => !isPk(x) && !used.has(x)), pk = its.filter(isPk);
+  return (
+    <div className="rs-tr" style={{ '--w': g.c[0], '--c': g.c[1], gridTemplateColumns: g.tpl }}>
+      <span className="rs-nm"><b>{r.name}</b>{o.price && r.price ? <small>{mlMoney(r.price)}</small> : null}{o.pack && !!pk.length && <small>{pk.map(x => mlPrintName(x.name)).join(', ')}</small>}</span>
+      {cell.map((x, i) => <span key={i} className={x ? (g.cols[i].mode != null && +x.qty !== g.cols[i].mode ? 'rs-df' : '') : 'rs-no'}>{x ? (o.quiz ? <i className="rs-bx" /> : <b>{+x.qty ? numFmt(+x.qty) : '…'}</b>) : ''}</span>)}
+      {g.ext && <span className="rs-ex">{ext.map((x, i) => <em key={x.id || i}><RsIc {...rsIc(x)} s={17} /><RsQ x={x} quiz={o.quiz} />{mlPrintName(x.name)}</em>)}</span>}
+    </div>
+  );
+};
+function SopPrint({ cat, onClose }) {
+  const { recipes, cfg } = useApp();
+  const [o, setO0] = useState(() => { let v = {}; try { v = JSON.parse(localStorage.getItem(RS_LS) || '{}'); } catch (e) {} return { size: 'a4', lay: 'card', quiz: false, pack: false, steps: false, btp: true, price: false, ...v }; });
+  const set = (p) => setO0(v => { const n = { ...v, ...p }; try { localStorage.setItem(RS_LS, JSON.stringify(n)); } catch (e) {} return n; });
+  const [grp, setGrp] = useState(cat || '');
+  const a4 = o.size !== 'a5', PW = a4 ? 1123 : 794, PH = a4 ? 794 : 559, n = a4 ? 3 : 2, table = o.lay === 'table';
+  const btps = (recipes || []).filter(r => isBtp(r) && (r.items || []).length);
+  const btpSet = new Set((recipes || []).filter(isBtp).map(b => b.code).filter(Boolean));
+  const isPk = mlPackFn(cfg, btpSet);
+  const all = (recipes || []).filter(r => !isBtp(r) && (r.items || []).length && (r.name || '').trim());
+  const cats = [...new Set(all.map(r => r.cat || ''))].sort((a, b) => (a === '') - (b === '') || rcpCatIdx(a) - rcpCatIdx(b) || a.localeCompare(b));
+  const ordOf = (r) => (r.ord == null ? 1e6 : +r.ord);
+  const show = grp === '_btp' ? [] : cats.filter(c => !grp || c === grp);
+  /* Khối in, mỗi khối rộng hết trang: dải nhóm · hàng thẻ / đầu bảng · dòng bảng */
+  const blocks = [];
+  let nDish = 0;
+  const rows = (l, f, m = n) => { for (let i = 0; i < l.length; i += m) f(l.slice(i, i + m), i); };
+  show.forEach(c => {
+    const l = all.filter(r => (r.cat || '') === c).sort((a, b) => ordOf(a) - ordOf(b) || rcpOrder(a, b));
+    if (!l.length) return;
+    nDish += l.length;
+    const g = { l: c || 'Khác', n: l.length + ' món', c: mlGrpColor(c, cats), ic: rsCatIc(c), base: rsBase(l, isPk) };
+    if (table) {
+      g.cols = rsCols(l, isPk, a4 ? 8 : 5);
+      g.ext = l.some(r => (r.items || []).filter(x => !isPk(x)).length > g.cols.filter(a => (r.items || []).some(x => rsKey(x) === a.k)).length);
+      g.tpl = (a4 ? '190px' : '152px') + (g.cols.length ? ' repeat(' + g.cols.length + ',minmax(0,1fr))' : '') + (g.ext ? ' minmax(0,' + (a4 ? 2.6 : 2.2) + 'fr)' : '');
+      g.base = [];
+    }
+    blocks.push({ t: 'band', k: 's' + c, g, keep: table ? 2 : 1 });
+    if (table) { blocks.push({ t: 'th', k: 'h' + c, g, keep: 1 }); l.forEach(r => blocks.push({ t: 'tr', k: r.id, g, r })); }
+    else rows(l, (rs, i) => blocks.push({ t: 'row', k: c + i, g, rs }));
+  });
+  /* In một nhóm thì chỉ kèm BTP nhóm đó có dùng */
+  const usedB = new Set(all.filter(r => show.includes(r.cat || '')).flatMap(r => (r.items || []).flatMap(x => [x.sku, mlKey(x.name)])).filter(Boolean));
+  const bl = grp === '_btp' ? btps : o.btp ? btps.filter(b => !grp || usedB.has(b.code) || usedB.has(mlKey(b.name))) : [];
+  if (bl.length) {
+    const g = { l: 'Bán thành phẩm', n: bl.length + ' loại', c: ['#E9E2F3', '#5A3A8A'], ic: { t: 'pot' }, base: [] };
+    blocks.push({ t: 'band', k: 'sbtp', g, keep: 1 });
+    rows(bl, (rs, i) => blocks.push({ t: 'row', k: 'btp' + i, g, rs, btp: true }), a4 ? 4 : 2);
+  }
+  const view = (b, cont) => b.t === 'band' ? <RsBand g={b.g} o={o} /> : b.t === 'th' ? <RsTHead g={b.g} /> : b.t === 'tr' ? <RsTRow g={b.g} r={b.r} o={o} isPk={isPk} />
+    : <div className="rs-rw" style={{ gridTemplateColumns: 'repeat(' + (b.btp && a4 ? 4 : n) + ',minmax(0,1fr))' }}>{b.rs.map(r => <RsCard key={r.id} r={r} base={b.g.base} o={o} isPk={isPk} btp={b.btp} c={b.g.c} />)}</div>;
+  const sig = JSON.stringify([o, grp, cfg.packs, blocks.map(b => [b.k, (b.rs || (b.r ? [b.r] : [])).map(r => [r.name, r.price, r.items, r.steps, r.batch, r.shelf, r.store, (r.items || []).map(isPk)])])]);
+  const meaRef = useRef(null), headRef = useRef(null), stageRef = useRef(null);
+  const [pages, setPages] = useState([]);
+  const [fontOk, setFontOk] = useState(0);
+  useEffect(() => { let on = true; document.fonts && document.fonts.ready.then(() => on && setFontOk(1)); return () => { on = false; }; }, []);
+  /* Trang cuối chỉ lèo tèo thì co chữ dần (tối đa 9%) để dồn lên trang trước; không được thì trả cỡ gốc */
+  const [fit, setFit] = useState({ s: '', k: 1, end: false });
+  const F = fit.s === sig ? fit : { k: 1, end: false };
+  const PAD = a4 ? 30 : 24, GAP = table ? 0 : 8, BGAP = 10;
+  useLayoutEffect(() => {
+    const el = meaRef.current; if (!el) return;
+    const hs = [...el.children].map(x => Math.ceil(x.getBoundingClientRect().height * 4) / 4);
+    const H = PH - PAD * 2 - 8, hd = Math.ceil(headRef.current.getBoundingClientRect().height);
+    const pg = []; let cur = [], h = hd;
+    const gapOf = (i) => (!cur.length ? 0 : blocks[i].t === 'band' ? BGAP + 4 : GAP);
+    blocks.forEach((b, i) => {
+      /* Dải nhóm và đầu bảng không đứng trơ cuối trang */
+      let need = gapOf(i) + hs[i];
+      for (let j = 1; j <= (b.keep || 0) && i + j < hs.length; j++) need += GAP + hs[i + j];
+      if (cur.length && h + need > H) {
+        pg.push(cur); cur = []; h = 0;
+        /* Bảng bị cắt giữa nhóm: lặp lại đầu bảng cho trang mới */
+        if (b.t === 'tr') { const t = blocks.findIndex(x => x.t === 'th' && x.g === b.g); if (t > -1) { cur.push(t); h += hs[t]; } }
+      }
+      h += gapOf(i) + hs[i]; cur.push(i);
+    });
+    if (cur.length) pg.push(cur);
+    if (!F.end && pg.length > 1 && h / H < .3) setFit(F.k > .915 ? { s: sig, k: F.k - .03, end: false } : { s: sig, k: 1, end: true });
+    setPages(pg);
+  }, [sig, fontOk, F.k, F.end]);
+  const [sc, setSc] = useState(1);
+  useLayoutEffect(() => {
+    const f = () => { const w = stageRef.current ? stageRef.current.clientWidth : 0; if (w) setSc(Math.min(1, (w - (w < 700 ? 20 : 48)) / PW)); };
+    f(); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f);
+  }, [PW]);
+  useEffect(() => { const h = (e) => { if (e.key === 'Escape') onClose(); }; window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h); }, []);
+  const title = grp === '_btp' ? 'Quy trình bán thành phẩm' : grp ? 'Công thức ' + grp : 'Công thức pha chế';
+  const day = todayKey().split('-').reverse().join('/');
+  const print = () => {
+    const t = document.title;
+    document.title = noAccent('SOP ' + title + ' Hi He ' + todayKey());
+    const back = () => { document.title = t; window.removeEventListener('afterprint', back); };
+    window.addEventListener('afterprint', back);
+    window.print();
+  };
+  const hasBase = blocks.some(b => b.t === 'band' && b.g.base.length);
+  const head = (
+    <header className="sp-hd">
+      <img src="logo-mark-transparent.png" alt="" />
+      <div><h1>{title}{o.quiz ? ': tự kiểm tra' : ''}</h1><p>{o.quiz ? 'Che bản gốc, điền số vào ô trống rồi so lại' : hasBase ? 'Thuộc Nền chung của nhóm trước, rồi nhớ dòng tô màu của từng món' : table ? 'Ô tô màu là số khác với đa số món trong nhóm' : 'Tài liệu SOP nội bộ'}</p></div>
+      {o.quiz ? <p className="rs-r rs-sg">Họ tên ........................................ Điểm ............</p> : <p className="rs-r"><b>{grp === '_btp' ? bl.length + ' loại' : nDish + ' món'}</b>Cập nhật {day}</p>}
+    </header>
+  );
+  const Tg = ({ k, l }) => <label className={'sx-tg' + (o[k] ? ' on' : '')}><input type="checkbox" checked={!!o[k]} onChange={e => set({ [k]: e.target.checked })} /><i />{l}</label>;
+  const cls = 'sp-pg ' + (a4 ? 'a4' : 'a5');
+  return ReactDOM.createPortal(
+    <div className={'sopx ' + (a4 ? 'a4' : 'a5')} style={{ '--k': F.k }} role="dialog" aria-label="In SOP công thức">
+      {/* Nằm sau mọi @page khác nên khổ giấy của tờ này thắng */}
+      <style>{'@media print{@page{size:' + (a4 ? 'A4' : 'A5') + ' landscape;margin:0}}'}</style>
+      <div className="sx-bar">
+        <div className="sx-t"><b>In SOP công thức</b><small>{pages.length} trang {a4 ? 'A4' : 'A5'} ngang</small></div>
+        <button className="btn btn-o btn-sm" onClick={onClose}>Đóng</button>
+        <button className="btn btn-p btn-sm" onClick={print} disabled={!blocks.length}><Ic.file size={15} /> In / Lưu PDF</button>
+      </div>
+      <div className="sx-opt">
+        <div className="sx-sel">
+          <select value={o.size} onChange={e => set({ size: e.target.value })} aria-label="Khổ giấy"><option value="a4">A4 ngang</option><option value="a5">A5 ngang</option></select>
+          <select value={o.lay} onChange={e => set({ lay: e.target.value })} aria-label="Kiểu trình bày"><option value="card">Thẻ hình</option><option value="table">Bảng tra</option></select>
+          <select value={grp} onChange={e => setGrp(e.target.value)} aria-label="In nhóm nào">
+            <option value="">Cả menu</option>
+            {cats.map(c => <option key={c} value={c}>{c || 'Khác'}</option>)}
+            {!!btps.length && <option value="_btp">Chỉ bán thành phẩm</option>}
+          </select>
+        </div>
+        <Tg k="quiz" l="Che số để học" /><Tg k="pack" l="Bao bì" /><Tg k="btp" l="Bán thành phẩm" />{!table && <Tg k="steps" l="Bước pha" />}<Tg k="price" l="Giá bán" />
+      </div>
+      <div className="sx-stage" ref={stageRef}>
+        {!blocks.length && <p className="sx-none">Chưa có món nào có định lượng để in.</p>}
+        <div className="sx-fit" style={{ width: PW * sc, height: pages.length * (PH + 16) * sc }}>
+          <div className="sx-pages" style={{ width: PW, transform: 'scale(' + sc + ')' }}>
+            {pages.map((ids, p) => (
+              <article key={p} className={cls}>
+                {p === 0 && head}
+                {ids.map((i, j) => blocks[i] && <div key={blocks[i].k} style={{ marginTop: j ? (blocks[i].t === 'band' ? BGAP + 4 : GAP) : 0 }}>{view(blocks[i])}</div>)}
+                <footer className="sp-ft"><span>Hí Hế · {title}</span><span>{day} · Trang {p + 1}/{pages.length}</span></footer>
+              </article>
+            ))}
+          </div>
+        </div>
+        <div className={cls + ' sx-mea'} aria-hidden="true">
+          <div ref={headRef} style={{ display: 'flow-root' }}>{head}</div>
+          <div ref={meaRef}>{blocks.map(b => <div key={b.k} style={{ display: 'flow-root' }}>{view(b)}</div>)}</div>
+        </div>
+      </div>
+    </div>, document.body);
 }
 
 /* ================= THỰC ĐƠN ================= */
@@ -51619,12 +52106,18 @@ const ML_GRP_PAL = [
 ];
 const mlGrpColor = (cat, cats) => { const i = Math.max(0, (cats || []).indexOf(cat || '')); return ML_GRP_PAL[i % ML_GRP_PAL.length]; };
 function MlMenu({ drinks, admin, onOpen, onQuick, onAdd, onEditQuick, onMenuBoard, onImport, onNew, initEdit }) {
-  const { recipes: allRcp, saveRecipe, toast } = useApp();
+  const { recipes: allRcp, saveRecipe, toast, cfg } = useApp();
   const [editId, setEditId] = useState(() => (initEdit && initEdit !== '__new' ? initEdit : null));
   /* Thẻ món mới đang nhập (chưa lưu) — hiện đầu Bảng tổng hợp */
   const [newR, setNewR] = useState(() => (initEdit === '__new' ? { id: uid('R'), isNew: true, items: [], steps: [] } : null));
   const [drag, setDrag] = useState(null);
   const btpSet = new Set((allRcp || []).filter(isBtp).map(b => b.code).filter(Boolean));
+  const isPk = mlPackFn(cfg, btpSet);
+  const [noPk, setNoPk0] = useState(() => { try { return localStorage.getItem(ML_PK_LS) === '1'; } catch (e) { return false; } });
+  const setNoPk = (v) => { setNoPk0(v); try { localStorage.setItem(ML_PK_LS, v ? '1' : '0'); } catch (e) {} };
+  const [sop, setSop] = useState(false);        /* đang mở bản in SOP */
+  const [okId, setOkId] = useState(null);       /* món vừa lưu xong: thẻ hiện dấu tích ít giây */
+  useEffect(() => { if (!okId) return; const h = setTimeout(() => setOkId(null), 2600); return () => clearTimeout(h); }, [okId]);
   const [cf, setCf] = useState('all');
   /* Thẻ (lưới card màu) | Bảng (mọi công thức trên một màn, bấm món để xem chi tiết) — nhớ lựa chọn trên máy này */
   const [mode, setMode0] = useState(() => { if (initEdit) return 'board'; try { return localStorage.getItem('ml_mode') || 'cards'; } catch (e) { return 'cards'; } });
@@ -51660,7 +52153,7 @@ function MlMenu({ drinks, admin, onOpen, onQuick, onAdd, onEditQuick, onMenuBoar
   const startNew = () => { setMode('board'); setEditId(null); setNewR({ id: uid('R'), isNew: true, items: [], steps: [], cat: cf !== 'all' && cf !== '_empty' ? cf : (catsIn[0] || RCP_CATS[0]) }); };
   const editHere = (id) => { setMode('board'); setNewR(null); setEditId(id); };
   const pend = newR || (editId && !flow.some(r => r.id === editId) ? (allRcp || []).find(r => r.id === editId) : null);
-  const closePend = () => { setNewR(null); setEditId(null); };
+  const closePend = (id) => { setNewR(null); setEditId(null); if (typeof id === 'string') setOkId(id); };
   /* Kéo ⋮⋮ để dời món: thả lên món khác thì chen vào trước/sau món đó; thả sang nhóm khác thì đổi nhóm.
      Chỉ ghi những món đổi thứ tự / đổi nhóm. */
   const startDrag = (ev, id) => {
@@ -51719,6 +52212,9 @@ function MlMenu({ drinks, admin, onOpen, onQuick, onAdd, onEditQuick, onMenuBoar
         <button className="ml-chip" onClick={onMenuBoard}><Ic.menu size={15} /> Xem Menu</button>
         {admin && <button className="ml-chip" onClick={onImport}><Ic.upload size={15} /> Nhập Excel</button>}
         {admin && <button className="ml-chip on" onClick={startNew} title="Thêm món ngay trong Bảng tổng hợp: tên (gợi ý món đang bán KiotViet), nhóm, giá, chọn NVL/BTP và định lượng"><Ic.plus size={15} /> Thêm món</button>}
+        {mode === 'board' && <button className="ml-chip" aria-pressed={!noPk} onClick={() => setNoPk(!noPk)}
+          title="Ly, nắp, ống hút, tem, túi…: app tự nhận. Nhận sai thì mở món, bấm nhãn NVL / Bao bì để đổi"><Ic.box size={15} /> {noPk ? 'Hiện bao bì' : 'Ẩn bao bì'}</button>}
+        {admin && <button className="ml-chip" onClick={() => setSop(true)} title="Thẻ công thức A4 / A5 ngang có hình, để in hoặc lưu PDF làm SOP cho quán"><Ic.file size={15} /> In SOP / PDF</button>}
         {mode === 'board' && <button className="ml-chip ml-fs" onClick={fullScreen} title="Toàn màn hình (Esc để thoát)">⤢ Toàn màn hình</button>}
         {!!empties.length && (
           <details className="ml-dd" ref={ddRef}>
@@ -51743,6 +52239,7 @@ function MlMenu({ drinks, admin, onOpen, onQuick, onAdd, onEditQuick, onMenuBoar
           </div>
         </div>
       )}
+      {sop && <SopPrint cat={cf !== 'all' && cf !== '_empty' ? cf : ''} onClose={() => setSop(false)} />}
       {groups.length ? groups.map(g => (
         <section key={g.k} className="ml-grp">
           {mode === 'board' ? (
@@ -51752,12 +52249,12 @@ function MlMenu({ drinks, admin, onOpen, onQuick, onAdd, onEditQuick, onMenuBoar
                 const ov = drag && drag.over && drag.over.id === r.id && drag.id !== r.id ? (drag.over.after ? ' drop-r' : ' drop-l') : '';
                 if (editId === r.id) return (
                   <div key={r.id} data-dish={r.id} className="ml-bc editing" style={{ '--g': G[0], '--gi': G[1] }}>
-                    <MlInlineEdit r={r} onClose={() => setEditId(null)} onOpenFull={() => { setEditId(null); onOpen(r.id); }} />
+                    <MlInlineEdit r={r} onClose={(id) => { setEditId(null); if (id) setOkId(id); }} onOpenFull={() => { setEditId(null); onOpen(r.id); }} />
                   </div>
                 );
                 return (
                   <div key={r.id} data-dish={r.id} role="button" tabIndex={0}
-                    className={'ml-bc' + (drag && drag.id === r.id ? ' dragging' : '') + ov} style={{ '--g': G[0], '--gi': G[1] }}
+                    className={'ml-bc' + (drag && drag.id === r.id ? ' dragging' : '') + (okId === r.id ? ' saved' : '') + ov} style={{ '--g': G[0], '--gi': G[1] }}
                     onClick={() => (admin ? setEditId(r.id) : onOpen(r.id))}
                     onKeyDown={e => { if (e.key === 'Enter') (admin ? setEditId(r.id) : onOpen(r.id)); }}
                     title={(admin ? 'Bấm để sửa công thức · ' : 'Xem chi tiết · ') + r.name}>
@@ -51769,9 +52266,9 @@ function MlMenu({ drinks, admin, onOpen, onQuick, onAdd, onEditQuick, onMenuBoar
                     </span>
                     <span className="ml-bc-g">{r.cat || 'Khác'}</span>
                     <span className="ml-bc-l">
-                      {mlBySec(r.items).map(x => {
+                      {[...mlBySec(r.items).filter(x => !isPk(x)), ...(noPk ? [] : mlBySec(r.items).filter(isPk))].map(x => {
                         const sc = mlSec(x);
-                        return <span key={x.id} className={sc !== 'base' ? sc : ((x.btp || (x.sku && btpSet.has(x.sku))) ? 'btp' : 'nvl')}><em>{numFmt(+x.qty || 0)}<small>{mlUShort(x.unit)}</small></em>{x.name}</span>;
+                        return <span key={x.id} className={isPk(x) ? 'pk' : sc !== 'base' ? sc : ((x.btp || (x.sku && btpSet.has(x.sku))) ? 'btp' : 'nvl')}><em>{numFmt(+x.qty || 0)}<small>{mlUShort(x.unit)}</small></em>{mlPrintName(x.name)}</span>;
                       })}
                     </span>
                     {cost ? <span className="ml-bc-f">Vốn {mlMoney(cost)}{r.price ? ' · ' + mlPct(cost / r.price * 100) : ''}</span> : null}
@@ -52064,7 +52561,9 @@ function MlEdit({ r, onCancel, onSaved }) {
     if (j !== drag) { move(drag, j); setDrag(j); }
   };
 
-  const save = () => {
+  const [busy, setBusy] = useState(false);
+  const save = async () => {
+    if (busy) return;
     if (!name.trim()) return toast('Đặt tên món đã');
     if (items.some(x => !String(x.name || '').trim())) return toast('Có nguyên liệu chưa đặt tên');
     const ids = new Set(items.map(x => x.id));
@@ -52085,11 +52584,15 @@ function MlEdit({ r, onCancel, onSaved }) {
       if (si < 0) steps = [...steps, ...extra]; else steps.splice(si, 0, ...extra);
     }
     const rec = { ...r, name: name.trim(), cat: cg, price: +price || 0, items, steps, quick: simple ? true : r.quick, draft: '', at: new Date().toISOString(), by: user.id };
-    if (isL) {
-      const nm = mlSaveL(rec, { k: 1.3, price: +priceL || 0 }, recipes, saveRecipe, user);
-      saveRecipe(rec);
-      onSaved(rec, nm);
-    } else { saveRecipe(rec); onSaved(rec); }
+    setBusy(true);
+    const jobs = [saveRecipe(rec)];
+    let nm;
+    if (isL) nm = mlSaveL(rec, { k: 1.3, price: +priceL || 0 }, recipes, (x) => { const p = saveRecipe(x); jobs.push(p); return p; }, user);
+    const res = await saveWait(Promise.all(jobs).then(a => a.every(Boolean)));
+    setBusy(false);
+    if (res === 'err') return toast(SAVE_ERR);
+    if (res === 'wait') toast(SAVE_WAIT);
+    onSaved(rec, nm);
   };
 
   return (
@@ -52098,7 +52601,7 @@ function MlEdit({ r, onCancel, onSaved }) {
         <button className="ml-back" onClick={onCancel}><Ic.chevron size={18} /> Huỷ</button>
         <span className="ml-logo">HiHế</span>
         <span className="ml-t">Sửa công thức</span>
-        <div style={{ marginLeft: 'auto' }}><button className="ml-pill solid" onClick={save}><Ic.check size={15} /> Lưu</button></div>
+        <div style={{ marginLeft: 'auto' }}><button className="ml-pill solid" onClick={save} disabled={busy}><Ic.check size={15} /> {busy ? 'Đang lưu…' : 'Lưu'}</button></div>
       </div>
       <div className="ml-body" style={{ alignItems: 'flex-start' }}>
         <div className="ml-txt">
@@ -52130,8 +52633,7 @@ function MlEdit({ r, onCancel, onSaved }) {
                 <span className="n">{i + 1}</span>
                 <div className="ml-step">
                   <button aria-label={'Bớt ' + x.name} disabled={isL} onClick={() => upd(i, { qty: Math.max(0, (+items[i].qty || 0) - stepOf(items[i])) })}><Ic.minus size={16} /></button>
-                  <input inputMode="decimal" aria-label={'Định lượng ' + x.name} value={isL ? x.qty : (x.qty === 0 ? '' : x.qty)} readOnly={isL}
-                    onChange={e => upd(i, { qty: +String(e.target.value).replace(',', '.').replace(/[^\d.]/g, '') || 0 })} />
+                  <QtyInput aria-label={'Định lượng ' + x.name} value={x.qty} readOnly={isL} onChange={v => upd(i, { qty: v })} />
                   <span>{mlUShort(x.unit)}</span>
                   <button aria-label={'Thêm ' + x.name} disabled={isL} onClick={() => upd(i, { qty: (+items[i].qty || 0) + stepOf(items[i]) })}><Ic.plus size={16} /></button>
                 </div>
@@ -67383,10 +67885,11 @@ function BtpEditor({ item, onClose }) {
     set({ steps: n });
   };
 
-  const save = () => {
+  const save = async () => {
     if (!f.name.trim()) return toast('Nhập tên bán thành phẩm');
-    saveRecipe({ ...f, kind: 'btp' });
-    toast('Đã lưu ' + f.name);
+    const res = await saveWait(saveRecipe({ ...f, kind: 'btp' }));
+    if (res === 'err') return toast(SAVE_ERR);
+    toast(res === 'wait' ? SAVE_WAIT : 'Đã lưu ' + f.name);
     onClose();
   };
 
@@ -67406,7 +67909,7 @@ function BtpEditor({ item, onClose }) {
       </div>
       <div className="grid g3" style={{ gap: 0, columnGap: 12 }}>
         <Field label="Sản lượng 1 mẻ">
-          <input className="inp mono" inputMode="decimal" value={(f.batch || {}).qty || ''} onChange={e => set({ batch: { ...f.batch, qty: +String(e.target.value).replace(/[^\d.]/g, '') || 0 } })} />
+          <QtyInput className="inp mono" value={(f.batch || {}).qty} onChange={v => set({ batch: { ...f.batch, qty: v } })} />
         </Field>
         <Field label="Đơn vị"><input className="inp" value={(f.batch || {}).unit || ''} onChange={e => set({ batch: { ...f.batch, unit: e.target.value } })} placeholder="lít · kg · phần" /></Field>
         <Field label="Hạn dùng"><input className="inp" value={f.shelf || ''} onChange={e => set({ shelf: e.target.value })} placeholder="8 tiếng" /></Field>
@@ -67439,7 +67942,7 @@ function BtpEditor({ item, onClose }) {
                     <MatDot sku={x.sku} size={26} />
                     <input className="inp" style={{ padding: '6px 9px', minWidth: 150 }} value={x.name} onChange={e => updIng(i, { name: e.target.value })} />
                   </td>
-                  <td><input className="inp mono" style={{ padding: '6px 9px' }} inputMode="decimal" value={x.qty} onChange={e => updIng(i, { qty: +String(e.target.value).replace(/[^\d.]/g, '') || 0 })} /></td>
+                  <td><QtyInput className="inp mono" style={{ padding: '6px 9px' }} value={x.qty} onChange={v => updIng(i, { qty: v })} /></td>
                   <td><input className="inp" style={{ padding: '6px 9px' }} value={x.unit} onChange={e => updIng(i, { unit: e.target.value })} /></td>
                   <td><MoneyInput style={{ padding: '6px 9px' }} value={x.cost || 0} onChange={v => updIng(i, { cost: v })} /></td>
                   <td><button className="btn btn-o btn-sm" onClick={() => delIng(i)}><Ic.trash size={13} /></button></td>
@@ -68187,7 +68690,10 @@ function App() {
       },
       /* Công thức: cả thực đơn thường chỉ vài chục document nên nghe hết cũng rẻ,
          nhưng vẫn để lazy vì phần lớn ca làm không ai mở tới hai tab này. */
-      rcp: () => [rdOn(dbi.collection(COL.rcp), COL.rcp, s2 => setRecipes(s2.docs.map(d => d.data())))],
+      rcp: () => [rdOn(dbi.collection(COL.rcp), COL.rcp, s2 =>
+        /* id LUÔN lấy theo tên tài liệu: bản ghi thiếu id / id lệch thì trước đây lưu xong là ghi sang tài liệu
+           khác ("undefined"), màn hình báo đã lưu mà định lượng cũ vẫn nằm nguyên */
+        setRecipes(s2.docs.map(d => ({ ...d.data(), id: d.id }))))],
     };
     (keys || []).forEach(k => {
       if (lazyRef.current[k] || !MK[k]) return;
@@ -68920,7 +69426,15 @@ function App() {
     if (ftT.current) clearTimeout(ftT.current);
     ftT.current = setTimeout(flushFtl, 700);
   };
-  const saveRecipe = (r) => { setRecipes(p => p.find(x => x.id === r.id) ? p.map(x => x.id === r.id ? r : x) : [...p, r]); return putDoc(COL.rcp, r.id, r); };
+  /* Trả về promise true/false; ghi hỏng thì trả màn hình về bản cũ, không để số ảo nằm lại */
+  const saveRecipe = (r) => {
+    let old = null;
+    setRecipes(p => { old = p.find(x => x.id === r.id) || null; return old ? p.map(x => x.id === r.id ? r : x) : [...p, r]; });
+    return putDoc(COL.rcp, r.id, r).then(ok => {
+      if (!ok) setRecipes(p => old ? p.map(x => x === r ? old : x) : p.filter(x => x !== r));
+      return ok;
+    });
+  };
   const delRecipe = (id) => { setRecipes(p => p.filter(x => x.id !== id)); rmDoc(COL.rcp, id); };
   const saveMs = (r) => { setMsReviews(p => p.find(x => x.id === r.id) ? p.map(x => x.id === r.id ? r : x) : [r, ...p]); putDoc(COL.ms, r.id, r); };
   /* Xoá hẳn một bài chấm khách hàng bí mật. Chỉ vai trò quản trị bài chấm (canMsAll) gọi tới,
