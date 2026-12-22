@@ -5007,7 +5007,7 @@ table.tb tbody tr:active>td{background:var(--wash)}
   --zs-shadow-card:0 1px 3px rgba(46,32,25,.08);
   --zs-spring:cubic-bezier(.22,1.18,.36,1);
   --zs-ease:cubic-bezier(.4,0,.2,1);
-  --zs-tb:44px;
+  --zs-tb:0px;
   /* ánh xạ biến cũ sang bộ mới */
   --sans:var(--zs-font);
   --canvas:var(--zs-bg); --card:var(--zs-surface);
@@ -7859,101 +7859,383 @@ html.zv-lock,html.zv-lock body{overflow:hidden}
 .z-h57 .z-fn26 .z-td-h h2{font-size:22px;letter-spacing:-.04em}
 .z-k9-shop i{font-style:normal;font-size:11px;font-weight:800;color:#fff}
 .z-k10-rg b svg.z-i{width:22px;height:22px;color:var(--zx-rust);stroke-width:2.2}
-/* ===================== MÀN CHÀO + ĐĂNG NHẬP ĐIỆN THOẠI (22/12/2026) =====================
-   Theo màn chào ZSpace (14/12): nền tối, logo trong vòng tròn trắng, 3 thẻ nổi, nút "Bắt đầu" ôm đáy,
-   bấm vào thì tấm trắng lượn sóng trượt lên chứa form đăng nhập. Đổi sang màu Hí Hế: nền teal thẫm,
-   màu nhấn đỏ gạch của logo. Chỉ áp cho điện thoại (≤760px); web giữ màn đăng nhập hai cột cũ. */
-html.zgl-on,html.zgl-on body{background:#0F2627}
-.zgl{--gbg:#0F2627;--gac:#C2513A;--gtx:#2E2019;position:fixed;inset:0;z-index:50;background:var(--gbg);color:#fff;overflow:hidden;font-family:var(--sans);-webkit-tap-highlight-color:transparent}
-.zgl button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-.zgl svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.zgl-deco{position:absolute;inset:0;pointer-events:none}
-.zgl-deco b{position:absolute;width:240px;height:520px;border-radius:80px;background:#173436}
-.zgl-deco b:first-child{left:-170px;top:30%;transform:rotate(-16deg)}
-.zgl-deco b:nth-child(2){right:-170px;top:35%;transform:rotate(16deg)}
-.zgl-deco svg{position:absolute;inset:0;width:100%;height:100%;stroke:#fff;stroke-width:1;opacity:.1}
-.zgl-logo{position:absolute;top:calc(env(safe-area-inset-top,0px) + 22px);left:0;right:0;display:flex;justify-content:center;z-index:3;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.zgl-logo span{width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 14px 28px -12px rgba(0,0,0,.6)}
-.zgl-logo img{width:66px;height:66px;object-fit:contain}
-.zgl.lg .zgl-logo{transform:translateY(18px) scale(1.12)}
-.zgl-bk{position:absolute;z-index:4;top:calc(env(safe-area-inset-top,0px) + 36px);left:18px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1) !important;display:grid;place-items:center}
-.zgl-bk svg{width:20px;height:20px}
-.zgl-art{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 124px);transform:translateX(-50%);width:244px;height:min(316px,36vh);border-radius:44px;background:rgba(255,255,255,.07);z-index:2;animation:zglIn .5s both}
-.zgl-c{position:absolute;background:#fff;color:var(--gtx);border-radius:22px;box-shadow:0 22px 40px -18px rgba(0,0,0,.6)}
-.zgl-c.c1{left:-46px;top:12%;width:180px;padding:14px 16px}
-.zgl-c.c1 small{display:block;font-size:11px;color:#9E8B7B;font-weight:600;letter-spacing:.04em}
-.zgl-c.c1 b{display:block;font-size:40px;font-weight:300;line-height:1;margin-top:4px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.zgl-c.c1 span{font-size:12px;font-weight:600;color:var(--gac)}
-.zgl-c.c2{right:-40px;top:40%;width:170px;padding:12px;background:#1B3D3F;color:#fff}
-.zgl-c.c2 .t{display:flex;justify-content:space-between;align-items:center}
-.zgl-c.c2 .o{width:30px;height:30px;border-radius:50%;background:var(--gac);display:grid;place-items:center}
-.zgl-c.c2 .o svg{width:15px;height:15px;stroke-width:2}
-.zgl-c.c2 em{font-style:normal;font-size:11px;font-weight:700;color:#9FB9B8}
-.zgl-c.c2 p{font-size:15px;font-weight:700;margin:14px 0 0}.zgl-c.c2 p small{display:block;font-size:11px;color:#9FB9B8;font-weight:500}
-.zgl-c.c3{left:-34px;bottom:-16px;padding:10px 14px;display:flex;align-items:center;gap:10px;border-radius:99px}
-.zgl-c.c3 i{width:26px;height:26px;border-radius:50%;background:#F6DCD3;color:#833126;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800}
-.zgl-c.c3 span{font-size:12.5px;font-weight:700}.zgl-c.c3 small{display:block;font-size:10.5px;color:#9E8B7B;font-weight:500}
-/* Hơi nước bốc lên từ ly — thay cho cột nhạc nhảy của ZSpace */
-.zgl-st{position:absolute;right:30px;bottom:16px;width:58px;height:64px}
-.zgl-st svg{position:absolute;inset:0 0 auto;width:100%;height:46px;stroke:#fff;stroke-width:3;opacity:.85}
-.zgl-st svg path{animation:zglSt 2.4s ease-in-out infinite}
-.zgl-st svg path:nth-child(2){animation-delay:-.8s}.zgl-st svg path:nth-child(3){animation-delay:-1.6s}
-.zgl-st i{position:absolute;left:8px;right:8px;bottom:0;height:18px;border-radius:0 0 14px 14px;background:#fff;opacity:.9}
-.zgl-st i::after{content:"";position:absolute;right:-9px;top:3px;width:9px;height:9px;border:3px solid #fff;border-left:0;border-radius:0 8px 8px 0}
-@keyframes zglSt{0%{opacity:0;transform:translateY(10px)}35%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
-@keyframes zglIn{from{opacity:0;transform:translateX(-50%) translateY(14px)}}
-.zgl-hl{position:absolute;left:24px;right:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 118px);text-align:center;z-index:3;animation:zglUp .5s .08s both}
-.zgl-hl h1{font-size:min(38px,9.6vw);line-height:1.08;font-weight:700;letter-spacing:-.02em;margin:0;color:#fff}
-.zgl-hl h1 span{color:#E7836B}
-.zgl-hl p{font-size:15px;color:rgba(255,255,255,.68);margin:12px 0 0;font-weight:500;line-height:1.45}
-@keyframes zglUp{from{opacity:0;transform:translateY(16px)}}
-.zgl-cta{position:absolute !important;left:50%;bottom:0;transform:translateX(-50%);width:226px;height:calc(78px + env(safe-area-inset-bottom,0px));z-index:4;color:var(--gac) !important}
-.zgl-cta svg.s{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;stroke:none}
-.zgl-cta span{position:absolute;left:0;right:0;top:24px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:17px;font-weight:700;color:#fff}
-.zgl-cta span svg{width:18px;height:18px;stroke-width:2.2}
-.zgl-cta:active{filter:brightness(.92)}
-.zgl-ttl{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 136px);text-align:center;z-index:3;animation:zglUp .45s both}
-.zgl-ttl h2{font-size:28px;font-weight:700;margin:0;letter-spacing:-.01em;color:#fff}
-.zgl-ttl p{font-size:14px;color:rgba(255,255,255,.68);margin:6px 0 0;font-weight:500}
-.zgl-sh{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + 250px);background:#fff;color:var(--gtx);z-index:3;padding:18px 24px calc(env(safe-area-inset-bottom,0px) + 20px);overflow-y:auto;overflow-x:visible;animation:zglSh .5s cubic-bezier(.2,.8,.2,1) both}
-@keyframes zglSh{from{transform:translateY(60%)}}
-.zgl .zgl-wv{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 211px);width:100%;height:42px;fill:#fff;stroke:none !important;z-index:3;animation:zglSh .5s cubic-bezier(.2,.8,.2,1) both}
-.zgl-sh label{display:block;font-size:12.5px;font-weight:700;color:#6E5A4C;margin:10px 0 7px 6px}
-.zgl-f{height:54px;border-radius:18px;background:#F6F1EC;display:flex;align-items:center;gap:12px;padding:0 6px 0 16px;transition:box-shadow .15s,background .15s}
-.zgl-f:focus-within{background:#fff;box-shadow:inset 0 0 0 2px var(--gac)}
-.zgl-f > svg{width:20px;height:20px;flex:none;color:#9E8B7B}
-.zgl-f:focus-within > svg{color:var(--gac)}
-.zgl-f input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 16px var(--sans);color:var(--gtx);height:100%;padding:0}
-.zgl-f .ey{width:42px;height:42px;display:grid;place-items:center;color:#9E8B7B !important}
-.zgl-f .ey svg{width:20px;height:20px}
-.zgl-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 6px 0;min-height:22px}
-.zgl-row em{font-style:normal;font-size:13px;font-weight:600;color:#E0453F;line-height:1.35}
-.zgl-row em.cp{color:#B9770A}
-.zgl-row button{font-size:13px !important;font-weight:700 !important;color:var(--gac) !important;white-space:nowrap;padding:4px 0 !important}
-.zgl-ok{margin:10px 6px 0;padding:10px 12px;border-radius:14px;background:#E6F6EC;color:#0E7A3C;font-size:13px;font-weight:600;line-height:1.4}
-.zgl-btn{margin-top:22px;width:100%;height:58px;border-radius:99px;background:var(--gbg) !important;color:#fff !important;display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px !important;font-weight:700 !important}
-.zgl-btn svg{width:18px;height:18px;stroke-width:2.2}
-.zgl-btn:disabled{opacity:.6}
-.zgl-btn:active{transform:scale(.98)}
-.zgl-alt{margin:18px 0 0;text-align:center;font-size:13px;color:#9E8B7B;font-weight:500}
-.zgl-alt b{color:var(--gtx)}
-@media (prefers-reduced-motion:reduce){.zgl *{animation:none !important;transition:none !important}}
+/* ===================== TRẮNG + SÓNG (22/12/2026, theo ZSpace, màu Hí Hế) =====================
+   zh-* sóng giữ để vào ca (điện thoại + web) · zl-* đăng nhập điện thoại · z-mh đầu trang con ·
+   phần "TRANG CON" và "WEB" ở dưới chỉnh các khối dùng chung (.card .seg .btn .inp .stat .tb …) nên mọi
+   trang đổi cùng lúc, không sửa từng trang. Khối này đứng cuối để thắng các luật cũ. */
+:root{--nn:cubic-bezier(.22,1,.36,1)}
+/* ---- sóng ---- */
+.zh{--f:0;position:relative;overflow:hidden;background:#fff;color:var(--zx-ink);-webkit-user-select:none;user-select:none}
+.zh-sea{position:absolute;inset:0;overflow:hidden;pointer-events:none;transform:translateZ(0)}
+.zh-sea i{position:absolute;left:0;right:0;top:0;height:120%;will-change:transform}
+.zh-sea i::after{content:"";position:absolute;left:0;right:0;top:149px;bottom:0;background:var(--c)}
+.zh-sea canvas{position:absolute;left:0;top:-64px;max-width:none;animation:zhTroi var(--d) linear infinite;animation-direction:var(--o);will-change:transform}
+.zh-off .zh-sea canvas{animation-play-state:paused}
+@keyframes zhTroi{to{transform:translate3d(calc(-1*var(--p)),0,0)}}
+.zh-top{position:relative;z-index:3;opacity:calc(1 - var(--f)*3.2)}
+.zh-on .zh-top,.zh-wait .zh-top,.zh-done .zh-top,.zh-on .zh-bot,.zh-wait .zh-bot,.zh-done .zh-bot{pointer-events:none}
+.zh .zh-hold{position:absolute;z-index:1;left:0;right:0;top:53%;bottom:0;color:#fff;touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+.zh .zh-hold:focus-visible{outline:3px solid #fff;outline-offset:-10px}
+.zh-hold b{position:absolute;left:24px;font-weight:700;letter-spacing:-.045em;line-height:1.1;opacity:calc(1 - var(--f)*4)}
+.zh-hold.z-ping b{animation:zhPing .9s .3s var(--nn)}
+@keyframes zhPing{35%{transform:translateY(-8px)}}
+.zh-bot{position:relative;z-index:2;margin-top:auto;color:#fff;opacity:calc(1 - var(--f)*4);pointer-events:none}
+.zh .zh-gps{pointer-events:auto;display:flex;align-items:center;gap:8px;max-width:100%;padding:6px 0;color:#fff;font-weight:500;line-height:1.3;text-align:left}
+.zh-gps i{flex:none;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55)}
+.zh-gps.z-ok i{background:#8FE3B4}
+.zh-gps.z-no i{background:#FFB59B}
+.zh-gps.z-w i{animation:zhNhay 1s ease-in-out infinite}
+@keyframes zhNhay{50%{opacity:.25}}
+.zh-run{position:absolute;z-index:4;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;pointer-events:none;opacity:clamp(0,calc((var(--f) - .42)*5),1);padding:0 24px 5%}
+.zh-run b{font-size:38px;font-weight:700;letter-spacing:-.045em;line-height:1.2}
+.zh-run small{font-size:16.5px;font-weight:500;line-height:1.4;margin-top:6px;min-height:22px}
+/* ---- trang chủ điện thoại ---- */
+.zh-hd{display:flex;align-items:center;gap:11px}
+.zh-lg{flex:none;width:46px;height:46px;border-radius:15px;background:var(--zx-cell);display:grid;place-items:center;overflow:hidden}
+.zh-lg img{width:38px;height:38px;object-fit:contain}
+.zh .zh-who{flex:1;min-width:0;text-align:left}
+.zh-who small{display:block;font-size:14px;line-height:1.3;color:var(--zx-ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zh-who b{display:block;font-size:17px;font-weight:600;letter-spacing:-.025em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zv .zh-bell{position:relative;flex:none;width:40px;height:44px;display:grid;place-items:center;color:var(--zx-ink)}
+.zh-bell svg.z-i{width:22px;height:22px}
+.zh-bell i{position:absolute;top:9px;right:8px;width:8px;height:8px;border-radius:50%;background:#D24B36;box-shadow:0 0 0 2px #fff}
+.zv .zh-av{position:relative;flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--zx-ink);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600}
+.zh-av img{width:100%;height:100%;object-fit:cover;display:block}
+.zv .zh-av .z-ini{position:static;display:grid;place-items:center;width:100%;height:100%;border-radius:0;background:none;color:#fff;font-size:15px;font-weight:600}
+@media(max-width:960px){
+  .z-v7 .zh{height:100vh;height:100dvh;min-height:600px;display:flex;flex-direction:column}
+  .z-v7 .zh-top{padding:calc(env(safe-area-inset-top,0px) + 14px) 24px 0}
+  .z-v7 .zh-ck{font-size:clamp(84px,30vw,122px);font-weight:700;letter-spacing:-.07em;line-height:1;margin:clamp(12px,3.6vh,34px) 0 0 -5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .z-v7 .zh-hold b{font-size:40px;bottom:calc(max(0px,env(safe-area-inset-bottom,0px) - 12px) + 226px)}
+  .z-v7 .zh-bot{padding:0 24px calc(max(0px,env(safe-area-inset-bottom,0px) - 12px) + 72px)}
+  .z-v7 .zh-gps{font-size:15.5px}
+}
+.zh-ln{position:relative;margin-top:clamp(2px,1vh,10px)}
+.zh-ln > button{display:flex;align-items:center;gap:7px;max-width:100%;padding:6px 0;font-size:17.5px;line-height:1.3;letter-spacing:-.02em;text-align:left}
+.zh-ln > button b{font-weight:600}
+.zh-ln > button b.z-late{color:#A8432C}
+.zh-ln > button svg.z-i{width:17px;height:17px;transform:rotate(90deg);transition:transform .25s var(--nn);color:var(--zx-ink2)}
+.zh-ln > button[aria-expanded=true] svg.z-i{transform:rotate(-90deg)}
+.zh-pop{position:absolute;z-index:6;left:-8px;right:-8px;top:42px;max-height:46vh;overflow-y:auto;background:#fff;border-radius:18px;padding:5px;box-shadow:0 18px 44px -14px rgba(46,32,25,.4),0 0 0 1px var(--zx-line);transform-origin:22% 0;transform:translateY(-8px) scale(.97);opacity:0;visibility:hidden;transition:transform .24s var(--nn),opacity .16s,visibility 0s .24s}
+.zh-pop.z-on{transform:none;opacity:1;visibility:visible;transition:transform .24s var(--nn),opacity .16s}
+.zh-pop > button{width:100%;display:grid;grid-template-columns:52px 1fr auto;align-items:center;min-height:46px;padding:0 13px;border-radius:13px;font-size:15px;text-align:left}
+.zh-pop > button.z-on{background:var(--zx-rust-l)}
+.zh-pop small,.zh-pop em{font-style:normal;font-size:14px;color:var(--zx-ink2)}
+.zh-pop b{font-weight:500}
+.zh-pop > button.z-on b{font-weight:600}
+.zh-pop svg.z-i{width:17px;height:17px;color:var(--zx-rust)}
+.zh-pop > button.z-map svg.z-i:last-child{color:var(--zx-mut)}
+.zv .zh-wk{display:grid;grid-template-columns:repeat(7,1fr);width:calc(100% + 16px);margin:clamp(6px,1.6vh,16px) -8px 0}
+.zh-wk span{position:relative;display:flex;flex-direction:column;align-items:center;padding-bottom:9px}
+.zh-wk small{font-size:12.5px;line-height:1.35;color:var(--zx-ink2)}
+.zh-wk b{font-size:19px;font-weight:600;letter-spacing:-.03em;line-height:1.35}
+.zh-wk .z-of b,.zh-wk .z-of small{color:var(--zx-mut);font-weight:500}
+.zh-wk .z-dy b,.zh-wk .z-dy small{color:var(--zx-ink);font-weight:600}
+.zh-wk .z-dy::after{content:"";position:absolute;bottom:0;width:32px;height:2.5px;border-radius:2px;background:var(--zx-ink)}
+.zh-mi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px;padding-top:16px;border-top:1px solid rgba(255,255,255,.34)}
+.zh-mi > button{pointer-events:auto;min-width:0;color:#fff;text-align:left}
+.zh-mi span{display:flex;align-items:flex-end;height:30px;margin-bottom:7px}
+.zh-mi b{display:block;font-size:16.5px;font-weight:600;letter-spacing:-.04em;line-height:1.3;white-space:nowrap}
+.zh-mi small{display:block;font-size:12.5px;line-height:1.35;white-space:nowrap;opacity:.9}
+.zh-mi i{background:rgba(255,255,255,.36)}
+.zh-mi i.z-on,.zh-mi .z-l i{background:#fff}
+.zh-mi .z-t{gap:2.5px}.zh-mi .z-t i{flex:1;height:24px;border-radius:2px}
+.zh-mi .z-b{gap:4px}.zh-mi .z-b i{flex:1;border-radius:3px}
+.zh-mi .z-l{align-items:center;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)) center/100% 8px no-repeat}
+.zh-mi .z-l i{height:8px;border-radius:4px}
+.zh-mi .z-d{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;align-content:end}
+.zh-mi .z-d i{width:7px;height:7px;border-radius:50%}
+/* phần dưới sóng */
+.z-v7 .zh-ap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 6px;padding:30px 20px 0;background:#fff}
+.zh-ap button{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.zh-ap button > i{position:relative;width:60px;height:60px;border-radius:19px;background:var(--zx-cell);display:grid;place-items:center;font-style:normal;transition:transform .2s var(--nn)}
+.zh-ap button:active > i{transform:scale(.93)}
+.zh-ap svg.z-i{width:23px;height:23px;stroke-width:1.6}
+.zh-ap em{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--zx-rust);color:#fff;font:600 12px/20px var(--f,inherit);font-family:inherit;text-align:center;box-shadow:0 0 0 2.5px #fff}
+.zh-ap span{font-size:13px;line-height:1.25;font-weight:500;text-align:center;text-wrap:balance}
+.z-v7 .zh-tl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:32px 24px 0}
+.z-v7 .zh-tl .z-k7-x:not(.z-k7-dk){min-height:176px;border-radius:24px;box-shadow:none;background:var(--zx-cell)}
+.zv .zh-row{display:flex;align-items:center;gap:12px;width:calc(100% - 48px);margin:20px 24px 0;padding:16px 0;border-top:1px solid var(--zx-line);border-bottom:1px solid var(--zx-line);font-size:16px;font-weight:500;text-align:left}
+.zh-row span{flex:1}
+.zh-row svg.z-i:last-child{width:16px;height:16px;color:var(--zx-mut)}
+.z-v7 .z-h57 .z-td,.z-v7 .z-h57 .z-fn26{margin:36px 24px 0}
+.z-v7 .z-k9-wrap{margin:0 24px}
+.z-v7 .z-k9-jh{margin:36px 0 14px}
+.z-v7 .z-h57 .z-td-h,.z-v7 .z-h57 .z-fn26 .z-td-h{margin:0 0 14px;padding:0;align-items:baseline}
+.z-v7 .z-h57 .z-td-h.z-w31{margin:36px 24px 14px}
+.z-v7 .z-h57 .z-td-h h2,.z-v7 .z-h57 .z-fn26 .z-td-h h2,.z-v7 .z-k9-jh h2{font-size:22px;font-weight:600;letter-spacing:-.035em;line-height:1.25}
+.z-v7 .z-td-h a,.z-v7 .z-td-h span.z-cnt,.z-v7 .z-k9-jh span{font-size:14.5px;font-weight:400;color:var(--zx-ink2)}
+.z-v7 .z-k11-m{margin-left:24px;margin-right:24px;width:calc(100% - 48px);padding:0;background:none;box-shadow:none;border-radius:0}
+/* việc hôm nay: hàng trơn, ngăn bằng một đường kẻ */
+.z-v7 .z-h57 .z-td-r,.z-v7 .z-h57 .z-td-r.z-now{grid-template-columns:58px 1fr;grid-template-areas:"t x";gap:0 10px;margin:0;padding:14px 0;border-radius:0;background:none;box-shadow:none;border-top:1px solid var(--zx-line)}
+.z-v7 .z-h57 .z-td-r + .z-td-r{border-top:1px solid var(--zx-line)}
+.z-v7 .z-h57 .z-td-r:first-child{border-top:0;padding-top:4px}
+.z-v7 .z-h57 .z-td-r .z-t,.z-v7 .z-h57 .z-td-r.z-now .z-t{align-self:start;font-size:15.5px;font-weight:600;line-height:1.35;color:var(--zx-ink)}
+.z-v7 .z-h57 .z-td-r b,.z-v7 .z-h57 .z-td-r.z-now b{font-size:16px;font-weight:600;line-height:1.35}
+.z-v7 .z-h57 .z-td-r small{font-size:14px;line-height:1.4;color:var(--zx-ink2)}
+.z-v7 .z-h57 .z-td-r.z-now .z-t,.z-v7 .z-h57 .z-td-r.z-now b{color:var(--zx-rust)}
+.z-v7 .z-h57 .z-td-r.z-now .z-x::before{display:none}
+.z-v7 .z-h57 .z-td-mo{height:50px;margin-top:8px;border-radius:16px;box-shadow:none;background:var(--zx-cell);font-size:15px;font-weight:600;color:var(--zx-ink)}
+.z-v7 .z-k9-j{border-radius:24px;background:var(--zx-cell)}
+.z-v7 .z-h57 .z-srch{height:50px;border-radius:16px;font-size:16px}
+.z-v7 .z-h57 .z-gtabs button{height:40px;border-radius:12px;background:var(--zx-cell);box-shadow:none;font-size:14.5px;font-weight:500;color:var(--zx-ink)}
+.z-v7 .z-h57 .z-gtabs button.z-on,.z-v7 .z-h57 .z-gtabs button.z-on:not(#z){background:var(--zx-ink);color:#fff;box-shadow:none}
+.z-v7 .z-h57 .z-gtabs.z-off button.z-on:not(#z){background:var(--zx-cell);color:var(--zx-ink)}
+.z-v7 .z-h57 .z-apps,.z-v7 .z-h57 .z-out2,.z-v7 .z-h57 .z-row1{box-shadow:none;background:var(--zx-cell);border-radius:24px}
+.z-v7 .z-h57 .z-apps .z-app .z-o,.z-v7 .z-h57 .z-row1 .z-o,.z-v7 .z-h57 .z-out2 button > svg:first-child{background:#fff}
+/* ---- thanh menu đáy ---- */
+.z-tb{--tbbg:#fff;transition:background .3s}
+.z-tb button,.z-tb button.z-on{background:none}
+.z-tb button{color:var(--zx-mut);transition:color .3s,transform .16s}
+.z-tb button.z-on{color:var(--zx-ink)}
+.z-tb button.z-on svg.z-i{stroke-width:2.1}
+.z-tb::before{transition:opacity .3s}
+html[data-zsea] .zv-tb:not(:has(.z-tbs)) .z-tb{background:none}
+html[data-zsea] .zv-tb:not(:has(.z-tbs)) .z-tb::before{opacity:0}
+html[data-zsea] .zv-tb:not(:has(.z-tbs)) .z-tb button{color:rgba(255,255,255,.7)}
+html[data-zsea] .zv-tb:not(:has(.z-tbs)) .z-tb button.z-on{color:#fff}
+html[data-zsea] .zv-tb:not(:has(.z-tbs)) .z-tb .z-dt{background:#fff;box-shadow:none}
+/* ---- đăng nhập điện thoại ---- */
+.zl,.zl-x{--zx-cell:#F4EDE5;--zx-ink:#2E2019;--zx-ink2:#6E5A4C;position:fixed;inset:0;overflow:hidden;font-family:var(--sans);color:var(--zx-ink);-webkit-font-smoothing:antialiased}
+.zl{z-index:50;background:#fff}
+.zl-x{z-index:100000;color:#fff;pointer-events:none;transition:opacity .45s}
+.zl-f{position:absolute;inset:0;z-index:2;margin:0;padding:calc(env(safe-area-inset-top,0px) + 16px) 24px 24px;overflow-y:auto;overscroll-behavior:contain}
+.zl-hd{display:flex;align-items:center;gap:11px}
+.zl-lg{flex:none;width:46px;height:46px;border-radius:15px;background:var(--zx-cell);display:grid;place-items:center;overflow:hidden}
+.zl-lg img{width:38px;height:38px;object-fit:contain}
+.zl-hd b{display:block;font-size:17px;font-weight:600;letter-spacing:-.025em;line-height:1.3}
+.zl-hd small{display:block;font-size:14px;line-height:1.3;color:var(--zx-ink2)}
+.zl h1{font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-.045em;margin:clamp(24px,6.4vh,54px) 0 clamp(16px,3vh,26px)}
+.zl label{display:block;margin:0 0 7px;font-size:14.5px;font-weight:500;color:var(--zx-ink2)}
+.zl-i{position:relative;margin-bottom:16px}
+.zl-i input{display:block;width:100%;height:54px;margin:0;padding:0 16px;border:0;border-radius:16px;outline:0;background:var(--zx-cell);color:var(--zx-ink);font-size:17px;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .15s,background .15s;-webkit-appearance:none;appearance:none}
+.zl-i input::placeholder{color:#8C7767}
+.zl-i.z-mk input{padding-right:70px}
+.zl-i input:focus{background:#fff;box-shadow:inset 0 0 0 1.5px var(--zx-ink)}
+.zl-i.z-sai input{box-shadow:inset 0 0 0 1.5px #A8432C}
+.zl-eye{position:absolute;right:5px;bottom:5px;height:44px;padding:0 12px;font-size:14.5px;font-weight:500;color:var(--zx-ink2)}
+.zl-r{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;min-height:44px;margin-top:-6px}
+.zl-r p{margin:0;padding:10px 0;font-size:14.5px;line-height:1.4;font-weight:500;color:#A8432C}
+.zl-r p.z-ok{color:var(--brand)}
+.zl-r button{flex:none;margin-left:auto;padding:10px 0;font-size:14.5px;line-height:1.4;color:var(--zx-ink2)}
+.zl-go{display:block;width:100%;height:56px;border-radius:18px;background:var(--brand);color:#fff;font-size:17px;font-weight:600;letter-spacing:-.01em;transition:transform .12s,opacity .2s}
+.zl-go:active{transform:scale(.98)}
+.zl-go:disabled{opacity:.75}
+.zl button:focus-visible{outline:2.5px solid var(--zx-ink);outline-offset:3px}
+.zl-ft{position:absolute;z-index:2;left:24px;right:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);margin:0;text-align:center;font-size:14.5px;color:#fff;pointer-events:none}
+.zl.z-low .zl-ft{display:none}
+.zl-x > div:last-child{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .5s var(--nn)}
+.zl-x.z-day > div:last-child{opacity:1;transform:none}
+.zl-x .zl-lg{width:104px;height:104px;border-radius:32px;background:#fff;margin-bottom:22px}
+.zl-x .zl-lg img{width:84px;height:84px}
+.zl-x b{font-size:32px;font-weight:700;letter-spacing:-.04em}
+.zl-x > div > span:last-child{font-size:16px;margin-top:4px}
+
+/* ===================== TRANG CON TRÊN ĐIỆN THOẠI: nền trắng, khối phẳng ===================== */
+@media(max-width:960px){
+  :root{--canvas:#fff;--zs-bg:#fff;--top-h:calc(66px + env(safe-area-inset-top,0px));--line:#EBE0D4;--line-soft:#F1E8DE}
+  body,body::before{background:#fff}
+  .shell,.main{background:#fff}
+  .z-mh{display:flex;align-items:center;gap:11px;position:sticky;top:0;z-index:40;height:var(--top-h);padding:env(safe-area-inset-top,0px) 20px 0;background:#fff;color:var(--zx-ink)}
+  .z-mh .z-mb{flex:none;width:42px;height:42px;border-radius:14px;background:var(--zx-cell);display:grid;place-items:center}
+  .z-mh .z-mb svg.z-i{width:19px;height:19px}
+  .z-mt{flex:1;min-width:0}
+  .z-mt small{display:block;font-size:13px;line-height:1.25;color:var(--zx-ink2)}
+  .z-mt h1{font-size:18.5px;font-weight:600;letter-spacing:-.03em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .z-mh .zh-av{width:40px;height:40px}
+  .page:not(.page-home){padding:10px 20px calc(92px + env(safe-area-inset-bottom))}
+  /* khối */
+  .card,.stat,.kpibar,.pl-k{box-shadow:none}
+  .card{--canvas:#fff;background:#F9F5F0;border:0;border-radius:20px}
+  .card:hover{box-shadow:none}
+  .card .card{background:#fff;border-radius:16px}
+  .card-h{padding:15px 16px 11px;border-bottom:0}
+  .card-h h3{font-size:16.5px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+  .card-h p{font-size:13.5px;color:var(--txt-2)}
+  .card-b{padding:4px 16px 16px}
+  .card > .card-b:first-child{padding-top:16px}
+  /* số liệu: chữ lớn, không biểu tượng, không viền */
+  .page .stat{display:block !important;padding:13px 14px !important;border-radius:16px !important;background:#F9F5F0}
+  .card .stat{background:#fff}
+  .page .stat .k{display:block;font-size:13px !important;font-weight:400;line-height:1.3;color:var(--txt-2)}
+  .page .stat .k > svg:first-child{display:none}
+  .page .stat .v{margin:3px 0 0 !important;font-size:20px !important;font-weight:600;letter-spacing:-.035em;white-space:normal}
+  .page .stat .d{display:-webkit-box !important;font-size:12.5px;color:var(--txt-2)}
+  .g4:has(>.stat),.g3:has(>.stat),.g2:has(>.stat){gap:8px !important}
+  .page .kpibar{gap:8px;border:0}
+  .page .kpibar > div{border:0 !important;border-radius:16px;padding:13px 14px;background:#F9F5F0;gap:4px;box-shadow:none}
+  .page .kpibar .ic{display:none}
+  .page .kpibar .k{font-size:13px;font-weight:400;color:var(--txt-2)}
+  .page .kpibar .v{font-size:20px;font-weight:600}
+  .page .kpibar .dl{position:static;max-width:100%;font-size:12px;font-weight:500;border-radius:8px}
+  .g3:has(>.stat){grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .g3:has(>.stat) > .stat:last-child:nth-child(odd){grid-column:1/-1}
+  .card-h > [style*="margin-left: auto"]{flex-wrap:wrap;min-width:0}
+  .page .grid.grid.grid.grid[style*="repeat(7"]{grid-template-columns:repeat(7,minmax(0,1fr)) !important}
+  /* nút */
+  .page .btn,.modal .btn,.drawer .btn{border-radius:14px;font-weight:600;box-shadow:none}
+  .page .btn:not(.btn-sm){min-height:46px;font-size:15px}
+  .page .btn-sm{min-height:36px;border-radius:12px;font-size:13.5px}
+  .btn-o{background:#F4EDE5;border-color:transparent}
+  .btn-o:hover{background:#EDE3D8;box-shadow:none}
+  .card .btn-o,.modal .card .btn-o{background:#fff}
+  .modal-f .btn{min-height:52px !important;border-radius:16px !important;font-size:16px !important}
+  /* chọn tab */
+  .page .seg{padding:4px;border-radius:14px;background:#F4EDE5}
+  .page .seg button{min-height:38px;padding:0 14px;border-radius:11px;font-size:14px;font-weight:500;color:var(--txt-2)}
+  .page .seg button.on{color:var(--txt);font-weight:600}
+  .page .seg-hl{border-radius:11px}
+  .card .seg{background:#fff}
+  .card .seg-hl{background:#EFE6DC;box-shadow:none}
+  /* ô nhập: 16px để iPhone không tự phóng to trang */
+  .page .inp,.modal .inp,.drawer .inp{min-height:46px;padding:10px 14px;border-radius:14px;font-size:16px}
+  .page .inp{border-color:transparent;background-color:#F4EDE5}
+  .page .card .inp,.modal .inp,.drawer .inp{background-color:#fff;border-color:var(--line)}
+  .page .inp:focus,.modal .inp:focus,.drawer .inp:focus{border-color:var(--txt);background-color:#fff;box-shadow:none}
+  .page .tag{font-size:12.5px;padding:3px 9px;border-radius:9px}
+  .hint{font-size:13px;color:var(--txt-2)}
+  .eyebrow{font-size:12.5px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--txt-2)}
+  .empty{padding:34px 20px;font-size:14.5px;color:var(--txt-2)}
+  .empty b{font-size:16.5px;font-weight:600}
+  /* bảng trải thẳng trên nền trắng */
+  .card:has(> .scroll-x > table.tb:not(.st-cards)),.card:has(> .card-b.scroll-x > table.tb:not(.st-cards)){background:none;border-radius:0}
+  .card:has(> .scroll-x > table.tb:not(.st-cards)) > .card-h,.card:has(> .card-b.scroll-x > table.tb:not(.st-cards)) > .card-h{padding-left:0;padding-right:0}
+  .card:has(> .scroll-x > table.tb:not(.st-cards)) > .card-b,.card:has(> .card-b.scroll-x > table.tb:not(.st-cards)) > .card-b{padding-left:0;padding-right:0}
+  table.tb thead th{background:#fff;font-size:12.5px;font-weight:500;color:var(--txt-2);text-transform:none;letter-spacing:0}
+  /* bảng trượt lên từ đáy */
+  .ovl{backdrop-filter:none;background:rgba(46,32,25,.42)}
+  .modal,.modal.zs-ask{border-radius:26px 26px 0 0}
+  .modal-h{border-radius:26px 26px 0 0;border-bottom:0}
+  .modal-h h3{font-size:19px !important;font-weight:600;letter-spacing:-.03em}
+  .modal-h p{font-size:14px !important;color:var(--txt-2)}
+  .modal-f{border-top:0}
+  .ovl.zs-ask-ovl .modal.zs-ask,.ovl.ba-gate-ovl .modal{border-radius:26px}
+}
+
+/* ===================== WEB ===================== */
+.toast{width:max-content;max-width:calc(100vw - 40px);border-radius:16px;background:#2E2019}
+/* đăng nhập trên máy tính: nửa trái trắng + sóng (chưa đặt ảnh nền riêng) */
+.login-art.z-sea{background:#fff;color:var(--txt)}
+.login-art.z-sea::before,.login-art.z-sea::after,.login-art.z-sea .brew{display:none}
+.login-art.z-sea .zh-sea{z-index:0}
+.login-art.z-sea .la-brand,.login-art.z-sea .la-brand b{color:var(--txt)}
+.login-art.z-sea .la-brand small{color:var(--txt-2);letter-spacing:0;text-transform:none;font-size:14px}
+.login-art.z-sea .logo{box-shadow:none;background-color:#F4EDE5}
+.login-art.z-sea h2{margin:clamp(40px,11vh,110px) 0 14px;color:var(--txt);font-size:clamp(34px,4vw,56px);font-weight:700;max-width:13ch}
+.login-art.z-sea h2 em{color:var(--brand)}
+.login-art.z-sea p{color:var(--txt-2);font-size:16px}
+.login-art.z-sea .brand-badge{margin-top:clamp(28px,6vh,60px);margin-bottom:0;background:#E8F1F0;color:var(--brand);border-color:transparent}
+.login-art.z-sea .brand-badge + h2{margin-top:16px}
+.login-box{border:0;box-shadow:none;background:none}
+.login-box h1{font-weight:700}
+.btn-p,.btn-p:hover{color:#fff;box-shadow:none}
+.btn-p{background:var(--brand)}
+.btn-p:hover{background:var(--brand-dark)}
+/* khung .main là cột co giãn: trang dài không được ép dẹp đầu trang */
+.z-wnav,.shell .topbar,.z-mh{flex:none}
+.card-h:last-child{padding-bottom:16px}
+/* tab đang chọn: một kiểu duy nhất, nền trắng chữ đậm (kể cả chỗ không có viên trượt) */
+.seg:not(:has(> .seg-hl)) > button.on,.seg button.on{color:var(--txt)}
+.seg:not(:has(> .seg-hl)) > button.on{background:#fff;box-shadow:0 1px 3px rgba(46,32,25,.1)}
+@media(max-width:960px){.card .seg:not(:has(> .seg-hl)) > button.on{background:#EFE6DC;box-shadow:none}}
+@media(min-width:961px){
+  .att-act .btn:nth-child(n+3){font-size:0 !important;gap:0;padding:0 9px}
+  .shell{background:var(--zs-bg)}
+  .z-wnav{position:relative;z-index:50;max-width:none;padding:18px 28px 12px;gap:14px}
+  .z-wlogo{height:52px;padding:0 10px 0 0;gap:12px}
+  .z-wlogo .z-bl{width:50px;height:50px;border-radius:16px;background:#fff}
+  .z-wlogo .z-bl img{width:42px;height:42px}
+  .z-wlt b{font-size:18px;font-weight:700;letter-spacing:-.025em}
+  .z-wlt em{font-size:13px;font-weight:400;color:var(--zx-ink2);margin-top:3px}
+  .z-wlogo .z-cv{display:none}
+  .z-wsr,.z-wic{background:#fff}
+  .z-wav{width:44px;height:44px;border:0;box-shadow:none;background:var(--zx-ink);color:#fff}
+  .z-wme{position:relative}
+  .z-wmp{position:absolute;z-index:80;right:0;top:calc(100% + 10px);width:248px;padding:8px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--zx-line),0 24px 50px -20px rgba(46,32,25,.35);animation:zwMo .28s var(--nn)}
+  @keyframes zwMo{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+  .z-wmh{padding:10px 12px 12px;margin-bottom:6px;border-bottom:1px solid var(--zx-line)}
+  .z-wmh b{display:block;font-size:15.5px;font-weight:600}
+  .z-wmh small{font-size:13px;color:var(--zx-ink2)}
+  .z-wmp > button{display:flex;align-items:center;gap:11px;width:100%;height:42px;padding:0 12px;border-radius:13px;font-size:14.5px;font-weight:500;text-align:left}
+  .z-wmp > button:hover{background:var(--zx-cell)}
+  .z-wmp svg.z-i{width:18px;height:18px;color:var(--zx-ink2)}
+  .z-wmp > button.z-lo,.z-wmp > button.z-lo svg.z-i{color:#A8432C}
+  /* tiêu đề trang */
+  .topbar:not(.topbar-home){padding:0 28px;height:68px}
+  :root{--top-h:68px}
+  .topbar h1{font-size:25px;font-weight:600;letter-spacing:-.035em;line-height:1.2}
+  .topbar h1 .top-grp{display:none}
+  .topbar h1 .top-date{font-size:14px;font-weight:400;letter-spacing:0;color:var(--txt-2);margin-left:4px}
+  .topbar .sub{font-size:13.5px;font-weight:400;color:var(--txt-2)}
+  html[data-sc] .topbar h1{font-size:19px}
+  .page:not(.page-home){padding:14px 28px 40px}
+  .banner{margin-left:28px;margin-right:28px}
+  /* khối */
+  .card,.stat,.kpibar{border-radius:20px;box-shadow:0 0 0 1px rgba(46,32,25,.045)}
+  .card:hover{box-shadow:0 0 0 1px rgba(46,32,25,.045)}
+  .card .card{border-radius:16px}
+  .card-h{padding:17px 20px;border-bottom:0}
+  .card-h h3{font-size:16.5px;font-weight:600;letter-spacing:-.02em}
+  .card-h p{font-size:13.5px;color:var(--txt-2)}
+  .card-h + .card-b:not(.scroll-x){padding-top:2px}
+  .card-b{padding:20px}
+  .page .stat{padding:18px 20px}
+  .page .stat .k{font-size:14px;font-weight:400;color:var(--txt-2)}
+  .page .stat .k > svg:first-child{display:none}
+  .page .stat .v{font-size:28px;font-weight:600;letter-spacing:-.04em;margin-top:4px}
+  .page .stat .d{font-size:13px;color:var(--txt-2)}
+  .page .kpibar .ic{display:none}
+  .page .kpibar > div{padding:18px 20px}
+  .page .kpibar .k{font-size:14px;font-weight:400;color:var(--txt-2)}
+  .page .kpibar .v{font-size:26px;font-weight:600}
+  .btn{border-radius:13px}
+  .btn-o,.btn-o:hover{box-shadow:0 0 0 1px rgba(46,32,25,.07)}
+  .seg{padding:4px;border-radius:14px;background:#F1E8DE}
+  .seg button{height:36px;padding:0 15px;border-radius:11px;font-size:14px;font-weight:500}
+  .seg button.on{font-weight:600}
+  .seg-hl{border-radius:11px}
+  .inp{border-radius:13px;padding:10px 14px}
+  .tag{border-radius:9px;font-weight:500}
+  table.tb thead th{text-transform:none;letter-spacing:0;font-size:13px;font-weight:500;color:var(--txt-2)}
+  .modal{border-radius:26px}
+  .ovl{backdrop-filter:none}
+  /* trang chủ web */
+  .zv-web{max-width:none;padding:22px 28px 36px}
+  .zv-web .z-wgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:340px auto}
+  .zv-web .z-wc{box-shadow:0 0 0 1px rgba(46,32,25,.045)}
+  .zv-web .z-hrs .z-bars{height:190px !important}
+  .zh-w{display:flex;flex-direction:column;min-height:340px;padding:0 !important}
+  .zh-w .zh-top{padding:18px 20px 0}
+  .zh-wh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--zx-ink2)}
+  .zh-wh em{font-style:normal;font-weight:600;color:var(--zx-rust)}
+  .zh-wh em.z-late{color:#A8432C}
+  .zh-w .zh-ck{font-size:60px;font-weight:700;letter-spacing:-.06em;line-height:1.05;font-variant-numeric:tabular-nums}
+  .zh-w .zh-ck small{font-size:22px;font-weight:500;letter-spacing:-.02em;color:var(--zx-mut);margin-left:5px}
+  .zh-w .zh-top p{font-size:14px;line-height:1.45;color:var(--zx-ink2)}
+  .zh-w .zh-hold{top:50%}
+  .zh-w .zh-hold b{left:20px;bottom:54px;font-size:27px}
+  .zh-w .zh-bot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 20px 12px;font-size:14px}
+  .zh-w .zh-gps{min-width:0}
+  .zh-w .zh-mp{pointer-events:auto;flex:none;color:#fff;font-weight:500;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:4px}
+  .zh-w .zh-mp:hover{text-decoration-color:#fff}
+  .zh-w .zh-run b{font-size:30px}
+  .zh-w .zh-run small{font-size:14.5px}
+}
+@media(min-width:961px) and (max-width:1320px){.zv-web .z-wgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}}
+@media(prefers-reduced-motion:reduce){.zh-sea canvas{animation:none}.zl-x > div:last-child{transform:none}}
 </style>
 </head>
 <body>
 <div id="root"></div>
-<!-- Màn hình tải: nền xanh rêu Hí Hế, logo trên ô trắng, chi tiết đỏ gạch (thanh tải + gạch chân) -->
-<div id="boot" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(120% 90% at 50% 30%,#24605F 0%,#18484A 45%,#0F3233 100%);color:#CFE3DF;font-family:K2D,system-ui,sans-serif">
-  <div style="width:104px;height:104px;border-radius:26px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(5,22,23,.38),0 0 0 4px rgba(255,255,255,.08)">
-    <img src="/logo-mark.png" alt="Hí Hế" width="88" height="88" style="width:88px;height:88px;display:block">
+<!-- Màn hình tải: nền trắng liền với app, logo + thanh tải màu Hí Hế -->
+<div id="boot" style="min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:#fff;color:#8C7767;font-family:K2D,system-ui,sans-serif">
+  <img src="/logo-mark.png" alt="Hí Hế" width="104" height="104" style="width:104px;height:104px;display:block">
+  <div style="font-size:24px;font-weight:700;color:#2E2019;letter-spacing:-.03em;margin-top:14px">Hí Hế</div>
+  <div style="font-size:14px;margin-top:2px">Tiệm Trà &amp; Cà phê</div>
+  <div style="width:min(180px,50vw);height:4px;background:#F4EDE5;border-radius:4px;overflow:hidden;margin-top:28px">
+    <div id="bootbar" style="width:6%;height:100%;background:#18484A;border-radius:4px;transition:width .35s ease"></div>
   </div>
-  <div style="font-size:18px;font-weight:800;color:#FFFFFF;letter-spacing:.01em">Hí Hế</div>
-  <div style="width:28px;height:3px;border-radius:3px;background:#B5452F;margin-top:-10px"></div>
-  <div style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#A9CBC4;margin-top:-8px">Tiệm Trà &amp; Cà phê</div>
-  <div style="width:min(280px,70vw);height:6px;background:rgba(255,255,255,.16);border-radius:4px;overflow:hidden">
-    <div id="bootbar" style="width:6%;height:100%;background:#B5452F;border-radius:4px;transition:width .35s ease"></div>
-  </div>
-  <div id="boottxt" style="font-size:12.5px">Đang tải ứng dụng…</div>
+  <div id="boottxt" style="font-size:13px;margin-top:14px;text-align:center;padding:0 24px">Đang tải ứng dụng…</div>
 </div>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script>
@@ -8116,12 +8398,13 @@ const ZS_TICK = '<svg class="zs-tick" viewBox="0 0 24 24" aria-hidden="true"><ci
   + '<circle cx="12" cy="12" r="10"/><path d="M7.2 12.4l3.2 3.2 6.4-6.6" pathLength="1"/></svg>';
 /* Toast là lời báo lỗi/nhắc nhập thiếu (không phải "xong rồi") thì hiện icon cảnh báo thay dấu tích.
    Câu mở đầu bằng "Đã…" luôn là báo xong, dù trong câu có chữ "không" (VD "ngoài ca … không tính công"). */
-const zsBad = (m) => !/^(Đã|Xong)/.test(m) && /(^(Lỗi|Có lỗi|Không |Chưa |Thiếu|Sai |Bạn chưa|Chọn |Hết |Vui lòng|Cần |Phải |Nhập |Tối đa|Thêm ít nhất)|không được|không có|không đọc|chặn|phải |ít nhất|thất bại|lỗi)/i.test(m);
+const zsBad = (m) => !/^(Đã|Xong)/.test(m) && /(^(Lỗi|Có lỗi|Không |Chưa |Thiếu|Sai |Bạn chưa|Chọn |Hết |Vui lòng|Cần |Phải |Nhập |Tối đa|Thêm ít nhất)|không được|không có|không đọc|chặn|phải |ít nhất|thất bại|vượt giới hạn|quá lâu|lỗi)/i.test(m);
 const ZsTick = () => <span className="zs-tick-w" dangerouslySetInnerHTML={{ __html: ZS_TICK }} />;
 
 /* Màn mừng giữa màn hình cho các thao tác "chốt" (vào ca, kết ca): hiện ~1.6s rồi tự tắt, không chặn
    chạm — người dùng bấm tiếp được ngay, không phải đóng gì. */
 function zsCelebrate(title, sub) {
+  if (window.__zvCel && window.__zvCel(title, sub)) return;   /* sóng "Giữ để vào ca" đang đầy: báo ngay trên sóng */
   const old = document.querySelector('.zs-cel');
   if (old) old.remove();
   const w = document.createElement('div');
@@ -11314,12 +11597,10 @@ const zvSub = (d) => {
   return mine.length ? <>Đã xong {mine.length} ca hôm nay</> : <>Hôm nay bạn không có ca nào được xếp</>;
 };
 
-/* ===================== ĐIỆN THOẠI: TRANG CHỦ (theo v61, 21/12/2026) =====================
-   Đầu trang đủ thông tin (ảnh + vòng ngày công, lời chào, chức vụ · chi nhánh, chuông) + dải viên
-   (gắn bó, đúng giờ, voucher). Thẻ kem: đồng hồ, sơ đồ chấm giờ làm 2 tuần, ô GIỮ 1 giây để vào/ra ca
-   (nước dâng — giữ đủ là mở màn CheckinCard cũ, KHÔNG tự chấm công), bản đồ mini (bấm để đo khoảng
-   cách tới chi nhánh), thời tiết chi nhánh, việc tiếp theo. Tháng này: biểu đồ nhiệt theo ngày + 3 chỉ số
-   + lương tạm tính. Hành trình gắn bó, Hôm nay (dải tuần + việc dạng thẻ), Chức năng.
+/* ===================== ĐIỆN THOẠI: TRANG CHỦ (trắng + sóng, 22/12/2026) =====================
+   Nửa trên (ZvHero): đồng hồ lớn, ca đang chọn (chạm để đổi ca / xin đi trễ), lịch tuần, sóng GIỮ để
+   vào/ra ca ngay tại chỗ, tình trạng vị trí, 4 con số. Dưới: hay dùng, việc hôm nay, bản đồ mini + thời
+   tiết, tháng này (biểu đồ nhiệt), hành trình gắn bó, toàn bộ chức năng.
    Mọi số đều lấy thật; chỗ nào không có dữ liệu thì ẩn, không bịa số mẫu. */
 const ZV_WXI = {
   sun: '<circle cx="12" cy="12" r="4.2" class="z-f"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
@@ -11330,6 +11611,7 @@ const ZV_WXI = {
   st: '<path class="z-c" d="M6.5 15h11a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.6 3.2 3.2 0 0 0-.1 6.4z"/><path class="z-f" d="M12.5 14.5l-2.5 4h3l-2 4"/>',
 };
 const zvWxk = (c, day) => c === 0 ? (day ? 'sun' : 'moon') : c <= 2 ? (day ? 'pc' : 'cl') : (c === 3 || c === 45 || c === 48) ? 'cl' : c >= 95 ? 'st' : 'rn';
+const ZV_QUICK = ['shifts', 'attendance', 'checklist', 'payslip', 'recipes', 'requests', 'issues', 'notices', 'sop', 'schedule', 'revenue', 'stock'];
 const ZvWxI = ({ k, big }) => <svg className={'z-k10-wi' + (big ? ' z-k10-wbig' : '')} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ZV_WXI[k] || ZV_WXI.cl }} />;
 const zvDist = (a, b, c, d) => { const R = 6371e3, r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
 const zvM = (m) => m < 1000 ? Math.round(m) + ' m' : (m / 1000).toFixed(1).replace('.', ',') + ' km';
@@ -11382,12 +11664,217 @@ function ZvMiniMap({ ck }) {
   );
 }
 
+/* ===================== SÓNG "GIỮ ĐỂ VÀO CA" (22/12/2026, theo ZSpace) =====================
+   Các lớp sóng vẽ sẵn một lần lên canvas rồi chỉ trượt bằng transform nên không giật. Dùng chung cho
+   trang chủ điện thoại (ZvHero), thẻ chấm công trên web và màn đăng nhập.
+   zvSeaDraw vẽ sóng theo màu thương hiệu, zvSeaPut đặt mực nước: 0 = mặt nước nằm dưới, 1 = đầy khung. */
+const ZV_HOLD = 1200;
+const zvRgb = (v) => { const m = /^#?([0-9a-f]{6})$/i.exec(String(v || '').trim()); const n = parseInt(m ? m[1] : '18484a', 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+const zvMix = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
+const zvVib = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (_) {} };
+const zvCalm = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches);
+const zvSeaDraw = (box, els, amp = 1) => {
+  const W = box.clientWidth; if (!W) return;
+  const R = zvRgb(getComputedStyle(document.documentElement).getPropertyValue('--brand'));
+  const A = zvMix([255, 255, 255], R, .36), B = zvMix([255, 255, 255], R, .86), C = R.map(x => Math.round(x * .72));
+  const P = Math.round(Math.max(W * 1.35, 420)), dpr = Math.min(2, window.devicePixelRatio || 1), T = 64, D = 150, N = els.length - 1 || 1;
+  els.forEach((el, i) => {
+    if (!el) return;
+    const c = el.firstChild, g = c.getContext('2d'), k = i / N;
+    const base = k < .5 ? zvMix(A, B, k * 2) : zvMix(B, C, (k - .5) * 2), end = zvMix(base, C, i === N ? 1 : .22);
+    c.width = P * 2 * dpr; c.height = (T + D) * dpr; c.style.width = P * 2 + 'px'; c.style.height = T + D + 'px';
+    el.style.setProperty('--p', P + 'px'); el.style.setProperty('--c', 'rgb(' + end + ')');
+    g.scale(dpr, dpr);
+    const a = (15 + (i % 3) * 5) * amp, p0 = i * 1.9, w = 2 * Math.PI / P, L = new Path2D();
+    for (let x = -8; x <= P * 2 + 8; x += 6) L.lineTo(x, T + a * Math.sin(x * w + p0) + a * .42 * Math.sin(x * w * 2 + p0 * 1.7));
+    const F = new Path2D(L); F.lineTo(P * 2 + 8, T + D + 40); F.lineTo(-8, T + D + 40); F.closePath();
+    const gr = g.createLinearGradient(0, T - 20, 0, T + D); gr.addColorStop(0, 'rgb(' + base + ')'); gr.addColorStop(1, 'rgb(' + end + ')');
+    g.fillStyle = gr; g.shadowColor = 'rgba(' + R.map(x => Math.round(x * .45)) + (i ? ',.3)' : ',.14)'); g.shadowBlur = 22 * dpr * amp; g.shadowOffsetY = -5 * dpr * amp; g.fill(F);
+    g.shadowColor = 'transparent'; g.strokeStyle = 'rgba(255,255,255,.2)'; g.lineWidth = 1.2; g.stroke(L);
+  });
+};
+/* top = mặt nước lúc nghỉ (phần chiều cao khung), gap = khoảng trải của các lớp */
+const zvSeaPut = (els, H, v, top, gap) => {
+  const e = v < .5 ? 2 * v * v : 1 - Math.pow(-2 * v + 2, 2) / 2, N = els.length - 1 || 1;
+  els.forEach((x, i) => { if (!x) return; const k = i / N, a = top + gap * k, b = -.12 + .86 * k; x.style.transform = 'translate3d(0,' + ((a + (b - a) * e) * H).toFixed(1) + 'px,0)'; });
+};
+const ZvSea = ({ lay, n = 9, slow = 17 }) => (
+  <div className="zh-sea" aria-hidden="true">{Array.from({ length: n }, (_, i) => <i key={i} ref={el => { lay.current[i] = el; }} style={{ '--d': slow + (i * 5) % 11 + 's', '--o': i % 2 ? 'reverse' : 'normal' }}><canvas /></i>)}</div>
+);
+
+/* Giữ để vào / ra ca — một bộ điều khiển cho cả điện thoại lẫn web.
+   Giữ đủ ZV_HOLD: sóng dâng kín khung → gọi checkIn / checkOut thật của useCheckin (vẫn xác minh Wi-Fi/GPS,
+   vẫn hỏi lý do đi trễ) → "Đang lưu" → máy chủ nhận xong thì "Đã vào ca" rồi sóng rút. Thả sớm: rút lại, không ghi gì.
+   ph: '' | on (đang giữ) | wait (đang lưu) | done. ckRef luôn là bản mới nhất vì trang vẽ lại mỗi giây. */
+function useZvHold({ ck, go, top, gap, amp }) {
+  const box = useRef(null), btn = useRef(null), lay = useRef([]);
+  const ckR = useRef(ck); ckR.current = ck;
+  const st = useRef({ f: 0, raf: 0, on: false, tk: 0, ph: '', t0: 0 });
+  const [ph, setPh] = useState('');
+  const [done, setDone] = useState(null);
+  const [short, setShort] = useState(false);
+  const setPhase = (v) => { st.current.ph = v; setPh(v); };
+  const setF = (v) => { const b = box.current; st.current.f = v; if (!b) return; zvSeaPut(lay.current, b.clientHeight, v, typeof top === 'function' ? top(b.clientHeight) : top, gap); b.style.setProperty('--f', v.toFixed(3)); };
+  useLayoutEffect(() => {
+    const b = box.current; if (!b) return;
+    let W0 = 0;
+    const draw = () => { if (!b.clientWidth) return; W0 = b.clientWidth; zvSeaDraw(b, lay.current, amp); setF(st.current.f); };
+    draw();
+    if (!window.ResizeObserver) return;
+    const ro = new ResizeObserver(() => { if (b.clientWidth !== W0) draw(); else setF(st.current.f); }); ro.observe(b);
+    return () => ro.disconnect();
+  }, []);
+  /* khuất khỏi màn hình thì dừng sóng cho nhẹ máy */
+  useEffect(() => {
+    const b = box.current; if (!b || !window.IntersectionObserver) return;
+    const o = new IntersectionObserver(es => es.forEach(e => b.classList.toggle('zh-off', !e.isIntersecting))); o.observe(b);
+    return () => o.disconnect();
+  }, []);
+  const run = (to, ms, end) => {
+    const s = st.current, a = s.f, t0 = performance.now(); cancelAnimationFrame(s.raf);
+    const step = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / ms)); setF(a + (to - a) * (1 - Math.pow(1 - k, 3))); if (k < 1) s.raf = requestAnimationFrame(step); else if (end) end(); };
+    s.raf = requestAnimationFrame(step);
+  };
+  const away = () => run(0, 620, () => { setDone(null); setPhase(''); });
+  const fire = () => {
+    const s = st.current, c = ckR.current; s.on = false; cancelAnimationFrame(s.raf); setF(1); setPhase('wait'); zvVib([12, 60, 18]);
+    try { if (c.inShiftNow) c.checkOut(); else c.checkIn(); } catch (e) { console.log('[giữ-chấm-công] lỗi', e && e.message); away(); }
+  };
+  const loop = (t) => {
+    const s = st.current; if (!s.on) return;
+    const k = Math.min(1, Math.max(0, (t - s.t0) / ZV_HOLD)); setF(k);
+    if (s.tk < 1 && k > .34) { s.tk = 1; zvVib(6); } else if (s.tk < 2 && k > .67) { s.tk = 2; zvVib(8); }
+    if (k >= 1) return fire();
+    s.raf = requestAnimationFrame(loop);
+  };
+  const down = (e) => {
+    const s = st.current, c = ckR.current;
+    if (s.on || s.ph === 'wait' || s.ph === 'done' || c.busy) return;
+    if (e && e.button > 0) return;
+    const no = !c.inShiftNow && (c.elLock || !c.shift);
+    if (no) {
+      if (btn.current && btn.current.animate) btn.current.animate([{ transform: 'none' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(-3px)' }, { transform: 'none' }], { duration: 340, easing: 'ease-out' });
+      zvVib(10);
+      if (c.elLock) { c.toast('Cần hoàn thành bài học bắt buộc trước khi vào ca'); go('sop'); } else c.checkIn();
+      return;
+    }
+    if (e && e.pointerId != null && btn.current) { try { btn.current.setPointerCapture(e.pointerId); } catch (_) {} }
+    cancelAnimationFrame(s.raf); s.on = true; s.tk = 0; s.t0 = performance.now() - s.f * ZV_HOLD;
+    setShort(false); setPhase('on'); zvVib(4); s.raf = requestAnimationFrame(loop);
+  };
+  const up = (e) => {
+    const s = st.current; if (!s.on) return;
+    if (performance.now() - s.t0 >= ZV_HOLD) return fire();
+    s.on = false; away();
+    if (!e || e.type === 'pointerup' || e.type === 'keyup') setShort(true);
+  };
+  useEffect(() => { if (!short) return; const t = setTimeout(() => setShort(false), 2600); return () => clearTimeout(t); }, [short]);
+  /* zsCelebrate chuyển lời báo xong sang đây khi sóng đang đầy — khỏi bật thêm một thẻ mừng đè lên */
+  useEffect(() => {
+    const cel = (t, sub) => { if (st.current.ph !== 'wait') return false; setDone([t, sub || '']); setPhase('done'); setTimeout(away, sub ? 2000 : 1300); return true; };
+    window.__zvCel = cel;
+    return () => { if (window.__zvCel === cel) delete window.__zvCel; cancelAnimationFrame(st.current.raf); };
+  }, []);
+  /* Không còn đang lưu mà chưa có kết quả (ngoài vùng, đang hỏi lý do trễ, lỗi mạng) → rút sóng cho lời báo của app hiện ra */
+  useEffect(() => { if (ph !== 'wait' || ck.busy) return; const t = setTimeout(() => { if (st.current.ph === 'wait') away(); }, 700); return () => clearTimeout(t); }, [ph, ck.busy]);
+  useEffect(() => { if (ph !== 'wait') return; const t = setTimeout(() => { if (st.current.ph === 'wait') away(); }, 14000); return () => clearTimeout(t); }, [ph]);
+  const bind = {
+    ref: btn, onPointerDown: down, onPointerUp: up, onPointerCancel: up, onLostPointerCapture: up, onContextMenu: (e) => e.preventDefault(),
+    onKeyDown: (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); down(); } },
+    onKeyUp: (e) => { if (e.key === ' ' || e.key === 'Enter') up(e); }, onBlur: () => up({ type: 'blur' }),
+  };
+  return { ph, done, short, box, btn, lay, bind };
+}
+/* Chữ hiện giữa sóng khi giữ */
+const ZvHoldMsg = ({ h, out, sub }) => (
+  <div className="zh-run" aria-live="polite">
+    <b>{h.ph === 'done' && h.done ? h.done[0] : h.ph === 'wait' ? 'Đang lưu' : out ? 'Đang ra ca' : 'Đang vào ca'}</b>
+    <small>{h.ph === 'done' && h.done ? (h.done[1] || sub) : h.ph === 'wait' ? 'Xác minh vị trí, chờ một chút' : 'Giữ tới khi sóng đầy'}</small>
+  </div>
+);
+/* Một dòng nói rõ đang ở trong hay ngoài vùng chấm công, cùng điều kiện với useCheckin */
+const zvGps = (ck) => {
+  const { br, dist, inGeo, onWifi, hasPin, limit, locating, geoErr, gpsRequired } = ck;
+  if (locating) return { t: 'Đang định vị', c: 'z-w' };
+  if (onWifi) return { t: 'Đang dùng Wi-Fi quán', c: 'z-ok' };
+  if (dist != null) return inGeo ? { t: 'Trong vùng, cách quán ' + zvM(dist), c: 'z-ok' } : { t: 'Ngoài vùng, cách quán ' + zvM(dist), c: 'z-no', re: 1 };
+  if (!gpsRequired) return { t: branchOf(br.id || ck.bid).name, c: 'z-ok' };
+  if (geoErr) return { t: geoErr === 'denied' ? 'Chưa cho phép định vị' : 'Chưa lấy được vị trí', c: 'z-no', re: 1 };
+  if (!hasPin) return { t: 'Quán chưa có toạ độ', c: '' };
+  return { t: 'Chạm để kiểm tra vị trí', c: '' };
+};
+
+/* Nửa trên trang chủ điện thoại: đồng hồ lớn, lịch tuần, sóng giữ để vào ca, 4 con số nhỏ */
+function ZvHero({ d, ck, badge, onMap, holdRef }) {
+  const { user, go, now, cur, mine, weekBars, weekMins, workDays, std, onTime, joinedDays, logo } = d;
+  const inShift = ck.inShiftNow, t0 = inShift ? new Date(ck.myAtt.inAt) : null;
+  const h = useZvHold({ ck, go, top: (H) => H < 720 ? .5 : .55, gap: .27, amp: 1 });
+  if (holdRef) holdRef.current = h.btn.current;
+  const [pop, setPop] = useState(false);
+  useEffect(() => { if (!pop) return; const f = (e) => { if (!e.target.closest('.zh-ln')) setPop(false); }; document.addEventListener('pointerdown', f); return () => document.removeEventListener('pointerdown', f); }, [pop]);
+  useEffect(() => { if (h.ph) setPop(false); }, [h.ph]);
+  /* Đáy màn hình còn nằm trong sóng → thanh menu dưới đổi sang chữ trắng, nền trong */
+  useEffect(() => {
+    const b = h.box.current, r = document.documentElement; if (!b || !window.IntersectionObserver) return;
+    const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) r.dataset.zsea = '1'; else delete r.dataset.zsea; }), { rootMargin: '-94% 0px 0px 0px' });
+    o.observe(b);
+    return () => { o.disconnect(); delete r.dataset.zsea; };
+  }, []);
+  const sh = ck.shift, mins = inShift ? Math.max(0, Math.floor((now - t0) / 60000)) : 0;
+  const m = !inShift && cur && sh && cur.shift.id === sh.id ? Math.round((cur.st - now) / 60000) : null;
+  const line = inShift ? <>Đã làm <b>{Math.floor(mins / 60)}h{pad(mins % 60)}</b>{cur ? ', ra ca lúc ' + zvHm(cur.en) : ''}</>
+    : sh ? <>{zvCa(sh)} {sh.start} – {sh.end}{m > 0 && m < 720 ? <>, còn <b>{zvLeft(m)}</b></> : m != null && m < 0 ? <>, <b className="z-late">trễ {zvLeft(-m)}</b></> : null}</>
+    : mine.length ? 'Đã xong ' + mine.length + ' ca hôm nay' : 'Hôm nay bạn không có ca nào';
+  const g = zvGps(ck), hint = h.short ? 'Giữ lâu hơn một chút, tới khi sóng đầy' : g.t + (g.re ? '. Chạm để định vị lại' : '');
+  const opts = inShift ? [] : ck.options;
+  const mx = Math.max(1, ...weekBars.map(b => b.m));
+  const act = inShift ? 'Giữ để ra ca' : sh ? 'Giữ để vào ca' : mine.length ? 'Hết ca hôm nay' : 'Hôm nay nghỉ';
+  return (
+    <div ref={h.box} className={'zh' + (h.ph ? ' zh-' + h.ph : '')}>
+      <ZvSea lay={h.lay} />
+      <div className="zh-top">
+        <header className="zh-hd">
+          <span className="zh-lg"><img src={logo.src} alt={logo.name} /></span>
+          <button type="button" className="zh-who" onClick={() => go('profile')}><small>Chào buổi {zvBuoi(now.getHours())}</small><b>{d.first}</b></button>
+          <button type="button" className="zh-bell" aria-label="Thông báo" onClick={() => d.setBell && d.setBell(v => !v)}><ZI k="bel" />{badge > 0 && <i />}</button>
+          <button type="button" className="zh-av" aria-label="Hồ sơ của tôi" onClick={() => go('profile')}><ZvFace user={user} /></button>
+        </header>
+        <div className="zh-ck">{zvHm(now)}</div>
+        <div className="zh-ln">
+          <button type="button" aria-expanded={pop} onClick={() => setPop(v => !v)}><span>{line}</span><ZI k="arr" /></button>
+          <div className={'zh-pop' + (pop ? ' z-on' : '')}>
+            {opts.slice(0, 8).map(o => { const on = sh && o.shift.id === sh.id; return (
+              <button key={o.shift.id + (o.branchId || '')} type="button" className={on ? 'z-on' : ''} onClick={() => { if (!on) ck.pickShift(o.shift.id); setPop(false); }}>
+                <small>{o.shift.start}</small><b>{zvCa(o.shift)}{o.branchId && o.branchId !== user.branches[0] ? ', ' + branchOf(o.branchId).name : ''}</b>{on ? <ZI k="chk" /> : <em>{o.shift.end}</em>}
+              </button>); })}
+            <button type="button" className="z-map" onClick={onMap}><ZI k="pin" /><b>Xin đi trễ, chấm ngoài vùng</b><ZI k="arr" /></button>
+          </div>
+        </div>
+        <button type="button" className="zh-wk" aria-label="Lịch ca tuần này" onClick={() => go('shifts')}>
+          {weekBars.map(b => { const s = b.shifts[0]; return (
+            <span key={b.k} className={(b.today ? 'z-dy' : '') + (s ? '' : ' z-of')}><small>{b.wd}</small><b>{+b.k.slice(8)}</b><small>{s ? s.shift.start : 'nghỉ'}{b.shifts.length > 1 ? '+' : ''}</small></span>); })}
+        </button>
+      </div>
+      <button type="button" className="zh-hold" aria-label={act + '. ' + hint} {...h.bind}><b>{act}</b></button>
+      <div className="zh-bot">
+        <button type="button" className={'zh-gps ' + g.c} onClick={() => !ck.locating && ck.relocate()}><i />{hint}</button>
+        <div className="zh-mi">
+          <button type="button" onClick={() => go('attendance')}><span className="z-t">{Array.from({ length: 9 }, (_, i) => <i key={i} className={i < Math.round(workDays / std * 9) ? 'z-on' : ''} />)}</span><b>{workDays}/{std}</b><small>ngày công</small></button>
+          <button type="button" onClick={() => go('shifts')}><span className="z-b">{weekBars.map(b => <i key={b.k} className={b.today ? 'z-on' : ''} style={{ height: Math.max(12, b.m / mx * 100) + '%' }} />)}</span><b>{zvNum(weekMins / 60)} giờ</b><small>tuần này</small></button>
+          <button type="button" onClick={() => go('attendance')}><span className="z-l"><i style={{ width: (onTime == null ? 0 : onTime) + '%' }} /></span><b>{onTime == null ? '—' : onTime + '%'}</b><small>đúng giờ</small></button>
+          <button type="button" onClick={() => go('profile')}><span className="z-d">{Array.from({ length: 16 }, (_, i) => <i key={i} className={joinedDays != null && i < Math.min(16, Math.max(1, Math.round((joinedDays % 365) / 365 * 16))) ? 'z-on' : ''} />)}</span><b>{joinedDays == null ? '—' : joinedDays.toLocaleString('vi-VN')}</b><small>ngày gắn bó</small></button>
+        </div>
+      </div>
+      <ZvHoldMsg h={h} out={inShift} sub={zvHm(now) + ', ' + ck.br.name} />
+    </div>
+  );
+}
+
 function PhoneHome({ onCheckin }) {
   const d = useZvHome();
   /* Chấm công ngay trên trang chủ: cùng một logic với màn bản đồ (useCheckin) */
   const ck = useCheckin();
   const { user, go, logout, now, tk, cur, mine, items, badgeBy, bellItems, logo, posName, brName, att, cfg } = d;
-  const inShift = ck.inShiftNow, inAt = inShift ? new Date(ck.myAtt.inAt) : null;
   const [all, setAll] = useState(false);
   const [q, setQ] = useState('');
   const [ani, setAni] = useState(false);
@@ -11403,45 +11890,7 @@ function PhoneHome({ onCheckin }) {
 
   /* ---- Đầu trang ---- */
   const { workDays, std, onTime, joinedDays, myVou, monthRecs, lateRecs, monthMins, rate, pay, mo, weekBars } = d;
-  const chips = [];
-  if (joinedDays != null) chips.push(<span key="j" className="z-fl"><ZI k="hrt" /><b>{joinedDays.toLocaleString('vi-VN')}</b> ngày gắn bó</span>);
-  if (onTime != null) chips.push(<button key="o" className="z-fl" onClick={() => go('attendance')}><ZI k="str" /><b>{onTime}%</b> đúng giờ</button>);
-  if (myVou.length && d.allow.includes('vouchers')) chips.push(<button key="v" onClick={() => go('vouchers')}><ZI k="tic" /><b>{myVou.length}</b> voucher</button>);
-  if (lateRecs.length) chips.push(<button key="l" onClick={() => go('attendance')}><ZI k="flg" />Trễ <b>{lateRecs.length}</b> lần tháng này</button>);
-
-  /* ---- Thẻ đồng hồ ---- */
-  let chip = null;
-  if (inShift) chip = <span className="z-k7-ch z-on">trong ca</span>;
-  else if (cur) {
-    const m = Math.round((cur.st - now) / 60000);
-    chip = m > 0 ? <span className="z-k7-ch">còn {m >= 60 ? Math.floor(m / 60) + 'h' + pad(m % 60) : m + '′'}</span>
-      : m === 0 ? <span className="z-k7-ch">đến giờ</span>
-      : <span className="z-k7-ch z-late">trễ {zvLeft(-m)}</span>;
-  }
-  const subLine = cur ? zvCa(cur.shift) + ' · ' + cur.shift.start + ' – ' + cur.shift.end + ' · ' + branchOf(cur.branchId).name
-    : mine.length ? 'Đã xong ' + mine.length + ' ca hôm nay' : 'Hôm nay bạn không có ca nào';
-  /* lịch tuần này dưới đồng hồ */
-  const wkShifts = weekBars.reduce((a, b) => a + b.shifts.length, 0);
-
-  /* ---- Ô giữ để vào / ra ca ---- */
-  const holdT = useRef(null), ckRef = useRef(null);
-  const holdEnd = () => { clearTimeout(holdT.current); holdT.current = null; if (ckRef.current) ckRef.current.classList.remove('z-hd'); };
-  const holdStart = (e) => {
-    if (e.button != null && e.button !== 0) return;
-    ckRef.current.classList.add('z-hd');
-    clearTimeout(holdT.current);
-    holdT.current = setTimeout(() => { holdT.current = null; try { navigator.vibrate && navigator.vibrate([12, 60, 18]); } catch (_) {} doCk(); }, 1000);
-  };
-  /* Giữ đủ 1 giây: vào / ra ca ngay tại đây — xác minh Wi-Fi/GPS, hỏi lý do đi trễ y như màn bản đồ */
-  const doCk = () => {
-    if (ck.busy) return;
-    if (ck.inShiftNow) return ck.checkOut();
-    if (ck.elLock) { ck.toast('Cần hoàn thành bài học bắt buộc trước khi vào ca'); return go('sop'); }
-    ck.checkIn();
-  };
-  useEffect(() => () => clearTimeout(holdT.current), []);
-  const pr = inShift && cur ? Math.min(1, Math.max(0, (now - Math.max(+cur.st, +inAt)) / (cur.en - Math.max(+cur.st, +inAt)))) : 0;
-  const el = inShift ? Math.max(0, Math.floor((now - inAt) / 1000)) : 0;
+  const holdRef = useRef(null);
 
   /* ---- Thời tiết chi nhánh (chi nhánh của ca đang / sắp làm) ---- */
   const br = ck.br;
@@ -11450,7 +11899,7 @@ function PhoneHome({ onCheckin }) {
 
   /* ---- Hôm nay: ca của tôi + đầu việc checklist có giờ + việc đang chờ ---- */
   /* Dòng Vào ca / Ra ca: cuộn lên ô giữ vào ca (không mở trang khác) */
-  const toTile = () => { window.scrollTo({ top: 0, behavior: 'smooth' }); const el = ckRef.current; if (el) { el.classList.remove('z-ping'); void el.offsetWidth; el.classList.add('z-ping'); } };
+  const toTile = () => { window.scrollTo({ top: 0, behavior: 'smooth' }); const el = holdRef.current; if (el) { el.classList.remove('z-ping'); void el.offsetWidth; el.classList.add('z-ping'); } };
   const rows = [];
   /* Ca đã bấm vào rồi thì bỏ dòng Vào ca; ca đã ra rồi thì bỏ luôn dòng Ra ca */
   const recOf = (x) => Object.entries(myAtt).filter(([rk, r]) => (rk === tk || rk.startsWith(tk + '~')) && r && r.inAt && r.shift === x.shift.id).map(([, r]) => r);
@@ -11467,8 +11916,6 @@ function PhoneHome({ onCheckin }) {
   });
   rows.sort((a, b) => a.at - b.at);
   const nx = rows.findIndex(r => r.at > now);
-  const nxRow = nx >= 0 ? rows[nx] : null;
-  const nxMin = nxRow ? Math.max(0, Math.round((nxRow.at - now) / 60000)) : 0;
   bellItems.forEach((b, i) => rows.push({ k: 'b' + i, t: typeof b.n === 'number' ? b.n + ' việc' : 'Chờ', b: b.title, s: b.desc, act: () => go(b.page) }));
   const more = Math.max(0, rows.length - 3);
 
@@ -11480,7 +11927,7 @@ function PhoneHome({ onCheckin }) {
   const wk = []; mDays.forEach(x => { const i = Math.floor((x.d - 1 + lead) / 7); wk[i] = (wk[i] || 0) + x.h; });
   const wkShown = wk.map(v => v || 0).filter((_, i) => i * 7 - lead < td);
   const wkMx = Math.max(...wkShown, 1);
-  const C17 = 2 * Math.PI * 17, C27 = 2 * Math.PI * 27;
+  const C17 = 2 * Math.PI * 17;
   const pm = phMoney(pay);
 
   /* ---- Hành trình ---- */
@@ -11497,66 +11944,38 @@ function PhoneHome({ onCheckin }) {
   /* ---- Chức năng ---- */
   const qq = zvFold(q.trim());
   const list = items.filter(n => n.k !== 'home');
+  /* Hay dùng: mục đang có việc chờ lên trước, còn lại theo thứ tự nhân viên hay mở */
+  const quick = [...list].map(n => { const i = ZV_QUICK.indexOf(n.k); return { n, w: (badgeBy[n.k] > 0 ? 0 : 100) + (i < 0 ? 60 : i) }; })
+    .sort((a, b) => a.w - b.w).slice(0, 8).map(x => x.n);
   const shownG = qq ? groups.filter(g => list.some(n => n.g === g && (zvFold(n.l).includes(qq) || zvFold(g).includes(qq)))) : [grp];
   const pickG = (g) => { setQ(''); setGrp(g); };
   const askOut = async () => { if (await zsAsk('Đăng xuất khỏi Hí Hế?')) logout(); };
 
   return (
-    <div className="zv zv-home zv-ph z-v61">
+    <div className="zv zv-home zv-ph z-v61 z-v7">
       <div className="z-h20 z-h26 z-h28 z-h57">
-        <header className="z-k11-hd">
-          <button className="z-b31-av z-k11-av" aria-label="Hồ sơ của tôi" onClick={() => go('profile')}>
-            <ZvRing r={27} cls="z-hc-rg" p={ani ? workDays / std : 0} />
-            <ZvFace user={user} />
-            <em><ZI k="str" /></em>
-          </button>
-          <div className="z-k11-who">
-            <small>{ZV_DOW[now.getDay()]}, {now.getDate()} tháng {now.getMonth() + 1}</small>
-            <h1>Chào buổi {zvBuoi(now.getHours())}, <b>{d.first}</b></h1>
-            <p><ZI k="idc" /><span>{posName} · {brName}</span></p>
-          </div>
-          <button className="z-k11-bl" aria-label="Thông báo" onClick={() => d.setBell && d.setBell(v => !v)}><ZI k="bel" />{badge > 0 && <em />}</button>
-        </header>
-        {chips.length > 0 && <div className="z-k11-ch">{chips}</div>}
+        <ZvHero d={d} ck={ck} badge={badge} onMap={onCheckin} holdRef={holdRef} />
 
-        <section className="z-k7">
-          <div className="z-k7-t">
-            <div>
-              <div className="z-k7-big"><b className="z-k7-clk">{zvHm(now)}<small>:{pad(now.getSeconds())}</small></b>{chip}</div>
-              <small>{subLine}</small>
-            </div>
-            <span className="z-k7-lg"><span className="z-bl"><img src={logo.src} alt={logo.name} /></span></span>
+        <section className="zh-ap" aria-label="Hay dùng">
+          {quick.map(n => (
+            <button key={n.k} type="button" onClick={() => go(n.k)}><i><ZI k={ZV_IC[n.k]} />{badgeBy[n.k] > 0 && <em>{badgeBy[n.k] > 99 ? '99+' : badgeBy[n.k]}</em>}</i><span>{NAV_SHORT[n.l] || n.l}</span></button>
+          ))}
+        </section>
+
+        <section className={'z-td' + (all ? ' z-all' : '')}>
+          <div className="z-td-h"><h2>Hôm nay</h2>{d.allow.includes('checklist') && <a onClick={() => go('checklist')}>Checklist ›</a>}</div>
+          <div className="z-td-c">
+            {rows.length ? rows.map((r, i) => (
+              <button key={r.k} className={'z-td-r' + (i === nx ? ' z-now' : '') + (i > 2 ? ' z-mr' : '')} onClick={r.act}>
+                <span className="z-t">{r.t}</span><i /><span className="z-x"><b>{r.b}</b><small>{r.s}</small></span>
+              </button>
+            )) : <div className="z-empty">Hôm nay không có ca hay việc nào đang chờ bạn.</div>}
+            {more > 0 && <button className="z-td-mo" onClick={() => setAll(v => !v)}><span>{all ? 'Thu gọn' : 'Xem cả ngày · ' + more + ' việc nữa'}</span></button>}
           </div>
-          <div className="z-k7-wk" role="button" aria-label="Lịch ca tuần này" onClick={() => go('shifts')}>
-            {weekBars.map(b => {
-              const s = b.shifts[0], more = b.shifts.length - 1;
-              return (
-                <span key={b.k} className={(b.today ? 'z-on' : '') + (s ? '' : ' z-off') + (b.past && b.m > 0 ? ' z-ok' : '')}
-                  title={s ? b.shifts.map(x => zvCa(x.shift) + ' ' + x.shift.start + '–' + x.shift.end).join(', ') : 'Nghỉ'}>
-                  <small>{b.wd}</small><b>{+b.k.slice(8)}</b>
-                  {s ? <em>{s.shift.start}<br />{s.shift.end}</em> : <em>Nghỉ</em>}
-                  {more > 0 ? <u>+{more} ca</u> : <i />}
-                </span>
-              );
-            })}
-          </div>
-          <div className="z-k7-cap"><span>Lịch tuần này · <b>{wkShifts}</b> ca</span><span>Đã làm <b>{zvNum(d.weekMins / 60)}</b> / {zvNum(d.weekPlan / 60)} giờ</span></div>
-          <div className="z-k7-tl">
-            <button ref={ckRef} className={'z-k7-x z-k7-dk' + (inShift ? ' z-in' : '') + (ck.busy ? ' z-hd' : '')} style={{ '--lv': inShift ? Math.max(.16, pr).toFixed(3) : 0 }}
-              aria-label={inShift ? 'Giữ để ra ca' : 'Giữ để vào ca'}
-              onPointerDown={holdStart} onPointerUp={holdEnd} onPointerLeave={holdEnd} onPointerCancel={holdEnd}
-              onContextMenu={e => e.preventDefault()}
-              onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onCheckin(); } }}>
-              <span className="z-k7-sea" aria-hidden="true"><i className="z-c" /><i className="z-b" /><i className="z-a" /></span>
-              <span className="z-k7-tt"><span className="z-k7-sq"><ZI k={inShift ? 'chk' : 'arr'} /></span><em>{inShift ? 'giữ để ra ca' : 'giữ 1 giây'}</em></span>
-              {ck.busy ? <><b>{inShift ? 'Ra ca' : 'Vào ca'}</b><small>Đang xác minh vị trí…</small></>
-                : inShift
-                ? <><b>{Math.floor(el / 3600)}:{pad(Math.floor(el / 60) % 60)}:{pad(el % 60)}</b><small>{cur ? Math.round(pr * 100) + '% ca · ra ' + zvHm(cur.en) : 'vào lúc ' + zvHm(inAt)}</small></>
-                : <><b>Vào ca</b><small>{cur ? zvCa(cur.shift) + ' · ' + cur.shift.start + ' – ' + cur.shift.end : 'Mở màn chấm công'}</small></>}
-            </button>
-            <ZvMiniMap ck={ck} />
-          </div>
-          <div className="z-k7-tl">
+        </section>
+
+        <div className="zh-tl">
+          <ZvMiniMap ck={ck} />
             <div className={'z-k7-x z-k10-wx' + (isDay ? '' : ' z-nt')} aria-label="Thời tiết">
               <span className="z-k10-lb">{br.name}</span>
               {wx ? <>
@@ -11566,18 +11985,8 @@ function PhoneHome({ onCheckin }) {
                   <span key={x[0]}><small>{pad(hh)}</small><ZvWxI k={zvWxk(x[2], hh >= 6 && hh < 18)} /><b>{Math.round(x[1])}°</b></span>); })}</span>
               </> : <p className="z-k10-na">{wx === false ? 'Chưa tải được thời tiết' : 'Đang tải thời tiết…'}</p>}
             </div>
-            <button className="z-k7-x z-k10-nx" aria-label="Việc tiếp theo" onClick={() => nxRow ? nxRow.act() : (d.allow.includes('checklist') ? go('checklist') : go('shifts'))}>
-              <span className="z-k10-lb">Tiếp theo</span>
-              <span className="z-k10-rg">
-                <svg viewBox="0 0 64 64"><circle className="z-tr" cx="32" cy="32" r="27" /><circle className="z-ar" cx="32" cy="32" r="27" strokeDasharray={C27.toFixed(1)} strokeDashoffset={(ani ? (nxRow ? Math.min(1, nxMin / 60) : 0) * C27 : C27).toFixed(1)} /></svg>
-                {nxRow ? <><b>{nxMin > 99 ? Math.floor(nxMin / 60) + 'h' : nxMin}</b><small>{nxMin > 99 ? 'nữa' : 'phút'}</small></> : <b><ZI k="chk" /></b>}
-              </span>
-              <span className="z-k10-nt">{nxRow ? <><b>{nxRow.b}</b><small>{nxRow.t} · {nxRow.s}</small></> : <><b>Hết việc có giờ</b><small>Hôm nay không còn việc nào</small></>}</span>
-            </button>
-          </div>
-          {/* Việc ít dùng (chọn ca khác, xin đi trễ, chấm công ngoài vùng) vẫn ở màn bản đồ đầy đủ */}
-          <button className="z-k7-more" onClick={onCheckin}><ZI k="pin" />Chọn ca khác · xin đi trễ · ngoài vùng<ZI k="arr" /></button>
-        </section>
+        </div>
+        {d.myVou.length > 0 && d.allow.includes('vouchers') && <button className="zh-row" onClick={() => go('vouchers')}><ZI k="tic" /><span>Bạn có {d.myVou.length} voucher còn hạn</span><ZI k="arr" /></button>}
 
         <div className="z-td-h z-w31"><h2>Tháng {Mo + 1} của bạn</h2>{d.allow.includes('payroll') && <a onClick={() => go('payroll')}>Kỳ lương ›</a>}</div>
         <button className="z-k11-m" onClick={() => go('attendance')}>
@@ -11630,17 +12039,6 @@ function PhoneHome({ onCheckin }) {
           </div>
         )}
 
-        <section className={'z-td' + (all ? ' z-all' : '')}>
-          <div className="z-td-h"><h2>Hôm nay</h2>{d.allow.includes('checklist') && <a onClick={() => go('checklist')}>Checklist ›</a>}</div>
-          <div className="z-td-c">
-            {rows.length ? rows.map((r, i) => (
-              <button key={r.k} className={'z-td-r' + (i === nx ? ' z-now' : '') + (i > 2 ? ' z-mr' : '')} onClick={r.act}>
-                <span className="z-t">{r.t}</span><i /><span className="z-x"><b>{r.b}</b><small>{r.s}</small></span>
-              </button>
-            )) : <div className="z-empty">Hôm nay không có ca hay việc nào đang chờ bạn.</div>}
-            {more > 0 && <button className="z-td-mo" onClick={() => setAll(v => !v)}><span>{all ? 'Thu gọn' : 'Xem cả ngày · ' + more + ' việc nữa'}</span></button>}
-          </div>
-        </section>
 
         <section className="z-fn26" id="allh">
           <div className="z-td-h"><h2>Chức năng</h2><span className="z-cnt">{list.length} mục theo quyền</span></div>
@@ -11699,11 +12097,10 @@ function WebHome({ onCheckin }) {
   const [acc, setAcc] = useState({ 0: 1 });
   const [wk, setWk] = useState(0);
   const wx = useZvWeather(branchOf(d.bid));
-  const ck = useRef(null), tm = useRef(null);
-
-  /* ---- Giữ để vào / ra ca (giữ ~1 giây, bấm nhầm không tính) rồi mở màn xác minh ---- */
-  const hold = (e) => { e.preventDefault(); ck.current.classList.add('z-hold'); tm.current = setTimeout(() => { ck.current && ck.current.classList.remove('z-hold'); onCheckin(); }, 900); };
-  const stop = () => { clearTimeout(tm.current); ck.current && ck.current.classList.remove('z-hold'); };
+  const ck = useCheckin();
+  const h = useZvHold({ ck, go, top: .56, gap: .3, amp: .5 });
+  const gps = zvGps(ck);
+  const ckAct = inShift ? 'Giữ để ra ca' : ck.shift ? 'Giữ để vào ca' : d.mine.length ? 'Hết ca hôm nay' : 'Hôm nay nghỉ';
 
   const ckPct = d.ckItems.length ? Math.round(d.ckDone / d.ckItems.length * 100) : null;
   const wdPct = Math.min(100, Math.round(workDays / std * 100));
@@ -11737,9 +12134,6 @@ function WebHome({ onCheckin }) {
   };
 
   const groups = NAV_GROUPS.filter(g => items.some(i => i.g === g));
-  const hrsL = cur ? (() => { const a = new Date(cur.st), out = []; const n = Math.max(1, Math.round((cur.en - cur.st) / 3600e3)); const step = Math.ceil(n / 5);
-    for (let i = 0; i <= n; i += step) { const x = new Date(a.getTime() + i * 3600e3); out.push(pad(x.getHours()) + (x.getMinutes() ? ':' + pad(x.getMinutes()) : 'h')); } return out; })() : [];
-  const ckF = inShift && cur ? Math.max(2, Math.min(100, (now - cur.st) / (cur.en - cur.st) * 100)) : 0;
   const untilM = cur ? Math.round((cur.st - now) / 60000) : null;
   const mt = d.mates(cur);
   const wet = wx && (wx.hr[0][3] >= 50 || (wx.code >= 51 && wx.code <= 82) || wx.code >= 95);
@@ -11793,26 +12187,20 @@ function WebHome({ onCheckin }) {
           </div>
         </div>
 
-        <div className="z-wc z-wci">
-          <div className="z-ck" ref={ck}>
-            <div className="z-ck-top">
-              <div><span className="z-ck-lb">{inShift ? 'Đã làm trong ca' : 'Bây giờ'}</span>
-                <b className="z-ck-t">{inShift ? Math.floor(elapsedS / 3600) + ':' + pad(Math.floor(elapsedS / 60) % 60) : zvHm(now)}<i className="z-sec">{pad(inShift ? elapsedS % 60 : now.getSeconds())}</i></b>
-                <div className="z-ck-sh">{cur ? zvCa(cur.shift) + ' · ' + posName + ' · ' + cur.shift.start + ' – ' + cur.shift.end : 'Hôm nay không có ca được xếp'}</div></div>
-              {cur && <span className="z-ck-cd">{inShift ? 'Đang trong ca' : untilM > 0 ? 'còn ' + zvLeft(untilM) : 'trễ ' + zvLeft(-untilM)}</span>}
-            </div>
-            {cur && <div className="z-ck-tl"><div className="z-ck-tr"><i className="z-ck-f" style={{ width: ckF + '%' }} /><i className="z-ck-now" style={{ left: ckF + '%' }} /></div>
-              <div className="z-ck-hr">{hrsL.map((x, i) => <span key={i}>{x}</span>)}</div></div>}
-            <div className="z-ck-ok">
-              <span><ZI k="pin" />{branchOf(d.bid).name}</span>
-              {mt.length > 0 && <span><ZI k="usz" />Cùng ca: {mt.slice(0, 2).join(', ')}{mt.length > 2 ? ' +' + (mt.length - 2) : ''}</span>}
-            </div>
-            <button className="z-ck-go" onPointerDown={hold} onPointerUp={stop} onPointerLeave={stop} onPointerCancel={stop}
-              onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onCheckin(); } }}>
-              <i className="z-ck-fill" /><span className="z-ck-ic"><ZI k="arr" /></span>
-              <span className="z-ck-tx"><b>{inShift ? 'Giữ để ra ca' : 'Giữ để vào ca'}</b><small>Nhấn giữ 1 giây · xác minh vị trí</small></span>
-            </button>
+        <div ref={h.box} className={'z-wc zh zh-w' + (h.ph ? ' zh-' + h.ph : '')}>
+          <ZvSea lay={h.lay} n={7} />
+          <div className="zh-top">
+            <div className="zh-wh"><span>{inShift ? 'Đã làm trong ca' : 'Bây giờ'}</span>{cur && <em className={!inShift && untilM < 0 ? 'z-late' : ''}>{inShift ? 'Ra ca ' + zvHm(cur.en) : untilM > 0 ? 'Còn ' + zvLeft(untilM) : untilM === 0 ? 'Đến giờ' : 'Trễ ' + zvLeft(-untilM)}</em>}</div>
+            <div className="zh-ck">{inShift ? Math.floor(elapsedS / 3600) + ':' + pad(Math.floor(elapsedS / 60) % 60) : zvHm(now)}<small>{pad(inShift ? elapsedS % 60 : now.getSeconds())}</small></div>
+            <p>{ck.shift ? zvCa(ck.shift) + ' ' + ck.shift.start + ' – ' + ck.shift.end + ', ' + ck.br.name : 'Hôm nay không có ca được xếp'}</p>
+            {mt.length > 0 && <p>Cùng ca với {mt.slice(0, 2).join(', ')}{mt.length > 2 ? ' và ' + (mt.length - 2) + ' bạn nữa' : ''}</p>}
           </div>
+          <button type="button" className="zh-hold" aria-label={ckAct + '. ' + gps.t} {...h.bind}><b>{ckAct}</b></button>
+          <div className="zh-bot">
+            <button type="button" className={'zh-gps ' + gps.c} onClick={() => !ck.locating && ck.relocate()}><i />{h.short ? 'Giữ lâu hơn một chút' : gps.t}</button>
+            <button type="button" className="zh-mp" onClick={onCheckin}>Bản đồ, đổi ca</button>
+          </div>
+          <ZvHoldMsg h={h} out={inShift} sub={zvHm(now) + ', ' + ck.br.name} />
         </div>
 
         <div className="z-wc z-wx" style={{ padding: 16 }}>
@@ -11910,7 +12298,10 @@ function WebHome({ onCheckin }) {
 /* ===================== WEB: THANH MENU VIÊN TRÊN CÙNG =====================
    Thay cột menu trái. Mỗi viên là một nhóm menu: chỉ biểu tượng, nhóm của trang đang mở nở ra có chữ;
    rê chuột xem tên nhóm; bấm mở bảng các trang trong nhóm. Chấm đỏ = nhóm có việc chờ. */
-function WebNav({ user, page, go, badgeBy = {}, badge, bell, setBell, bellItems, search }) {
+function WebNav({ user, page, go, badgeBy = {}, badge, bell, setBell, bellItems, search, onLogout, onReload, onMini, reloading }) {
+  const [me, setMe] = useState(false);
+  useEffect(() => { if (!me) return; const k = (e) => { if (e.key === 'Escape') setMe(false); }; document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k); }, [me]);
+  const act = (f) => () => { setMe(false); f(); };
   const { brand } = useApp();
   const logo = zvLogo(brand);
   const allow = roleOf(user.role).pages || [];
@@ -11968,28 +12359,34 @@ function WebNav({ user, page, go, badgeBy = {}, badge, bell, setBell, bellItems,
         <button className="z-wic" aria-label="Thông báo" onClick={() => setBell(v => !v)}><ZI k="bel" />{badge > 0 && <span className="z-d" />}</button>
         {bell && <BellPanel items={bellItems} go={go} onClose={() => setBell(false)} />}
       </span>
-      <button className="z-wav" aria-label="Hồ sơ của tôi" onClick={() => go('profile')}><ZvFace user={user} /></button>
+      <span className="z-wme">
+        <button className="z-wav" aria-label="Tài khoản" aria-expanded={me} onClick={() => setMe(v => !v)}><ZvFace user={user} /></button>
+        {me && <>
+          <div className="z-wdd-bg" onClick={() => setMe(false)} />
+          <div className="z-wmp">
+            <div className="z-wmh"><b>{user.name || user.code}</b><small>{roleOf(user.role).short}, {brN}</small></div>
+            {allow.includes('profile') && <button onClick={act(() => go('profile'))}><ZI k="usr" />Hồ sơ của tôi</button>}
+            <button onClick={act(onMini)}><ZI k="grd" />Báo cáo nhanh</button>
+            <button disabled={reloading} onClick={act(onReload)}><ZI k="rld" />{reloading ? 'Đang tải lại' : 'Tải lại bản mới nhất'}</button>
+            <button className="z-lo" onClick={act(onLogout)}><ZI k="out" />Đăng xuất</button>
+          </div>
+        </>}
+      </span>
     </header>
   );
 }
 
-/* ===================== ĐIỆN THOẠI: ĐẦU TRANG MÀU CHO TRANG CON =====================
-   Cùng khuôn với đầu trang Đặt phòng / Lương của bản demo: nút về, tên nhóm, chuông; dưới là tên
-   trang chữ lớn và dòng mô tả. */
-function MobHead({ page, go, badge, setBell }) {
-  const n = navOf(page), [title, sub] = TITLES[page] || [n.l, ''];
+/* ===================== ĐIỆN THOẠI: ĐẦU TRANG CON (trắng, gọn — 22/12/2026) =====================
+   Một hàng dính trên cùng: nút về, tên nhóm + tên trang, chuông, ảnh. Cao đúng --top-h để các thanh lọc
+   dính của từng trang dừng ngay bên dưới. */
+function MobHead({ page, go, badge, setBell, user }) {
+  const n = navOf(page), [title] = TITLES[page] || [n.l];
   return (
     <div className="zv z-mh">
-      <div className="z-band z-sm">
-        <ZvWaves />
-        <div className="z-top">
-          <button className="z-cb z-back" aria-label="Về trang chủ" onClick={() => go('home')}><ZI k="bck" /></button>
-          <h1>{n.g}</h1>
-          <button className="z-cb" aria-label="Thông báo" onClick={() => setBell(v => !v)}><ZI k="bel" />{badge > 0 && <span className="z-d" />}</button>
-        </div>
-        <div className="z-big z-mh-t">{title}</div>
-        {sub && <div className="z-sub2">{sub}</div>}
-      </div>
+      <button className="z-mb" aria-label="Về trang chủ" onClick={() => go('home')}><ZI k="bck" /></button>
+      <div className="z-mt"><small>{n.g}</small><h1>{title}</h1></div>
+      <button className="zh-bell" aria-label="Thông báo" onClick={() => setBell(v => !v)}><ZI k="bel" />{badge > 0 && <i />}</button>
+      <button className="zh-av" aria-label="Hồ sơ của tôi" onClick={() => go('profile')}><ZvFace user={user} /></button>
     </div>
   );
 }
@@ -12775,7 +13172,7 @@ function AttendanceView() {
       <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
         {canFix
           /* nowrap: 3 nút luôn nằm cùng 1 hàng với dữ liệu, không rớt xuống dòng làm cao gấp đôi */
-          ? <div style={{ display: 'flex', gap: 4, justifyContent: 'flex-end', flexWrap: 'nowrap' }}>
+          ? <div className="att-act" style={{ display: 'flex', gap: 4, justifyContent: 'flex-end', flexWrap: 'nowrap' }}>
               <button className="btn btn-o btn-sm" title="Sửa hoặc bổ sung giờ vào/ra của đúng ca này"
                 onClick={() => setFix({ emp: r.e || emp, recKey: r.rk || attKeyForShift(att, (r.e || emp).id, r.k, r.shiftId), k: r.k, shiftHint: r.shiftId, branchHint: r.branchId })}>
                 <Ic.edit size={13} /> Sửa công
@@ -47359,6 +47756,81 @@ const normCfg = (raw) => {
 
 /* ===================== ĐĂNG NHẬP ===================== */
 
+/* ---- Đăng nhập trên điện thoại: nền trắng + sóng (22/12/2026, theo ZSpace) ----
+   Đăng nhập xong App gỡ màn này ngay, nên sóng dâng nằm trên một lớp phủ riêng ngoài React: dâng đầy → chờ
+   app hiện → mờ đi. Quá 8 giây tự gỡ, không bao giờ che app; lớp phủ không chặn chạm. */
+const zvSeaIn = (box, top, gap) => {
+  if (document.querySelector('.zl-x')) return;
+  const x = document.createElement('div'), sea = box.querySelector('.zh-sea').cloneNode(true), tx = document.createElement('div');
+  x.className = 'zl-x'; x.setAttribute('role', 'status');
+  const lg = box.querySelector('.zl-lg'); if (lg) tx.appendChild(lg.cloneNode(true));
+  tx.insertAdjacentHTML('beforeend', '<b>Xin chào</b><span>Đang mở ứng dụng</span>');
+  x.append(sea, tx); document.body.appendChild(x);
+  const els = [...sea.children], H = x.clientHeight, t0 = Date.now(), ms = zvCalm() ? 1 : 1000;
+  zvSeaDraw(x, els); zvSeaPut(els, H, 0, top, gap);
+  const step = () => { const k = Math.min(1, (Date.now() - t0) / ms); zvSeaPut(els, H, 1 - Math.pow(1 - k, 3), top, gap); if (k < 1 && x.isConnected) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+  setTimeout(() => x.classList.add('z-day'), Math.min(ms, 420));
+  const iv = setInterval(() => {
+    const t = Date.now() - t0;
+    if (t < 1700 || (t < 8000 && document.querySelector('.boot'))) return;
+    clearInterval(iv); x.style.opacity = '0'; setTimeout(() => x.remove(), 480);
+  }, 100);
+};
+/* Sóng nằm yên ở nửa trái màn đăng nhập máy tính */
+function ZvSeaStill({ top = .62, gap = .24 }) {
+  const lay = useRef([]), me = useRef(null);
+  useLayoutEffect(() => {
+    const b = me.current.parentElement; let W0 = 0;
+    const put = () => { if (!b.clientHeight) return; if (b.clientWidth !== W0) { W0 = b.clientWidth; zvSeaDraw(b, lay.current, 1.2); } zvSeaPut(lay.current, b.clientHeight, 0, top, gap); };
+    put();
+    if (!window.ResizeObserver) return;
+    const ro = new ResizeObserver(put); ro.observe(b);
+    return () => ro.disconnect();
+  }, []);
+  return <div ref={me} style={{ display: 'contents' }}><ZvSea lay={lay} slow={24} /></div>;
+}
+function ZvLogin({ bd, mode, email, setEmail, pw, setPw, err, setErr, sent, caps, capsCheck, setCaps, busy, submit, reset }) {
+  const box = useRef(null), lay = useRef([]), btn = useRef(null), mk = useRef(null), at = useRef([.62, .24]);
+  const [eye, setEye] = useState(false);
+  const name = bd.appName || 'Hí Hế';
+  useLayoutEffect(() => {
+    const b = box.current; let W0 = 0;
+    const put = () => {
+      const H = b.clientHeight; if (!H) return;
+      const day = btn.current.offsetTop + btn.current.offsetHeight, top = Math.max(.6, (day + 46) / H);   /* sóng luôn nằm dưới nút, máy thấp cũng không đè ô nhập */
+      at.current = [top, Math.max(.1, 1 - top) * .62];
+      b.classList.toggle('z-low', H - day < 110);                 /* bàn phím đẩy màn thấp lại → ẩn dòng chân trang */
+      if (b.clientWidth !== W0) { W0 = b.clientWidth; zvSeaDraw(b, lay.current, .9); }
+      zvSeaPut(lay.current, H, 0, top, at.current[1]);
+    };
+    put();
+    const ro = window.ResizeObserver ? new ResizeObserver(put) : null; if (ro) ro.observe(b);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (b.isConnected) put(); });
+    return () => { if (ro) ro.disconnect(); if (auth && auth.currentUser) try { zvSeaIn(b, at.current[0], at.current[1]); } catch (e) { console.log('[đăng nhập] lớp sóng lỗi', e && e.message); } };
+  }, []);
+  const sai = !!err && !/máy chủ|mạng/i.test(err), eM = sai && !(email.trim() && !pw), pM = sai && !!email.trim();   /* lỗi mạng thì không tô đỏ ô nhập */
+  return (
+    <div className="zl" ref={box}>
+      <ZvSea lay={lay} slow={22} />
+      <form className="zl-f" noValidate onSubmit={e => { e.preventDefault(); if (!busy) submit(); }}>
+        <div className="zl-hd"><span className="zl-lg"><img src={bd.logo ? imgUrl(bd.logo) : '/logo-mark.png'} alt="" /></span><div><b>{name}</b><small>Dành cho nhân viên</small></div></div>
+        <h1>Chào bạn trở lại</h1>
+        <div className={'zl-i' + (eM ? ' z-sai' : '')}><label htmlFor="zl-em">Email</label>
+          <input id="zl-em" type="email" inputMode="email" autoComplete="username" autoCapitalize="none" enterKeyHint="next" placeholder="ten.ban@vinuong.vn" aria-invalid={eM} value={email}
+            onChange={e => { setEmail(e.target.value); setErr(''); }} onKeyDown={e => { capsCheck(e); if (e.key === 'Enter' && !pw) { e.preventDefault(); mk.current.focus(); } }} /></div>
+        <div className={'zl-i z-mk' + (pM ? ' z-sai' : '')}><label htmlFor="zl-mk">Mật khẩu</label>
+          <input id="zl-mk" ref={mk} type={eye ? 'text' : 'password'} autoComplete="current-password" autoCapitalize="none" enterKeyHint="go" aria-invalid={pM} value={pw}
+            onChange={e => { setPw(e.target.value); setErr(''); }} onKeyDown={capsCheck} onKeyUp={capsCheck} onBlur={() => setCaps(false)} />
+          <button type="button" className="zl-eye" aria-label={eye ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'} onClick={() => setEye(v => !v)}>{eye ? 'Ẩn' : 'Hiện'}</button></div>
+        <div className="zl-r"><p role="alert" className={!err && sent ? 'z-ok' : ''}>{err || sent || (caps ? 'Đang bật Caps Lock' : '')}</p><button type="button" onClick={reset}>Quên mật khẩu?</button></div>
+        <button ref={btn} type="submit" className="zl-go" disabled={busy} aria-busy={busy}>{busy ? 'Đang đăng nhập' : 'Đăng nhập'}</button>
+      </form>
+      <p className="zl-ft">{mode === 'cloud' ? 'Chưa có tài khoản? Hỏi quản lý cửa hàng' : 'Chưa kết nối được máy chủ, kiểm tra mạng rồi tải lại trang'}</p>
+    </div>
+  );
+}
+
 function Login({ mode, brand, toast }) {
   const bd = { ...DEFAULT_BRAND, ...(brand || {}) };
   const ov = Math.min(Math.max(bd.overlay == null ? 60 : bd.overlay, 0), 95) / 100;
@@ -47393,61 +47865,15 @@ function Login({ mode, brand, toast }) {
   const capsCheck = (e) => { if (e.getModifierState) setCaps(e.getModifierState('CapsLock')); };
   const onKey = (e) => { capsCheck(e); if (e.key === 'Enter') submit(); };
 
-  /* ---- Điện thoại 22/12/2026: màn chào + đăng nhập nền teal thẫm, logo trong vòng tròn trắng
-     (theo màn chào ZSpace 14/12, đổi sang màu Hí Hế). Web giữ màn hai cột cũ bên dưới. ---- */
-  const zglQ = () => !!(window.matchMedia && window.matchMedia('(max-width:760px)').matches);
-  const [mob, setMob] = useState(zglQ);
-  const [st, setSt] = useState(0);
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => { const r = () => setMob(zglQ()); window.addEventListener('resize', r); return () => window.removeEventListener('resize', r); }, []);
-  useEffect(() => {
-    if (!mob) return;
-    const t = setInterval(() => setNow(new Date()), 15000);
-    /* Nền + màu thanh hệ thống tối theo màn chào; rời màn (đăng nhập xong / sang web) thì trả lại nền sáng.
-       useAppIcon đọc lớp zgl-on nên lần chạy lại của nó cũng không tô trắng đè lên. */
-    const h = document.documentElement, tc = document.querySelector('meta[name="theme-color"]'), old = tc && tc.content;
-    h.classList.add('zgl-on'); if (tc) tc.content = '#0F2627';
-    return () => { clearInterval(t); h.classList.remove('zgl-on'); if (tc) tc.content = old && old !== '#0F2627' ? old : '#FFFFFF'; };
-  }, [mob]);
-  if (mob) {
-    const ZI = { cup: 'M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c-.8 1 .8 2 0 3M12 3.5c-.8 1 .8 2 0 3', arr: 'M5 12h14M13 6l6 6-6 6', back: 'M15 5l-7 7 7 7', mail: 'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM4 7l8 6 8-6', lock: 'M6 10.5h12a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19v-7A1.5 1.5 0 0 1 6 10.5zM8 10.5V8a4 4 0 0 1 8 0v2.5', eye: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', eyeX: 'M3 3l18 18M10.6 6.1A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-2.7 3.4M6.6 6.6A15.6 15.6 0 0 0 2.5 12S6 18 12 18a9 9 0 0 0 4.3-1.1' };
-    const Zi = ({ k }) => <svg viewBox="0 0 24 24"><path d={ZI[k]} /></svg>;
-    const logo = bd.logo ? imgUrl(bd.logo) : '/logo-mark.png';
-    return (
-      <div className={'zgl' + (st ? ' lg' : '')}>
-        <div className="zgl-deco"><b /><b /><svg viewBox="0 0 390 844" preserveAspectRatio="none">{['M-10 120C60 70 130 160 200 110S330 50 400 90', 'M-10 134C60 86 132 174 200 124S332 66 400 106', 'M-10 148C60 102 134 188 200 138S334 82 400 122', 'M-10 640C80 600 150 690 240 640S350 590 400 620', 'M-10 654C80 616 152 704 240 654S352 606 400 636', 'M-10 668C80 632 154 718 240 668S354 622 400 652'].map(d => <path key={d} d={d} />)}</svg></div>
-        {st === 1 && <button className="zgl-bk" aria-label="Quay lại" onClick={() => { setSt(0); setErr(''); setSent(''); }}><Zi k="back" /></button>}
-        <div className="zgl-logo"><span><img src={logo} alt={bd.appName || 'Hí Hế'} /></span></div>
-        {st === 0 ? (<>
-          <div className="zgl-art">
-            <div className="zgl-c c1"><small>BÂY GIỜ</small><b>{fmtTime(now)}</b><span>● {WD[now.getDay()]}, {pad(now.getDate())}/{pad(now.getMonth() + 1)}</span></div>
-            <div className="zgl-c c2"><div className="t"><span className="o"><Zi k="cup" /></span><em>mỗi ca</em></div><p>Chấm công<small>giữ 1 giây là xong</small></p></div>
-            <div className="zgl-c c3"><i>H</i><span>Lịch tuần này<small>ca làm · đổi ca · xin nghỉ</small></span></div>
-            <div className="zgl-st" aria-hidden="true"><svg viewBox="0 0 58 46"><path d="M17 44c-6-7 6-11 0-19s6-12 0-20" /><path d="M29 44c-6-7 6-11 0-19s6-12 0-20" /><path d="M41 44c-6-7 6-11 0-19s6-12 0-20" /></svg><i /></div>
-          </div>
-          <div className="zgl-hl"><h1>Vận hành <span>{bd.appName || 'Hí Hế'}</span><br />trong một chạm</h1><p>Chấm công, ca làm, công thức pha chế, lương — tất cả trên điện thoại.</p></div>
-          <button className="zgl-cta" onClick={() => setSt(1)}><svg className="s" viewBox="0 0 226 78" preserveAspectRatio="none"><path d="M0 78C14 78 18 70 20 56L24 26C27 10 38 0 56 0H170C188 0 199 10 202 26L206 56C208 70 212 78 226 78Z" /></svg><span>Bắt đầu<Zi k="arr" /></span></button>
-        </>) : (<>
-          <div className="zgl-ttl"><h2>Chào bạn trở lại</h2><p>Đăng nhập tài khoản nhân viên {bd.appName || 'Hí Hế'}</p></div>
-          <svg className="zgl-wv" viewBox="0 0 390 42" preserveAspectRatio="none"><path d="M0 42V24C64 0 126 2 196 20S326 42 390 8V42Z" /></svg>
-          <form className="zgl-sh" onSubmit={(e) => { e.preventDefault(); submit(); }}>
-            <label htmlFor="zgl-em">Email</label>
-            <div className="zgl-f"><Zi k="mail" /><input id="zgl-em" type="email" inputMode="email" autoComplete="username" autoCapitalize="none" placeholder="ten.ban@vinuong.vn" value={email} onChange={e => { setEmail(e.target.value); setErr(''); }} /></div>
-            <label htmlFor="zgl-pw">Mật khẩu</label>
-            <div className="zgl-f"><Zi k="lock" /><input id="zgl-pw" type={show ? 'text' : 'password'} autoComplete="current-password" placeholder="••••••••" value={pw} onChange={e => { setPw(e.target.value); setErr(''); }} onKeyDown={capsCheck} onKeyUp={capsCheck} onBlur={() => setCaps(false)} /><button type="button" className="ey" aria-label={show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'} onClick={() => setShow(v => !v)}><Zi k={show ? 'eyeX' : 'eye'} /></button></div>
-            <div className="zgl-row">{err ? <em>{err}</em> : caps ? <em className="cp">Đang bật Caps Lock.</em> : <span />}<button type="button" onClick={reset}>Quên mật khẩu?</button></div>
-            {sent && <p className="zgl-ok">{sent}</p>}
-            <button className="zgl-btn" type="submit" disabled={busy}>{busy ? 'Đang đăng nhập…' : <>Đăng nhập<Zi k="arr" /></>}</button>
-            <p className="zgl-alt">{mode === 'cloud' ? <>Chưa có tài khoản? <b>Hỏi quản lý cửa hàng</b></> : 'Chưa kết nối được máy chủ — kiểm tra mạng rồi tải lại trang.'}</p>
-          </form>
-        </>)}
-      </div>
-    );
-  }
+  const mobQ = () => !!(window.matchMedia && window.matchMedia('(max-width:760px)').matches);
+  const [mob, setMob] = useState(mobQ);
+  useEffect(() => { const r = () => setMob(mobQ()); window.addEventListener('resize', r); return () => window.removeEventListener('resize', r); }, []);
+  if (mob) return <ZvLogin {...{ bd, mode, email, setEmail, pw, setPw, err, setErr, sent, caps, capsCheck, setCaps, busy, submit, reset }} />;
 
   return (
     <div className="login">
-      <div className="login-art" style={artStyle}>
+      <div className={'login-art' + (artStyle ? '' : ' z-sea')} style={artStyle}>
+        {!artStyle && <ZvSeaStill />}
         <div className="la-brand">
           <div className="logo" />
           <div><b>Hí Hế</b><small>Coffee and Tea</small></div>
@@ -63612,31 +64038,10 @@ function ZsNotch({ go }) {
   );
 }
 
-/* ---- Thanh tiêu đề: 3 nút đèn + ô tìm chức năng (thay chỗ ô đường dẫn của mẫu) ---- */
 const ZN_DEMO = [
   { type: 'pay', page: 'requests', label: 'TÀI CHÍNH · CHỜ BẠN DUYỆT', title: 'Đề nghị thanh toán mới', sub: 'Mua vải thiều 2.400.000đ · VN001' },
   { type: 'fix', page: 'issues', label: 'BẢO TRÌ · VN001', title: 'Sự cố mới: máy xay sinh tố kêu to', sub: 'Mức cao · cần tiếp nhận trong 30 phút' },
 ];
-function ZsTitleBar({ search, extra, onLogout, onReload, onMini, reloading }) {
-  return (
-    <div className="zs-tbar">
-      <div className="zs-lights">
-        <button className="zs-lt r" onClick={onLogout} aria-label="Đăng xuất" title="Đăng xuất">
-          <svg viewBox="0 0 12 12"><path d="M5 2.6H3.2a.8.8 0 0 0-.8.8v5.2a.8.8 0 0 0 .8.8H5M7.4 8.4 9.6 6 7.4 3.6M9.6 6H4.8" stroke="#4d0000" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" fill="none" /></svg>
-        </button>
-        <button className={'zs-lt y' + (reloading ? ' spin' : '')} onClick={onReload} disabled={reloading} aria-label="Tải lại bản mới nhất" title="Tải lại bản mới nhất">
-          <svg viewBox="0 0 12 12"><path d="M9.3 5.2A3.4 3.4 0 1 0 8.6 8M9.4 2.6v2.7H6.7" stroke="#6b4300" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" fill="none" /></svg>
-        </button>
-        <button className="zs-lt g" onClick={onMini} aria-label="Thu nhỏ — xem Báo cáo nhanh" title="Thu nhỏ — xem Báo cáo nhanh">
-          <svg viewBox="0 0 12 12"><path d="M2.6 9.4V6.6M5.2 9.4V3.4M7.8 9.4V5.2M10 9.4H2" stroke="#0b4f14" strokeWidth="1.4" strokeLinecap="round" fill="none" /></svg>
-        </button>
-      </div>
-      <div className="zs-tb-find">{search}</div>
-      {extra && <div className="zs-tb-r">{extra}</div>}
-    </div>
-  );
-}
-
 /* ---- Dock: icon Hí Hế (bung lại) + lối tắt tới vài trang hay mở, mỗi icon mang số việc chờ ---- */
 const ZS_DOCK = ['revenue', 'recon', 'stock', 'pnl', 'requests', 'schedule'];
 function ZsDock({ user, badge, badgeBy, onOpen }) {
@@ -64221,7 +64626,7 @@ function useAppIcon(brand) {
        nhất, không ai chỉnh lệch đi được nữa. */
     const APP_BG = '#FAF6F1';   /* = var(--canvas), nền thật của app */
     /* Thanh hệ thống nền sáng (21/12/2026) — khớp trang chủ nền trắng; máy tự tô chữ giờ/pin màu đen */
-    const TOP_BAR = document.documentElement.classList.contains('zgl-on') ? '#0F2627' : '#FFFFFF';   /* màn chào điện thoại nền tối */
+    const TOP_BAR = '#FFFFFF';
     let tc = document.querySelector('meta[name="theme-color"]');
     if (!tc) { tc = document.createElement('meta'); tc.name = 'theme-color'; document.head.appendChild(tc); }
     tc.content = TOP_BAR;
@@ -67397,14 +67802,13 @@ function App() {
   return (
     <Ctx.Provider value={ctx}>
       <div className={'shell' + (navMin ? ' nav-min' : '')} data-g={navGc(shown)}>
-        <ZsTitleBar search={null} reloading={reloading}
-          onLogout={askOut} onReload={forceReload} onMini={() => setQr(true)} />
         {/* Tai thỏ (dynamic island) đã bỏ theo yêu cầu: tin mới chỉ cộng vào chuông thông báo */}
         {scoped && scoped.id && <SvcCashierWatch />}
         {/* Cột menu trái (Nav) đã thay bằng thanh viên WebNav trên cùng — theo bản demo v35 */}
         <div className="main">
           <WebNav user={scoped} page={shown} go={go} badgeBy={badgeBy} badge={badge} bell={bell} setBell={setBell}
-            bellItems={bellItems} search={<TopFind user={scoped} go={go} />} />
+            bellItems={bellItems} search={<TopFind user={scoped} go={go} />}
+            onLogout={askOut} onReload={forceReload} onMini={() => setQr(true)} reloading={reloading} />
           {/* Trang chủ mobile: ẩn hẳn topbar (tiêu đề "Trang chủ" + cụm icon) để giao diện tràn viền lên sát
               mép trên, đỡ chật — các trang khác vẫn giữ topbar vì cần chuông thông báo/nút tải lại bản mới */}
           <div className={'topbar' + (shown === 'home' ? ' topbar-home' : '')}>
@@ -67477,7 +67881,7 @@ function App() {
                 </span>
               </div>
             : mode === 'local' && <div className="banner"><Ic.cloud size={15} /> Chưa kết nối được Firebase — đang chạy dữ liệu mẫu trên máy, thao tác sẽ không được lưu.</div>}
-          {shown !== 'home' && <MobHead page={shown} go={go} badge={badge} setBell={setBell} />}
+          {shown !== 'home' && <MobHead page={shown} go={go} badge={badge} setBell={setBell} user={scoped} />}
           <div key={shown} className={'page' + (shown === 'home' ? ' page-home' : '') + (again ? ' again' : '') + (leaving ? ' leaving' + (leaving === 'fast' ? ' fast' : '') : '')}><V /></div>
         </div>
         <QuizGate />
