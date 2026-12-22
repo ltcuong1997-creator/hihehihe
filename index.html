@@ -8759,71 +8759,102 @@ button.mlq-b:hover{box-shadow:inset 0 0 0 1px currentColor}
 .sp-pg *{box-sizing:border-box}
 .sp-pg :is(p,h1,h3,h4,ol){margin:0;padding:0;font-weight:400}
 .sp-pg svg{flex:none;display:block}
-.sp-hd{display:flex;align-items:center;gap:13px;padding-bottom:12px}
-.sp-hd img{width:56px;height:40px;object-fit:contain}
-.sp-hd h1{font:500 25px/1.1 K2D,sans-serif;color:#153F41;letter-spacing:-.015em}
-.sp-hd p{font-size:13px;color:#566766}
-.sp-hd .rs-r{margin-left:auto;text-align:right;font-size:12px}.sp-hd .rs-r b{display:block;font-size:15px;font-weight:500;color:#1D2B2B}
-.a5 .sp-hd h1{font-size:20px}.a5 .sp-hd p{font-size:11.5px}.a5 .sp-hd{padding-bottom:9px}
-.rs-bd{display:flex;align-items:center;gap:5px 20px;background:var(--w);color:var(--c);border-radius:10px;padding:6px 13px 6px 10px}
-.rs-bd h3{display:flex;align-items:center;gap:8px;font-size:calc(17*var(--z));font-weight:600 !important;white-space:nowrap;line-height:1.2}
+.sp-hd{display:flex;align-items:center;gap:4px 12px;padding-bottom:12px}
+.sp-hd img{width:52px;height:36px;object-fit:contain}
+.sp-hd h1{font:500 24px/1.1 K2D,sans-serif;color:#153F41;letter-spacing:-.015em;white-space:nowrap}
+.sp-hd p{font-size:12.5px;color:#566766}
+.sp-hd .rs-r{margin-left:auto;text-align:right;white-space:nowrap}
+.sp-hd.sm{padding-bottom:7px;gap:9px}.sp-hd.sm img{width:36px;height:24px}.sp-hd.sm h1{font-size:17px}.sp-hd.sm p{font-size:11px}
+.a5 .sp-hd:not(.sm) h1{font-size:19px}.a5 .sp-hd:not(.sm) p{font-size:11px}.a5 .sp-hd{padding-bottom:8px}
+.sp-pg.tight{padding:20px 20px 0}
+.rs-cols{display:grid;align-items:start}
+.rs-bd{display:flex;align-items:center;gap:5px 20px;background:var(--w);color:var(--c);border-radius:8px;padding:5px 12px 5px 10px}
+.rs-bd h3{display:flex;align-items:center;gap:8px;font-size:calc(16*var(--z));font-weight:600 !important;white-space:nowrap;line-height:1.2}
 .rs-bd h3 small{font-size:calc(12*var(--z));font-weight:400}
 .rs-bs{display:flex;flex-wrap:wrap;align-items:center;gap:3px 15px;margin-left:auto;color:#1D2B2B;font-size:calc(12.5*var(--z))}
 .rs-bs>b{font-weight:500;color:var(--c)}
-.rs-bs span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.rs-bs>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .rs-rw{display:grid;gap:8px}
-.rs-cd{border:1px solid color-mix(in srgb,var(--w) 78%,#8A9A98);border-radius:10px;padding:7px 11px 8px;min-width:0}
-.rs-cd h4{display:flex;align-items:baseline;gap:8px;margin-bottom:4px !important}
-.rs-cd h4 b{flex:1;min-width:0;font-size:calc(15.5*var(--z));font-weight:600;line-height:1.18;color:var(--c)}
-.rs-cd h4 i{font-style:normal;font-size:calc(12*var(--z));color:#566766;white-space:nowrap}
-.rs-cb{display:flex;gap:8px;align-items:center}
-.rs-sc{width:calc(58*var(--z));height:calc(83*var(--z))}
-.rs-ci{flex:1;min-width:0}
-.rs-ci p{display:flex;align-items:center;gap:5px;min-height:calc(22*var(--z));border-radius:6px;padding:0 5px 0 3px !important}
-.rs-ci p.rs-df{background:color-mix(in srgb,var(--w) 62%,#fff)}
-.rs-ci p>span{min-width:0;line-height:1.15;letter-spacing:-.012em}
-.rs-ci .rs-si{width:calc(20*var(--z));height:calc(20*var(--z))}
+.rs-cd{border:1px solid color-mix(in srgb,var(--w) 78%,#8A9A98);border-radius:9px;padding:7px 9px 8px;min-width:0}
+.rs-cd h4{display:flex;align-items:baseline;gap:8px;margin-bottom:3px !important;padding:0 3px !important}
+.rs-cd h4 b{flex:1;min-width:0;font-size:calc(15*var(--z));font-weight:600;line-height:1.18;color:var(--c)}
+.rs-cd h4 i{font-style:normal;font-size:calc(11.5*var(--z));color:#566766;white-space:nowrap}
+.rs-ci p{display:flex;align-items:center;gap:6px;min-height:calc(22*var(--z));border-radius:5px;padding:0 4px 0 3px !important}
+.rs-ci p.rs-df{background:color-mix(in srgb,var(--w) 60%,#fff)}
+.rs-ci p>span{min-width:0;line-height:1.15}
+.rs-ci .rs-si{color:#4C5C5B}.rs-ci .rs-df .rs-si{color:var(--c)}
+.rs-tn{font-weight:600}
 .rs-q{display:inline-block;font-weight:600;font-size:calc(15*var(--z));font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
 .rs-q small{font-size:.74em;font-weight:400;margin-left:2px;letter-spacing:0}
-.rs-ci .rs-q{flex:0 0 calc(47*var(--z))}
-.rs-df .rs-q{color:var(--c)}
-.rs-q.rs-blank{font-size:calc(11.5*var(--z));font-weight:400;letter-spacing:0}
-.rs-q.rs-blank i{display:inline-block;width:calc(32*var(--z));height:calc(16*var(--z));border:1px solid #93A3A1;border-radius:4px;background:#fff;vertical-align:-3px;margin-right:3px}
-.rs-ci p.rs-ms{min-height:0;padding:3px 5px 0 !important;font-size:calc(11.5*var(--z));color:#A0402A}
-.rs-cd .rs-pk{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:5px !important;padding-top:4px !important;border-top:1px dashed #D3DDDB;font-size:calc(10.8*var(--z));color:#566766}
-.rs-cd .rs-pk span{display:inline-flex;align-items:center;gap:3px}
+.rs-ci .rs-q{flex:0 0 calc(49*var(--z))}
+.rs-q.rs-blank{font-size:calc(11*var(--z));font-weight:400;letter-spacing:0}
+.rs-q.rs-blank i,.rs-bx{display:inline-block;width:calc(30*var(--z));height:calc(14*var(--z));border:1px solid #93A3A1;border-radius:3px;background:#fff;vertical-align:-2px;margin-right:3px}
+.rs-ci p.rs-ms{min-height:0;padding:3px 4px 0 !important;font-size:calc(11.5*var(--z));color:#A0402A}
+.rs-pk{margin-top:4px !important;padding:0 3px !important;font-size:calc(10.8*var(--z));color:#566766}
 .rs-st{list-style:none;margin-top:6px !important;display:grid;gap:3px}
 .rs-st li{display:flex;gap:7px;margin:0;padding:0}
 .rs-st li>i{flex:none;width:calc(17*var(--z));height:calc(17*var(--z));border-radius:50%;background:var(--w);color:var(--c);font:600 calc(10.5*var(--z))/calc(17*var(--z)) K2D,sans-serif;text-align:center}
 .rs-st b{font-weight:500;margin-right:6px}
 .rs-st em{font-style:normal;display:inline-flex;align-items:center;gap:2px;font-weight:600;color:var(--c);margin-right:7px;white-space:nowrap}
-.rs-sm{width:1.15em;height:1.15em;display:inline-block !important;vertical-align:-.2em}
-.rs-st small{display:block;font-size:.92em;color:#4C5C5B;line-height:1.25}.rs-st small.rs-w{color:#A0402A}.rs-st .rs-sm{margin-right:2px}
-.rs-kp{margin-top:5px !important;font-size:.92em;color:#4C5C5B}.rs-kp .rs-sm{margin-right:4px}
-.rs-tr{display:grid;align-items:center;border-bottom:1px solid #DFE7E6;min-height:calc(25*var(--z));font-size:calc(12*var(--z))}
-.rs-tr>span{padding:2px 6px;min-width:0;text-align:center;align-self:stretch;display:flex;align-items:center;justify-content:center}
-.rs-tr>span+span{border-left:1px solid #EDF2F1}
-.rs-tr .rs-nm{flex-direction:column;align-items:flex-start;text-align:left;padding-left:9px}
-.rs-tr .rs-nm b{font-size:calc(13.5*var(--z));font-weight:600;line-height:1.15;color:var(--c)}.rs-tr .rs-nm small{font-size:calc(10.5*var(--z));color:#566766}
-.rs-tr>span>b{font-size:calc(15*var(--z));font-weight:500;font-variant-numeric:tabular-nums}
-.rs-tr .rs-df{background:var(--w)}.rs-tr .rs-df>b{font-weight:600;color:var(--c)}
-.rs-tr .rs-no{background:#F7F9F9}
-.rs-tr .rs-bx{width:calc(34*var(--z));height:calc(17*var(--z));border:1px solid #93A3A1;border-radius:4px;background:#fff}
-.rs-tr .rs-ex{flex-wrap:wrap;justify-content:flex-start;gap:1px 12px;text-align:left}
-.rs-tr .rs-ex em{font-style:normal;display:inline-flex;align-items:center;gap:4px}
-.rs-tr .rs-ex .rs-q{font-size:calc(14*var(--z));color:var(--c)}
-.rs-tr.rs-th{border-bottom:1.5px solid var(--c);margin-top:4px}
-.rs-tr.rs-th>span{flex-direction:column;gap:2px;padding:4px 5px 5px;justify-content:flex-end;line-height:1.12}
-.rs-tr.rs-th>span>b{font-size:calc(11.3*var(--z));font-weight:500;color:#1D2B2B}.rs-tr.rs-th small{font-size:calc(10.5*var(--z));color:#566766}
-.rs-tr.rs-th .rs-nm,.rs-tr.rs-th .rs-ex{font-weight:500;color:var(--c);align-items:flex-start}
-.sp-ft{position:absolute;left:30px;right:30px;bottom:11px;display:flex;justify-content:space-between;font-size:10px;color:#6B7B7A}
-.a5 .sp-ft{left:24px;right:24px;bottom:8px;font-size:9px}
+.rs-st small{display:block;font-size:.92em;color:#4C5C5B;line-height:1.25}.rs-st small.rs-w{color:#A0402A}
+.rs-st small .rs-si,.rs-kp .rs-si{display:inline-block !important;vertical-align:-2px;margin-right:3px}
+.rs-kp{margin-top:5px !important;font-size:.92em;color:#4C5C5B}
+/* tờ gọn */
+.rs-tr{display:grid;align-items:stretch;border-bottom:1px solid #DCE5E3;font-size:calc(10.6*var(--z));line-height:1.12}
+.rs-tr>span{padding:calc(1.6*var(--z)) calc(3*var(--z));min-width:0;display:flex;align-items:center;justify-content:center;text-align:center}
+.rs-tr .rs-nm{justify-content:flex-start;text-align:left;padding-left:calc(6*var(--z));gap:4px}
+.rs-tr:not(.rs-th) .rs-nm{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
+.rs-tr .rs-nm>b{white-space:normal;font-size:calc(11.8*var(--z));font-weight:600;color:#1D2B2B}
+.rs-tr .rs-nm small{white-space:normal;max-width:100%;font-size:calc(9.4*var(--z));font-weight:400;color:#566766}
+.rs-tr>span:not(.rs-nm)>b{font-size:calc(12.4*var(--z));font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rs-tr>span>b+b{margin-left:5px}
+.rs-tr u{text-decoration:none;font-size:calc(10.6*var(--z));font-weight:600;margin-left:calc(3*var(--z))}
+.rs-tr .rs-bx{width:calc(21*var(--z))}.rs-tr .rs-df{background:var(--w)}.rs-tr .rs-df>b{font-weight:600}
+.rs-tr .rs-ex{flex-wrap:wrap;justify-content:flex-start;gap:0 calc(8*var(--z));text-align:left}
+.rs-tr .rs-ex em{font-style:normal;display:inline-flex;align-items:baseline;gap:3px}
+.rs-tr .rs-ex .rs-q{font-size:calc(11.8*var(--z))}
+.rs-tr .rs-no::after{content:'';width:calc(5*var(--z));height:1px;background:#C3CECC}
+.rs-tr.rs-th{background:var(--w);color:var(--c);border:0;border-radius:5px 5px 0 0}
+.rs-tr.rs-th>span{flex-direction:column;gap:1px;padding-top:calc(3*var(--z));padding-bottom:calc(3*var(--z))}
+.rs-tr.rs-th .rs-nm{flex-direction:row}.rs-tr.rs-th .rs-nm>b{font-size:calc(13.4*var(--z));color:var(--c);line-height:1.1}
+.rs-tr.rs-th em{font-style:normal;font-size:calc(9.3*var(--z));font-weight:500;line-height:1.05;overflow-wrap:anywhere}.rs-tr.rs-th em small{font-weight:400;opacity:.8}
+.rs-tr.rs-th .rs-ex{font-size:calc(9.8*var(--z));align-items:flex-start;justify-content:center;font-weight:500}
+/* dải tủ topping */
+.rs-sp{border:1px dashed #8FA19F;border-radius:4px;padding:8px 10px 9px}
+.rs-sh{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}.rs-sh b{font-size:14.5px;font-weight:600;color:#153F41}.rs-sh small{font-size:10.5px;color:#566766}
+.rs-dg{display:grid;grid-auto-flow:column;gap:0 18px}
+.rs-dr{display:flex;align-items:center;gap:6px;border-bottom:1px solid #E3EAE9;padding:2.5px 0;min-width:0}
+.rs-dr>b{flex:1;min-width:0;font-size:12px;font-weight:500;line-height:1.15}
+.rs-dr>span{display:flex;gap:8px;flex:none}
+.rs-dr em{font-style:normal;display:inline-flex;align-items:center;gap:3px;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}.rs-dr em small{font-size:9.5px;font-weight:400}
+.rs-sp i{font:600 11px/17px K2D,sans-serif;width:17px;height:17px;border-radius:50%;color:#fff;text-align:center;flex:none}
+.rs-ty{display:grid;padding:0}
+.rs-ty>div{padding:7px 9px 8px;min-width:0;border-top:4px solid var(--t)}
+.rs-ty>div+div{border-left:1px dashed #C3CECC}
+.rs-ty h4{display:flex;align-items:center;gap:6px}.rs-ty h4 i{background:var(--t);width:20px;height:20px;line-height:20px;font-size:12.5px}
+.rs-ty h4 b{font-size:14px;font-weight:600;line-height:1.12;min-width:0}
+.rs-ty p{font-size:10.3px;line-height:1.25;color:#3E4E4D}.rs-ty .rs-tq{font-size:15px;font-weight:600 !important;color:var(--t);margin:2px 0 !important}
+.sp-ft{position:absolute;left:28px;right:28px;bottom:10px;display:flex;justify-content:space-between;font-size:9.5px;color:#6B7B7A}
+.sp-pg.tight .sp-ft{left:20px;right:20px;bottom:7px;font-size:8.5px}.a5 .sp-ft{bottom:7px;font-size:8.5px}
+.sx-pages .rs-tap{cursor:pointer}
+.sx-pages .rs-tr.rs-tap:hover,.sx-pages .rs-dr.rs-tap:hover{background:#E7F1EF}.sx-pages .rs-cd.rs-tap:hover{box-shadow:0 0 0 2px #2F6C6D}
+.sx-pages .rs-tap:focus-visible{outline:2px solid #2F6C6D}
+.sx-hid{flex:none;border:0;background:#F3EFEA;color:#5B4B40;border-radius:9px;height:32px;padding:0 11px;font:400 13px K2D,sans-serif;cursor:pointer}
+.sx-tray{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:9px 18px;background:#fff;border-bottom:1px solid #DDE6E4;font-size:13px;color:#5F6E6D;max-height:30vh;overflow:auto}
+.sx-ty{display:inline-flex;align-items:center;gap:5px;height:34px;border:1px solid #D3DEDC;border-radius:9px;padding:0 3px 0 7px;color:#1D2B2B;background:#fff;font:400 13px K2D,sans-serif}
+.sx-ty i{font:600 11px/18px K2D,sans-serif;width:18px;height:18px;border-radius:50%;color:#fff;text-align:center}
+.sx-ty button{width:28px;height:28px;border:0;border-radius:7px;background:none;color:#2F6C6D;font-size:15px;cursor:pointer}.sx-ty button:disabled{opacity:.25}.sx-ty button:hover:not(:disabled){background:#E7F1EF}
+.sx-ty.off{border-style:dashed;color:#6B7B7A;padding:0 10px;cursor:pointer}
+.sx-ed{position:fixed;inset:0;z-index:5;background:rgba(20,40,40,.38);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:calc(20px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom))}
+.sx-ed .ml-menu{width:min(520px,100%);padding:0;background:none;border:0;box-shadow:none;margin:auto}
+.sx-ed .ml-bc.editing{background:#fff !important;overflow:hidden}
+.sx-skip{border:0;border-top:1px solid #E6ECEB;background:#fff;color:#8A3B2A;font:400 13px K2D,sans-serif;padding:11px;width:100%;cursor:pointer}
 @media(max-width:700px){.sx-bar{padding-left:14px;padding-right:14px}.sx-opt{padding-left:14px;padding-right:14px}.sx-opt select{font-size:16px;flex:1 1 0;min-width:0;max-width:none}
   .sx-opt{flex-wrap:wrap;overflow:visible;gap:2px 18px}.sx-sel{flex:1 1 100%;min-width:0}.sx-opt .sx-sel select{padding:0 6px}
   .mlq-row .mlq-n{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:12.5px;line-height:1.25}}
 @media print{
   html body > .sopx.sopx{display:block !important;position:static;background:none;overflow:visible}
-  .sx-bar,.sx-opt,.sx-mea{display:none !important}
+  .sx-bar,.sx-opt,.sx-mea,.sx-tray,.sx-ed{display:none !important}
   .sx-stage{padding:0;overflow:visible}
   .sx-fit{width:auto !important;height:auto !important;margin:0}
   .sx-pages{transform:none !important;width:auto}
@@ -51790,7 +51821,7 @@ function MlInlineEdit({ r, onClose, onOpenFull }) {
       </div>
       {err && <div className="mlq-err" role="alert">{err}</div>}
       <div className="mlq-foot">
-        {r.isNew ? <span style={{ marginRight: 'auto' }} /> : <button className="mlq-link" onClick={onOpenFull}>Xem chi tiết</button>}
+        {r.isNew || !onOpenFull ? <span style={{ marginRight: 'auto' }} /> : <button className="mlq-link" onClick={onOpenFull}>Xem chi tiết</button>}
         <button className="btn btn-o btn-sm" onClick={() => onClose()}>Huỷ</button>
         <button className="btn btn-p btn-sm" onClick={save} disabled={busy}><Ic.check size={14} /> {busy ? 'Đang lưu…' : r.isNew ? 'Thêm món' : 'Lưu'}</button>
       </div>
@@ -51798,38 +51829,45 @@ function MlInlineEdit({ r, onClose, onOpenFull }) {
   );
 }
 
-/* ================= IN SOP CÔNG THỨC — TỜ NGANG A4 / A5, HỌC CHO DỄ THUỘC =================
-   Ba thứ giúp nhớ: (1) hình ly xếp lớp + icon từng nguyên liệu, cùng một màu ở cả hai chỗ;
-   (2) "Nền chung" của nhóm rút tự động — học một lần, từng món chỉ nhớ dòng tô màu (khác nền);
-   (3) bản che số để tự kiểm tra. KHÔNG in giá vốn. Tự chia trang bằng chiều cao đo thật nên xem trước = bản in. */
-const RS_LS = 'ml_sop_opt2';
+/* ================= IN SOP CÔNG THỨC =================
+   Ba tờ: "1 tờ A4" (cả menu gọn trong một mặt giấy, tự co chữ cho vừa) · "Thẻ học" (chữ to, có bản che số)
+   · "Tủ topping" (dải ngang nhỏ dán ở tủ). Bấm món ngay trên tờ in để sửa định lượng, lưu xong tờ in đổi theo.
+   KHÔNG in giá vốn. Tự chia trang bằng chiều cao đo thật nên xem trước = bản in.
+   Icon: Tabler Icons (giấy phép MIT). */
+const RS_LS = 'ml_sop_opt3';
 const RS_IC = {
-  coffee: ['#8A5A3C', c => <><ellipse cx="12" cy="12" rx="6" ry="8.6" transform="rotate(35 12 12)" fill={c} /><path d="M16.6 5.6c-1.2 3.6-3 3.4-4.6 6.4s-3 3-4.6 6.4" /></>],
-  tea: ['#C98A3F', c => <><path d="M5.5 18.5C3 10 9 4 20 4c.6 10.5-5 17-14.5 14.5Z" fill={c} /><path d="M3.5 20.5 14 10M10 14v-4M8 16h4.5" /></>],
-  milk: ['#FFFFFF', c => <><path d="M6.5 9.5 9 4.5h6l2.5 5V20a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1Z" fill={c} /><path d="M6.5 9.5h11M9 3h6v1.5H9zM9 14c1.6-1.4 3.2 1.4 6 0" /></>],
-  cond: ['#F6E3B0', c => <><path d="M5.5 6.5v11c0 1.6 2.9 2.8 6.5 2.8s6.5-1.2 6.5-2.8v-11" fill={c} /><ellipse cx="12" cy="6.5" rx="6.5" ry="2.8" fill="#fff" /><path d="M5.5 11c0 1.6 2.9 2.8 6.5 2.8s6.5-1.2 6.5-2.8" /></>],
-  yogurt: ['#FBF3EA', c => <><path d="M6 8h12l-1.4 11.2a1.5 1.5 0 0 1-1.5 1.3H8.9a1.5 1.5 0 0 1-1.5-1.3Z" fill={c} /><path d="M5 5.5h14V8H5zM8 12.5h8" /></>],
-  syrup: ['#E9A94B', c => <><path d="M10 6.5h4l2.7 3.7V20a1 1 0 0 1-1 1H8.3a1 1 0 0 1-1-1v-9.8Z" fill={c} /><path d="M10 3h4v3.5h-4zM7.3 13h9.4v4H7.3z" fill="#fff" /></>],
-  ice: ['#CBE7F3', c => <><path d="M12 3.5 19.5 7.5v9L12 20.5l-7.5-4v-9Z" fill={c} /><path d="m4.5 7.5 7.5 4 7.5-4M12 11.5v9" /></>],
-  pearl: ['#5A4034', c => <>{[[8, 8.5], [15.5, 8], [6.8, 15.5], [12.5, 13], [17.3, 15.5], [11.8, 19]].map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r="2.7" fill={c} />)}</>],
-  jelly: ['#F2C96B', c => <><path d="M7.5 7h9l3 11.5h-15Z" fill={c} /><path d="M7.5 7c0 2 1 3 2.2 3s1.3-1.5 2.3-1.5 1.1 2.5 2.3 2.5S16.5 9 16.5 7M3 20.5h18" /></>],
-  powder: ['#DCC7A6', c => <><path d="M6 13.5c.8-5 3-7.5 6-7.5s5.2 2.5 6 7.5Z" fill={c} /><path d="M3.5 13.5h17c0 4-3.4 7-8.5 7s-8.5-3-8.5-7Z" fill="#fff" /></>],
-  citrus: ['#F7B33F', c => <><circle cx="12" cy="12" r="8.5" fill={c} /><circle cx="12" cy="12" r="6" fill="#fff" fillOpacity=".45" /><path d="M12 6v12M6.8 9l10.4 6M17.2 9 6.8 15" /></>],
-  berry: ['#E4576B', c => <><path d="M12 21c-4-1.5-7.5-6-7-10.5C5.3 7.5 9 7 12 8c3-1 6.7-.5 7 2.5.5 4.5-3 9-7 10.5Z" fill={c} /><path d="M7.5 5.5 12 8l4.5-2.5M12 8V3.5M9 12.5v.6M15 12.5v.6M12 16v.6" /></>],
-  fruit: ['#F4A57E', c => <><path d="M12 7.5c4-2.5 8.5.3 8 5.5-.4 4.5-4 7.8-8 7.8S4.4 17.5 4 13c-.5-5.2 4-8 8-5.5Z" fill={c} /><path d="M12 7.5c-1.5 3-1.5 6 0 9M12 7.5C12 5 13.5 3 17 3c0 2.8-2 4.5-5 4.5" /></>],
-  herb: ['#8CBF83', c => <><path d="M12 21V8" /><path d="M12 9c-3.5 0-5-2-5-5 3.5 0 5 2 5 5ZM12 14c-4 0-6-1.8-6.5-5 4 0 6.5 1.8 6.5 5ZM12 14c4 0 6-1.8 6.5-5-4 0-6.5 1.8-6.5 5Z" fill={c} /></>],
-  foam: ['#FFF1D2', c => <><path d="M5.5 12.5h13L17.2 20a1.2 1.2 0 0 1-1.2 1H8a1.2 1.2 0 0 1-1.2-1Z" fill="#fff" /><path d="M6 12.5c-3 0-3.2-4 0-4.2C6.3 5.5 9.5 5 10.7 7c1-2.8 5.3-2.3 5.5.7 3.9-.6 4.5 4.8 1.3 4.8Z" fill={c} /></>],
-  water: ['#BFE1F0', c => <><path d="M12 3.5c4 5 6.3 8 6.3 11A6.3 6.3 0 0 1 12 21a6.3 6.3 0 0 1-6.3-6.5c0-3 2.3-6 6.3-11Z" fill={c} /><path d="M9 15a3 3 0 0 0 3 3" /></>],
-  salt: ['#E6EEF0', c => <><path d="M8 9h8l1.5 10.5a1.3 1.3 0 0 1-1.3 1.5H7.8a1.3 1.3 0 0 1-1.3-1.5Z" fill={c} /><path d="M8 9c0-3.5 1.5-5.5 4-5.5S16 5.5 16 9M10.5 6.3h.1M13.4 6.3h.1M12 5h.1" /></>],
-  egg: ['#F8CE5D', c => <><path d="M12 3.5c3.6 0 6.5 5.5 6.5 10A6.5 6.5 0 0 1 12 20.5a6.5 6.5 0 0 1-6.5-7c0-4.5 2.9-10 6.5-10Z" fill="#fff" /><circle cx="12" cy="13.5" r="3.2" fill={c} /></>],
-  cup: ['#EDF3F2', c => <><path d="M6 7h12l-1.5 13a1.2 1.2 0 0 1-1.2 1H8.7a1.2 1.2 0 0 1-1.2-1Z" fill={c} /><path d="M5 7h14M7 11.5h10" /></>],
-  lid: ['#EDF3F2', c => <><path d="M6 15c0-5 2-7.5 6-7.5s6 2.5 6 7.5Z" fill={c} /><path d="M4 15h16v2.5H4z" /></>],
-  straw: ['#F2B8A6', c => <path d="M8.5 21 13 6.5 18 4l1 2-3.7 1.9L11 21.7Z" fill={c} />],
-  label: ['#FFE9B8', c => <><path d="M4 12.5V5a1 1 0 0 1 1-1h7.5l8 8-8.5 8.5Z" fill={c} /><circle cx="8.3" cy="8.3" r="1.4" fill="#fff" /></>],
-  bag: ['#E3EFE6', c => <><path d="M5.5 8.5h13L19.5 21h-15Z" fill={c} /><path d="M9 11V7a3 3 0 0 1 6 0v4" /></>],
-  box: ['#EFE6DB', c => <><path d="M4 8.5 12 4.5l8 4v8l-8 4-8-4Z" fill={c} /><path d="m4 8.5 8 4 8-4M12 12.5v8" /></>],
-  pot: ['#DCE8E6', c => <><path d="M5 10h14v7.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z" fill={c} /><path d="M3 10h18M2.5 13H5M19 13h2.5M9 6.5c-1-1.2 1-2 0-3.5M13 6.5c-1-1.2 1-2 0-3.5" /></>],
-  other: ['#E6E2DA', c => <><circle cx="12" cy="12" r="7.5" fill={c} /><path d="M9 12h6M12 9v6" /></>],
+  coffee: 'M3 14c.83 .642 2.077 1.017 3.5 1c1.423 .017 2.67 -.358 3.5 -1c.83 -.642 2.077 -1.017 3.5 -1c1.423 -.017 2.67 .358 3.5 1M8 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2M12 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2M3 10h14v5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-5M16.746 16.726a3 3 0 1 0 .252 -5.555',
+  tea: 'M5 21c.5 -4.5 2.5 -8 7 -10M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3l.014 0',
+  milk: 'M8 6h8v-2a1 1 0 0 0 -1 -1h-6a1 1 0 0 0 -1 1v2M16 6l1.094 1.759a6 6 0 0 1 .906 3.17v8.071a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8.071a6 6 0 0 1 .906 -3.17l1.094 -1.759M10 16a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M10 10h4',
+  cond: 'M5 6a7 3 0 1 0 14 0a7 3 0 1 0 -14 0M5 6v12c0 1.657 3.134 3 7 3s7 -1.343 7 -3v-12',
+  yogurt: 'M4 11h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 6.5v1a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-1c-1.687 -1.054 -4 -5 -4 -6.5v-.5a1 1 0 0 1 1 -1M8 7c1.657 0 3 -.895 3 -2s-1.343 -2 -3 -2s-3 .895 -3 2s1.343 2 3 2M11 5h9',
+  syrup: 'M10 5h4v-2a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v2M14 3.5c0 1.626 .507 3.212 1.45 4.537l.05 .07a8.093 8.093 0 0 1 1.5 4.694v6.199a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-6.2c0 -1.682 .524 -3.322 1.5 -4.693l.05 -.07a7.823 7.823 0 0 0 1.45 -4.537M7 14.803a2.4 2.4 0 0 0 1 -.803a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 1 -.805',
+  ice: 'M10 4l2 1l2 -1M12 2v6.5l3 1.72M17.928 6.268l.134 2.232l1.866 1.232M20.66 7l-5.629 3.25l.01 3.458M19.928 14.268l-1.866 1.232l-.134 2.232M20.66 17l-5.629 -3.25l-2.99 1.738M14 20l-2 -1l-2 1M12 22v-6.5l-3 -1.72M6.072 17.732l-.134 -2.232l-1.866 -1.232M3.34 17l5.629 -3.25l-.01 -3.458M4.072 9.732l1.866 -1.232l.134 -2.232M3.34 7l5.629 3.25l2.99 -1.738',
+  pearl: 'M3.5 9.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M8.5 4.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M8.5 14.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M3.5 19.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M13.5 9.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M18.5 4.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M13.5 19.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M18.5 14.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0',
+  jelly: 'M21 16.008v-8.018a1.98 1.98 0 0 0 -1 -1.717l-7 -4.008a2.016 2.016 0 0 0 -2 0l-7 4.008c-.619 .355 -1 1.01 -1 1.718v8.018c0 .709 .381 1.363 1 1.717l7 4.008a2.016 2.016 0 0 0 2 0l7 -4.008c.619 -.355 1 -1.01 1 -1.718M12 22v-10M12 12l8.73 -5.04M3.27 6.96l8.73 5.04',
+  powder: 'M4 8h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 6.5v1a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-1c-1.687 -1.054 -4 -5 -4 -6.5v-.5a1 1 0 0 1 1 -1',
+  citrus: 'M18 4a2 2 0 0 1 1.185 3.611c1.55 2.94 .873 6.917 -1.892 9.682c-2.765 2.765 -6.743 3.442 -9.682 1.892a2 2 0 1 1 -2.796 -2.796c-1.55 -2.94 -.873 -6.917 1.892 -9.682c2.765 -2.765 6.743 -3.442 9.682 -1.892a2 2 0 0 1 1.611 -.815',
+  berry: 'M4 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M14 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M9 13c.366 -2 1.866 -3.873 4.5 -5.6M17 15c-1.333 -2.333 -2.333 -5.333 -1 -9M5 6c3.667 -2.667 7.333 -2.667 11 0c-3.667 2.667 -7.333 2.667 -11 0',
+  fruit: 'M4 11.319c0 3.102 .444 5.319 2.222 7.978c1.351 1.797 3.156 2.247 5.08 .988c.426 -.268 .97 -.268 1.397 0c1.923 1.26 3.728 .809 5.079 -.988c1.778 -2.66 2.222 -4.876 2.222 -7.977c0 -2.661 -1.99 -5.32 -4.444 -5.32c-1.267 0 -2.41 .693 -3.22 1.44a.5 .5 0 0 1 -.672 0c-.809 -.746 -1.953 -1.44 -3.22 -1.44c-2.454 0 -4.444 2.66 -4.444 5.319M7 12c0 -1.47 .454 -2.34 1.5 -3M12 7c0 -1.2 .867 -4 3 -4',
+  herb: 'M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3M12 20l0 -10',
+  foam: 'M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878',
+  water: 'M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546',
+  salt: 'M12 13v.01M10 16v.01M14 16v.01M7.5 8h9l-.281 -2.248a2 2 0 0 0 -1.985 -1.752h-4.468a2 2 0 0 0 -1.986 1.752l-.28 2.248M7.5 8l-1.612 9.671a2 2 0 0 0 1.973 2.329h8.278a2 2 0 0 0 1.973 -2.329l-1.612 -9.671',
+  egg: 'M19 14.083c0 4.154 -2.966 6.74 -7 6.917c-4.2 0 -7 -2.763 -7 -6.917c0 -5.538 3.5 -11.09 7 -11.083c3.5 .007 7 5.545 7 11.083',
+  cup: 'M5 11h14v-3h-14l0 3M17.5 11l-1.5 10h-8l-1.5 -10M6 8v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1M15 5v-2',
+  lid: 'M5 11h14v-3h-14l0 3M17.5 11l-1.5 10h-8l-1.5 -10M6 8v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1M15 5v-2',
+  straw: 'M5 11h14v-3h-14l0 3M17.5 11l-1.5 10h-8l-1.5 -10M6 8v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1M15 5v-2',
+  label: 'M6.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3',
+  bag: 'M8 3h8a2 2 0 0 1 2 2v1.82a5 5 0 0 0 .528 2.236l.944 1.888a5 5 0 0 1 .528 2.236v5.82a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-5.82a5 5 0 0 1 .528 -2.236l1.472 -2.944v-3a2 2 0 0 1 2 -2M12 15a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M6 21a2 2 0 0 0 2 -2v-5.82a5 5 0 0 0 -.528 -2.236l-1.472 -2.944M11 7h2',
+  box: 'M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5M12 12l8 -4.5M12 12l0 9M12 12l-8 -4.5M16 5.25l-8 4.5',
+  pot: 'M10.29 3h3.42a2 2 0 0 1 1.988 1.78l1.555 14a2 2 0 0 1 -1.988 2.22h-6.53a2 2 0 0 1 -1.988 -2.22l1.555 -14a2 2 0 0 1 1.988 -1.78M7.47 12.5l-4.257 -5.019a.899 .899 0 0 1 .69 -1.481h13.09a3 3 0 0 1 3.007 3v3c0 1.657 -1.346 3 -3.007 3M7 17h10',
+  boba: 'M17.95 9l-1.478 8.69c-.25 1.463 -.374 2.195 -.936 2.631c-1.2 .931 -6.039 .88 -7.172 0c-.562 -.436 -.687 -1.168 -.936 -2.632l-1.478 -8.689M6 9l.514 -1.286a5.908 5.908 0 0 1 10.972 0l.514 1.286M5 9h14M12 9l4 -7M10.01 14h.01M11.02 18h.01M13.02 16h.01',
+  shake: 'M17 10a5 5 0 0 0 -10 0M6 11a1 1 0 0 1 1 -1h10a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1l0 -1M7 13l1.81 7.243a1 1 0 0 0 .97 .757h4.44a1 1 0 0 0 .97 -.757l1.81 -7.243M12 5v-2',
+  other: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0',
+  time: 'M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0M12 7v5l3 3',
+  temp: 'M10 13.5a4 4 0 1 0 4 0v-8.5a2 2 0 0 0 -4 0v8.5M10 9l4 0',
+  warn: 'M12 9v4M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0M12 16h.01',
+  keep: 'M5 5a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -14M5 10h14M9 13v3M9 6v1',
 };
 /* Loại icon của một nguyên liệu, đoán theo tên trước rồi mới tới loại đã khai. Thứ tự dòng là thứ tự ưu tiên. */
 const rsIcKind = (x, pk) => {
@@ -51847,49 +51885,40 @@ const rsIcKind = (x, pk) => {
   if (/\b(dao|vai|oi|xoai|thom|khom|dua|tao|mang|nhan|mit|kiwi|viet quat|sen|bo|chuoi|ca rot|trai cay|me|xi muoi)\b/.test(k)) return 'fruit';
   return ({ espresso: 'coffee', milk: 'milk', syrup: 'syrup', powder: 'powder', foam: 'foam', topping: 'jelly' })[x.kind] || 'other';
 };
-/* Màu theo mùi vị đứng trước màu mặc định của loại, để hai syrup / hai loại bột không trùng màu nhau */
-const RS_TINT = [[/\b(matcha|tra xanh|luc tra|thai xanh)\b/, '#9DBF6B'], [/\b(so ?co ?la|cacao|ca cao|chocolate|oreo|cookie)\b/, '#7B5140'], [/\b(khoai mon|viet quat|nep cam)\b/, '#A48BCB'], [/\b(thai do|hong tra|dua hau|mang cut)\b/, '#D9705A'], [/\b(duong den|duong nau)\b/, '#6B4632'],
-  [/\b(xoai|thom|khom|chanh day|dua luoi)\b/, '#F5C451'], [/\b(chanh|tac|kiwi|bac ha|tao|bo)\b/, '#BFD36A'], [/\b(oi|vai|hong|sen)\b/, '#F3A9A6'], [/\b(dao)\b/, '#F6A46C'], [/\b(buoi|ca rot)\b/, '#F08F5A'], [/\b(dua)\b/, '#F3EFE4']];
-const rsIc = (x, pk) => {
-  const t = rsIcKind(x, pk), k = mlKey(x.name);
-  const own = !pk && /^#[0-9a-f]{6}$/i.test(x.color || '') ? x.color : null;
-  const tint = !own && ['syrup', 'powder', 'tea', 'fruit', 'citrus', 'jelly', 'pearl', 'other'].includes(t) ? (/dâu/.test(String(x.name || '').normalize('NFC').toLowerCase()) ? '#E4576B' : (RS_TINT.find(a => a[0].test(k)) || [])[1]) : null;
-  return { t, c: own || tint || RS_IC[t][0] };
-};
-const RsIc = ({ t, c, s = 20 }) => <svg className="rs-si" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="#2B3A3A" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{(RS_IC[t] || RS_IC.other)[1](c || (RS_IC[t] || RS_IC.other)[0])}</svg>;
-const RS_MINI = {
-  time: <><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M9.5 2.5h5" /></>,
-  temp: <><path d="M10 13.5V5a2 2 0 0 1 4 0v8.5a4.3 4.3 0 1 1-4 0Z" /><path d="M12 9v8" /></>,
-  warn: <><path d="M12 4 21 19.5H3Z" /><path d="M12 10v4M12 16.8v.1" /></>,
-  keep: <><path d="M4 9h16v10.5H4zM3 5.5h18V9H3zM9.5 12.5h5" /></>,
-};
-const RsMini = ({ k }) => <svg className="rs-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{RS_MINI[k]}</svg>;
-/* Ly vẽ theo định lượng: hạt topping nằm đáy, chất lỏng xếp theo thứ tự công thức, kem phủ trên cùng, đá nổi gần miệng */
-const RsCup = ({ items, w = 58 }) => {
-  const L = items.map(x => ({ ...rsIc(x), v: Math.max(0, rcpVol(x)) }));
-  const Y0 = 91, X = (y) => 6 + (y - 12) * .1;       /* mép trái của ly ở độ cao y (ly thuôn đáy) */
-  const poly = (a, b) => [[X(a), a], [70 - X(a), a], [70 - X(b), b], [X(b), b]].map(p => p.join(',')).join(' ');
-  const bot = L.find(x => x.t === 'pearl' || x.t === 'jelly'), foam = L.find(x => x.t === 'foam'), ice = L.some(x => x.t === 'ice');
-  const liq = L.filter(x => !['pearl', 'jelly', 'foam', 'ice'].includes(x.t) && x.v > 0);
-  const top = foam ? 32 : 24, y1 = Y0 - (bot && liq.length ? 13 : 0);
-  /* Vài gam bột / đường vẫn phải nhìn thấy trong ly: mỗi lớp tối thiểu 10% */
-  const tot = liq.reduce((a, x) => a + x.v, 0) || 1, ws = liq.map(x => Math.max(.1, x.v / tot)), W = ws.reduce((a, b) => a + b, 0) || 1;
-  let y = y1;
-  return (
-    <svg className="rs-sc" width={w} height={w * 100 / 70} viewBox="0 0 70 100" aria-hidden="true">
-      <polygon points={poly(12, Y0 + 3)} fill="#F6FAFA" />
-      {liq.map((x, i) => { const h = ws[i] / W * (y1 - top), a = y - h, b = y; y = a; return <polygon key={i} points={poly(a, b + (i ? 0 : bot ? 0 : 3))} fill={x.c} stroke="#2B3A3A" strokeOpacity=".28" strokeWidth=".7" />; })}
-      {bot && <><polygon points={poly(liq.length ? y1 : 60, Y0 + 3)} fill={liq.length ? liq[0].c : '#F6FAFA'} />
-        {[17, 25, 33, 41, 49].map((cx, i) => <circle key={i} cx={cx + 2} cy={i % 2 ? 90 : 88.5} r="3.7" fill={bot.c} stroke="#2B3A3A" strokeWidth=".7" />)}
-        {[21, 29, 37, 45].map((cx, i) => <circle key={'b' + i} cx={cx + 2} cy={i % 2 ? 82.5 : 83.5} r="3.5" fill={bot.c} stroke="#2B3A3A" strokeWidth=".7" />)}</>}
-      {foam && <path d={'M' + X(32) + ' 33 C10 ' + 20 + ' 19 21 23 24 C28 17 40 17 44 23 C52 19 60 22 ' + (70 - X(32)) + ' 33 Z'} fill={foam.c} stroke="#2B3A3A" strokeWidth=".9" />}
-      {ice && [[17, 37, -12], [37, 33, 10], [27, 49, 18]].map((p, i) => <rect key={i} x={p[0]} y={p[1]} width="13" height="12" rx="2.5" transform={'rotate(' + p[2] + ' ' + (p[0] + 6) + ' ' + (p[1] + 6) + ')'} fill="#EAF6FB" fillOpacity=".72" stroke="#5E8CA0" strokeWidth=".9" />)}
-      <polygon points={poly(12, Y0 + 3)} fill="none" stroke="#2B3A3A" strokeWidth="1.7" strokeLinejoin="round" />
-      <path d="M3 12h64" stroke="#2B3A3A" strokeWidth="2.2" strokeLinecap="round" />
-    </svg>
-  );
-};
+const RsIc = ({ t, c, s = 18 }) => <svg className="rs-si" style={{ width: 'calc(' + s + '*var(--z))', height: 'calc(' + s + '*var(--z))' }} viewBox="0 0 24 24" fill="none" stroke={c || 'currentColor'} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={RS_IC[t] || RS_IC.other} /></svg>;
 const rsKey = (x) => (String(x.sku || '').trim() || mlFull(x.name)) + '|' + mlUShort(x.unit);
+/* Tên gọn để in: bỏ hãng, nồng độ, quy cách. Hai nguyên liệu khác nhau mà rút ra trùng tên thì giữ tên đầy đủ cho cả hai */
+const RS_CUT = /(^|\s)(vinamilk|daesang|monin|torani|teisseire|boduo|davinci|anchor|rich'?s?|uji|ngôi sao phương nam|ngôi sao|phương nam|ông thọ|dalat ?milk|đà lạt milk|th true milk|lộc phát|3q|hfcs|không đường|có đường|thực vật|nguyên chất|tiệt trùng|thanh trùng|cao cấp|lon|\d+([.,]\d+)?%)(?=\s|$)/gi;
+const rsShortMap = (recipes) => {
+  const m = {}, by = {};
+  (recipes || []).forEach(r => (r.items || []).forEach(x => {
+    const k = String(x.sku || '').trim() || mlFull(x.name); if (m[k]) return;
+    let t = mlPrintName(x.name).normalize('NFC').trim(), p;
+    const full = t;
+    do { p = t; t = t.replace(RS_CUT, ' ').replace(/\s+/g, ' ').trim(); } while (t !== p);
+    m[k] = { full, s: t.length > 1 ? t : full }; (by[mlFull(m[k].s)] = by[mlFull(m[k].s)] || []).push(k);
+  }));
+  Object.values(by).forEach(a => a.length > 1 && a.forEach(k => { m[k].s = m[k].full; }));
+  return m;
+};
+/* Mỗi loại cốt trà một màu + một nhãn riêng ("Lài", "Olong"…) để không lấy nhầm bình */
+const RS_TEA = [[/lai|nhai/, '#4E8A2E'], [/o ?long/, '#B06A10'], [/thai do/, '#D0541E'], [/thai xanh/, '#1E8F6A'], [/hong|\bden\b/, '#A32F2A'], [/xanh|luc/, '#2C8A4B'], [/sen/, '#BE4A7E'], [/gao|sua/, '#8A6A2A']];
+const RS_TEA2 = ['#2B6CB0', '#7B4FB5', '#177E89', '#6B4A2B', '#C2387A', '#4A5568'];
+const rsTeaMap = (recipes, short, isPk) => {
+  const m = {}, used = new Set(); let j = 0;
+  (recipes || []).forEach(r => { if (isBtp(r)) return; (r.items || []).forEach(x => {
+    const k = String(x.sku || '').trim() || mlFull(x.name);
+    if (m[k] || isPk(x) || rsIcKind(x) !== 'tea') return;
+    let t = short(x), p;
+    do { p = t; t = t.replace(/^(cốt|nước cốt|nước|trà|ủ|hãm|ly)\s+/i, ''); } while (t !== p);
+    t = t.replace(/\s+(ủ|túi lọc)$/i, '');
+    const h = RS_TEA.find(a => a[0].test(mlKey(t)));
+    let c = h && !used.has(h[1]) ? h[1] : null;
+    while (!c) { const n = RS_TEA2[j % RS_TEA2.length]; j++; if (!used.has(n) || j > 12) c = n; }
+    used.add(c); m[k] = { tag: t.charAt(0).toUpperCase() + t.slice(1), c };
+  }); });
+  return m;
+};
 /* Nền chung: nguyên liệu có CÙNG định lượng ở từ 60% số món của nhóm (ít nhất 3 món) */
 const rsBase = (list, isPk) => {
   const m = {};
@@ -51898,145 +51927,216 @@ const rsBase = (list, isPk) => {
 };
 /* Số định lượng; bản tự kiểm tra thì để ô trống cho điền */
 const RsQ = ({ x, quiz }) => quiz ? <b className="rs-q rs-blank"><i />{mlUShort(x.unit)}</b> : <b className="rs-q">{+x.qty ? numFmt(+x.qty) : '…'}<small>{mlUShort(x.unit)}</small></b>;
+const RsNm = ({ x, X }) => { const t = X.tea(x); return t ? <span className="rs-tn" style={{ color: t.c }}>{X.short(x)}</span> : <span>{X.short(x)}</span>; };
+const RsIt = ({ x, X, s }) => { const t = X.tea(x); return <RsIc t={rsIcKind(x, X.isPk(x))} c={t && t.c} s={s} />; };
 const RsSteps = ({ steps, btp }) => (
   <ol className="rs-st">{steps.map((s, i) => (
     <li key={s.id || i}><i>{i + 1}</i><span><b>{s.label || (btp ? (BTP_ACTS.find(a => a.id === s.act) || {}).l : rcpAct(s.act).l)}</b>
-      {btp && +s.temp ? <em><RsMini k="temp" />{s.temp}°C</em> : null}{btp && +s.min ? <em><RsMini k="time" />{s.min} phút</em> : null}
-      {s.note ? <small>{s.note}</small> : null}{btp && s.warn ? <small className="rs-w"><RsMini k="warn" />{s.warn}</small> : null}</span></li>
+      {btp && +s.temp ? <em><RsIc t="temp" s={13} />{s.temp}°C</em> : null}{btp && +s.min ? <em><RsIc t="time" s={13} />{s.min} phút</em> : null}
+      {s.note ? <small>{s.note}</small> : null}{btp && s.warn ? <small className="rs-w"><RsIc t="warn" s={12} />{s.warn}</small> : null}</span></li>
   ))}</ol>
 );
-const RsCard = ({ r, base, o, isPk, btp, c }) => {
-  const its = mlBySec(r.items), main = its.filter(x => !isPk(x)), pk = its.filter(isPk);
+/* Bấm được trên màn hình để sửa định lượng; lúc in thì chỉ là chữ */
+const rsTap = (r, X) => ({ role: 'button', tabIndex: 0, title: 'Bấm để sửa định lượng ' + r.name, onClick: () => X.edit(r), onKeyDown: e => { if (e.key === 'Enter') X.edit(r); } });
+const RsCard = ({ r, base, o, X, btp, c }) => {
+  const its = mlBySec(r.items), main = its.filter(x => !X.isPk(x)), pk = its.filter(X.isPk);
   const st = btp ? (r.steps || []) : o.steps ? (r.steps || []).filter(s => s.label || s.note) : [];
   const same = (x) => base.some(b => b.k === rsKey(x) && +b.x.qty === +x.qty);
   const miss = btp ? [] : base.filter(b => !main.some(x => rsKey(x) === b.k));
   return (
-    <div className={'rs-cd' + (btp ? ' rs-btp' : '')} style={{ '--w': c[0], '--c': c[1] }}>
+    <div className={'rs-cd' + (btp ? '' : ' rs-tap')} style={{ '--w': c[0], '--c': c[1] }} {...(btp ? {} : rsTap(r, X))}>
       <h4><b>{r.name}</b>{btp && +((r.batch || {}).qty) ? <i>Mẻ {numFmt(+r.batch.qty)} {mlUShort(r.batch.unit)}</i> : null}{!btp && o.price && r.price ? <i>{mlMoney(r.price)}</i> : null}</h4>
-      <div className="rs-cb">
-        {btp ? null : <RsCup items={main} />}
-        <div className="rs-ci">
-          {main.map((x, i) => { const I = rsIc(x), d = !btp && base.length && !same(x); return <p key={x.id || i} className={d ? 'rs-df' : ''}><RsIc {...I} /><RsQ x={x} quiz={o.quiz} /><span>{mlPrintName(x.name)}</span></p>; })}
-          {!!miss.length && <p className="rs-ms">Không có {miss.map(b => mlPrintName(b.x.name)).join(', ')}</p>}
-        </div>
+      <div className="rs-ci">
+        {main.map((x, i) => <p key={x.id || i} className={!btp && base.length && !same(x) ? 'rs-df' : ''}><RsIt x={x} X={X} /><RsQ x={x} quiz={o.quiz} /><RsNm x={x} X={X} /></p>)}
+        {!!miss.length && <p className="rs-ms">Không có {miss.map(b => X.short(b.x)).join(', ')}</p>}
       </div>
-      {o.pack && !!pk.length && <p className="rs-pk">{pk.map((x, i) => <span key={x.id || i}><RsIc {...rsIc(x, true)} s={15} />{+x.qty && +x.qty !== 1 ? numFmt(+x.qty) + ' ' : ''}{mlPrintName(x.name)}</span>)}</p>}
+      {o.pack && !!pk.length && <p className="rs-pk">{pk.map(x => (+x.qty && +x.qty !== 1 ? numFmt(+x.qty) + ' ' : '') + X.short(x)).join(' · ')}</p>}
       {!!st.length && <RsSteps steps={st} btp={btp} />}
-      {btp && (r.shelf || r.store) && <p className="rs-kp"><RsMini k="keep" />{[...new Set([r.shelf, r.store].filter(Boolean))].join('. ')}</p>}
+      {btp && (r.shelf || r.store) && <p className="rs-kp"><RsIc t="keep" s={13} />{[...new Set([r.shelf, r.store].filter(Boolean))].join('. ')}</p>}
     </div>
   );
 };
-const rsCatIc = (cat, list) => {
+const rsCatIc = (cat) => {
   const k = mlKey(cat);
-  const t = /ca phe|coffee/.test(k) ? 'coffee' : /matcha|cacao/.test(k) ? 'powder' : /trai cay|nuoc ep|\bep\b/.test(k) ? 'citrus' : /topping/.test(k) ? 'pearl' : /sua chua/.test(k) ? 'yogurt' : /da xay/.test(k) ? 'ice' : /tra sua/.test(k) ? 'cup' : /tra/.test(k) ? 'tea' : 'cup';
-  return t === 'cup' ? { t, c: '#E8C9A0' } : { t, c: t === 'powder' ? '#9DBF6B' : RS_IC[t][0] };
+  return /ca phe|coffee/.test(k) ? 'coffee' : /matcha|cacao/.test(k) ? 'powder' : /trai cay|nuoc ep|\bep\b/.test(k) ? 'citrus' : /topping/.test(k) ? 'pearl' : /sua chua/.test(k) ? 'yogurt' : /da xay/.test(k) ? 'shake' : /tra sua/.test(k) ? 'boba' : /tra/.test(k) ? 'tea' : 'cup';
 };
-const RsBand = ({ g, o }) => (
+const RsBand = ({ g, o, X }) => (
   <div className="rs-bd" style={{ '--w': g.c[0], '--c': g.c[1] }}>
-    <h3><RsIc {...g.ic} s={26} />{g.l}<small>{g.n}</small></h3>
-    {!!g.base.length && <div className="rs-bs"><b>Nền chung</b>{g.base.map(b => <span key={b.k}><RsIc {...rsIc(b.x)} s={18} /><RsQ x={b.x} quiz={o.quiz} />{mlPrintName(b.x.name)}</span>)}</div>}
+    <h3><RsIc t={g.ic} s={21} />{g.l}<small>{g.n}</small></h3>
+    {!!g.base.length && <div className="rs-bs"><b>Nền chung</b>{g.base.map(b => <span key={b.k}><RsIt x={b.x} X={X} s={16} /><RsQ x={b.x} quiz={o.quiz} /><RsNm x={b.x} X={X} /></span>)}</div>}
   </div>
 );
-/* Bảng tra: mỗi cột một nguyên liệu dùng ở từ 2 món trở lên, còn lại dồn vào cột "Riêng món này" */
-const rsCols = (list, isPk, max) => {
-  const m = {};
-  list.forEach((r, ri) => { const s = {}; (r.items || []).forEach((x, i) => { if (isPk(x)) return; const k = rsKey(x); if (s[k]) return; s[k] = 1; const a = m[k] = m[k] || { k, x, n: 0, o: 0, q: {} }; a.n++; a.o += i; a.q[+x.qty] = (a.q[+x.qty] || 0) + 1; }); });
-  const all = Object.values(m).filter(a => a.n > 1 || list.length === 1).sort((a, b) => b.n - a.n).slice(0, max).sort((a, b) => a.o / a.n - b.o / b.n);
+/* Bảng gọn: mỗi cột một nguyên liệu dùng ở từ 2 món trở lên, còn lại dồn vào cột "Riêng".
+   Nhóm dùng từ 2 loại cốt trà thì gộp chung một cột, trong ô ghi rõ loại — đỡ chiếm chỗ mà vẫn không lẫn. */
+const rsCols = (list, X, max) => {
+  const m = {}, teas = new Set();
+  list.forEach(r => (r.items || []).forEach(x => { if (!X.isPk(x) && X.tea(x)) teas.add(rsKey(x)); }));
+  const kOf = (x) => X.tea(x) && teas.size > 1 ? 'TEA|' + mlUShort(x.unit) : rsKey(x);
+  list.forEach(r => { const s = {}; (r.items || []).forEach((x, i) => { if (X.isPk(x)) return; const k = kOf(x); if (s[k]) return; s[k] = 1; const a = m[k] = m[k] || { k, x, n: 0, o: 0, q: {}, tea: k.startsWith('TEA|') }; a.n++; a.o += i; a.q[+x.qty] = (a.q[+x.qty] || 0) + 1; }); });
+  const all = Object.values(m).filter(a => a.n > 1 || a.tea).sort((a, b) => b.tea - a.tea || b.n - a.n).slice(0, max).sort((a, b) => a.o / a.n - b.o / b.n);
   all.forEach(a => { const t = Object.keys(a.q).sort((p, q) => a.q[q] - a.q[p])[0]; a.mode = a.n >= 3 && a.q[t] >= a.n * .6 ? +t : null; });
-  return all;
+  return { cols: all, kOf };
 };
-const RsTHead = ({ g }) => <div className="rs-tr rs-th" style={{ '--w': g.c[0], '--c': g.c[1], gridTemplateColumns: g.tpl }}><span className="rs-nm">Món</span>{g.cols.map(a => <span key={a.k}><RsIc {...rsIc(a.x)} s={22} /><b>{mlPrintName(a.x.name)}</b><small>{mlUShort(a.x.unit)}</small></span>)}{g.ext && <span className="rs-ex">Riêng món này</span>}</div>;
-const RsTRow = ({ g, r, o, isPk }) => {
+const RsTHead = ({ g, X }) => <div className="rs-tr rs-th" style={{ '--w': g.c[0], '--c': g.c[1], gridTemplateColumns: g.tpl }}>
+  <span className="rs-nm"><RsIc t={g.ic} s={16} /><b>{g.l}</b></span>
+  {g.cols.map(a => { const t = !a.tea && X.tea(a.x); return <span key={a.k} style={t ? { color: t.c } : null}><RsIc t={rsIcKind(a.x)} s={14} /><em>{a.tea ? 'Cốt trà' : X.short(a.x)} <small>{mlUShort(a.x.unit)}</small></em></span>; })}
+  {g.ext && <span className="rs-ex">{g.cols.length ? 'Riêng' : 'Định lượng'}</span>}</div>;
+const RsTRow = ({ g, r, o, X }) => {
   const its = mlBySec(r.items), used = new Set();
-  const cell = g.cols.map(a => { const x = its.find(y => !isPk(y) && rsKey(y) === a.k); if (x) used.add(x); return x; });
-  const ext = its.filter(x => !isPk(x) && !used.has(x)), pk = its.filter(isPk);
+  const cell = g.cols.map(a => { const l = its.filter(y => !X.isPk(y) && g.kOf(y) === a.k); l.forEach(x => used.add(x)); return l; });
+  const ext = its.filter(x => !X.isPk(x) && !used.has(x)), pk = its.filter(X.isPk);
   return (
-    <div className="rs-tr" style={{ '--w': g.c[0], '--c': g.c[1], gridTemplateColumns: g.tpl }}>
-      <span className="rs-nm"><b>{r.name}</b>{o.price && r.price ? <small>{mlMoney(r.price)}</small> : null}{o.pack && !!pk.length && <small>{pk.map(x => mlPrintName(x.name)).join(', ')}</small>}</span>
-      {cell.map((x, i) => <span key={i} className={x ? (g.cols[i].mode != null && +x.qty !== g.cols[i].mode ? 'rs-df' : '') : 'rs-no'}>{x ? (o.quiz ? <i className="rs-bx" /> : <b>{+x.qty ? numFmt(+x.qty) : '…'}</b>) : ''}</span>)}
-      {g.ext && <span className="rs-ex">{ext.map((x, i) => <em key={x.id || i}><RsIc {...rsIc(x)} s={17} /><RsQ x={x} quiz={o.quiz} />{mlPrintName(x.name)}</em>)}</span>}
+    <div className="rs-tr rs-tap" style={{ '--w': g.c[0], '--c': g.c[1], gridTemplateColumns: g.tpl }} {...rsTap(r, X)}>
+      <span className="rs-nm"><b>{r.name}{o.price && r.price ? <small> {mlMoney(r.price)}</small> : null}</b>{o.pack && !!pk.length && <small>{pk.map(x => X.short(x)).join(', ')}</small>}</span>
+      {cell.map((l, i) => <span key={i} className={l.length ? (g.cols[i].mode != null && l.some(x => +x.qty !== g.cols[i].mode) ? 'rs-df' : '') : 'rs-no'}>{l.map((x, j) => {
+        const t = g.cols[i].tea && X.tea(x);
+        return <b key={j}>{o.quiz ? <i className="rs-bx" /> : +x.qty ? numFmt(+x.qty) : '…'}{t ? <u style={{ color: t.c }}>{t.tag}</u> : null}</b>;
+      })}</span>)}
+      {g.ext && <span className="rs-ex">{ext.map((x, i) => <em key={x.id || i}><RsQ x={x} quiz={o.quiz} /><RsNm x={x} X={X} /></em>)}</span>}
     </div>
   );
 };
+/* ---- DẢI TỦ TOPPING ---- mỗi khay một số + một màu, dùng chung cho cả hai dải: nhìn món → số khay, nhìn khay → món nào dùng */
+const RS_TRAY = ['#1F6F70', '#B4531E', '#6A4BA3', '#2F7D3B', '#B23A5E', '#2566A8', '#8A6410', '#7A3E2B', '#48606B', '#9A3FA0', '#4F7A12', '#C0392B'];
+const rsTops = (dishes, X, conf) => {
+  const m = {}, off = new Set((conf || {}).off || []), ord = (conf || {}).order || [];
+  const is = (x) => !X.isPk(x) && !isIceKind(x) && (['pearl', 'jelly', 'foam'].includes(rsIcKind(x)) || mlSec(x) === 'top');
+  dishes.forEach(r => mlBySec(r.items).forEach(x => { if (!is(x)) return; const k = rsKey(x); const a = m[k] = m[k] || { k, x, l: [], q: {} }; if (a.l.some(y => y.r === r)) return; a.l.push({ r, x }); a.q[+x.qty] = (a.q[+x.qty] || 0) + 1; }));
+  const pos = (k) => { const i = ord.indexOf(k); return i < 0 ? 1e4 : i; };
+  const all = Object.values(m).sort((a, b) => pos(a.k) - pos(b.k) || b.l.length - a.l.length || X.short(a.x).localeCompare(X.short(b.x)));
+  const on = all.filter(a => !off.has(a.k));
+  on.forEach((a, i) => { a.no = i + 1; a.c = RS_TRAY[i % RS_TRAY.length]; a.std = +Object.keys(a.q).sort((p, q) => a.q[q] - a.q[p])[0]; });
+  const byD = dishes.map(r => ({ r, t: on.map(a => ({ a, y: a.l.find(z => z.r === r) })).filter(z => z.y) })).filter(d => d.t.length);
+  return { all, on, off, byD };
+};
+const isIceKind = (x) => rsIcKind(x) === 'ice';
+const RsStripDish = ({ T, X, n }) => (
+  <div className="rs-sp"><div className="rs-sh"><b>Nhìn món, lấy topping</b><small>Số tròn là số khay trong tủ</small></div>
+    <div className="rs-dg" style={{ gridTemplateColumns: 'repeat(' + n + ',minmax(0,1fr))', gridTemplateRows: 'repeat(' + Math.ceil(T.byD.length / n) + ',auto)' }}>
+      {T.byD.map(d => <div key={d.r.id} className="rs-dr rs-tap" {...rsTap(d.r, X)}><b>{d.r.name}</b><span>{d.t.map(z => <em key={z.a.k}><i style={{ background: z.a.c }}>{z.a.no}</i>{numFmt(+z.y.x.qty)}<small>{mlUShort(z.y.x.unit)}</small></em>)}</span></div>)}
+    </div></div>
+);
+const RsStripTray = ({ list, X, n }) => (
+  <div className="rs-sp rs-ty" style={{ gridTemplateColumns: 'repeat(' + n + ',minmax(0,1fr))' }}>
+    {list.map(a => <div key={a.k} style={{ '--t': a.c }}><h4><i>{a.no}</i><b>{X.short(a.x)}</b></h4><p className="rs-tq">{numFmt(a.std)} {mlUShort(a.x.unit)}</p>
+      <p>{a.l.map(z => z.r.name + (+z.x.qty !== a.std ? ' (' + numFmt(+z.x.qty) + ')' : '')).join(', ')}</p></div>)}
+  </div>
+);
 function SopPrint({ cat, onClose }) {
-  const { recipes, cfg } = useApp();
-  const [o, setO0] = useState(() => { let v = {}; try { v = JSON.parse(localStorage.getItem(RS_LS) || '{}'); } catch (e) {} return { size: 'a4', lay: 'card', quiz: false, pack: false, steps: false, btp: true, price: false, ...v }; });
+  const { recipes, cfg, saveCfg } = useApp();
+  const [o, setO0] = useState(() => { let v = {}; try { v = JSON.parse(localStorage.getItem(RS_LS) || '{}'); } catch (e) {} return { size: 'a4', lay: 'one', quiz: false, pack: false, steps: false, btp: false, price: false, hide: [], ...v }; });
   const set = (p) => setO0(v => { const n = { ...v, ...p }; try { localStorage.setItem(RS_LS, JSON.stringify(n)); } catch (e) {} return n; });
   const [grp, setGrp] = useState(cat || '');
-  const a4 = o.size !== 'a5', PW = a4 ? 1123 : 794, PH = a4 ? 794 : 559, n = a4 ? 3 : 2, table = o.lay === 'table';
+  const [ed, setEd] = useState(null);           /* id món đang sửa ngay trên tờ in */
+  const [okNm, setOkNm] = useState('');
+  useEffect(() => { if (!okNm) return; const h = setTimeout(() => setOkNm(''), 3000); return () => clearTimeout(h); }, [okNm]);
+  const a4 = o.size !== 'a5', PW = a4 ? 1123 : 794, PH = a4 ? 794 : 559, one = o.lay === 'one', top = o.lay === 'top';
   const btps = (recipes || []).filter(r => isBtp(r) && (r.items || []).length);
   const btpSet = new Set((recipes || []).filter(isBtp).map(b => b.code).filter(Boolean));
   const isPk = mlPackFn(cfg, btpSet);
-  const all = (recipes || []).filter(r => !isBtp(r) && (r.items || []).length && (r.name || '').trim());
-  const cats = [...new Set(all.map(r => r.cat || ''))].sort((a, b) => (a === '') - (b === '') || rcpCatIdx(a) - rcpCatIdx(b) || a.localeCompare(b));
+  const sMap = useMemo(() => rsShortMap(recipes), [recipes]);
+  const idOf = (x) => String(x.sku || '').trim() || mlFull(x.name);
+  const short = (x) => (sMap[idOf(x)] || {}).s || mlPrintName(x.name);
+  const tMap = useMemo(() => rsTeaMap(recipes, short, isPk), [recipes, cfg.packs, cfg.items]);
+  const X = { isPk, short, tea: (x) => tMap[idOf(x)], edit: (r) => setEd(r.id) };
+  const hide = new Set(o.hide || []);
+  const every = (recipes || []).filter(r => !isBtp(r) && (r.items || []).length && (r.name || '').trim());
+  const all = every.filter(r => !hide.has(r.id)), nHide = every.length - all.length;
+  const cats = [...new Set(every.map(r => r.cat || ''))].sort((a, b) => (a === '') - (b === '') || rcpCatIdx(a) - rcpCatIdx(b) || a.localeCompare(b));
   const ordOf = (r) => (r.ord == null ? 1e6 : +r.ord);
   const show = grp === '_btp' ? [] : cats.filter(c => !grp || c === grp);
-  /* Khối in, mỗi khối rộng hết trang: dải nhóm · hàng thẻ / đầu bảng · dòng bảng */
+  const inCat = (c) => all.filter(r => (r.cat || '') === c).sort((a, b) => ordOf(a) - ordOf(b) || rcpOrder(a, b));
   const blocks = [];
-  let nDish = 0;
-  const rows = (l, f, m = n) => { for (let i = 0; i < l.length; i += m) f(l.slice(i, i + m), i); };
-  show.forEach(c => {
-    const l = all.filter(r => (r.cat || '') === c).sort((a, b) => ordOf(a) - ordOf(b) || rcpOrder(a, b));
-    if (!l.length) return;
-    nDish += l.length;
-    const g = { l: c || 'Khác', n: l.length + ' món', c: mlGrpColor(c, cats), ic: rsCatIc(c), base: rsBase(l, isPk) };
-    if (table) {
-      g.cols = rsCols(l, isPk, a4 ? 8 : 5);
-      g.ext = l.some(r => (r.items || []).filter(x => !isPk(x)).length > g.cols.filter(a => (r.items || []).some(x => rsKey(x) === a.k)).length);
-      g.tpl = (a4 ? '190px' : '152px') + (g.cols.length ? ' repeat(' + g.cols.length + ',minmax(0,1fr))' : '') + (g.ext ? ' minmax(0,' + (a4 ? 2.6 : 2.2) + 'fr)' : '');
-      g.base = [];
+  let nDish = 0, T = null;
+  const total = show.reduce((a, c) => a + inCat(c).length, 0);
+  /* Tờ gọn: nhiều món thì chia 2 dải dọc trên cùng một mặt giấy */
+  const C = one && a4 && total > 20 ? 2 : 1;
+  const nCard = a4 ? 4 : 3;
+  const rows = (l, f, m) => { for (let i = 0; i < l.length; i += m) f(l.slice(i, i + m), i); };
+  if (top) {
+    T = rsTops(show.filter(c => !/topping/.test(mlKey(c))).flatMap(inCat), X, cfg.topTrays);
+    nDish = T.byD.length;
+    if (T.on.length) {
+      blocks.push({ t: 'sd', k: 'sd', full: 1 });
+      rows(T.on, (l, i) => blocks.push({ t: 'st', k: 'st' + i, l, full: 1 }), a4 ? 8 : 5);
     }
-    blocks.push({ t: 'band', k: 's' + c, g, keep: table ? 2 : 1 });
-    if (table) { blocks.push({ t: 'th', k: 'h' + c, g, keep: 1 }); l.forEach(r => blocks.push({ t: 'tr', k: r.id, g, r })); }
-    else rows(l, (rs, i) => blocks.push({ t: 'row', k: c + i, g, rs }));
-  });
+  } else {
+    show.forEach(c => {
+      const l = inCat(c); if (!l.length) return;
+      nDish += l.length;
+      const g = { l: c || 'Khác', n: l.length + ' món', c: mlGrpColor(c, cats), ic: rsCatIc(c), base: one ? [] : rsBase(l, isPk) };
+      if (one) {
+        Object.assign(g, rsCols(l, X, C === 2 ? 6 : a4 ? 9 : 6));
+        g.ext = l.some(r => (r.items || []).some(x => !isPk(x) && !g.cols.some(a => a.k === g.kOf(x))));
+        g.tpl = 'minmax(0,3.3fr) ' + g.cols.map(a => 'minmax(0,' + (a.tea ? 1.75 : 1.08) + 'fr)').join(' ') + (g.ext ? ' minmax(0,' + (g.cols.length ? 3.2 : 6) + 'fr)' : '');
+        blocks.push({ t: 'th', k: 'h' + c, g, keep: 2 }); l.forEach(r => blocks.push({ t: 'tr', k: r.id, g, r }));
+      } else { blocks.push({ t: 'band', k: 's' + c, g, keep: 1 }); rows(l, (rs, i) => blocks.push({ t: 'row', k: c + i, g, rs, n: nCard }), nCard); }
+    });
+  }
   /* In một nhóm thì chỉ kèm BTP nhóm đó có dùng */
   const usedB = new Set(all.filter(r => show.includes(r.cat || '')).flatMap(r => (r.items || []).flatMap(x => [x.sku, mlKey(x.name)])).filter(Boolean));
-  const bl = grp === '_btp' ? btps : o.btp ? btps.filter(b => !grp || usedB.has(b.code) || usedB.has(mlKey(b.name))) : [];
+  const bl = top ? [] : grp === '_btp' ? btps : o.btp ? btps.filter(b => !grp || usedB.has(b.code) || usedB.has(mlKey(b.name))) : [];
   if (bl.length) {
-    const g = { l: 'Bán thành phẩm', n: bl.length + ' loại', c: ['#E9E2F3', '#5A3A8A'], ic: { t: 'pot' }, base: [] };
-    blocks.push({ t: 'band', k: 'sbtp', g, keep: 1 });
-    rows(bl, (rs, i) => blocks.push({ t: 'row', k: 'btp' + i, g, rs, btp: true }), a4 ? 4 : 2);
+    const g = { l: 'Bán thành phẩm', n: bl.length + ' loại', c: ['#E9E2F3', '#5A3A8A'], ic: 'pot', base: [] };
+    blocks.push({ t: 'band', k: 'sbtp', g, keep: 1, full: 1, brk: one });
+    rows(bl, (rs, i) => blocks.push({ t: 'row', k: 'btp' + i, g, rs, btp: true, n: a4 ? 4 : 2, full: 1 }), a4 ? 4 : 2);
   }
-  const view = (b, cont) => b.t === 'band' ? <RsBand g={b.g} o={o} /> : b.t === 'th' ? <RsTHead g={b.g} /> : b.t === 'tr' ? <RsTRow g={b.g} r={b.r} o={o} isPk={isPk} />
-    : <div className="rs-rw" style={{ gridTemplateColumns: 'repeat(' + (b.btp && a4 ? 4 : n) + ',minmax(0,1fr))' }}>{b.rs.map(r => <RsCard key={r.id} r={r} base={b.g.base} o={o} isPk={isPk} btp={b.btp} c={b.g.c} />)}</div>;
-  const sig = JSON.stringify([o, grp, cfg.packs, blocks.map(b => [b.k, (b.rs || (b.r ? [b.r] : [])).map(r => [r.name, r.price, r.items, r.steps, r.batch, r.shelf, r.store, (r.items || []).map(isPk)])])]);
+  const view = (b) => b.t === 'band' ? <RsBand g={b.g} o={o} X={X} /> : b.t === 'th' ? <RsTHead g={b.g} X={X} /> : b.t === 'tr' ? <RsTRow g={b.g} r={b.r} o={o} X={X} />
+    : b.t === 'sd' ? <RsStripDish T={T} X={X} n={Math.ceil(T.byD.length / Math.ceil(T.byD.length / (a4 ? 5 : 3)))} /> : b.t === 'st' ? <RsStripTray list={b.l} X={X} n={b.l.length} />
+      : <div className="rs-rw" style={{ gridTemplateColumns: 'repeat(' + b.n + ',minmax(0,1fr))' }}>{b.rs.map(r => <RsCard key={r.id} r={r} base={b.g.base} o={o} X={X} btp={b.btp} c={b.g.c} />)}</div>;
+  const sig = JSON.stringify([o, grp, cfg.packs, cfg.topTrays, blocks.map(b => [b.k, (b.rs || (b.r ? [b.r] : [])).map(r => [r.name, r.price, r.items, r.steps, r.batch, r.shelf, r.store, (r.items || []).map(isPk)])]), T && T.byD.map(d => [d.r.name, d.r.items])]);
   const meaRef = useRef(null), headRef = useRef(null), stageRef = useRef(null);
   const [pages, setPages] = useState([]);
   const [fontOk, setFontOk] = useState(0);
   useEffect(() => { let on = true; document.fonts && document.fonts.ready.then(() => on && setFontOk(1)); return () => { on = false; }; }, []);
-  /* Trang cuối chỉ lèo tèo thì co chữ dần (tối đa 9%) để dồn lên trang trước; không được thì trả cỡ gốc */
+  /* Tờ gọn: bắt đầu chữ to rồi co dần tới khi vừa MỘT mặt giấy; dưới 0,7 thì chữ quá nhỏ để đọc nên đành sang trang.
+     Thẻ học: chỉ co nhẹ khi trang cuối lèo tèo vài thẻ. */
+  const K0 = one ? (C === 2 ? 1.16 : 1.5) : 1, KMIN = one ? .7 : .91;
   const [fit, setFit] = useState({ s: '', k: 1, end: false });
-  const F = fit.s === sig ? fit : { k: 1, end: false };
-  const PAD = a4 ? 30 : 24, GAP = table ? 0 : 8, BGAP = 10;
+  const F = fit.s === sig ? fit : { k: K0, end: false };
+  const PAD = one || top ? 20 : a4 ? 28 : 22, CG = 16, GAP = one ? 0 : top ? 16 : 8, BGAP = one ? 7 : 12;
   useLayoutEffect(() => {
     const el = meaRef.current; if (!el) return;
     const hs = [...el.children].map(x => Math.ceil(x.getBoundingClientRect().height * 4) / 4);
-    const H = PH - PAD * 2 - 8, hd = Math.ceil(headRef.current.getBoundingClientRect().height);
-    const pg = []; let cur = [], h = hd;
-    const gapOf = (i) => (!cur.length ? 0 : blocks[i].t === 'band' ? BGAP + 4 : GAP);
+    const H = PH - PAD * 2 - 6, hd = Math.ceil(headRef.current.getBoundingClientRect().height);
+    /* pg = [{ cols: [[chỉ số khối…]], full: [...] }] — khối `full` (BTP, dải topping) luôn rộng hết trang */
+    const pg = []; let P = null, ci = 0, h = 0, last = 0;
+    const open = () => { P = { cols: Array.from({ length: C }, () => []), full: [] }; pg.push(P); ci = 0; h = 0; };
+    const lim = () => H - (pg.length === 1 ? hd : 0);
+    open();
     blocks.forEach((b, i) => {
-      /* Dải nhóm và đầu bảng không đứng trơ cuối trang */
-      let need = gapOf(i) + hs[i];
-      for (let j = 1; j <= (b.keep || 0) && i + j < hs.length; j++) need += GAP + hs[i + j];
-      if (cur.length && h + need > H) {
-        pg.push(cur); cur = []; h = 0;
-        /* Bảng bị cắt giữa nhóm: lặp lại đầu bảng cho trang mới */
-        if (b.t === 'tr') { const t = blocks.findIndex(x => x.t === 'th' && x.g === b.g); if (t > -1) { cur.push(t); h += hs[t]; } }
+      if (b.full) {
+        const used = P.cols.some(c => c.length);
+        if ((b.brk && used) || used) open();
+        const g = P.full.length ? (b.t === 'band' ? BGAP + 4 : GAP || 8) : 0;
+        let need = g + hs[i]; if (b.keep && hs[i + 1]) need += 8 + hs[i + 1];
+        if (P.full.length && h + need > lim()) { open(); h = 0; }
+        h += (P.full.length ? g : 0) + hs[i]; P.full.push(i); last = h; return;
       }
-      h += gapOf(i) + hs[i]; cur.push(i);
+      const cur = () => P.cols[ci], gap = () => (!cur().length ? 0 : b.t === 'th' || b.t === 'band' ? BGAP : GAP);
+      let need = gap() + hs[i];
+      for (let j = 1; j <= (b.keep || 0) && i + j < hs.length && !blocks[i + j].full && blocks[i + j].g === b.g; j++) need += GAP + hs[i + j];
+      if (cur().length && h + need > lim()) {
+        if (ci < C - 1) { ci++; h = 0; } else open();
+        /* Nhóm bị cắt giữa chừng: lặp lại đầu bảng */
+        if (b.t === 'tr') { const t = blocks.findIndex(x => x.t === 'th' && x.g === b.g); if (t > -1) { cur().push(t); h += hs[t]; } }
+      }
+      h += gap() + hs[i]; cur().push(i); last = h;
     });
-    if (cur.length) pg.push(cur);
-    if (!F.end && pg.length > 1 && h / H < .3) setFit(F.k > .915 ? { s: sig, k: F.k - .03, end: false } : { s: sig, k: 1, end: true });
-    setPages(pg);
+    const main = pg.filter(p => p.cols.some(c => c.length));
+    if (!F.end) {
+      const bad = one ? main.length > 1 : !top && pg.length > 1 && last / H < .3;
+      if (bad) setFit(F.k - .03 >= KMIN ? { s: sig, k: F.k - .03, end: false } : { s: sig, k: one ? .92 : 1, end: true });
+    }
+    setPages(blocks.length ? pg : []);
   }, [sig, fontOk, F.k, F.end]);
   const [sc, setSc] = useState(1);
   useLayoutEffect(() => {
-    const f = () => { const w = stageRef.current ? stageRef.current.clientWidth : 0; if (w) setSc(Math.min(1, (w - (w < 700 ? 20 : 48)) / PW)); };
+    const f = () => { const w = stageRef.current ? stageRef.current.clientWidth : 0; if (w) setSc(Math.min(1.25, (w - (w < 700 ? 20 : 48)) / PW)); };
     f(); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f);
   }, [PW]);
-  useEffect(() => { const h = (e) => { if (e.key === 'Escape') onClose(); }; window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h); }, []);
-  const title = grp === '_btp' ? 'Quy trình bán thành phẩm' : grp ? 'Công thức ' + grp : 'Công thức pha chế';
+  useEffect(() => { const h = (e) => { if (e.key === 'Escape') (ed ? setEd(null) : onClose()); }; window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h); }, [ed]);
+  const title = top ? 'Tủ topping' : grp === '_btp' ? 'Quy trình bán thành phẩm' : grp ? 'Công thức ' + grp : 'Công thức pha chế';
   const day = todayKey().split('-').reverse().join('/');
   const print = () => {
     const t = document.title;
@@ -52045,55 +52145,76 @@ function SopPrint({ cat, onClose }) {
     window.addEventListener('afterprint', back);
     window.print();
   };
-  const hasBase = blocks.some(b => b.t === 'band' && b.g.base.length);
+  const sub = o.quiz && !top ? 'Điền số vào ô trống rồi so với bản gốc' : top ? 'Cắt theo viền, dán lên tủ' : one ? 'Ô tô màu: khác số chung của nhóm' : 'Thuộc Nền chung trước, rồi nhớ dòng tô màu của từng món';
   const head = (
-    <header className="sp-hd">
+    <header className={'sp-hd' + (one || top ? ' sm' : '')}>
       <img src="logo-mark-transparent.png" alt="" />
-      <div><h1>{title}{o.quiz ? ': tự kiểm tra' : ''}</h1><p>{o.quiz ? 'Che bản gốc, điền số vào ô trống rồi so lại' : hasBase ? 'Thuộc Nền chung của nhóm trước, rồi nhớ dòng tô màu của từng món' : table ? 'Ô tô màu là số khác với đa số món trong nhóm' : 'Tài liệu SOP nội bộ'}</p></div>
-      {o.quiz ? <p className="rs-r rs-sg">Họ tên ........................................ Điểm ............</p> : <p className="rs-r"><b>{grp === '_btp' ? bl.length + ' loại' : nDish + ' món'}</b>Cập nhật {day}</p>}
+      <h1>{title}</h1><p>{sub}</p>
+      {o.quiz && !top ? <p className="rs-r">Họ tên .................................... Điểm ..........</p> : <p className="rs-r">{grp === '_btp' ? bl.length + ' loại' : nDish + ' món'} · cập nhật {day}</p>}
     </header>
   );
   const Tg = ({ k, l }) => <label className={'sx-tg' + (o[k] ? ' on' : '')}><input type="checkbox" checked={!!o[k]} onChange={e => set({ [k]: e.target.checked })} /><i />{l}</label>;
-  const cls = 'sp-pg ' + (a4 ? 'a4' : 'a5');
+  const saveTrays = (p) => saveCfg({ topTrays: { order: T.all.map(a => a.k), off: [...T.off], ...p } });
+  const moveTray = (k, d) => { const a = T.on.map(x => x.k), i = a.indexOf(k), j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; saveTrays({ order: [...a, ...T.off] }); };
+  const cls = 'sp-pg ' + (a4 ? 'a4' : 'a5') + (one || top ? ' tight' : '');
+  const cur = ed ? (recipes || []).find(r => r.id === ed) : null;
+  const colW = (PW - PAD * 2 - CG * (C - 1)) / C;
+  const gapT = (ids, j) => (!j ? 0 : ['th', 'band'].includes(blocks[ids[j]].t) ? BGAP : GAP);
   return ReactDOM.createPortal(
     <div className={'sopx ' + (a4 ? 'a4' : 'a5')} style={{ '--k': F.k }} role="dialog" aria-label="In SOP công thức">
       {/* Nằm sau mọi @page khác nên khổ giấy của tờ này thắng */}
       <style>{'@media print{@page{size:' + (a4 ? 'A4' : 'A5') + ' landscape;margin:0}}'}</style>
       <div className="sx-bar">
-        <div className="sx-t"><b>In SOP công thức</b><small>{pages.length} trang {a4 ? 'A4' : 'A5'} ngang</small></div>
+        <div className="sx-t"><b>In SOP công thức</b><small>{okNm ? 'Đã lưu ' + okNm + ', tờ in đã đổi theo' : pages.length + ' tờ ' + (a4 ? 'A4' : 'A5') + ' · bấm món để sửa'}</small></div>
         <button className="btn btn-o btn-sm" onClick={onClose}>Đóng</button>
         <button className="btn btn-p btn-sm" onClick={print} disabled={!blocks.length}><Ic.file size={15} /> In / Lưu PDF</button>
       </div>
       <div className="sx-opt">
         <div className="sx-sel">
+          <select value={o.lay} onChange={e => set({ lay: e.target.value })} aria-label="Kiểu tờ in"><option value="one">Gọn 1 tờ</option><option value="card">Thẻ học</option><option value="top">Tủ topping</option></select>
           <select value={o.size} onChange={e => set({ size: e.target.value })} aria-label="Khổ giấy"><option value="a4">A4 ngang</option><option value="a5">A5 ngang</option></select>
-          <select value={o.lay} onChange={e => set({ lay: e.target.value })} aria-label="Kiểu trình bày"><option value="card">Thẻ hình</option><option value="table">Bảng tra</option></select>
           <select value={grp} onChange={e => setGrp(e.target.value)} aria-label="In nhóm nào">
             <option value="">Cả menu</option>
             {cats.map(c => <option key={c} value={c}>{c || 'Khác'}</option>)}
-            {!!btps.length && <option value="_btp">Chỉ bán thành phẩm</option>}
+            {!!btps.length && !top && <option value="_btp">Chỉ bán thành phẩm</option>}
           </select>
         </div>
-        <Tg k="quiz" l="Che số để học" /><Tg k="pack" l="Bao bì" /><Tg k="btp" l="Bán thành phẩm" />{!table && <Tg k="steps" l="Bước pha" />}<Tg k="price" l="Giá bán" />
+        {!top && <><Tg k="quiz" l="Che số để học" /><Tg k="btp" l="Bán thành phẩm" /><Tg k="pack" l="Bao bì" />{!one && <Tg k="steps" l="Bước pha" />}<Tg k="price" l="Giá bán" /></>}
+        {nHide > 0 && <button type="button" className="sx-hid" onClick={() => set({ hide: [] })}>Đang bỏ {nHide} món · In lại hết</button>}
       </div>
+      {top && !!T.all.length && <div className="sx-tray"><span>Xếp đúng thứ tự khay trong tủ:</span>
+        {T.on.map((a, i) => <span key={a.k} className="sx-ty"><i style={{ background: a.c }}>{a.no}</i>{short(a.x)}
+          <button type="button" disabled={!i} aria-label={'Dời ' + short(a.x) + ' sang trái'} onClick={() => moveTray(a.k, -1)}>←</button>
+          <button type="button" disabled={i === T.on.length - 1} aria-label={'Dời ' + short(a.x) + ' sang phải'} onClick={() => moveTray(a.k, 1)}>→</button>
+          <button type="button" aria-label={'Bỏ ' + short(a.x) + ' khỏi tủ'} onClick={() => saveTrays({ off: [...T.off, a.k] })}>×</button></span>)}
+        {T.all.filter(a => T.off.has(a.k)).map(a => <button key={a.k} type="button" className="sx-ty off" onClick={() => saveTrays({ off: [...T.off].filter(k => k !== a.k) })}>+ {short(a.x)}</button>)}
+      </div>}
       <div className="sx-stage" ref={stageRef}>
-        {!blocks.length && <p className="sx-none">Chưa có món nào có định lượng để in.</p>}
+        {!blocks.length && <p className="sx-none">{top ? 'Chưa có món nào dùng topping. Mở món, thêm vào mục Topping là hiện ở đây.' : 'Chưa có món nào có định lượng để in.'}</p>}
         <div className="sx-fit" style={{ width: PW * sc, height: pages.length * (PH + 16) * sc }}>
           <div className="sx-pages" style={{ width: PW, transform: 'scale(' + sc + ')' }}>
-            {pages.map((ids, p) => (
+            {pages.map((pg, p) => (
               <article key={p} className={cls}>
                 {p === 0 && head}
-                {ids.map((i, j) => blocks[i] && <div key={blocks[i].k} style={{ marginTop: j ? (blocks[i].t === 'band' ? BGAP + 4 : GAP) : 0 }}>{view(blocks[i])}</div>)}
-                <footer className="sp-ft"><span>Hí Hế · {title}</span><span>{day} · Trang {p + 1}/{pages.length}</span></footer>
+                {pg.cols.some(c => c.length) && <div className="rs-cols" style={{ gridTemplateColumns: 'repeat(' + C + ',minmax(0,1fr))', gap: CG }}>
+                  {pg.cols.map((ids, c) => <div key={c}>{ids.map((i, j) => blocks[i] && <div key={blocks[i].k} style={{ marginTop: gapT(ids, j) }}>{view(blocks[i])}</div>)}</div>)}</div>}
+                {pg.full.map((i, j) => blocks[i] && <div key={blocks[i].k} style={{ marginTop: j ? (blocks[i].t === 'band' ? BGAP + 4 : GAP || 8) : 0 }}>{view(blocks[i])}</div>)}
+                <footer className="sp-ft"><span>Hí Hế · {title}</span><span>{day}{pages.length > 1 ? ' · Tờ ' + (p + 1) + '/' + pages.length : ''}</span></footer>
               </article>
             ))}
           </div>
         </div>
         <div className={cls + ' sx-mea'} aria-hidden="true">
           <div ref={headRef} style={{ display: 'flow-root' }}>{head}</div>
-          <div ref={meaRef}>{blocks.map(b => <div key={b.k} style={{ display: 'flow-root' }}>{view(b)}</div>)}</div>
+          <div ref={meaRef}>{blocks.map(b => <div key={b.k} style={{ display: 'flow-root', width: b.full ? 'auto' : colW }}>{view(b)}</div>)}</div>
         </div>
       </div>
+      {cur && <div className="sx-ed">
+        <div className="ml ml-menu"><div className="ml-bc editing" style={{ '--g': mlGrpColor(cur.cat || '', cats)[0], '--gi': mlGrpColor(cur.cat || '', cats)[1] }}>
+          <MlInlineEdit key={cur.id} r={cur} onClose={(id) => { setEd(null); if (id) setOkNm(cur.name); }} />
+          <button type="button" className="sx-skip" onClick={() => { set({ hide: [...(o.hide || []), cur.id] }); setEd(null); }}>Bỏ món này khỏi tờ in (công thức vẫn giữ nguyên)</button>
+        </div></div>
+      </div>}
     </div>, document.body);
 }
 
@@ -52214,7 +52335,7 @@ function MlMenu({ drinks, admin, onOpen, onQuick, onAdd, onEditQuick, onMenuBoar
         {admin && <button className="ml-chip on" onClick={startNew} title="Thêm món ngay trong Bảng tổng hợp: tên (gợi ý món đang bán KiotViet), nhóm, giá, chọn NVL/BTP và định lượng"><Ic.plus size={15} /> Thêm món</button>}
         {mode === 'board' && <button className="ml-chip" aria-pressed={!noPk} onClick={() => setNoPk(!noPk)}
           title="Ly, nắp, ống hút, tem, túi…: app tự nhận. Nhận sai thì mở món, bấm nhãn NVL / Bao bì để đổi"><Ic.box size={15} /> {noPk ? 'Hiện bao bì' : 'Ẩn bao bì'}</button>}
-        {admin && <button className="ml-chip" onClick={() => setSop(true)} title="Thẻ công thức A4 / A5 ngang có hình, để in hoặc lưu PDF làm SOP cho quán"><Ic.file size={15} /> In SOP / PDF</button>}
+        {admin && <button className="ml-chip" onClick={() => setSop(true)} title="Cả menu gọn trong 1 tờ A4, thẻ học, hoặc dải dán tủ topping. Sửa công thức ngay trên tờ in"><Ic.file size={15} /> In SOP / PDF</button>}
         {mode === 'board' && <button className="ml-chip ml-fs" onClick={fullScreen} title="Toàn màn hình (Esc để thoát)">⤢ Toàn màn hình</button>}
         {!!empties.length && (
           <details className="ml-dd" ref={ddRef}>
