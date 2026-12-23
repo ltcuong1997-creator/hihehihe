@@ -8863,6 +8863,226 @@ button.mlq-b:hover{box-shadow:inset 0 0 0 1px currentColor}
   .sp-pg{margin:0;break-after:page;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .sp-pg:last-child{break-after:auto}
 }
+/* ===================== GIAO DIỆN MỚI 23/12/2026 (theo ZSpace): viên thuốc nở, trang chủ web sóng tràn, menu con trượt, form đầu sóng ===================== */
+:root{--zv-0:color-mix(in srgb,var(--brand) 20%,#fff);--zv-0b:color-mix(in srgb,var(--brand) 33%,#fff);--zv-1:color-mix(in srgb,var(--brand) 48%,#fff);--zv-1b:color-mix(in srgb,var(--brand) 64%,#fff);--zv-2:color-mix(in srgb,var(--brand) 82%,#fff);--zv-2b:color-mix(in srgb,var(--brand) 94%,#fff);--zv-d:var(--brand);--zv-d2:var(--brand-dark);
+  --vp-out:cubic-bezier(.22,1,.36,1);--vp-sp:cubic-bezier(.3,1.25,.4,1)}
+@property --l{syntax:'<length>';inherits:true;initial-value:0px}
+@property --r{syntax:'<length>';inherits:true;initial-value:0px}
+@media(min-width:961px){
+  .z-wnav{height:76px;padding:0 28px;gap:10px;justify-content:space-between}
+  .z-wnav .z-wsr{margin-left:auto;position:relative;width:44px;height:44px;background:none}
+  .z-wsr .top-find-w{position:absolute;right:0;top:0;z-index:3}
+  .z-wsr .top-find-w > .top-find.top-find{position:relative;z-index:56;width:44px;min-width:0;height:44px;padding:0 13px;gap:10px;border-radius:22px;background:#F6F1EB;color:var(--zx-ink);overflow:hidden;cursor:pointer;transition:width .42s var(--vp-out),background-color .25s,box-shadow .25s}
+  .z-wsr .top-find > svg{flex:none;width:18px;height:18px}
+  .z-wsr .top-find:not(.on) :is(input,kbd){opacity:0;pointer-events:none}
+  .z-wsr .top-find-w > .top-find.on.on{width:330px;background:#fff;cursor:text;box-shadow:0 0 0 1px var(--zx-line),0 18px 40px -20px rgba(24,60,60,.4)}
+  .z-wsr .top-find.on input{font-size:14.5px}
+  .z-wic{width:44px;height:44px;transition:background-color .2s}
+  .z-wic:hover,.z-wsr .top-find:not(.on):hover{background:#EDE5DB}
+  html .z-wnav .z-wav{background:var(--zv-d)}
+  .z-wnav .z-wav:has(.z-ini){background:var(--zv-d)}
+  .z-wnav .z-wav .z-ini.z-ini{color:#fff !important}
+  /* trang chủ: thanh trên nằm trên sóng, cuộn xuống mới có nền trắng */
+  .main:has(.hw) > .z-wnav{position:sticky;top:0;transition:background-color .25s,box-shadow .25s,opacity .35s}
+  html[data-zvs] .main:has(.hw) > .z-wnav{background:#fff;box-shadow:0 1px 0 #EFE7DE}
+  html[data-zph] .main:has(.hw) > .z-wnav{opacity:0;pointer-events:none}
+}
+@media(min-width:961px) and (max-width:1120px){.z-wnav .z-wlt{max-width:150px}.z-wnav .z-wlt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+.vp-veil{position:fixed;inset:0;z-index:-1;background:#fff;opacity:0;pointer-events:none;transition:opacity .34s var(--vp-out)}
+.vp-veil.on{opacity:.86}
+.zv .vp{position:absolute;left:50%;top:16px;translate:-50% 0;z-index:4;max-width:calc(100vw - 24px);border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(30,60,58,.08),0 8px 20px -12px rgba(30,60,58,.28);transition:height .46s var(--vp-out),width .46s var(--vp-out),border-radius .46s var(--vp-out),box-shadow .4s ease-out}
+.zv .vp.on{border-radius:30px;box-shadow:0 0 0 1px rgba(30,60,58,.07),0 40px 80px -28px rgba(24,60,60,.42),0 12px 28px -14px rgba(24,60,60,.18);transition:height .6s var(--vp-sp),width .6s var(--vp-sp),border-radius .4s var(--vp-out),box-shadow .5s ease-out}
+.vp-tabs{position:absolute;left:50%;top:4px;translate:-50% 0;display:flex;width:max-content;height:36px;transition:top .46s var(--vp-out)}
+.vp.on .vp-tabs{top:10px}
+.zv .vp .t{position:relative;box-sizing:border-box;height:36px;min-width:38px;padding:0;border:0;background:none;border-radius:99px;display:flex;align-items:center;font-size:14.5px;font-weight:500;letter-spacing:-.005em;color:var(--zx-ink);white-space:nowrap;flex:none}
+.vp button.t{cursor:pointer}
+.vp button.t:focus-visible{outline:2px solid var(--zv-d);outline-offset:-3px}
+.vp .t > svg.z-i{width:19px;height:19px;margin:0 9.5px;stroke-width:1.6;flex:none}
+.vp button.t:hover > svg.z-i,.vp-ink .on > svg.z-i{animation:vpLf .5s var(--vp-out)}
+@keyframes vpLf{40%{transform:translateY(-2px)}}
+.vp .nm{display:block;overflow:hidden;opacity:0;transition:width .44s var(--vp-out),opacity .16s}
+.vp .on .nm{opacity:1;transition:width .5s var(--vp-out),opacity .3s .08s}
+.vp .nm > span{display:flex;align-items:center;gap:7px;width:max-content;padding:0 16px 0 0}
+.vp .nm i{font-size:11.5px;line-height:18px;font-weight:500;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#fff;color:var(--zv-d);text-align:center;font-style:normal}
+.vp .t > u{position:absolute;left:25px;top:6px;width:7px;height:7px;border-radius:50%;background:#D24B36;box-shadow:0 0 0 2px #fff;transition:scale .3s var(--vp-out)}
+.vp-ink .t > u{box-shadow:0 0 0 2px var(--zv-d);background:#fff}
+.vp .on > u{scale:0}
+/* lớp chữ trắng chỉ hiện đúng khung viên đậm; hai mép chạy lệch nhịp nên viên kéo giãn rồi thu lại */
+.vp-ink{position:absolute;inset:0;display:flex;background:var(--zv-d);pointer-events:none;clip-path:inset(0 var(--r) 0 var(--l) round 99px);transition:--l .44s var(--vp-out),--r .44s var(--vp-out)}
+.vp-ink[data-dir="1"]{transition:--l .56s var(--vp-out),--r .3s var(--vp-out)}
+.vp-ink[data-dir="-1"]{transition:--l .3s var(--vp-out),--r .56s var(--vp-out)}
+.zv .vp .vp-ink .t{color:#fff}
+.vp-body{position:absolute;top:50px;left:50%;width:812px;max-width:calc(100vw - 24px);translate:-50% 0;bottom:0}
+.vp-pane{position:absolute;inset:6px 10px 10px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;animation:vpIn .5s var(--vp-out) backwards}
+.vp-pane.out{animation:vpOut .3s var(--vp-out) forwards;pointer-events:none}
+@keyframes vpIn{from{opacity:0;transform:translateX(calc(var(--d)*64px))}}
+@keyframes vpOut{to{opacity:0;transform:translateX(calc(var(--d)*-64px))}}
+.vp-l{position:relative;align-self:start}
+.vp-hl{position:absolute;left:0;right:0;top:0;height:var(--rh);border-radius:20px;background:color-mix(in srgb,var(--brand) 7%,#fff);transition:transform .4s var(--vp-out)}
+.zv .vp-l button{position:relative;width:100%;height:var(--rh);padding:0 18px 0 11px;border-radius:20px;display:flex;align-items:center;gap:13px;text-align:left;cursor:pointer;color:var(--zx-ink);animation:vpRow .5s calc(60ms + var(--i)*28ms) var(--vp-out) backwards}
+.vp-pane.out .vp-l button{animation:none}
+.vp-l button:focus-visible{outline:2px solid var(--zv-d);outline-offset:-2px}
+@keyframes vpRow{from{opacity:0;transform:translateY(14px)}}
+.vp-ic{flex:none;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 9%,#fff);color:var(--zv-d);transition:background-color .26s,color .2s,transform .5s var(--vp-sp)}
+.vp-ic svg.z-i{width:18px;height:18px;stroke-width:1.6}
+.vp-l .z-on .vp-ic{background:var(--zv-d);color:#fff;transform:scale(1.05)}
+.vp-t{flex:1;min-width:0}
+.vp-t b{display:block;font-weight:500;font-size:15.5px;line-height:1.3;letter-spacing:-.008em}
+.vp-t small{display:block;font-size:13px;line-height:1.35;color:var(--zx-ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vp-l em{flex:none;font-style:normal;font-size:13px;color:var(--zx-ink2);white-space:nowrap}
+.vp-l em b{font-weight:500;font-size:16px;color:var(--zx-ink);margin-right:5px}
+.vp-art{position:relative;border-radius:24px;overflow:hidden;background:color-mix(in srgb,var(--brand) 7%,#fff);color:var(--zx-ink)}
+.vp-num{position:absolute;left:20px;right:16px;top:15px;z-index:1}
+.vp-num b{display:inline-block;font-weight:300;font-size:46px;line-height:1.05;letter-spacing:-.035em;white-space:nowrap;margin-right:9px}
+.vp-num b.t{display:block;font-size:25px;line-height:1.2;letter-spacing:-.018em;white-space:normal;font-weight:400}
+.vp-num i{display:inline-block;font-style:normal;animation:vpCh .46s calc(var(--i)*32ms) var(--vp-out) backwards}
+@keyframes vpCh{from{opacity:0;transform:translateY(46%);filter:blur(7px)}}
+.vp-num span{font-size:15px}
+.vp-num small{display:block;margin-top:3px;font-size:13.5px;line-height:1.35;color:var(--zx-ink2);animation:vpFd .4s 80ms ease-out backwards}
+.vp-art svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;display:block}
+.vp-art .e{fill:none;stroke:#fff;stroke-width:1;stroke-opacity:.45}
+.vp-s0a{stop-color:var(--zv-0)}.vp-s0b{stop-color:var(--zv-0b)}.vp-s1a{stop-color:var(--zv-1)}.vp-s1b{stop-color:var(--zv-1b)}.vp-s2a{stop-color:var(--zv-2)}.vp-s2b{stop-color:var(--zv-2b)}.vp-s3a{stop-color:var(--zv-d)}.vp-s3b{stop-color:var(--zv-d2)}
+.vp-tx text{font:500 13px K2D,sans-serif;fill:#fff;text-anchor:middle;pointer-events:none;animation:vpFd .35s calc(.3s + var(--i,0)*50ms) backwards}
+.vp-tx .t0{fill:var(--zv-d2)}
+.vp-tx tspan{font-weight:400}
+.vp-tx .ax{font:400 11.5px K2D,sans-serif;fill:rgba(255,255,255,.7)}.vp-tx .ax.on{fill:#fff;font-weight:600}
+.vp-dot{transition:transform .32s var(--vp-out);animation:vpFd .3s .5s backwards}
+.vp-dot line{stroke:#fff;stroke-width:1.2;stroke-dasharray:2.5 4;stroke-linecap:round}
+.vp-dot circle{fill:#fff;stroke:var(--zv-d);stroke-width:1.5}
+.vp-tx .cap{fill:var(--zx-ink);font-size:12.5px;animation:none}
+@keyframes vpFd{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.vp,.vp *,.vp-veil{animation:none !important;transition:none !important}}
+
+/* ---- trang chủ web ---- */
+@media(min-width:961px){
+  .zv-web.hw-pg{padding:0;background:#fff}
+  .hw{height:100vh;min-height:620px;margin-top:-76px;display:flex;flex-direction:column}
+  .hw .zh-sea canvas{top:-84px}
+  .hw .zh-top{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:end;padding:clamp(88px,12.5vh,124px) 48px 0}
+  .hw-hi{margin:0;align-self:center;font-size:22px;font-weight:300;line-height:1.3;letter-spacing:-.012em;color:var(--zx-ink2)}
+  .hw-hi b{font-weight:500;color:var(--zx-ink)}
+  .hw-hi span{margin-left:14px;font-size:15px;font-weight:400;letter-spacing:0;color:var(--zx-ink2)}
+  .hw-wx{display:flex;align-items:center;gap:10px;justify-self:end;color:var(--zx-ink)}
+  .hw-wx svg.z-i{width:28px;height:28px;stroke-width:1.4;color:var(--brand)}
+  .hw-wx b{font-size:32px;font-weight:300;letter-spacing:-.03em;line-height:1}
+  .hw-wx span{font-size:14.5px;line-height:1.3}.hw-wx small{display:block;font-size:13px;color:var(--zx-ink2)}
+  .hw .zh-ck{font-size:clamp(110px,24vh,216px);font-weight:200;letter-spacing:-.055em;line-height:1;margin:0 0 0 -.045em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .hw .zh-ln{margin:0;justify-self:start;display:inline-block}
+  .hw .zh-ln > button{font-size:21px;font-weight:300;letter-spacing:-.012em}
+  .hw .zh-ln > button b{font-weight:500}
+  .hw .zh-pop{left:-10px;right:auto;width:400px;top:46px;border-radius:20px;padding:6px}
+  .hw .zh-pop > button:hover{background:var(--zx-cell)}
+  .hw-mt{margin:0;font-size:15px;color:var(--zx-ink2)}
+  .hw-wk{width:clamp(400px,38vw,580px);padding-bottom:8px}
+  .hw-wk > div{display:flex;align-items:baseline;gap:10px;padding:0 10px 10px;font-size:15px;color:var(--zx-ink2)}
+  .hw-wk > div b{font-size:17px;font-weight:500;color:var(--zx-ink)}
+  .zv .hw .zh-wk{width:100%;margin:0}
+  .hw .zh-wk span{padding:8px 0 12px;border-radius:18px;transition:background-color .2s}
+  .hw .zh-wk:hover span{background:rgba(30,60,58,.04)}
+  .hw .zh-wk small{font-size:14px}
+  .hw .zh-wk b{font-size:29px;font-weight:300;letter-spacing:-.03em;line-height:1.3}
+  .hw .zh-wk .z-of b{font-weight:300}
+  .hw .zh-wk .z-dy b{font-weight:500}
+  .hw .zh-wk .z-dy::after{width:34px;height:2px;background:var(--brand)}
+  .hw .zh-hold{top:56%}
+  .hw .zh-hold b{left:48px;bottom:246px;font-size:clamp(46px,7vh,66px);font-weight:300;letter-spacing:-.03em;transition:transform .4s var(--vp-out)}
+  .hw .zh-hold:hover b{transform:translateY(-5px)}
+  .hw .zh-bot{padding:0 48px 92px}
+  .hw .zh-gps{font-size:16.5px;padding:4px 0;font-weight:400}
+  .hw .zh-mi{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:44px;margin-top:14px;padding-top:18px}
+  .hw .zh-mi > button{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:9px;transition:transform .3s var(--vp-out)}
+  .hw .zh-mi > button:hover{transform:translateY(-3px)}
+  .hw .zh-mi > button > :is(span,svg){grid-column:1/-1;width:100%;height:34px;margin-bottom:10px}
+  .hw .zh-mi b{font-size:20px;font-weight:400;letter-spacing:-.015em}
+  .hw .zh-mi small{font-size:14px;opacity:.88}
+  .hw .zh-mi .z-t i{height:26px}
+  .hw .zh-mi .z-b{gap:6px}
+  .hw .zh-mi .z-l{background-size:100% 4px}.hw .zh-mi .z-l i{height:4px}
+  .hw .zh-mi .z-d i{width:6px;height:6px}
+  .hw .zh-run b{font-size:54px;font-weight:300;letter-spacing:-.025em}
+  .hw .zh-run small{font-size:19px;font-weight:400}
+  .hw-lo{position:relative;z-index:5;margin-top:-66px;padding:0 48px 48px;background:#fff;border-radius:34px 34px 0 0;transition:transform .5s var(--vp-out)}
+  .hw:is(.zh-on,.zh-wait,.zh-done) + .hw-lo{transform:translateY(90px)}
+  .hw-lo-h{display:flex;align-items:baseline;gap:12px;height:66px;padding-top:19px;box-sizing:border-box}
+  .hw-lo-h h2{margin:0;font-size:21px;font-weight:500;letter-spacing:-.015em;color:var(--zx-ink)}
+  .hw-lo-h span{font-size:15px;color:var(--zx-ink2)}
+  .hw-dn{position:absolute;left:50%;top:15px;width:36px;height:36px;margin-left:-18px;border-radius:50%;display:grid;place-items:center;color:var(--brand);cursor:pointer;transition:opacity .3s,visibility .3s;animation:hwDn 1.7s ease-in-out infinite}
+  .zv .hw-dn{background:color-mix(in srgb,var(--brand) 9%,#fff)}
+  .hw-dn.z-off{opacity:0;visibility:hidden;animation:none}
+  .hw-dn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  @keyframes hwDn{0%,100%{transform:translate3d(0,-3px,0)}50%{transform:translate3d(0,4px,0)}}
+  .zv-web .hw-lo .z-wgrid{margin-top:4px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto}
+  .zv-web .hw-lo .z-wgrid > *{grid-column:auto;grid-row:auto}
+  .zv-web .hw-lo .z-wgrid > .z-wcal{grid-column:span 2}
+  .zv-web .hw-lo .z-wc:not(.z-wx){background:#fff;box-shadow:0 0 0 1px #EDE3D8;border-radius:26px}
+  .hw-lo .z-hrs{display:flex;flex-direction:column}.zv-web .hw-lo .z-hrs .z-bars{flex:1;height:auto !important;min-height:190px}
+  .hw-lo .z-wx{display:flex;flex-direction:column;justify-content:space-between}
+  .hw-lo .z-wall{padding-left:0;padding-right:0}
+}
+@media(min-width:961px) and (max-width:1200px){
+  .hw .zh-top{padding-left:32px;padding-right:32px;column-gap:20px}.hw .zh-ck{font-size:clamp(100px,13.5vw,160px)}
+  .hw-wk{width:clamp(320px,40vw,460px)}.hw .zh-wk b{font-size:23px}.hw .zh-wk small{font-size:12.5px}
+  .hw .zh-bot{padding-left:32px;padding-right:32px}.hw .zh-hold b{left:32px}.hw .zh-mi{gap:26px}.hw .zh-mi > button{display:block}.hw .zh-mi > button > svg{display:block}.hw .zh-hold b{bottom:268px}
+  .z-wnav:has(.vp.on) > :is(.z-wsr,.z-wsr ~ *){opacity:0;pointer-events:none;transition:opacity .2s}
+  .hw-lo{padding-left:32px;padding-right:32px}.zv-web .hw-lo .z-wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:961px) and (max-height:759px){.hw .zh-hold b{bottom:244px;font-size:44px}.hw .zh-ck{font-size:clamp(90px,20vh,140px)}.hw .zh-mi > button > :is(span,svg){height:26px;margin-bottom:7px}}
+@media(prefers-reduced-motion:reduce){.hw-dn{animation:none}}
+
+/* ---- menu con: một kiểu cho cả web ---- */
+@media screen and (min-width:961px){
+  html [data-pl]:not(#zz):not(#zy){position:relative;isolation:isolate;background:#fff;border:0;border-radius:99px;padding:4px;gap:2px;box-shadow:inset 0 0 0 1px #E6DCD1;width:max-content;max-width:100%}
+  html [data-pl]:not(#zz)::before{content:"";display:block;position:absolute;z-index:-1;left:0;top:0;width:var(--plw);height:var(--plh);border-radius:99px;background:var(--zv-d);transform:translate(var(--plx),var(--ply));pointer-events:none}
+  html [data-pl] > [data-pt="1"]:not(#zz):not(#zy){height:32px;min-height:0;padding:0 15px;border:0;border-radius:99px;background:none !important;box-shadow:none !important;color:var(--txt-2) !important;font-size:14px;font-weight:400;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;flex:none;transition:color .28s,background-color .22s,transform .18s var(--vp-out)}
+  html [data-pl] > [data-pt="1"].on:not(#zz):not(#zy){color:#fff !important;font-weight:500}
+  html [data-pl] > [data-pt="1"].on:not(#zz) :is(span,small,b,i,svg){color:inherit !important}
+  html [data-pl] > [data-pt="1"]:not(.on):not(#zz):not(#zy):hover{color:var(--brand) !important;background:color-mix(in srgb,var(--brand) 7%,transparent) !important}
+  html [data-pl] > [data-pt="1"]:not(#zz):not(#zy):active{transform:scale(.94)}
+  html [data-pl] > .seg-hl:not(#zz):not(#zy){display:none}
+}
+
+/* ---- form trên web: đầu form là sóng nhiều lớp ---- */
+.fm-sea{position:absolute;left:0;right:0;top:0;height:calc(100% + 32px);overflow:hidden;pointer-events:none;z-index:0;display:block}
+.fm-sea svg{position:absolute;left:0;top:0;width:200%;height:100%;max-width:none;display:block;animation:fmDr 26s linear infinite;will-change:transform}
+.fm-sea svg:nth-child(1){fill:var(--zv-0)}.fm-sea svg:nth-child(2){fill:var(--zv-1);animation-duration:19s;animation-direction:reverse}.fm-sea svg:nth-child(3){fill:var(--zv-2);animation-duration:23s}.fm-sea svg:nth-child(4){fill:var(--zv-d);animation-duration:16s;animation-direction:reverse}
+@keyframes fmDr{to{transform:translate3d(-50%,0,0)}}
+@media(prefers-reduced-motion:reduce){.fm-sea svg{animation:none}}
+@media(max-width:960px){.fm-sea{display:none}}
+@media screen and (min-width:961px){
+  .modal.fm{display:flex;flex-direction:column;overflow:hidden;border-radius:26px;box-shadow:0 0 0 1px rgba(24,60,60,.06),0 44px 90px -34px rgba(24,60,60,.5)}
+  .modal.fm > .modal-b{flex:1 1 auto;min-height:0;overflow:auto;padding-top:40px !important;scrollbar-width:thin;scrollbar-color:var(--zv-0b) transparent}
+  .modal.fm > .modal-f{flex:none;position:relative;border-top:1px solid #F0E9E1;padding:12px 18px;border-radius:0 0 26px 26px}
+  .modal-h:has(> .fm-sea){flex:none;background:none;border:0;padding:17px 20px 13px 24px;min-height:72px;color:#fff;z-index:4}
+  .modal-h:has(> .fm-sea) > :not(.fm-sea){position:relative;z-index:1}
+  .modal-h:has(> .fm-sea) h3{color:#fff;font-size:20px !important;font-weight:500;letter-spacing:-.012em;line-height:1.25}
+  .modal-h:has(> .fm-sea) p,.modal-h:has(> .fm-sea) p :is(span,b){color:rgba(255,255,255,.86);font-size:13.5px !important}
+  .modal-h:has(> .fm-sea) :is(.x,.sk2-ib){background:rgba(255,255,255,.16);color:#fff;border:0;transition:background-color .2s}
+  .modal-h:has(> .fm-sea) .x{width:36px;height:36px;flex:0 0 36px;border-radius:50%}
+  .modal-h:has(> .fm-sea) :is(.x,.sk2-ib):hover{background:rgba(255,255,255,.28)}
+  .drawer > .modal-h:has(> .fm-sea) + *{padding-top:44px !important}
+  :is(.modal,.drawer) .field > label{font-size:13.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--txt-2)}
+  :is(.modal,.drawer) .inp{border:1px solid #E6DCD1;border-radius:13px;transition:border-color .2s,box-shadow .2s}
+  :is(.modal,.drawer) .inp:hover{border-color:var(--zv-0b)}
+  :is(.modal,.drawer) .inp:focus{border-color:var(--zv-d);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 13%,transparent);outline:0}
+  :is(.modal,.drawer) :is(input[type=checkbox],input[type=radio]){accent-color:var(--zv-d)}
+}
+
+/* ---- điện thoại: bảng Chức năng là thẻ nổi, nở ra từ đúng nút vừa bấm ---- */
+@media(max-width:960px){
+  .z-tbs-bg{background:#fff;opacity:0;animation:none;transition:opacity .3s var(--vp-out)}
+  .z-tbs-bg.z-in{opacity:.86}
+  .z-tbs{left:12px;right:12px;bottom:calc(62px + max(0px,env(safe-area-inset-bottom,0px) - 12px));max-height:calc(100dvh - 86px - env(safe-area-inset-top,0px) - max(0px,env(safe-area-inset-bottom,0px) - 12px));padding:18px 14px 16px;border-radius:26px;box-shadow:none;animation:none;will-change:clip-path;scrollbar-width:none}
+  .z-tbs::-webkit-scrollbar{display:none}
+  .z-tbs.z-in{box-shadow:0 0 0 1px rgba(24,60,60,.08),0 34px 64px -26px rgba(24,60,60,.5)}
+  .z-tbs-gr{display:none}
+  .z-tbs-h h2{font-weight:500}
+  .z-tbs-h span{font-size:13.5px;color:var(--zx-ink2)}
+  .z-tbs-g h6{font-size:14px;font-weight:500;color:var(--zx-ink2)}
+  .z-tbs .z-apps{box-shadow:none;border-radius:0;padding:4px 0 0}
+  .z-tbs .z-app .z-o{background:#F6F4F1;transition:transform .3s var(--vp-sp)}
+  .z-tbs .z-app.z-cur .z-o{background:var(--brand)}
+  .z-tbs .z-app span{font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -10524,14 +10744,17 @@ const DishPhotoPicker = ({ name, value, onChange }) => {
   );
 };
 
+/* Đầu form trên web là sóng nhiều lớp như trang chủ: 4 lớp trôi ngang rất chậm, chỉ chạy lúc form đang mở. Điện thoại không hiện */
+const FM_P = ['M0 0V88Q150 72 300 88T600 88T900 88T1200 88V0Z', 'M0 0V79Q150 95 300 79T600 79T900 79T1200 79V0Z', 'M0 0V71Q150 58 300 71T600 71T900 71T1200 71V0Z', 'M0 0V63Q150 73 300 63T600 63T900 63T1200 63V0Z'];
+const FmSea = React.memo(() => <i className="fm-sea" aria-hidden="true">{FM_P.map((d, i) => <svg key={i} viewBox="0 0 1200 100" preserveAspectRatio="none"><path d={d} /></svg>)}</i>);
 /* cls: class phụ gắn vào phần thân, để từng popup tự nén/định dạng riêng mà không đụng popup khác */
 const Modal = ({ title, sub, onClose, children, footer, wide, cls }) => {
   const ref = useRef(null);
   useSheetDrag(ref, onClose);
   return (
   <div className="ovl" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-    <div className="modal" ref={ref} style={wide ? { maxWidth: 840 } : null}>
-      <div className="modal-h">
+    <div className="modal fm" ref={ref} style={wide ? { maxWidth: 840 } : null}>
+      <div className="modal-h"><FmSea />
         <div><h3>{title}</h3>{sub && <p>{sub}</p>}</div>
         <button className="x" onClick={onClose} aria-label="Đóng"><Ic.close /></button>
       </div>
@@ -12334,7 +12557,7 @@ const zvSeaDraw = (box, els, amp = 1) => {
   const W = box.clientWidth; if (!W) return;
   const R = zvRgb(getComputedStyle(document.documentElement).getPropertyValue('--brand'));
   const A = zvMix([255, 255, 255], R, .3), B = zvMix([255, 255, 255], R, .8), C = R.map(x => Math.round(x * .9));
-  const P = Math.round(Math.max(W * 1.35, 420)), dpr = Math.min(2, window.devicePixelRatio || 1), T = 64, D = 150, N = els.length - 1 || 1;
+  const P = Math.round(Math.max(W * 1.35, 420)), dpr = W > 900 ? 1 : Math.min(2, window.devicePixelRatio || 1), T = 64, D = 150, N = els.length - 1 || 1;
   els.forEach((el, i) => {
     if (!el) return;
     const c = el.firstChild, g = c.getContext('2d'), k = i / N;
@@ -12461,15 +12684,68 @@ const zvGps = (ck) => {
   return { t: 'Chạm để kiểm tra vị trí', c: '' };
 };
 
+/* Câu trạng thái ca + chữ trên nút giữ, dùng chung điện thoại và web */
+const zvShiftSt = (d, ck) => {
+  const { now, cur, mine } = d, inShift = ck.inShiftNow, t0 = inShift ? new Date(ck.myAtt.inAt) : null;
+  const sh = ck.shift, mins = inShift ? Math.max(0, Math.floor((now - t0) / 60000)) : 0;
+  const m = !inShift && cur && sh && cur.shift.id === sh.id ? Math.round((cur.st - now) / 60000) : null;
+  const line = inShift ? <>Đã làm <b>{Math.floor(mins / 60)}h{pad(mins % 60)}</b>{cur ? ', ra ca lúc ' + zvHm(cur.en) : ''}</>
+    : sh ? <>{zvCa(sh)} {sh.start} – {sh.end}{m > 0 && m < 720 ? <>, còn <b>{zvLeft(m)}</b></> : m != null && m < 0 ? <>, <b className="z-late">trễ {zvLeft(-m)}</b></> : null}</>
+    : mine.length ? 'Đã xong ' + mine.length + ' ca hôm nay' : 'Hôm nay bạn không có ca nào';
+  return { line, act: inShift ? 'Giữ để ra ca' : sh ? 'Giữ để vào ca' : mine.length ? 'Hết ca hôm nay' : 'Hôm nay nghỉ' };
+};
+/* Dòng ca bấm để đổi ca khác hoặc mở bản đồ xin chấm ngoài vùng */
+function ZvShiftLine({ d, ck, ph, onMap }) {
+  const { user } = d, sh = ck.shift, opts = ck.inShiftNow ? [] : ck.options, [pop, setPop] = useState(false);
+  useEffect(() => { if (!pop) return; const f = (e) => { if (!e.target.closest('.zh-ln')) setPop(false); }; document.addEventListener('pointerdown', f); return () => document.removeEventListener('pointerdown', f); }, [pop]);
+  useEffect(() => { if (ph) setPop(false); }, [ph]);
+  return (
+    <div className="zh-ln">
+      <button type="button" aria-expanded={pop} onClick={() => setPop(v => !v)}><span>{zvShiftSt(d, ck).line}</span><ZI k="arr" /></button>
+      <div className={'zh-pop' + (pop ? ' z-on' : '')}>
+        {opts.slice(0, 8).map(o => { const on = sh && o.shift.id === sh.id; return (
+          <button key={o.shift.id + (o.branchId || '')} type="button" className={on ? 'z-on' : ''} onClick={() => { if (!on) ck.pickShift(o.shift.id); setPop(false); }}>
+            <small>{o.shift.start}</small><b>{zvCa(o.shift)}{o.branchId && o.branchId !== user.branches[0] ? ', ' + branchOf(o.branchId).name : ''}</b>{on ? <ZI k="chk" /> : <em>{o.shift.end}</em>}
+          </button>); })}
+        <button type="button" className="z-map" onClick={onMap}><ZI k="pin" /><b>Xin đi trễ, chấm ngoài vùng</b><ZI k="arr" /></button>
+      </div>
+    </div>
+  );
+}
+const ZvWkRow = ({ d }) => (
+  <button type="button" className="zh-wk" aria-label="Lịch ca tuần này" onClick={() => d.go('shifts')}>
+    {d.weekBars.map(b => { const s = b.shifts[0]; return (
+      <span key={b.k} className={(b.today ? 'z-dy' : '') + (s ? '' : ' z-of')}><small>{b.wd}</small><b>{+b.k.slice(8)}</b><small>{s ? s.shift.start : 'nghỉ'}{b.shifts.length > 1 ? '+' : ''}</small></span>); })}
+  </button>
+);
+/* Các con số nhỏ trên mặt sóng. pay: web có thêm ô lương / giờ công tháng */
+function ZvMinis({ d, pay }) {
+  const { go, workDays, std, weekBars, weekMins, onTime, joinedDays } = d, mx = Math.max(1, ...weekBars.map(b => b.m));
+  const cv = useMemo(() => {
+    if (!pay) return null;
+    const n = +d.tk.slice(8), dim = new Date(+d.mo.slice(0, 4), +d.mo.slice(5), 0).getDate(), a = Array(n).fill(0);
+    Object.entries(d.att[d.user.id] || {}).forEach(([k, r]) => { if (k.startsWith(d.mo) && r && r.inAt && +k.slice(8, 10) <= n) a[+k.slice(8, 10) - 1] += attMinsOf(r, d.cfg); });
+    let s = 0; const c = a.map(q => (s += q)), X = (i) => i / Math.max(1, dim - 1) * 160, Y = (v) => 38 - v / Math.max(1, s * dim / n) * 34;
+    const l = 'M0 38L' + c.map((v, i) => X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('L');
+    return { l, f: l + 'V40H0Z', p: 'M' + X(n - 1).toFixed(1) + ' ' + Y(s).toFixed(1) + 'L160 4' };
+  }, [pay, d.att, d.tk]);
+  const pm = pay && d.rate > 0 ? phMoney(d.pay) : null;
+  return (
+    <div className="zh-mi">
+      <button type="button" onClick={() => go('attendance')}><span className="z-t">{Array.from({ length: pay ? std : 9 }, (_, i) => <i key={i} className={i < (pay ? workDays : Math.round(workDays / std * 9)) ? 'z-on' : ''} />)}</span><b>{workDays}/{std}</b><small>ngày công</small></button>
+      <button type="button" onClick={() => go('shifts')}><span className="z-b">{weekBars.map(b => <i key={b.k} className={b.today ? 'z-on' : ''} style={{ height: Math.max(12, b.m / mx * 100) + '%' }} />)}</span><b>{zvNum(weekMins / 60)} giờ</b><small>tuần này</small></button>
+      {pay && <button type="button" onClick={() => go(pm ? 'payslip' : 'attendance')}><svg viewBox="0 0 160 40" preserveAspectRatio="none" aria-hidden="true"><path d={cv.f} fill="#fff" opacity=".26" /><path d={cv.l} fill="none" stroke="#fff" strokeWidth="1.5" vectorEffect="non-scaling-stroke" /><path d={cv.p} fill="none" stroke="#fff" strokeWidth="1.4" strokeDasharray="1.5 4" strokeLinecap="round" opacity=".7" vectorEffect="non-scaling-stroke" /></svg><b>{pm ? pm.v + (pm.u === 'triệu' ? ' triệu' : 'k') : zvNum(d.monthMins / 60) + ' giờ'}</b><small>{pm ? 'lương tạm tính' : 'giờ công tháng này'}</small></button>}
+      <button type="button" onClick={() => go('attendance')}><span className="z-l"><i style={{ width: (onTime == null ? 0 : onTime) + '%' }} /></span><b>{onTime == null ? '—' : onTime + '%'}</b><small>đúng giờ</small></button>
+      <button type="button" onClick={() => go('profile')}><span className="z-d" style={pay ? { gridTemplateColumns: 'repeat(12,1fr)' } : null}>{Array.from({ length: pay ? 36 : 16 }, (_, i) => { const n = pay ? 36 : 16; return <i key={i} className={joinedDays != null && i < Math.min(n, Math.max(1, Math.round((joinedDays % 365) / 365 * n))) ? 'z-on' : ''} />; })}</span><b>{joinedDays == null ? '—' : joinedDays.toLocaleString('vi-VN')}</b><small>ngày gắn bó</small></button>
+    </div>
+  );
+}
+
 /* Nửa trên trang chủ điện thoại: đồng hồ lớn, lịch tuần, sóng giữ để vào ca, 4 con số nhỏ */
 function ZvHero({ d, ck, badge, onMap, holdRef }) {
-  const { user, go, now, cur, mine, weekBars, weekMins, workDays, std, onTime, joinedDays, logo } = d;
-  const inShift = ck.inShiftNow, t0 = inShift ? new Date(ck.myAtt.inAt) : null;
+  const { user, go, now, logo } = d, inShift = ck.inShiftNow;
   const h = useZvHold({ ck, go, top: (H) => H < 720 ? .5 : .55, gap: .27, amp: 1 });
   if (holdRef) holdRef.current = h.btn.current;
-  const [pop, setPop] = useState(false);
-  useEffect(() => { if (!pop) return; const f = (e) => { if (!e.target.closest('.zh-ln')) setPop(false); }; document.addEventListener('pointerdown', f); return () => document.removeEventListener('pointerdown', f); }, [pop]);
-  useEffect(() => { if (h.ph) setPop(false); }, [h.ph]);
   /* Đáy màn hình còn nằm trong sóng → thanh menu dưới đổi sang chữ trắng, nền trong */
   useEffect(() => {
     const b = h.box.current, r = document.documentElement; if (!b || !window.IntersectionObserver) return;
@@ -12477,15 +12753,8 @@ function ZvHero({ d, ck, badge, onMap, holdRef }) {
     o.observe(b);
     return () => { o.disconnect(); delete r.dataset.zsea; };
   }, []);
-  const sh = ck.shift, mins = inShift ? Math.max(0, Math.floor((now - t0) / 60000)) : 0;
-  const m = !inShift && cur && sh && cur.shift.id === sh.id ? Math.round((cur.st - now) / 60000) : null;
-  const line = inShift ? <>Đã làm <b>{Math.floor(mins / 60)}h{pad(mins % 60)}</b>{cur ? ', ra ca lúc ' + zvHm(cur.en) : ''}</>
-    : sh ? <>{zvCa(sh)} {sh.start} – {sh.end}{m > 0 && m < 720 ? <>, còn <b>{zvLeft(m)}</b></> : m != null && m < 0 ? <>, <b className="z-late">trễ {zvLeft(-m)}</b></> : null}</>
-    : mine.length ? 'Đã xong ' + mine.length + ' ca hôm nay' : 'Hôm nay bạn không có ca nào';
   const g = zvGps(ck), hint = h.short ? 'Giữ lâu hơn một chút, tới khi sóng đầy' : g.t + (g.re ? '. Chạm để định vị lại' : '');
-  const opts = inShift ? [] : ck.options;
-  const mx = Math.max(1, ...weekBars.map(b => b.m));
-  const act = inShift ? 'Giữ để ra ca' : sh ? 'Giữ để vào ca' : mine.length ? 'Hết ca hôm nay' : 'Hôm nay nghỉ';
+  const act = zvShiftSt(d, ck).act;
   return (
     <div ref={h.box} className={'zh' + (h.ph ? ' zh-' + h.ph : '')}>
       <ZvSea lay={h.lay} />
@@ -12497,30 +12766,13 @@ function ZvHero({ d, ck, badge, onMap, holdRef }) {
           <button type="button" className="zh-av" aria-label="Hồ sơ của tôi" onClick={() => go('profile')}><ZvFace user={user} /></button>
         </header>
         <div className="zh-ck">{zvHm(now)}</div>
-        <div className="zh-ln">
-          <button type="button" aria-expanded={pop} onClick={() => setPop(v => !v)}><span>{line}</span><ZI k="arr" /></button>
-          <div className={'zh-pop' + (pop ? ' z-on' : '')}>
-            {opts.slice(0, 8).map(o => { const on = sh && o.shift.id === sh.id; return (
-              <button key={o.shift.id + (o.branchId || '')} type="button" className={on ? 'z-on' : ''} onClick={() => { if (!on) ck.pickShift(o.shift.id); setPop(false); }}>
-                <small>{o.shift.start}</small><b>{zvCa(o.shift)}{o.branchId && o.branchId !== user.branches[0] ? ', ' + branchOf(o.branchId).name : ''}</b>{on ? <ZI k="chk" /> : <em>{o.shift.end}</em>}
-              </button>); })}
-            <button type="button" className="z-map" onClick={onMap}><ZI k="pin" /><b>Xin đi trễ, chấm ngoài vùng</b><ZI k="arr" /></button>
-          </div>
-        </div>
-        <button type="button" className="zh-wk" aria-label="Lịch ca tuần này" onClick={() => go('shifts')}>
-          {weekBars.map(b => { const s = b.shifts[0]; return (
-            <span key={b.k} className={(b.today ? 'z-dy' : '') + (s ? '' : ' z-of')}><small>{b.wd}</small><b>{+b.k.slice(8)}</b><small>{s ? s.shift.start : 'nghỉ'}{b.shifts.length > 1 ? '+' : ''}</small></span>); })}
-        </button>
+        <ZvShiftLine d={d} ck={ck} ph={h.ph} onMap={onMap} />
+        <ZvWkRow d={d} />
       </div>
       <button type="button" className="zh-hold" aria-label={act + '. ' + hint} {...h.bind}><b>{act}</b></button>
       <div className="zh-bot">
         <button type="button" className={'zh-gps ' + g.c} onClick={() => !ck.locating && ck.relocate()}><i />{hint}</button>
-        <div className="zh-mi">
-          <button type="button" onClick={() => go('attendance')}><span className="z-t">{Array.from({ length: 9 }, (_, i) => <i key={i} className={i < Math.round(workDays / std * 9) ? 'z-on' : ''} />)}</span><b>{workDays}/{std}</b><small>ngày công</small></button>
-          <button type="button" onClick={() => go('shifts')}><span className="z-b">{weekBars.map(b => <i key={b.k} className={b.today ? 'z-on' : ''} style={{ height: Math.max(12, b.m / mx * 100) + '%' }} />)}</span><b>{zvNum(weekMins / 60)} giờ</b><small>tuần này</small></button>
-          <button type="button" onClick={() => go('attendance')}><span className="z-l"><i style={{ width: (onTime == null ? 0 : onTime) + '%' }} /></span><b>{onTime == null ? '—' : onTime + '%'}</b><small>đúng giờ</small></button>
-          <button type="button" onClick={() => go('profile')}><span className="z-d">{Array.from({ length: 16 }, (_, i) => <i key={i} className={joinedDays != null && i < Math.min(16, Math.max(1, Math.round((joinedDays % 365) / 365 * 16))) ? 'z-on' : ''} />)}</span><b>{joinedDays == null ? '—' : joinedDays.toLocaleString('vi-VN')}</b><small>ngày gắn bó</small></button>
-        </div>
+        <ZvMinis d={d} />
       </div>
       <ZvHoldMsg h={h} out={inShift} sub={zvHm(now) + ', ' + ck.br.name} />
     </div>
@@ -12748,6 +13000,46 @@ function PhoneHome({ onCheckin }) {
 }
 
 /* ===================== WEB: TRANG CHỦ ===================== */
+/* mũi tên nhún ở mép tấm trắng trang chủ web: bấm là cuộn xuống, đã cuộn thì ẩn */
+function ZvDn() {
+  const r = useRef(null), sc = useRef(null), [off, setOff] = useState(false);
+  useEffect(() => { const p = r.current && r.current.closest('.main'); if (!p) return; sc.current = p; const f = () => setOff(p.scrollTop > 60); f(); p.addEventListener('scroll', f, { passive: true }); return () => p.removeEventListener('scroll', f); }, []);
+  return <button ref={r} type="button" className={'hw-dn' + (off ? ' z-off' : '')} aria-label="Xem phần bên dưới" onClick={() => sc.current && sc.current.scrollTo({ top: sc.current.clientHeight * .82, behavior: 'smooth' })}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" /></svg></button>;
+}
+/* Nửa trên trang chủ web (23/12/2026, theo ZSpace): đồng hồ lớn, tuần này, sóng tràn màn hình GIỮ để vào ca.
+   Cùng useZvHold + useCheckin với điện thoại nên luật chấm công y hệt. */
+function ZvWebHero({ d, ck, wx, onMap }) {
+  const { user, go, now, cur, weekBars, weekPlan } = d, inShift = ck.inShiftNow;
+  const h = useZvHold({ ck, go, top: (H) => H < 760 ? .55 : .52, gap: .3, amp: 1.15 });
+  const s = zvShiftSt(d, ck), g = zvGps(ck), mt = d.mates(cur), nCa = weekBars.reduce((a, b) => a + b.shifts.length, 0);
+  const hint = h.short ? 'Giữ lâu hơn một chút, tới khi sóng đầy' : g.t + (g.re ? '. Bấm để định vị lại' : '');
+  /* cuộn khỏi đầu trang thì thanh trên có nền trắng; đang giữ thì thanh trên lùi đi */
+  useEffect(() => { const p = h.box.current && h.box.current.closest('.main'), r = document.documentElement; if (!p) return; const f = () => r.toggleAttribute('data-zvs', p.scrollTop > 6); f(); p.addEventListener('scroll', f, { passive: true }); return () => { p.removeEventListener('scroll', f); r.removeAttribute('data-zvs'); }; }, []);
+  useEffect(() => { document.documentElement.toggleAttribute('data-zph', !!h.ph); return () => document.documentElement.removeAttribute('data-zph'); }, [h.ph]);
+  const wet = wx ? wx.hr.filter((x, i) => x[3] >= 50 || (i === 0 && wx.code >= 51)) : [];
+  return (
+    <div ref={h.box} className={'zh hw' + (h.ph ? ' zh-' + h.ph : '')}>
+      <ZvSea lay={h.lay} slow={34} />
+      <div className="zh-top">
+        <h1 className="hw-hi">Chào buổi {zvBuoi(now.getHours())}, <b>{d.first}</b><span>{d.posName}, {d.brName}</span></h1>
+        {wx ? <div className="hw-wx"><ZI k={zvWxKind(wx.code, wx.day)} /><b>{Math.round(wx.t)}°</b><span>{zvWxName(wx.code)}<small>{wet.length ? (wet[0][0] === 'Bây giờ' ? 'đang mưa ở quán' : 'mưa lúc ' + wet[0][0]) : 'mấy giờ tới khô ráo'}</small></span></div> : <div />}
+        <div className="hw-l">
+          <div className="zh-ck">{zvHm(now)}</div>
+          <ZvShiftLine d={d} ck={ck} ph={h.ph} onMap={onMap} />
+          {mt.length > 0 && <p className="hw-mt">Cùng ca với {mt.slice(0, 2).join(', ')}{mt.length > 2 ? ' và ' + (mt.length - 2) + ' bạn nữa' : ''}</p>}
+        </div>
+        <div className="hw-wk"><div><b>Tuần này</b><span>{nCa ? nCa + ' ca, ' + zvNum(weekPlan / 60) + ' giờ đã xếp' : 'chưa xếp ca'}</span></div><ZvWkRow d={d} /></div>
+      </div>
+      <button type="button" className="zh-hold" aria-label={s.act + '. ' + hint} {...h.bind}><b>{s.act}</b></button>
+      <div className="zh-bot">
+        <button type="button" className={'zh-gps ' + g.c} onClick={() => !ck.locating && ck.relocate()}><i />{hint}</button>
+        <ZvMinis d={d} pay />
+      </div>
+      <ZvHoldMsg h={h} out={inShift} sub={zvHm(now) + ', ' + ck.br.name} />
+    </div>
+  );
+}
+
 function WebHome({ onCheckin }) {
   const d = useZvHome();
   const { user, go, now, tk, inShift, inAt, cur, items, badgeBy, logo, posName, brName, first, weekBars, weekMins, weekPlan, workDays, std, onTime, joinedDays, pay, rate, mo } = d;
@@ -12755,13 +13047,6 @@ function WebHome({ onCheckin }) {
   const [wk, setWk] = useState(0);
   const wx = useZvWeather(branchOf(d.bid));
   const ck = useCheckin();
-  const h = useZvHold({ ck, go, top: .56, gap: .3, amp: .5 });
-  const gps = zvGps(ck);
-  const ckAct = inShift ? 'Giữ để ra ca' : ck.shift ? 'Giữ để vào ca' : d.mine.length ? 'Hết ca hôm nay' : 'Hôm nay nghỉ';
-
-  const ckPct = d.ckItems.length ? Math.round(d.ckDone / d.ckItems.length * 100) : null;
-  const wdPct = Math.min(100, Math.round(workDays / std * 100));
-  const pm = phMoney(pay);
   const barMax = Math.max(8 * 60, ...weekBars.map(b => b.m));
 
   /* ---- Lịch tuần (đổi tuần trước / sau) ---- */
@@ -12791,46 +13076,14 @@ function WebHome({ onCheckin }) {
   };
 
   const groups = NAV_GROUPS.filter(g => items.some(i => i.g === g));
-  const untilM = cur ? Math.round((cur.st - now) / 60000) : null;
-  const mt = d.mates(cur);
   const wet = wx && (wx.hr[0][3] >= 50 || (wx.code >= 51 && wx.code <= 82) || wx.code >= 95);
   const wxWet = wx ? wx.hr.filter((x, i) => x[3] >= 50 || (i === 0 && wx.code >= 51)) : [];
-  const elapsedS = inShift ? Math.floor((now - inAt) / 1000) : 0;
-  const pfDays = joinedDays == null ? '—' : joinedDays.toLocaleString('vi-VN');
-
   return (
-    <div className="zv zv-home zv-web">
-      <section className="z-whero">
-        <div><h1>Chào buổi {zvBuoi(now.getHours())}, <b>{first}</b></h1><p className="z-wpos">{d.posName}, {d.brName}</p>
-          <div className="z-seg3">
-            <div className="z-lb"><span style={{ width: '25%' }}>Ngày công</span><span style={{ width: '23%' }}>Đúng giờ</span><span style={{ width: '21%' }}>Checklist</span><span style={{ marginLeft: 'auto' }}>Giờ tuần</span></div>
-            <div className="z-pl">
-              <span className="z-a" style={{ width: '25%' }}>{wdPct}%</span>
-              <span className="z-b" style={{ width: '23%' }}>{onTime == null ? '—' : onTime + '%'}</span>
-              <span className="z-c" style={{ width: '21%' }}>{ckPct == null ? '—' : ckPct + '%'}</span>
-              <span className="z-h z-hatch" />
-              <span className="z-wh">{zvNum(weekMins / 60)}{weekPlan ? ' / ' + zvNum(weekPlan / 60) : ''} giờ</span>
-            </div>
-          </div>
-        </div>
-        <div className="z-wnums">
-          <div><b>{pfDays}</b><span><i><ZI k="cal" /></i>ngày<br />gắn bó</span></div>
-          <div><b>{workDays}</b><span><i><ZI k="chk" /></i>công<br />tháng {+mo.slice(5)}</span></div>
-          {rate > 0
-            ? <div><b>{pm.u === 'triệu' ? pm.v : pm.v}<small>{pm.u === 'triệu' ? 'tr' : 'k'}</small></b><span><i><ZI k="wal" /></i>lương<br />tạm tính</span></div>
-            : <div><b>{zvNum(d.monthMins / 60)}<small>h</small></b><span><i><ZI k="wal" /></i>giờ công<br />tháng này</span></div>}
-        </div>
-      </section>
-
+    <div className="zv zv-home zv-web hw-pg">
+      <ZvWebHero d={d} ck={ck} wx={wx} onMap={onCheckin} />
+      <div className="hw-lo">
+      <div className="hw-lo-h"><ZvDn /><h2>Của bạn hôm nay</h2><span>{todo.length ? d.ckDone + '/' + d.ckItems.length + ' việc đã xong' : brName}</span></div>
       <div className="z-wgrid">
-        <div className="z-wc z-pf5 z-w">
-          <div className="z-pf-cv"><ZvWaves /><i className="z-wm" style={{ WebkitMaskImage: 'url(/logo-mark-transparent.png)', maskImage: 'url(/logo-mark-transparent.png)' }} /><span className="z-pf-bd"><ZI k="str" />{posName}</span></div>
-          <button className="z-pc-ed" aria-label="Sửa hồ sơ" onClick={() => go('profile')}><ZI k="pen" /></button>
-          <div className="z-pf-av"><ZvFace user={user} />{inShift && <i title="Đang trong ca" />}</div>
-          <div className="z-pf-nm"><b>{user.name || user.code}</b><span>{posName} · {user.code} · {brName}</span></div>
-          <div className="z-pf-st"><div><b>{pfDays}</b><span>ngày gắn bó</span></div><div><b>{onTime == null ? '—' : onTime + '%'}</b><span>đúng giờ</span></div><div><b>{workDays}</b><span>công tháng</span></div></div>
-        </div>
-
         <div className="z-wc z-hrs">
           <div className="z-hrs-h"><div><div className="z-hrs-t">Giờ làm tuần</div><b>{zvNum(weekMins / 60)}<small>giờ</small></b><span>{weekPlan ? 'theo lịch ' + zvNum(weekPlan / 60) + ' giờ' : 'tuần này chưa có lịch'}</span></div>
             <button className="z-go" aria-label="Xem ca làm" onClick={() => go('shifts')}><ZI k="ne" /></button></div>
@@ -12842,22 +13095,6 @@ function WebHome({ onCheckin }) {
               </div>
             ))}
           </div>
-        </div>
-
-        <div ref={h.box} className={'z-wc zh zh-w' + (h.ph ? ' zh-' + h.ph : '')}>
-          <ZvSea lay={h.lay} n={7} />
-          <div className="zh-top">
-            <div className="zh-wh"><span>{inShift ? 'Đã làm trong ca' : 'Bây giờ'}</span>{cur && <em className={!inShift && untilM < 0 ? 'z-late' : ''}>{inShift ? 'Ra ca ' + zvHm(cur.en) : untilM > 0 ? 'Còn ' + zvLeft(untilM) : untilM === 0 ? 'Đến giờ' : 'Trễ ' + zvLeft(-untilM)}</em>}</div>
-            <div className="zh-ck">{inShift ? Math.floor(elapsedS / 3600) + ':' + pad(Math.floor(elapsedS / 60) % 60) : zvHm(now)}<small>{pad(inShift ? elapsedS % 60 : now.getSeconds())}</small></div>
-            <p>{ck.shift ? zvCa(ck.shift) + ' ' + ck.shift.start + ' – ' + ck.shift.end + ', ' + ck.br.name : 'Hôm nay không có ca được xếp'}</p>
-            {mt.length > 0 && <p>Cùng ca với {mt.slice(0, 2).join(', ')}{mt.length > 2 ? ' và ' + (mt.length - 2) + ' bạn nữa' : ''}</p>}
-          </div>
-          <button type="button" className="zh-hold" aria-label={ckAct + '. ' + gps.t} {...h.bind}><b>{ckAct}</b></button>
-          <div className="zh-bot">
-            <button type="button" className={'zh-gps ' + gps.c} onClick={() => !ck.locating && ck.relocate()}><i />{h.short ? 'Giữ lâu hơn một chút' : gps.t}</button>
-            <button type="button" className="zh-mp" onClick={onCheckin}>Bản đồ, đổi ca</button>
-          </div>
-          <ZvHoldMsg h={h} out={inShift} sub={zvHm(now) + ', ' + ck.br.name} />
         </div>
 
         <div className="z-wc z-wx" style={{ padding: 16 }}>
@@ -12872,6 +13109,37 @@ function WebHome({ onCheckin }) {
               ? <><b>Mưa {wxWet[0][0] === 'Bây giờ' ? 'đang rơi' : 'lúc ' + wxWet[0][0]}</b> đến khoảng {wxWet[wxWet.length - 1][0] === 'Bây giờ' ? 'tối nay' : wxWet[wxWet.length - 1][0]} — khách hay tới trễ, trải thảm chống trơn ở sảnh.</>
               : <><b>Trời khô ráo</b> mấy giờ tới — giờ cao điểm khách vào đều.</>}</span></div>
           </> : <div className="z-wx-na">{wx === false ? 'Chưa tải được thời tiết chi nhánh — thử lại sau.' : 'Đang tải thời tiết…'}</div>}
+        </div>
+
+        <div className="z-wc z-wtodo">
+          <div className="z-wc-h">Việc {cur ? zvCa(cur.shift).toLowerCase() : 'hôm nay'}<b className="z-tc">{d.ckDone}/{d.ckItems.length}</b></div>
+          {todo.length ? <ul>{todo.map(c => (
+            <li key={c.id} className={d.ckState[c.id] ? 'z-ok' : ''} onClick={() => tick(c)}>
+              <span className="z-o"><ZI k={c.critical ? 'wrn' : c.photo ? 'eye' : 'chk'} /></span>
+              <p>{c.title}<small>{c.block || 'Checklist'}{c.due && c.due !== '—' ? ' · ' + c.due : ''}</small></p>
+              <u><ZI k="chk" /></u>
+            </li>
+          ))}</ul> : <div className="z-empty">Chi nhánh chưa cài checklist.</div>}
+        </div>
+
+        <div className="z-wc z-wcal">
+          <div className="z-nav"><span onClick={() => setWk(w => w - 1)}>‹ Tuần trước</span><b>Tuần {f2(wkDays[0])} – {f2(wkDays[6])}/{wkDays[6].slice(0, 4)}</b><span onClick={() => setWk(w => w + 1)}>Tuần sau ›</span></div>
+          <div className="z-cg">
+            <div />
+            {wkDays.map((k, i) => <div key={k} className={'z-hd' + (k === tk ? ' z-on' : '')}>{ZV_W7[i]}<b>{+k.slice(8)}</b></div>)}
+            {Array.from({ length: rowsN }, (_, i) => <div key={'t' + i} className="z-tm" style={{ gridRow: i + 2, gridColumn: 1 }}>{hA + i * 4}:00</div>)}
+            {wkDays.map((k, i) => (
+              <div key={'c' + k} className={'z-col' + (k === tk ? ' z-on' : '')} style={{ gridColumn: i + 2, gridRow: '2 / span ' + rowsN }}>
+                {k === tk && nowY > 0 && nowY < H && <div className="z-nowc" style={{ top: nowY }} />}
+                {ev[i].map((e, j) => (
+                  <div key={j} className={'z-ev ' + (k === tk ? 'z-n' : k < tk ? 'z-d' : 'z-u')}
+                    style={{ top: Math.max(0, Y(e.a)), height: Math.min(Y(e.b), H) - Math.max(0, Y(e.a)) - 4 }}>
+                    {zvCa(e.x.shift)}{k === tk ? ' · hôm nay' : ''}<small>{e.x.shift.start} – {e.x.shift.end}</small>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="z-wc z-wacc">
@@ -12904,37 +13172,6 @@ function WebHome({ onCheckin }) {
             </div>
           ))}
         </div>
-
-        <div className="z-wc z-wcal">
-          <div className="z-nav"><span onClick={() => setWk(w => w - 1)}>‹ Tuần trước</span><b>Tuần {f2(wkDays[0])} – {f2(wkDays[6])}/{wkDays[6].slice(0, 4)}</b><span onClick={() => setWk(w => w + 1)}>Tuần sau ›</span></div>
-          <div className="z-cg">
-            <div />
-            {wkDays.map((k, i) => <div key={k} className={'z-hd' + (k === tk ? ' z-on' : '')}>{ZV_W7[i]}<b>{+k.slice(8)}</b></div>)}
-            {Array.from({ length: rowsN }, (_, i) => <div key={'t' + i} className="z-tm" style={{ gridRow: i + 2, gridColumn: 1 }}>{hA + i * 4}:00</div>)}
-            {wkDays.map((k, i) => (
-              <div key={'c' + k} className={'z-col' + (k === tk ? ' z-on' : '')} style={{ gridColumn: i + 2, gridRow: '2 / span ' + rowsN }}>
-                {k === tk && nowY > 0 && nowY < H && <div className="z-nowc" style={{ top: nowY }} />}
-                {ev[i].map((e, j) => (
-                  <div key={j} className={'z-ev ' + (k === tk ? 'z-n' : k < tk ? 'z-d' : 'z-u')}
-                    style={{ top: Math.max(0, Y(e.a)), height: Math.min(Y(e.b), H) - Math.max(0, Y(e.a)) - 4 }}>
-                    {zvCa(e.x.shift)}{k === tk ? ' · hôm nay' : ''}<small>{e.x.shift.start} – {e.x.shift.end}</small>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="z-wc z-wtodo">
-          <div className="z-wc-h">Việc {cur ? zvCa(cur.shift).toLowerCase() : 'hôm nay'}<b className="z-tc">{d.ckDone}/{d.ckItems.length}</b></div>
-          {todo.length ? <ul>{todo.map(c => (
-            <li key={c.id} className={d.ckState[c.id] ? 'z-ok' : ''} onClick={() => tick(c)}>
-              <span className="z-o"><ZI k={c.critical ? 'wrn' : c.photo ? 'eye' : 'chk'} /></span>
-              <p>{c.title}<small>{c.block || 'Checklist'}{c.due && c.due !== '—' ? ' · ' + c.due : ''}</small></p>
-              <u><ZI k="chk" /></u>
-            </li>
-          ))}</ul> : <div className="z-empty">Chi nhánh chưa cài checklist.</div>}
-        </div>
       </div>
 
       <section className="z-wall">
@@ -12948,13 +13185,240 @@ function WebHome({ onCheckin }) {
         </div>
         <div className="z-pw"><i>Z</i>Vận hành bởi <b>ZSpace Ops</b></div>
       </section>
+      </div>
     </div>
   );
 }
 
+/* ===================== WEB: VIÊN THUỐC NỞ (23/12/2026, theo ZSpace) =====================
+   Rê vào một nhóm: viên thuốc nở xuống thành bảng trang của nhóm. Bên phải là 4 dải sóng đậm → nhạt, mỗi trang một dáng;
+   đổi trang thì sóng uốn sang dáng mới. Trang có số thì độ dày dải là số thật, trang chưa có số thì chữ trong dải là các phần của trang.
+   Chỉ dùng dữ liệu app đang có sẵn trong máy, không đọc thêm Firestore. */
+const VP_M = 49, VP_W = 330, VP_H = 246, VP_AX = 24, VP_B = 38;
+/* 4 chuỗi (lớp trên → lớp đáy) → mép trên của từng lớp, đường cong mềm qua đúng các điểm */
+const vpTops = (v, hmax) => {
+  const m = v[0].length, tot = v[0].map((_, i) => v.reduce((a, l) => a + l[i], 0)), S = (hmax || 176) / (Math.max(...tot) || 1);
+  return [0, 1, 2, 3].map(l => {
+    const y = tot.map((_, i) => VP_H - VP_AX - v.slice(l).reduce((a, q) => a + q[i], 0) * S);
+    const sl = y.map((_, i) => i === 0 || i === m - 1 ? 0 : (y[i] - y[i - 1]) * (y[i + 1] - y[i]) <= 0 ? 0 : (y[i + 1] - y[i - 1]) / 2);
+    return Array.from({ length: VP_M }, (_, j) => { const p = j / (VP_M - 1) * (m - 1), i = Math.min(m - 2, Math.floor(p)), u = p - i, a = u * u * u, b = u * u; return (2 * a - 3 * b + 1) * y[i] + (a - 2 * b + u) * sl[i] + (3 * b - 2 * a) * y[i + 1] + (a - b) * sl[i + 1]; });
+  });
+};
+/* dáng sóng riêng cho trang chưa có chuỗi số, gợn theo tên trang */
+const vpShape = (k, w) => {
+  let h = 7; for (const c of k) h = (h * 31 + c.charCodeAt(0)) % 9973;
+  const pk = .22 + (h % 57) / 100, wd = .2 + (h % 13) / 60, t2 = pk > .5 ? pk - .46 : pk + .46;
+  return w.map((q, l) => Array.from({ length: 9 }, (_, i) => { const x = i / 8, g = Math.exp(-((x - pk) ** 2) / (2 * wd * wd)), g2 = Math.exp(-((x - t2) ** 2) / .012); return q * (1 + .5 * g + .16 * g2 + .1 * Math.sin(x * 7 + h + l * 1.4)); }));
+};
+/* một dòng mô tả ở danh sách + chữ trong 4 dải (trên xuống) */
+const VP_S = {
+  home: ['Vào ca, việc hôm nay', 'Đồng hồ', 'Tuần này', 'Việc cần làm', 'Vào ca'], notices: ['Tin công ty, xác nhận đã đọc', 'Ghim', 'Thông tin nội bộ', 'Chưa xác nhận', 'Đã đọc'], guide: ['Cài app, bật thông báo', 'Cài app', 'Thông báo', 'Vào ca', 'Việc hằng ngày'],
+  shifts: ['Lịch ca, đăng ký, đổi ca', 'Đăng ký', 'Đổi ca', 'Ca tuần này', 'Lịch tháng'], attendance: ['Giờ vào ra, xin bổ sung', 'Giờ vào', 'Giờ ra', 'Xin bổ sung', 'Bảng công'], payroll: ['Giờ công và lương từng kỳ', 'Phụ cấp', 'Thưởng', 'Giờ công', 'Lương'], payslip: ['Phiếu lương từng tháng', 'Khấu trừ', 'Phụ cấp', 'Lương giờ', 'Thực nhận'], vouchers: ['Voucher của tôi, xác minh', 'Tặng', 'Còn hạn', 'Xác minh', 'Đã dùng'],
+  schedule: ['Xếp ca cho từng chi nhánh', 'Đăng ký', 'Xếp ca', 'Thiếu người', 'Lịch tuần'], issues: ['Báo hỏng, theo dõi sửa', 'Mới báo', 'Tiếp nhận', 'Đang xử lý', 'Đã đóng'], lookup: ['Tìm giao dịch chuyển khoản', 'Số tiền', 'Nội dung', 'Ngân hàng', 'Kết quả'], checklist: ['Đầu việc mở quán, đóng quán', 'Mở quán', 'Trong ca', 'Chụp ảnh', 'Đóng quán'], opsmap: ['Tiến độ theo chi nhánh', 'Điểm vận hành', 'Hiện trạng', 'Việc trễ', 'Bản đồ'],
+  requests: ['Mua sắm, thanh toán, trình duyệt', 'Lập phiếu', 'Trình duyệt', 'Đã duyệt', 'Chi tiền'], revenue: ['Thực hiện so với chỉ tiêu', 'Ví điện tử', 'Chuyển khoản', 'Tiền mặt', 'Doanh thu'], pnl: ['Lãi lỗ từng chi nhánh', 'Lợi nhuận', 'Chi phí', 'Giá vốn', 'Doanh thu'], cash: ['Nộp doanh thu tiền mặt', 'Tạo mã', 'Nộp tiền', 'Đối chiếu', 'Đã nhận'], recon: ['Bán hàng so với sao kê', 'Bán hàng', 'Sao kê', 'Ghép cặp', 'Chênh lệch'],
+  sop: ['Bài học, kiểm tra, SOP', 'Bài học', 'Kiểm tra', 'Kết quả', 'SOP'], recipes: ['Công thức món, in SOP', 'Topping', 'Sữa', 'Cốt trà', 'Định lượng'], prep: ['Nấu, ủ, bảo quản bán thành phẩm', 'Nấu', 'Ủ', 'Bảo quản', 'Hạn dùng'], layout: ['Vị trí máy và dụng cụ quầy', 'Máy pha', 'Khu trà', 'Sơ chế', 'Bản vẽ'], mats: ['Tên hàng, đơn vị, quy cách', 'Hàng khô', 'Trà và cà phê', 'Sữa', 'Bao bì'], norms: ['Giá vốn từng món', 'Bao bì', 'Topping', 'Nguyên liệu', 'Giá vốn'],
+  stock: ['Đếm tồn, giao ca, chốt ngày', 'Đếm tồn', 'Giao ca', 'Nhập hàng', 'Chốt ngày'], purchase: ['Phiếu mua, công nợ', 'Phiếu mua', 'Giao hàng', 'Công nợ', 'Thanh toán'], poreceipt: ['Hàng về thì ký nhận kèm ảnh', 'Hàng về', 'Kiểm hàng', 'Chụp ảnh', 'Ký nhận'], poreq: ['Chi nhánh đề xuất mua', 'Đề xuất', 'Trao đổi', 'Duyệt', 'Đi mua'], sales: ['Số bán theo món, theo nhóm', 'Món', 'Nhóm', 'Chi nhánh', 'Số bán'], nvlout: ['Nguyên liệu đã dùng', 'Theo món', 'Xuất huỷ', 'Hao hụt', 'Đã dùng'], nxt: ['Tồn đầu, nhập, xuất, tồn cuối', 'Tồn đầu', 'Nhập', 'Xuất', 'Tồn cuối'],
+  staff: ['Hồ sơ và tài khoản', 'Hồ sơ', 'Hợp đồng', 'Chức vụ', 'Tài khoản'], latelog: ['Ai đi trễ, trễ bao lâu', 'Lý do', 'Số phút', 'Số lần', 'Nhân viên'], settings: ['Chi nhánh, ca, vai trò, giao diện', 'Giao diện', 'Vai trò', 'Ca làm', 'Chi nhánh'], profile: ['Giấy tờ, ngân hàng, mật khẩu', 'Ảnh', 'Giấy tờ', 'Ngân hàng', 'Mật khẩu'],
+};
+const vpSpan = (s) => { const f = (t) => { const p = String(t || '0:0').split(':'); return +p[0] * 60 + (+p[1] || 0); }; const a = f(s.start); let b = f(s.end); if (b <= a) b += 1440; return (b - a) / 60; };
+const vpInfo = (x, c, b, full) => {
+  const A = (o) => Array.isArray(o) ? o : Object.values(o || {}), u = c.user, td = todayKey(), lv = roleOf(u.role).level || 0, brs = (u.branches || []).slice(0, 4);
+  const bn = (id) => ((branchOf(id) || {}).name || '').replace(/^h[ií] h[eế]\s*/i, ''), N = (n) => Math.round(n).toLocaleString('vi-VN'), S = VP_S[x.k] || [''];
+  const R = { d: S[0], n: '', u: '', s: '', sn: '', up: '', rows: S.slice(1).map(l => ({ l })), v: null, ax: [], cap: null };
+  const set = (o) => Object.assign(R, o), mine = (id) => (u.branches || []).includes(id);
+  const cnt = (rows) => { const r = rows.filter(q => q.n > 0).sort((a, z) => a.n - z.n).slice(-4); if (r.length > 1) set({ rows: r.map(q => ({ l: q.l, t: q.t || N(q.n), n: q.n })) }); };
+  const by = (list, f) => { const g = {}; list.forEach(r => { const q = f(r); if (q) g[q] = (g[q] || 0) + 1; }); return Object.keys(g).map(l => ({ l, n: g[l] })); };
+  const series = (ids, v, ax, tv, cap) => { const o = ids.map((id, i) => ({ id, i, s: v[i].reduce((a, q) => a + q, 0) })).sort((a, z) => a.s - z.s); if (!o.some(q => q.s > 0)) return; const w = [...Array.from({ length: Math.max(0, 4 - o.length) }, () => null), ...o]; set({ v: w.map(q => q ? v[q.i] : ax.map(() => 0)), rows: w.map(q => q ? { l: q.id, t: tv(q.s), n: q.s } : { l: '' }), ax, tv, cap }); };
+  const wd = (k) => ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][new Date(k + 'T00:00:00').getDay()], dm = (k) => +k.slice(8) + '/' + +k.slice(5, 7), mon = dAdd(td, -((new Date(td + 'T00:00:00').getDay() + 6) % 7)), wk = Array.from({ length: 7 }, (_, i) => dAdd(mon, i));
+  if (x.k === 'home' || x.k === 'shifts') {
+    let n = 0, h = 0; wk.forEach(k => myShiftsOn(c.cfg, c.sched, u, k).forEach(a => { n++; h += vpSpan(a.shift); }));
+    if (x.k === 'home') { const t = new Date(); set({ n: zvHm(t), u: 'bây giờ', up: n ? n + ' ca tuần này, ' + N(h) + ' giờ' : 'Tuần này chưa xếp ca' }); }
+    else if (n) set({ n, u: 'ca tuần này', up: N(h) + ' giờ đã xếp', sn: n, s: 'ca tuần này' });
+  } else if (x.k === 'attendance' || x.k === 'payroll') {
+    const m = td.slice(0, 7), rs = Object.entries((c.att || {})[u.id] || {}).filter(([k, r]) => k.startsWith(m) && r && r.inAt), d = new Set(rs.map(([k]) => k.slice(0, 10))).size, h = rs.reduce((a, [, r]) => a + attMinsOf(r, c.cfg), 0) / 60, late = rs.filter(([, r]) => attLate(r) > 0).length;
+    if (d) set(x.k === 'payroll' ? { n: N(h), u: 'giờ công tháng ' + +m.slice(5), sn: N(h), s: 'giờ tháng này' } : { n: d, u: 'ngày công tháng ' + +m.slice(5), sn: d, s: 'ngày công', up: late ? 'Đi trễ ' + late + ' lần' : 'Chưa trễ lần nào' });
+  } else if (x.k === 'schedule') {
+    if (full) { const E = A(c.employees).filter(e => e.status !== 'off' && (e.branches || []).some(mine)), v = brs.map(() => Array(7).fill(0)); let n = 0;
+      wk.forEach((k, i) => E.forEach(e => myShiftsOn(c.cfg, c.sched, e, k).forEach(a => { const g = brs.indexOf(a.branchId || (e.branches || [])[0]); if (g < 0) return; v[g][i] += vpSpan(a.shift); n++; })));
+      if (n) { set({ n: N(n), u: 'ca đã xếp tuần này', up: N(v.flat().reduce((a, q) => a + q, 0)) + ' giờ làm' }); series(brs.map(bn), v, wk.map(wd), (q) => N(q) + ' giờ', (i, t) => wd(wk[i]) + ' ' + dm(wk[i]) + ', ' + N(t) + ' giờ'); } }
+  } else if (x.k === 'revenue') {
+    const l = lv >= 40 ? A(c.revenue).filter(r => r.amount > 0 && r.date && mine(r.branchId)) : [], all = [...new Set(l.map(r => r.date))].filter(d => d <= td).sort(), ds = all.slice(-7), pv = all.slice(-14, -7), sum = (q) => l.filter(r => q.includes(r.date)).reduce((a, r) => a + r.amount, 0) / 1e6;
+    if (ds.length > 2) { const m = sum(ds), p = pv.length === 7 ? sum(pv) : 0, g = p ? (m / p - 1) * 100 : 0;
+      set({ n: N(m), u: 'triệu, ' + ds.length + ' ngày qua', sn: N(m), s: 'triệu tuần qua', up: p ? (g >= 0 ? 'Tăng ' : 'Giảm ') + zvNum(Math.abs(g)) + '% so với 7 ngày trước' : '' });
+      if (full) series(brs.map(bn), brs.map(id => ds.map(d => l.filter(r => r.date === d && r.branchId === id).reduce((a, r) => a + r.amount, 0) / 1e6)), ds.map(wd), (q) => N(q) + ' tr', (i, t) => wd(ds[i]) + ' ' + dm(ds[i]) + ', ' + N(t) + ' triệu'); }
+  } else if (x.k === 'staff') {
+    const l = A(c.employees).filter(e => e.status !== 'off' && (lv >= 80 || (e.branches || []).some(mine)));
+    if (l.length) set({ n: l.length, u: 'người đang làm', sn: l.length, s: 'người' }); cnt(by(l, e => (e.branches || []).length > 1 ? 'Nhiều chi nhánh' : bn((e.branches || [])[0]) || 'Văn phòng').map(q => ({ ...q, t: q.n + ' người' })));
+  } else if (x.k === 'requests') {
+    const l = A(c.reqs).filter(r => r.by === u.id || (lv >= 40 && mine(r.branchId))), f = (s) => l.filter(r => r.status === s).length, o = f('OPEN');
+    if (b) set({ n: b, u: 'phiếu chờ bạn duyệt', sn: b, s: 'chờ duyệt' }); else if (o) set({ n: o, u: 'phiếu đang trình', sn: o, s: 'đang trình' });
+    cnt([{ l: 'Đang trình', n: o }, { l: 'Đã xong', n: f('DONE') }, { l: 'Từ chối', n: f('REJECTED') }].map(q => ({ ...q, t: q.n + ' phiếu' })));
+  } else if (x.k === 'issues') {
+    const l = A(c.issues).filter(r => mine(r.branchId) && !['DONG', 'HUY'].includes(r.status));
+    if (l.length) set({ n: l.length, u: 'sự cố đang mở', sn: l.length, s: 'đang mở', up: b ? b + ' việc chờ bạn' : '' }); cnt(by(l, r => (ISSUE_ST[r.status] || {}).label));
+  } else if (x.k === 'notices') {
+    const l = A(c.notices).filter(n => noticeFor(n, u)), un = l.filter(n => !(n.acks || {})[u.id]).length;
+    if (un) set({ n: un, u: 'tin chưa xác nhận', sn: un, s: 'chưa đọc' }); else if (l.length) set({ s: 'đã đọc hết' }); cnt([{ l: 'Chưa đọc', n: un }, { l: 'Đã đọc', n: l.length - un }]);
+  } else if (x.k === 'vouchers') { const l = A(c.vouchers).filter(v => v.empId === u.id && !v.usedAt && (!v.expire || v.expire >= td)); if (l.length) set({ n: l.length, u: 'voucher còn hạn', sn: l.length, s: 'còn hạn' }); }
+  else if (x.k === 'recipes' || x.k === 'prep') { const l = A(c.recipes).filter(r => !!isBtp(r) === (x.k === 'prep')); if (l.length) set({ n: l.length, u: x.k === 'prep' ? 'bán thành phẩm' : 'món trong thực đơn', sn: l.length, s: 'món' }); cnt(by(l, r => r.cat).map(q => ({ ...q, t: q.n + ' món' }))); }
+  else if (x.k === 'mats') { const l = (c.cfg && c.cfg.items) || []; if (l.length) set({ n: l.length, u: 'nguyên liệu', sn: l.length, s: 'mã' }); }
+  else if (x.k === 'checklist') { const id = brs[0], l = id ? tasksOf(c.cfg, id) || [] : [], st = ((c.checks || {})[id] || {})[td] || {}, dn = l.filter(q => st[q.id]).length; if (l.length) set({ n: dn + '/' + l.length, u: 'việc hôm nay', sn: dn + '/' + l.length, s: 'việc', up: bn(id) }); }
+  if (!R.sn && !R.s && b) set({ ...(R.n === '' ? { n: b, u: 'việc chờ bạn' } : {}), sn: b, s: 'việc chờ' });
+  if (full && !R.v) { while (R.rows.length < 4) R.rows.unshift({ l: '' }); const mx = Math.max(1, ...R.rows.map(r => r.n || 0)); R.sh = vpShape(x.k, R.rows.map(r => r.n ? 1 + 1.3 * r.n / mx : r.l ? 1.25 : .5)); }
+  return R;
+};
+function VpArt({ info, name, k }) {
+  const svg = useRef(null), st = useRef({ cur: [0, 1, 2, 3].map(() => Array(VP_M).fill(VP_H + 2)), raf: 0 }), [hv, setHv] = useState(null);
+  const sc = useMemo(() => vpTops(info.v || info.sh, info.v ? 172 : 164), [info]);
+  useEffect(() => { setHv(null); }, [k]);
+  useEffect(() => {
+    const S = st.current, ps = [...svg.current.querySelectorAll('.b')], es = [...svg.current.querySelectorAll('.e')], from = S.cur.map(p => p.slice());
+    const draw = () => S.cur.forEach((p, i) => { let d = ''; for (let j = 0; j < VP_M; j++) d += (j ? 'L' : 'M') + (j * VP_W / (VP_M - 1)).toFixed(1) + ' ' + p[j].toFixed(1); es[i].setAttribute('d', d); ps[i].setAttribute('d', d + 'V' + (VP_H + 2) + 'H0Z'); });
+    cancelAnimationFrame(S.raf);
+    if (zvCalm()) { S.cur = sc.map(p => p.slice()); draw(); return; }
+    const t0 = performance.now(), W = 9.5, Z = .82, Wd = W * Math.sqrt(1 - Z * Z);
+    const f = (now) => {
+      let live = false;
+      /* lớp đáy đi trước, mỗi lớp lan từ trái sang phải như nước */
+      for (let i = 0; i < 4; i++) for (let j = 0; j < VP_M; j++) { const t = Math.max(0, (now - t0) / 1000 - (3 - i) * .05 - j * .0035), e = t > 1 ? 1 : 1 - Math.exp(-Z * W * t) * (Math.cos(Wd * t) + Z * W / Wd * Math.sin(Wd * t)); if (t <= 1) live = true; S.cur[i][j] = from[i][j] + (sc[i][j] - from[i][j]) * e; }
+      draw(); if (live) S.raf = requestAnimationFrame(f);
+    };
+    S.raf = requestAnimationFrame(f); return () => cancelAnimationFrame(S.raf);
+  }, [sc]);
+  const m = info.v ? info.v[0].length : 0, tot = info.v ? info.v[0].map((_, i) => info.v.reduce((a, l) => a + l[i], 0)) : [], mid = tot.slice(1, -1), pk = m ? mid.indexOf(Math.max(...mid)) + 1 : 0, at = hv == null ? pk : hv;
+  const xOf = (i) => i / Math.max(1, m - 1) * VP_W, J = (px) => Math.round(px / VP_W * (VP_M - 1));
+  const seg = (l, px, half) => { let t = -1e9, b = 1e9; for (let j = J(Math.max(0, px - half)); j <= J(Math.min(VP_W, px + half)); j++) { t = Math.max(t, sc[l][j]); b = Math.min(b, l < 3 ? sc[l + 1][j] : VP_H - VP_AX); } return [t, b]; };
+  const hw = (r) => ((r.l || '').length + (r.t ? r.t.length + 1 : 0)) * 3.5;
+  /* cột chữ: một toạ độ chung cho cả 4 dải, chọn chỗ dải mỏng nhất vẫn dày nhất và tránh vạch chấm */
+  const lx = useMemo(() => { const on = [0, 1, 2, 3].filter(l => info.rows[l] && info.rows[l].l); let best = 100, bv = -1e9; for (let px = 84; px <= VP_W - 84; px += 6) { if (m && Math.abs(px - xOf(pk)) < 74) continue; const v = Math.min(...on.map(l => { const q = seg(l, px, hw(info.rows[l])); return q[1] - q[0]; })); if (v > bv + .5) { bv = v; best = px; } } return best; }, [sc]);
+  const mark = m ? J(xOf(at)) : 0;
+  return (
+    <div className="vp-art">
+      <div className="vp-num" key={k}>
+        {info.n !== '' ? <><b>{String(info.n).split('').map((c, i) => <i key={i} style={{ '--i': i }}>{c}</i>)}</b><span>{info.u}</span><small>{info.up || info.d}</small></> : <><b className="t">{name}</b><small>{info.d}</small></>}
+      </div>
+      <svg ref={svg} viewBox={'0 0 ' + VP_W + ' ' + VP_H} aria-hidden="true" onPointerLeave={() => setHv(null)}
+        onPointerMove={e => { if (!m) return; const r = e.currentTarget.getBoundingClientRect(); setHv(Math.max(0, Math.min(m - 1, Math.round((e.clientX - r.left) / r.width * (m - 1))))); }}>
+        <defs>{[0, 1, 2, 3].map(i => <linearGradient key={i} id={'vpG' + i} x1="0" y1="0" x2="0" y2="1"><stop offset="0" className={'vp-s' + i + 'a'} /><stop offset="1" className={'vp-s' + i + 'b'} /></linearGradient>)}</defs>
+        {[0, 1, 2, 3].map(i => <g key={i}><path className="b" fill={'url(#vpG' + i + ')'} /><path className="e" /></g>)}
+        <g className="vp-tx" key={k}>
+          {info.rows.map((r, l) => { if (!r.l) return null; const q = seg(l, lx, hw(r)), ok = q[1] - q[0] > 11, up = !ok && l === 0; if (!ok && !up) return null; const t = hv != null && info.v ? info.tv(info.v[l][hv]) : r.t;
+            return <text key={l} className={'t' + l} style={{ '--i': 3 - l }} x={lx} y={(up ? Math.min(...sc[0].slice(J(Math.max(0, lx - hw(r))), J(Math.min(VP_W, lx + hw(r))) + 1)) - 7 : (q[0] + q[1]) / 2 + 4.5).toFixed(1)}>{r.l}{t ? <tspan dx="6">{t}</tspan> : null}</text>; })}
+          {info.ax.map((a, i) => <text key={'a' + i} className={'ax' + (i === at ? ' on' : '')} x={Math.max(13, Math.min(VP_W - 13, xOf(i)))} y={VP_H - 8}>{a}</text>)}
+          {m > 0 && <g className="vp-dot" style={{ transform: 'translateX(' + xOf(at) + 'px)' }}><line y1={sc[0][mark]} y2={VP_H - VP_AX} />{sc.map((p, i) => info.rows[i].l ? <circle key={i} cy={p[mark]} r="3.5" /> : null)}
+            <text className="cap" style={{ textAnchor: xOf(at) < 90 ? 'start' : xOf(at) > VP_W - 90 ? 'end' : 'middle' }} x={xOf(at) < 90 ? Math.max(0, 14 - xOf(at)) : xOf(at) > VP_W - 90 ? Math.min(0, VP_W - 14 - xOf(at)) : 0} y={sc[0][mark] - 13}>{info.cap(at, tot[at])}</text></g>}
+        </g>
+      </svg>
+    </div>
+  );
+}
+const vpRh = (n) => n < 6 ? 69 : n < 7 ? 58 : 54;
+function VpPane({ list, cur, onGo, badgeBy, out, dir }) {
+  const c = useApp(), [h, setH] = useState(() => Math.max(0, list.findIndex(x => x.k === cur)));
+  const inf = useMemo(() => list.map(x => vpInfo(x, c, badgeBy[x.k] || 0)), [list]);
+  const x = list[h] || list[0], full = useMemo(() => vpInfo(x, c, badgeBy[x.k] || 0, true), [x]);
+  const key = (e) => { const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (!d) return; e.preventDefault(); e.stopPropagation(); const b = [...e.currentTarget.querySelectorAll('button')], n = b[(b.indexOf(document.activeElement) + d + b.length) % b.length]; n && n.focus(); };
+  return (
+    <div className={'vp-pane' + (out ? ' out' : '')} style={{ '--d': dir, '--rh': vpRh(list.length) + 'px' }} aria-hidden={out || undefined}>
+      <div className="vp-l" onKeyDown={key}>
+        <span className="vp-hl" style={{ transform: 'translateY(' + h * vpRh(list.length) + 'px)' }} />
+        {list.map((r, i) => { const f = inf[i]; return (
+          <button key={r.k} type="button" tabIndex={out ? -1 : 0} className={i === h ? 'z-on' : ''} style={{ '--i': i }} aria-current={r.k === cur ? 'page' : undefined} onMouseEnter={() => setH(i)} onFocus={() => setH(i)} onClick={() => onGo(r.k)}>
+            <span className="vp-ic"><ZI k={ZV_IC[r.k]} /></span><span className="vp-t"><b>{r.l}</b><small>{f.d}</small></span>{(f.sn || f.s) && <em>{f.sn ? <b>{f.sn}</b> : null}{f.s}</em>}
+          </button>); })}
+      </div>
+      <VpArt info={full} name={x.l} k={x.k} />
+    </div>
+  );
+}
+function VpPill({ groups, items, page, badgeBy, go }) {
+  const [st, setSt] = useState({ g: null, old: null, dir: 1 }), root = useRef(null), row = useRef(null), T = useRef({}), mp = useRef({ x: 0, y: 0, down: false });
+  const [nw, setNw] = useState({}), hi = useRef(-1), curG = navOf(page).g;
+  const open = st.g != null, hot = st.g || curG, N = groups.length, gi = (g) => groups.indexOf(g);
+  const sigL = items.map(x => x.k).join(), lists = useMemo(() => { const o = {}; groups.forEach(g => { o[g] = items.filter(x => x.g === g); }); return o; }, [sigL]);
+  const gB = (g) => lists[g].reduce((a, x) => a + (badgeBy[x.k] || 0), 0);
+  const show = (g) => { clearTimeout(T.current.c); clearTimeout(T.current.o); setSt(s => s.g === g ? s : { g, old: s.g, dir: s.g && gi(g) < gi(s.g) ? -1 : 1 }); };
+  const hide = () => { clearTimeout(T.current.o); clearTimeout(T.current.c); T.current.p = null; setSt(s => s.g == null ? s : { ...s, g: null, old: null }); };
+  const pick = (k) => { hide(); go(k); };
+  useEffect(() => { if (!st.old) return; const t = setTimeout(() => setSt(s => ({ ...s, old: null })), 340); return () => clearTimeout(t); }, [st.old, st.g]);
+  useEffect(() => () => { clearTimeout(T.current.o); clearTimeout(T.current.c); }, []);
+  /* bề ngang tên từng nhóm đo một lần; vị trí viên mực tính thẳng ra nên chữ nở và viên chạy cùng nhịp */
+  const sig = groups.map(g => g + gB(g)).join('|');
+  useLayoutEffect(() => {
+    let ok = true; const f = () => { const r = row.current; if (!r || !ok) return; const o = {}; r.querySelectorAll('button[data-g] .nm').forEach(e => { o[e.parentNode.dataset.g] = e.firstChild.offsetWidth; }); setNw(o); };
+    f(); document.fonts && document.fonts.ready.then(f); return () => { ok = false; };
+  }, [sig]);
+  const ix = Math.max(0, gi(hot)), dir = hi.current < 0 || ix === hi.current ? 0 : ix > hi.current ? 1 : -1; useEffect(() => { hi.current = ix; }, [ix]);
+  useEffect(() => {
+    if (!open) return;
+    const k = (e) => { if (e.key === 'Escape') { e.stopPropagation(); hide(); } }, d = (e) => { if (root.current && !root.current.contains(e.target)) hide(); };
+    window.addEventListener('keydown', k, true); document.addEventListener('pointerdown', d); return () => { window.removeEventListener('keydown', k, true); document.removeEventListener('pointerdown', d); };
+  }, [open]);
+  /* tên nở ra làm biểu tượng bên cạnh trôi dưới con trỏ đang đứng yên: không tính là rê. Chuột đi chéo xuống bảng thì chờ lâu hơn, khỏi nhảy nhầm nhóm */
+  const over = (g) => (e) => { const m = mp.current; if (e.pointerType === 'touch' || (e.clientX === m.ex && e.clientY === m.ey)) return; clearTimeout(T.current.c); if (st.g === g) { clearTimeout(T.current.o); T.current.p = null; return; } if (T.current.p === g) return; clearTimeout(T.current.o); T.current.p = g; T.current.o = setTimeout(() => { T.current.p = null; show(g); }, !open ? 90 : m.down ? 240 : 45); };
+  const move = (e) => { const m = mp.current, dx = e.clientX - m.x, dy = e.clientY - m.y; if (Math.abs(dx) + Math.abs(dy) > 2) { m.down = dy > Math.abs(dx) * .5; m.x = e.clientX; m.y = e.clientY; } m.ex = e.clientX; m.ey = e.clientY; };
+  const leave = (e) => { if (e.pointerType === 'touch') return; clearTimeout(T.current.o); T.current.p = null; T.current.c = setTimeout(hide, 260); };
+  const L = open ? lists[st.g] : [], bodyH = Math.max(348, L.length * vpRh(L.length)) + 20;
+  const tab = (g, dup) => { const n = gB(g), on = st.g === g, ic = <><ZI k={ZV_GIC[g] || 'grd'} />{n > 0 && <u />}<span className="nm" style={{ width: on ? nw[g] || 'auto' : 0 }}><span>{g}{n > 0 && <i>{n > 99 ? '99+' : n}</i>}</span></span></>;
+    return dup ? <div key={g} className={'t' + (on ? ' on' : '')}>{ic}</div> : (
+      <button key={g} type="button" className={'t' + (on ? ' on' : '')} data-g={g} aria-label={g + (n > 0 ? ', ' + n + ' việc' : '')} aria-expanded={on} aria-haspopup="true" onPointerEnter={over(g)} onPointerMove={over(g)}
+        onKeyDown={e => { if (e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); show(g); setTimeout(() => { const b = root.current && root.current.querySelector('.vp-pane:not(.out) .vp-l button'); b && b.focus(); }, 60); } }}
+        onClick={e => { if (e.nativeEvent.pointerType === 'touch' || e.detail === 0) { st.g === g ? hide() : show(g); return; } show(g); }}>{ic}</button>); };
+  return (
+    <>
+      <div className={'vp-veil' + (open ? ' on' : '')} />
+      <nav ref={root} className={'vp' + (open ? ' on' : '')} aria-label="Nhóm chức năng" style={{ width: open ? 812 : N * VP_B + 8, height: open ? 48 + bodyH : 44 }} onPointerMove={move} onPointerLeave={leave} onPointerEnter={() => clearTimeout(T.current.c)}>
+        <div className="vp-tabs" ref={row}>
+          {groups.map(g => tab(g))}
+          <div className="vp-ink" aria-hidden="true" data-dir={dir} style={{ '--l': ix * VP_B + 'px', '--r': (N - 1 - ix) * VP_B + 'px' }}>{groups.map(g => tab(g, true))}</div>
+        </div>
+        {open && <div className="vp-body">
+          {st.old && <VpPane key={'o' + st.old} list={lists[st.old]} cur={page} onGo={pick} badgeBy={badgeBy} out dir={st.dir} />}
+          <VpPane key={st.g} list={L} cur={page} onGo={pick} badgeBy={badgeBy} dir={st.old ? st.dir : 0} />
+        </div>}
+      </nav>
+    </>
+  );
+}
+/* ===================== WEB: MỘT KIỂU MENU CON (23/12/2026, theo ZSpace) =====================
+   Rãnh trắng viền mảnh, viên đậm trượt sang mục vừa chọn. Không thêm phần tử nào vào trang: đo mục đang chọn rồi đặt biến --pl*
+   lên khung, viên vẽ bằng ::before. Đọc hết rồi mới ghi, chỉ đo lại đúng menu vừa đổi. */
+const ZV_SEG = '.seg,.seg-scroll,.ml-seg', ZV_LAST = new Map();
+function zvSegPut(els) {
+  const Q = els.map(el => { const L = [...el.children].filter(c => c.tagName === 'BUTTON' && c.offsetWidth), on = L.filter(c => c.classList.contains('on')); return { el, L, a: on[0], one: on.length === 1 && L.length > 1 }; });
+  Q.forEach(q => { q.L.forEach(c => { const v = q.one ? '1' : ''; if ((c.dataset.pt || '') !== v) c.dataset.pt = v; }); if (!q.one) { if (q.el.dataset.pl) delete q.el.dataset.pl; return; } q.neu = !q.el.dataset.pl; if (q.neu) q.el.dataset.pl = 's'; });
+  const J = Q.filter(q => q.one), calm = J.length && zvCalm();
+  J.forEach(q => { const { el, a, L } = q; q.r = [a.offsetLeft, a.offsetTop, a.offsetWidth, a.offsetHeight]; q.sg = q.r.join(); q.go = q.neu || el._ps !== q.sg; if (!q.go) return;
+    q.k = L.map(c => c.textContent.replace(/[\d.,/\s]+/g, '').slice(0, 14)).join('|');
+    if (q.neu) q.from = ZV_LAST.get(q.k); else { const c = getComputedStyle(el, '::before'), m = c.transform.match(/-?[\d.]+/g); if (m && m.length >= 6) q.from = [+m[4], +m[5], parseFloat(c.width)]; } });
+  J.forEach(q => { if (!q.go) return; const { el, r, from } = q; ['--plx', '--ply', '--plw', '--plh'].forEach((n, i) => el.style.setProperty(n, r[i] + 'px')); el._ps = q.sg; ZV_LAST.set(q.k, r);
+    if (calm || !from || (Math.abs(from[0] - r[0]) < 1 && Math.abs(from[2] - r[2]) < 1) || Math.abs(from[1] - r[1]) > 8) return;
+    /* mép đi trước chạy nhanh, mép sau kéo theo rồi thu lại */
+    const T = (x, y) => 'translate(' + x + 'px,' + y + 'px)', R = r[0] >= from[0], x1 = R ? from[0] + (r[0] - from[0]) * .3 : r[0] + (from[0] - r[0]) * .1, e0 = from[0] + from[2], e1 = r[0] + r[2], xe = R ? e1 - (e1 - e0) * .1 : e1 + (e0 - e1) * .7;
+    try { if (el._pa) el._pa.cancel(); el._pa = el.animate([{ transform: T(from[0], from[1]), width: from[2] + 'px', easing: 'cubic-bezier(.3,.5,.4,1)' }, { transform: T(x1, r[1]), width: Math.max(20, xe - x1) + 'px', offset: .36, easing: 'cubic-bezier(.22,1,.3,1)' }, { transform: T(r[0], r[1]), width: r[2] + 'px' }], { duration: 440, pseudoElement: '::before' }); } catch (e) {} });
+}
+function useZvSeg(on) {
+  useEffect(() => {
+    if (!on || !window.ResizeObserver) return;
+    let raf = 0; const seen = new WeakSet(), dirty = new Set(), nodes = new Set();
+    const run = () => { raf = 0;
+      nodes.forEach(n => { if (!n.isConnected) return; const p = n.parentElement; if (p && p.matches(ZV_SEG)) dirty.add(p); if (n.matches(ZV_SEG)) dirty.add(n); n.querySelectorAll(ZV_SEG).forEach(e => dirty.add(e)); }); nodes.clear();
+      const L = [...dirty].filter(e => e.isConnected); dirty.clear(); if (!L.length) return;
+      L.forEach(e => { if (!seen.has(e)) { seen.add(e); ro.observe(e); } }); zvSegPut(L); };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(run); };
+    const ro = new ResizeObserver(l => { l.forEach(x => dirty.add(x.target)); ask(); });
+    const scan = () => { nodes.add(document.body); ask(); };
+    const mo = new MutationObserver(l => { for (const m of l) { const t = m.target; if (m.type === 'attributes') { const p = t.parentElement; if (p && t.tagName === 'BUTTON' && (seen.has(p) || p.matches(ZV_SEG))) dirty.add(p); }
+      else { if (seen.has(t)) dirty.add(t); for (const n of m.addedNodes) if (n.nodeType === 1 && !(n instanceof SVGElement) && (n.tagName === 'BUTTON' || n.firstElementChild)) nodes.add(n); } }
+      if (dirty.size || nodes.size) ask(); });
+    mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+    scan(); document.fonts && document.fonts.ready.then(scan);
+    return () => { mo.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); };
+  }, [on]);
+}
+
 /* ===================== WEB: THANH MENU VIÊN TRÊN CÙNG =====================
-   Thay cột menu trái. Mỗi viên là một nhóm menu: chỉ biểu tượng, nhóm của trang đang mở nở ra có chữ;
-   rê chuột xem tên nhóm; bấm mở bảng các trang trong nhóm. Chấm đỏ = nhóm có việc chờ. */
+   Thay cột menu trái: logo, viên thuốc nở (VpPill), tìm, chuông, tài khoản. Chấm đỏ = nhóm có việc chờ. */
 function WebNav({ user, page, go, badgeBy = {}, badge, bell, setBell, bellItems, search, onLogout, onReload, onMini, reloading }) {
   const [me, setMe] = useState(false);
   useEffect(() => { if (!me) return; const k = (e) => { if (e.key === 'Escape') setMe(false); }; document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k); }, [me]);
@@ -12964,53 +13428,12 @@ function WebNav({ user, page, go, badgeBy = {}, badge, bell, setBell, bellItems,
   const allow = roleOf(user.role).pages || [];
   const items = NAV.filter(n => allow.includes(n.k) && navPerm(user, n.k));
   const groups = NAV_GROUPS.filter(g => items.some(i => i.g === g));
-  const curG = navOf(page).g;
-  const [dd, setDd] = useState(null);
-  const sel = dd || curG;
-  const wt = useRef(null), th = useRef(null), first = useRef(true);
-  const mv = () => {
-    const b = wt.current && wt.current.querySelector('button.z-on'); if (!b) return;
-    if (first.current) { th.current.style.transition = 'none'; }
-    th.current.style.left = b.offsetLeft + 'px'; th.current.style.width = b.offsetWidth + 'px';
-    if (first.current) { void th.current.offsetWidth; th.current.style.transition = ''; first.current = false; }
-  };
-  useLayoutEffect(mv, [sel]);
-  useEffect(() => {
-    document.fonts && document.fonts.ready.then(mv);
-    if (!window.ResizeObserver) return;
-    const ro = new ResizeObserver(() => mv());
-    wt.current.querySelectorAll('button').forEach(b => ro.observe(b));
-    return () => ro.disconnect();
-  }, [groups.length]);
-  useEffect(() => { setDd(null); }, [page]);
+  useZvSeg(useZvWide());
   const brN = user.branches.length > 1 ? user.branches.length + ' chi nhánh' : branchOf(user.branches[0]).name;
-  const ddItems = dd ? items.filter(n => n.g === dd) : [];
   return (
     <header className="zv z-wnav">
       <span className="z-wlogo" onClick={() => go('home')}><span className="z-bl"><img src={logo.src} alt={logo.name} /></span><span className="z-wlt"><b className="z-bn">{logo.name}</b><em className="z-bb">{brN}</em></span><span className="z-cv" /></span>
-      <nav className="z-wtabs" aria-label="Nhóm chức năng" ref={wt}>
-        <i className="z-wth" ref={th} />
-        {groups.map(g => {
-          const hot = items.some(n => n.g === g && badgeBy[n.k] > 0);
-          return (
-            <button key={g} className={g === sel ? 'z-on' : ''} data-l={g} aria-label={g} aria-expanded={dd === g}
-              onClick={() => setDd(dd === g ? null : g)}>
-              <ZI k={ZV_GIC[g] || 'grd'} /><span>{g}</span>{hot && <i className="z-dt" />}
-            </button>
-          );
-        })}
-        {dd && <>
-          <div className="z-wdd-bg" onClick={() => setDd(null)} />
-          <div className="z-wdd" style={{ left: (() => { const b = wt.current && wt.current.querySelector('button.z-on'); return b ? b.offsetLeft : 0; })() }}>
-            <h6>{dd}</h6>
-            {ddItems.map(n => (
-              <a key={n.k} className={n.k === page ? 'z-on' : ''} onClick={() => { setDd(null); go(n.k); }}>
-                <ZI k={ZV_IC[n.k]} />{n.l}{badgeBy[n.k] > 0 && <b>{badgeBy[n.k] > 99 ? '99+' : badgeBy[n.k]}</b>}
-              </a>
-            ))}
-          </div>
-        </>}
-      </nav>
+      <VpPill groups={groups} items={items} page={page} badgeBy={badgeBy} go={go} />
       <span className="z-wsr">{search}</span>
       <span style={{ position: 'relative' }}>
         <button className="z-wic" aria-label="Thông báo" onClick={() => setBell(v => !v)}><ZI k="bel" />{badge > 0 && <span className="z-d" />}</button>
@@ -13054,10 +13477,28 @@ function MobHead({ page, go, badge, setBell, user }) {
 function ZvTabBar({ page, go, badge, badgeBy = {}, user, logout }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
+  const src = useRef(null), pan = useRef(null), bg = useRef(null), an = useRef(null);
   useEffect(() => { setOpen(false); }, [page]);
+  /* Nở từ chỗ vừa bấm: chỉ đổi khung cắt, không đổi kích thước nên các ô bên trong không phải xếp lại */
+  useLayoutEffect(() => {
+    const x = pan.current; an.current = null; if (!open || !x) return;
+    const on = () => { [x, bg.current].forEach(e => e && e.classList.add('z-in')); };
+    if (!x.animate) return on();
+    const P = x.getBoundingClientRect(), s = src.current ? src.current.getBoundingClientRect() : P, c = (v, m) => Math.round(Math.max(0, Math.min(m, v)));
+    const t = c(s.top - P.top, P.height - 40), b = c(P.bottom - s.bottom, P.height - t - 40), l = c(s.left - P.left, P.width - 44), r = c(P.right - s.right, P.width - l - 40);
+    const a = x.animate(zvCalm() ? [{ opacity: 0 }, { opacity: 1 }] : [{ clipPath: 'inset(' + [t, r, b, l].join('px ') + 'px round 14px)', opacity: 0 }, { opacity: 1, offset: .16 }, { clipPath: 'inset(0px 0px 0px 0px round 26px)', opacity: 1 }], { duration: zvCalm() ? 140 : 520, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+    an.current = a; a.onfinish = () => x.classList.add('z-in');
+    const f = requestAnimationFrame(() => bg.current && bg.current.classList.add('z-in'));
+    return () => { cancelAnimationFrame(f); a.onfinish = null; };
+  }, [open]);
+  const shut = () => {
+    const a = an.current, x = pan.current; if (!a || !x || a._out) return setOpen(false);
+    x.classList.remove('z-in'); if (bg.current) bg.current.classList.remove('z-in'); a._out = 1; let done = false; const end = () => { if (!done) { done = true; setOpen(false); } };
+    try { a.onfinish = end; a.effect.updateTiming({ fill: 'both' }); a.updatePlaybackRate(-1.8); a.play(); } catch (_) { end(); } setTimeout(end, 420);
+  };
   useEffect(() => {
     if (!open) return;
-    const k = (e) => { if (e.key === 'Escape') setOpen(false); };
+    const k = (e) => { if (e.key === 'Escape') shut(); };
     document.addEventListener('keydown', k);
     document.documentElement.classList.add('zv-lock');
     return () => { document.removeEventListener('keydown', k); document.documentElement.classList.remove('zv-lock'); };
@@ -13073,8 +13514,8 @@ function ZvTabBar({ page, go, badge, badgeBy = {}, user, logout }) {
   return (
     <div className="zv zv-tb">
       {open && <>
-        <div className="z-tbs-bg" onClick={() => setOpen(false)} />
-        <div className="z-tbs" role="dialog" aria-label="Chức năng">
+        <div className="z-tbs-bg" ref={bg} onClick={shut} />
+        <div className="z-tbs" ref={pan} role="dialog" aria-label="Chức năng">
           <i className="z-tbs-gr" />
           <div className="z-tbs-h"><h2>Chức năng</h2><span>{items.length} mục theo quyền</span></div>
           <label className="z-srch"><ZI k="src" /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Tìm: lương, ca, sự cố…" aria-label="Tìm chức năng" /></label>
@@ -13100,7 +13541,7 @@ function ZvTabBar({ page, go, badge, badgeBy = {}, user, logout }) {
       <nav className={'z-tb' + (page === 'home' ? ' z-hm' : '')} aria-label="Menu chính">
         <button className={on === 'home' ? 'z-on' : ''} aria-label="Trang chủ" onClick={() => nav('home')}><ZI k="hom" /></button>
         <button className={on === 'me' ? 'z-on' : ''} aria-label="Hồ sơ của tôi" onClick={() => nav('profile')}><ZI k="smi" /></button>
-        <button className={on === 'fn' ? 'z-on' : ''} aria-label="Chức năng" aria-expanded={open} onClick={() => setOpen(v => !v)}>
+        <button className={on === 'fn' ? 'z-on' : ''} aria-label="Chức năng" aria-expanded={open} ref={src} onClick={() => open ? shut() : setOpen(true)}>
           <ZI k="grd" />{badge > 0 && <i className="z-dt" />}
         </button>
       </nav>
@@ -23513,7 +23954,7 @@ function IssueDrawer({ id, onClose }) {
 
   return (
     <Drawer onClose={onClose}>
-      <div className="modal-h">
+      <div className="modal-h"><FmSea />
         <div><h3>{it.title}</h3><p><span className="mono">{it.id}</span> · {branchOf(it.branchId).name}{it.room ? ' · ' + it.room : ''} · {it.cat}</p></div>
         <button className="x" onClick={onClose}><Ic.close /></button>
       </div>
@@ -28923,7 +29364,7 @@ function ReqDrawer({ id, onClose }) {
 
   return (
     <Drawer onClose={onClose}>
-      <div className="modal-h">
+      <div className="modal-h"><FmSea />
         <div style={{ minWidth: 0, flex: 1 }}>
           {edTtl ? (
             <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
