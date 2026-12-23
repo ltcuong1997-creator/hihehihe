@@ -10127,6 +10127,7 @@ body .ovl:not(.zs-ask-ovl):not(.sig-ovl) > .modal .chip{border-radius:12px !impo
 .zx.zx-m2 .za-bh > span > b{display:block !important}
 .zx.zx-m2 .za-bh small{display:block !important;font-size:14.5px !important;color:var(--zx-mut) !important;line-height:1.35 !important;margin-top:1px !important}
 .zx.zx-m2 .za-add{flex:none !important;height:48px !important;border:0 !important;border-radius:16px !important;background:var(--zx-rust) !important;color:#fff !important;padding:0 16px 0 13px !important;font:600 15.5px var(--zx-f-d) !important;display:flex !important;align-items:center !important;gap:6px !important;box-shadow:none !important;white-space:nowrap !important;width:auto !important;position:static !important}
+.zx.zx-m2 .za-mo{flex:none !important;width:42px !important;height:48px !important;border:0 !important;border-radius:14px !important;background:var(--za-soft) !important;color:var(--zx-ink) !important;font-size:18px !important;padding:0 !important}
 .zx.zx-m2 .rs-ms{gap:8px !important;margin-bottom:4px !important}
 .zx.zx-m2 .rs-ms .zx-chip:not(.zx-srch){height:46px !important;border-radius:16px !important;padding:0 16px !important}
 .zx.zx-m2 .za-pc{padding:17px 0 18px !important;border-bottom:1px solid #ece7e4 !important;cursor:pointer !important}
@@ -10639,6 +10640,37 @@ body :is(.modal,.zx-sheet) :is(.kvg,.kvg-skip,.bk-meta){background:color-mix(in 
 .zx .zx-slide>.ovl,.zx .zx-slide .ovl,.zw-stage .ovl{position:fixed !important;inset:0 !important;z-index:90 !important;margin:0 !important;max-width:none !important}
 /* màu ca lấy theo cấu hình, giữ sắc nhưng hạ độ chói */
 @supports (color:oklch(from red l c h)){.zx .zw-c2-b.got{background:oklch(from var(--c) .6 min(c,.095) h);box-shadow:none}.zx .zw-c2-b.reg{background:oklch(from var(--c) .96 .02 h);box-shadow:inset 0 0 0 1.5px oklch(from var(--c) .6 min(c,.095) h)}}
+
+/* ==== Điện thoại: đầu trang trong gọn một dòng (24/12/2026, theo ZSpace) ==== */
+@media(max-width:960px){
+:root{--top-h:calc(58px + env(safe-area-inset-top,0px))}
+.z-mh{gap:12px}
+.z-mh h1{flex:1;min-width:0;margin:0;font-size:18px;font-weight:600;letter-spacing:-.012em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.z-mh .z-hm{flex:none;width:40px;height:40px;padding:0;border:0;border-radius:12px;background:var(--zx-cell);color:var(--zx-ink);font:700 19px/1 K2D,system-ui,sans-serif;letter-spacing:.5px;display:grid;place-items:center;cursor:pointer}
+.z-mh .z-hm:active{transform:scale(.94)}
+.zp-cp{width:100%;margin:2px 0 16px;color:var(--zi,#2E2019)}
+.zp-cp h2{margin:0;font-size:21px;font-weight:600;letter-spacing:-.014em;line-height:1.25;text-wrap:balance;font-variant-numeric:tabular-nums}
+.zp-cp p{margin:3px 0 0;font-size:14.5px;line-height:1.4;color:var(--zm,#7A685B)}
+.zp-cp p b{color:var(--zb,#A8432C);font-weight:600}
+.zp-cb{display:block;height:8px;margin-top:14px;border-radius:99px;background:#E8F1F0;overflow:hidden}
+.zp-cb i{display:block;height:100%;border-radius:99px;background:var(--brand);transition:width .5s cubic-bezier(.22,1,.36,1)}
+.zp-cc{display:flex;gap:4px;height:98px;margin-top:14px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:0;cursor:pointer}
+.zp-cc:focus-visible{box-shadow:0 0 0 2px var(--brand);border-radius:12px}
+.zp-cc span{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.zp-cc i{display:block;width:100%;max-width:26px;border-radius:7px;background:#BCD6D4;transition:background-color .18s,height .4s cubic-bezier(.22,1,.36,1)}
+.zp-cc .z i{border-radius:3px;background:#E9EEED}
+.zp-cc .on i{background:var(--brand)}
+.zp-cc small{height:20px;padding-top:4px;font-size:12px;line-height:16px;white-space:nowrap;color:var(--zm,#7A685B)}
+.zp-cc .on small{color:var(--zi,#2E2019);font-weight:600}
+.zp:has(.zp-id) .zp-cp{display:contents}
+.zp:has(.zp-id) .zp-cp > :not(h2,p){display:none}
+.zp .zp-id{margin-top:14px}
+.zx-pop.zx-on{max-height:calc(100dvh - var(--top-h) - 90px);overflow-y:auto;overscroll-behavior:contain}
+.zx-pop button{font-size:15px;min-height:44px}
+.zm-stage.zm-stage.zm-stage{display:flex;flex-direction:column;min-height:calc(100dvh - var(--top-h) - 78px - env(safe-area-inset-bottom,0px))}
+.zm-stage.zm-stage > .zx-slide.zm{flex:1;padding-left:20px !important;padding-right:20px !important}
+.zm-stage .za-gow{margin-top:auto}
+}
 
 </style>
 </head>
@@ -15016,14 +15048,29 @@ function WebNav({ user, page, go, badgeBy = {}, badge, bell, setBell, bellItems,
 /* ===================== ĐIỆN THOẠI: ĐẦU TRANG CON (trắng, gọn — 22/12/2026) =====================
    Một hàng dính trên cùng: nút về, tên nhóm + tên trang, chuông, ảnh. Cao đúng --top-h để các thanh lọc
    dính của từng trang dừng ngay bên dưới. */
+const zpHis = [];
 function MobHead({ page, go, badge, setBell, user }) {
-  const n = navOf(page), [title] = TITLES[page] || [n.l];
+  const n = navOf(page), [title] = TITLES[page] || [n.l], [mo, setMo] = useState([]);
+  zxBus.setMo = setMo;
+  useEffect(() => () => { zxBus.setMo = null; zpHis.length = 0; }, []);
+  useEffect(() => { if (zpHis[zpHis.length - 1] !== page) zpHis.push(page); }, [page]);
+  const back = useRef(null);
+  back.current = () => { zpHis.pop(); const k = zpHis.pop(); go(k || 'home'); };
+  /* vuốt từ mép trái sang phải = quay lại; chỉ bắt ở mép để không tranh với bảng kéo ngang */
+  useEffect(() => {
+    let s = null;
+    const a = (e) => { const t = e.touches[0]; s = e.touches.length === 1 && t.clientX < 28 && !document.querySelector('.ovl,.drawer,.zx-sheet,.sopx,.zv-lock') ? [t.clientX, t.clientY] : null; };
+    const b = (e) => { if (!s) return; const t = e.changedTouches[0], x = t.clientX - s[0], y = Math.abs(t.clientY - s[1]); s = null; if (x > 80 && x > y * 1.6) back.current(); };
+    document.addEventListener('touchstart', a, { passive: true }); document.addEventListener('touchend', b, { passive: true });
+    return () => { document.removeEventListener('touchstart', a); document.removeEventListener('touchend', b); };
+  }, []);
   return (
     <div className="zv z-mh">
-      <button className="z-mb" aria-label="Về trang chủ" onClick={() => go('home')}><ZI k="bck" /></button>
-      <div className="z-mt"><small>{n.g}</small><h1>{title}</h1></div>
-      <button className="zh-bell" aria-label="Thông báo" onClick={() => setBell(v => !v)}><ZI k="bel" />{badge > 0 && <i />}</button>
-      <button className="zh-av" aria-label="Hồ sơ của tôi" onClick={() => go('profile')}><ZvFace user={user} /></button>
+      <h1>{title}</h1>
+      <ZxMore cls="z-hm" label="Thêm" items={[...mo, mo.length > 0 && '-',
+        ['Quay lại', 'hoặc vuốt từ mép trái', () => back.current()],
+        ['Việc cần xử lý', badge > 0 ? badge + ' việc' : 'không có', () => setBell(true)],
+        page !== 'profile' && ['Hồ sơ của tôi', '', () => go('profile')]]} />
     </div>
   );
 }
@@ -15209,13 +15256,21 @@ const zpDay = (k) => { const d = new Date(k + 'T00:00:00'); return WDS[d.getDay(
 const zpShort = (name) => String(name || '').trim().split(/\s+/).pop();
 
 function ZpMenu({ items, title = 'Thao tác' }) {
-  const [o, setO] = useState(false);
-  const its = (items || []).filter(Boolean);
+  const [o, setO] = useState(false), mob = useZpMob();
+  const its = (items || []).filter(Boolean), li = useRef(its); li.current = its;
+  /* điện thoại: thao tác của trang nằm trong nút ⋯ trên đầu trang; mục có ô nhập thì mở bảng riêng */
+  const sig = mob ? its.map(x => x.node ? '#' : [x.l, x.s, x.dis ? 1 : 0, x.on2 ? 1 : 0].join('|')).join('~') : '';
+  useEffect(() => {
+    if (!mob || !zxBus.setMo || !li.current.length) return;
+    const L = li.current.map((x, i) => x.node ? null : [x.l, typeof x.s === 'string' || typeof x.s === 'number' ? x.s : x.on2 ? 'đang bật' : '', x.dis ? null : () => { const y = li.current[i]; y && y.on && y.on(); }]).filter(Boolean);
+    if (li.current.some(x => x.node)) L.push(['Thiết lập thêm', '', () => setO(true)]);
+    zxBus.setMo(L); return () => { zxBus.setMo && zxBus.setMo(c => c === L ? [] : c); };
+  }, [mob, sig]);
   if (!its.length) return null;
   return <>
-    <button type="button" className="zp-mo" aria-label="Thao tác khác" onClick={() => setO(true)}><i /><i /><i /></button>
+    {!mob && <button type="button" className="zp-mo" aria-label="Thao tác khác" onClick={() => setO(true)}><i /><i /><i /></button>}
     {o && ReactDOM.createPortal(<Modal title={title} onClose={() => setO(false)} cls="zp-mn">
-      {its.map((x, i) => x.node ? <div key={i} className="zp-mnn" onClick={() => {}}>{x.node}</div>
+      {its.filter(x => !mob || x.node).map((x, i) => x.node ? <div key={i} className="zp-mnn" onClick={() => {}}>{x.node}</div>
         : <button key={i} type="button" disabled={x.dis} className={x.bad ? 'bad' : ''} onClick={() => { setO(false); x.on(); }}><span>{x.l}{x.s && <small>{x.s}</small>}</span>{x.on2 ? <ZI k="chk" /> : <ZI k="arr" />}</button>)}
     </Modal>, document.body)}
   </>;
@@ -15302,7 +15357,7 @@ const zqCurve = (P, W, step) => {
 const zqL = (o) => o.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
 /* hai lớp sóng xa trôi chậm phía sau: hình sin tuần hoàn, chỉ chạy transform */
 const zqBack = [0, 1].map(k => { let p = 'M0 ' + 60; for (let x = 0; x <= 3200; x += 10) p += 'L' + x + ' ' + (46 + Math.sin(x / 800 * 6.2832 * (k ? 1 : 2) + k * 2) * (k ? 26 : 15) + Math.sin(x / 800 * 6.2832 * 3 + k) * 7).toFixed(1); return p; });
-function ZpSea(p) { return React.useContext(ZwSk) ? <ZwTop {...p} /> : <ZpSeaW {...p} />; }
+function ZpSea(p) { const m = useZpMob(), sk = React.useContext(ZwSk); return m ? <ZpCp {...p} /> : sk ? <ZwTop {...p} /> : <ZpSeaW {...p} />; }
 function ZpSeaW({ big, unit, cap, bad, menu, d, need, lv, on, onPick, foot, stats, label, tone }) {
   const box = useRef(null), fr = useRef(null), ln = useRef([]), nd = useRef(null), st = useRef({ y: null, raf: 0 });
   const [sz, setSz] = useState([0, 0]), [hi, setHi] = useState(null), [xy, setXy] = useState([]);
@@ -71695,7 +71750,7 @@ function ZxMore({ items, cls, label, children }) {
     return () => { document.removeEventListener('mousedown', h); window.removeEventListener('keydown', k); };
   }, [at]);
   const list = (items || []).filter(Boolean);
-  const up = false, li = useRef(list); li.current = list;
+  const up = /za-mo|zm-more/.test(cls || '') && zpQ(), li = useRef(list); li.current = list;
   const sig = up ? list.map(x => x === '-' ? '-' : x[0] + '|' + x[1] + '|' + !!x[2]).join('~') : '';
   useEffect(() => {
     if (!up || !zxBus.setMo) return;
@@ -73118,6 +73173,40 @@ const ZW_PAGE = {
 };
 /* Điện thoại: ba trang này dùng bản danh sách gọn; các trang khác giữ khung cũ */
 const ZM_PAGE = { recon: () => <ReconView mob />, purchase: () => <PoBook mob />, poreceipt: () => <PoReceiptView mob /> };
+
+/* Đầu nội dung trang trong trên điện thoại (theo ZSpace): một câu tóm tắt, một dòng phụ, cột nhỏ nếu trang có số theo ngày.
+   Chạm hoặc kéo trên cột để đọc từng ngày. */
+function ZpCp({ big, unit: u0, cap: c0, bad, menu, d, on, onPick, foot, label }) {
+  const [hi, setHi] = useState(null), box = useRef(null), tm = useRef(0), dn = useRef(false);
+  useEffect(() => () => clearTimeout(tm.current), []);
+  const D = d && d.length > 1 && d.filter(x => x.v > 0).length > 1 && d.some(x => x.v !== d[0].v) ? d : null, n = D ? D.length : 0, mx = D ? Math.max(...D.map(x => x.v)) : 1;
+  const say = hi != null && D && D[hi] ? D[hi].say : null;
+  /* số không có đơn vị thì mượn vế đầu của câu phụ: '0 lượt trễ bị tính' */
+  const cut = !u0 && /^\d[\d.,]*$/.test(String(big)) && typeof c0 === 'string' && c0 ? c0.split(/, (.+)/) : null;
+  const unit = cut ? cut[0].charAt(0).toLowerCase() + cut[0].slice(1) : u0 === 'k' ? 'nghìn' : u0, cap = cut ? (cut[1] ? cut[1].charAt(0).toUpperCase() + cut[1].slice(1) : '') : c0;
+  const num = typeof big !== 'string' || /\d/.test(big), nil = (x) => x == null || /^(0|—|Không|0 giờ|0\s?[₫đ])$/.test(String(x).trim());
+  const low = (s) => { s = String(s); return /^[A-ZĐ][a-zà-ỹ]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; };
+  const ft = (foot || []).filter(x => x && !nil(x[0])).map(([a, b, w]) => ({ t: (/\d/.test(a) ? a : low(a)) + ' ' + low(b), w })).sort((a, b) => !!b.w - !!a.w).slice(0, bad ? 1 : 2);
+  const H = say ? <>{say[0]}{say[1] ? ' ' + (say[1] === 'tr' ? 'triệu' : say[1]) : ''}</> : num || !cap ? <>{big}{unit ? ' ' + (unit === 'tr' ? 'triệu' : unit) : ''}</> : cap;
+  const S = say ? [{ t: say[2] || '' }] : [(num || !cap) && cap && { t: cap }, ...ft].filter(Boolean);
+  const prog = /^(\d+)\/(\d+)$/.exec(typeof big === 'string' ? big : ''), ev = Math.max(1, Math.ceil(n / 8)), at = hi != null ? hi : D && on ? D.findIndex(x => x.k === on) : -1;
+  const pick = (e) => { const r = box.current.getBoundingClientRect(); return Math.max(0, Math.min(n - 1, Math.floor((e.clientX - r.left) / r.width * n))); };
+  const rest = (ms) => { clearTimeout(tm.current); tm.current = setTimeout(() => setHi(null), ms); };
+  return (
+    <section className="zp-cp">
+      <h2>{H}</h2>
+      {(S.length > 0 || (bad && !say)) && <p>{S.map((x, i) => <React.Fragment key={i}>{i ? ', ' : ''}{x.w ? <b>{x.t}</b> : x.t}</React.Fragment>)}{bad && !say && <>{S.length ? ', ' : ''}<b>{bad}</b></>}</p>}
+      {prog && +prog[2] > 0 && <span className="zp-cb"><i style={{ width: prog[1] / prog[2] * 100 + '%' }} /></span>}
+      {D && <div className="zp-cc" ref={box} role="slider" tabIndex={0} aria-label={label || 'Xem từng ngày'} aria-valuemin={0} aria-valuemax={n - 1} aria-valuenow={at < 0 ? n - 1 : at} aria-valuetext={(D[at < 0 ? n - 1 : at].say || []).filter(Boolean).join(' ')}
+        onPointerDown={e => { clearTimeout(tm.current); dn.current = true; setHi(pick(e)); }} onPointerMove={e => { if (dn.current) setHi(pick(e)); }}
+        onPointerUp={e => { dn.current = false; const i = pick(e); if (onPick) onPick(D[i].k); rest(2600); }} onPointerCancel={() => { dn.current = false; setHi(null); }}
+        onKeyDown={e => { const g = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (g) { e.preventDefault(); clearTimeout(tm.current); setHi(h => Math.max(0, Math.min(n - 1, (h == null ? n : h) + g))); } else if (e.key === 'Enter' && hi != null && onPick) onPick(D[hi].k); }} onBlur={() => setHi(null)}>
+        {D.map((x, i) => <span key={x.k} className={(i === at ? 'on' : '') + (x.v > 0 ? '' : ' z')} style={{ '--i': i }}><i style={{ height: x.v > 0 ? Math.max(6, x.v / mx * 72) : 4 }} /><small>{i === at || (!((n - 1 - i) % ev) && (at < 0 || n <= 8 || Math.abs(i - at) >= ev)) ? x.l : ''}</small></span>)}
+      </div>}
+      <ZpMenu items={menu} />
+    </section>
+  );
+}
 
 function App() {
   const zwWide = useZvWide();
