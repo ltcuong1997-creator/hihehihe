@@ -108,6 +108,53 @@ async function catalog(page) {
   log('Đã in', n, 'đoạn bản mã');
 }
 
+/* MODE=orders: DÒ xem đọc được đơn đang làm / đã xong của GrabFood, ShopeeFood không (cho màn hình tài xế).
+   CHỈ GET, không mở trang Thu ngân hay Bếp (mở lên có thể tự xác nhận đơn), chỉ tải mã nguồn trang về tìm đường dẫn API.
+   Repo công khai: chỉ in mã HTTP, tên trường, giá trị trường trạng thái và số đếm. Không in tên khách, món, tiền, ghi chú. */
+async function orders(page) {
+  await page.goto(BASE + '/man/#/DashBoard', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForTimeout(2000);
+  const js = await page.evaluate(async (B) => {
+    const out = {};
+    for (const r of ['/sale/', '/kitchen/', '/man/']) {
+      const o = out[r] = { st: 0, js: 0, api: {}, hub: {} };
+      try {
+        const h = await fetch(B + r, { credentials: 'include' }); o.st = h.status; const t = await h.text();
+        const src = [...t.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map(m => new URL(m[1], h.url).href).slice(0, 40);
+        const all = [t]; await Promise.all(src.map(async u => { try { const x = await fetch(u); if (x.ok) { all.push(await x.text()); o.js++; } } catch (e) {} }));
+        const T = all.join('\n');
+        for (const m of T.matchAll(/["'`]([\w\-\/.${}]{3,90})["'`?]/g)) if (/\//.test(m[1]) && /order|kitchen|food|grab|spf|deliver|partner|cook/i.test(m[1]) && !/\.(html|js|css|png|svg|jpg|mp3)$/i.test(m[1])) o.api[m[1]] = 1;
+        for (const m of T.matchAll(/(?:https?:|wss?:)\/\/[\w.\-]+(?:\/[\w\-]+){0,3}/g)) if (/hub|signal|realtime|socket|food|order|kitchen|fnb/i.test(m[0])) o.hub[m[0]] = 1;
+      } catch (e) { o.err = String(e.message).slice(0, 120); }
+      o.api = Object.keys(o.api).sort().slice(0, 160); o.hub = Object.keys(o.hub).slice(0, 40);
+    }
+    return out;
+  }, BASE);
+  for (const r in js) { const o = js[r]; log('== trang', r, 'HTTP', o.st, '·', o.js, 'file mã ·', o.err || ''); for (let i = 0; i < o.api.length; i += 8) log('   API', o.api.slice(i, i + 8).join('  ')); if (o.hub.length) log('   MÁY CHỦ', o.hub.join('  ')); }
+  const bid = Object.keys(JSON.parse(env('KV_BRANCH_MAP', '{"10249361":"B1"}')))[0], q = '&$top=100&$inlinecount=allpages&BranchIds=' + encodeURIComponent('[' + bid + ']');
+  const day = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10), flt = '&$filter=' + encodeURIComponent(`(BranchId eq ${bid} and PurchaseDate ge datetime'${day}T00:00:00+07:00')`);
+  const L = ['/api/invoices?format=json' + q + '&$orderby=PurchaseDate%20desc&Includes=' + encodeURIComponent('["InvoiceDetails","InvoiceDelivery","SaleChannel"]') + flt,
+    '/api/orders?format=json' + q + '&$orderby=PurchaseDate%20desc&Includes=' + encodeURIComponent('["OrderDetails","SaleChannel"]') + flt, '/api/orders?format=json' + q, '/api/orders/active?format=json&branchId=' + bid,
+    '/api/kitchens?format=json' + q, '/api/kitchen?format=json&branchId=' + bid, '/api/foodapp/orders?format=json' + q, '/api/salechannel?format=json&$top=200'];
+  const res = await page.evaluate(async (L) => {
+    const out = [], flat = (o, pre, acc) => { Object.entries(o || {}).forEach(([k, v]) => { if (v && typeof v === 'object') flat(Array.isArray(v) ? (v[0] && typeof v[0] === 'object' ? v[0] : {}) : v, pre + k + '.', acc); else acc[pre + k] = v; }); return acc; };
+    for (const u of L) {
+      const o = { u: u.split('?')[0] + (/filter/.test(u) ? ' (hôm nay)' : '') };
+      try {
+        const r = await fetch(u, { credentials: 'include' }); o.st = r.status;
+        if (r.ok && /json/.test(r.headers.get('content-type') || '')) {
+          const j = await r.json(), D = Array.isArray(j) ? j : (j.Data || j.data || []); o.n = D.length; o.total = j.Total; const K = {}, V = {};
+          D.forEach(d => { const f = flat(d, '', {}), ch = 'kênh ' + (d.SaleChannelId || 0); Object.entries(f).forEach(([k, v]) => { K[k] = 1; const s = String(v); if (/status|state/i.test(k) && !/date|time|name$/i.test(k) && s.length <= 24) { const x = ch + ' · ' + k + '=' + s; V[x] = (V[x] || 0) + 1; } }); });
+          o.keys = Object.keys(K).sort().join(','); o.val = V;
+        }
+      } catch (e) { o.err = String(e.message).slice(0, 100); }
+      out.push(o);
+    }
+    return out;
+  }, L);
+  res.forEach(o => { log('== ', o.u, 'HTTP', o.st || o.err, '·', o.n == null ? '' : o.n + ' dòng', o.total == null ? '' : '/ ' + o.total); if (o.keys) log('   TRƯỜNG', o.keys.slice(0, 5000)); Object.entries(o.val || {}).sort((a, b) => b[1] - a[1]).slice(0, 40).forEach(([k, n]) => log('   ', k, '→', n)); });
+}
+
 async function main() {
   if (!env('KV_USER')) { log('Chưa có KV_USER — bỏ qua'); return; }
   const browser = await chromium.launch({ headless: true });
@@ -117,6 +164,7 @@ async function main() {
     await login(page);
     if (MODE === 'discover') await discover(page);
     else if (MODE === 'catalog') await catalog(page);
+    else if (MODE === 'orders') await orders(page);
     else throw new Error('MODE chưa hỗ trợ: ' + MODE);
   } finally { await browser.close(); }
 }
