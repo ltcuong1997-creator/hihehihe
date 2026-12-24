@@ -155,36 +155,21 @@ async function orders(page) {
   res.forEach(o => { log('== ', o.u, 'HTTP', o.st || o.err, '·', o.n == null ? '' : o.n + ' dòng', o.total == null ? '' : '/ ' + o.total); if (o.keys) log('   TRƯỜNG', o.keys.slice(0, 5000)); Object.entries(o.val || {}).sort((a, b) => b[1] - a[1]).slice(0, 40).forEach(([k, n]) => log('   ', k, '→', n)); });
 }
 
-/* MODE=orders2: đo đơn app nằm ở "Phiếu tạm" bao lâu, có mã đơn đối tác không, có dấu vết bếp không. Chỉ GET, chỉ in số đếm và phút. */
+/* MODE=orders2: đơn app 100 phút gần nhất đang ở trạng thái nào, đã ra hoá đơn chưa. Chỉ GET, chỉ in số phút và số đếm. */
 async function orders2(page) {
   await page.goto(BASE + '/man/#/DashBoard', { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForTimeout(1500);
   const bid = Object.keys(JSON.parse(env('KV_BRANCH_MAP', '{"10249361":"B1"}')))[0], day = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
   const r = await page.evaluate(async ({ bid, day }) => {
     const get = async (u) => { const x = await fetch(u, { credentials: 'include' }); if (!x.ok) throw new Error('HTTP ' + x.status); return x.json(); };
-    const flt = '&$filter=' + encodeURIComponent(`(BranchId eq ${bid} and PurchaseDate ge datetime'${day}T00:00:00+07:00')`), B = '&BranchIds=' + encodeURIComponent('[' + bid + ']');
-    const U = (skip, n) => '/api/orders?format=json&$top=' + n + '&$skip=' + skip + '&$orderby=PurchaseDate%20desc&$inlinecount=allpages&Includes=' + encodeURIComponent('["OrderDetails","SaleChannel"]') + flt + B;
-    const out = { ch: {}, ex: {}, dex: {}, poll: [], ms: [], inv: '' }, all = [...(await get(U(0, 100))).Data, ...(await get(U(100, 100))).Data], t = (x) => x ? +new Date(x) : 0, T = {};
-    const nm = (o) => (o.SaleChannel && o.SaleChannel.Name) || (o.TableId ? 'có bàn' : 'mang về');
-    const keys = (v, acc, pre) => { try { const j = typeof v === 'string' ? JSON.parse(v) : v; if (j && typeof j === 'object') Object.entries(Array.isArray(j) ? (j[0] || {}) : j).forEach(([k, w]) => { if (/^[A-Za-z_]{1,40}$/.test(k)) { acc[pre + k] = (acc[pre + k] || 0) + 1; if (w && typeof w === 'object' && pre.length < 40) keys(w, acc, pre + k + '.'); } }); } catch (e) {} };
-    all.forEach(o => {
-      const c = out.ch[nm(o)] = out.ch[nm(o)] || { n: 0, tam: 0, doitac: 0, coBan: 0, ghiChu: 0, baoBep: 0, cp: [], ce: [], dm: [] };
-      c.n++; if (o.Status === 1) c.tam++; if (o.PartnerOrderId) c.doitac++; if (o.TableId) c.coBan++; if (o.Description) c.ghiChu++;
-      const D = o.OrderDetails || []; if (D.length && D.every(d => +d.NotifiedQty >= +d.Quantity)) c.baoBep++;
-      c.cp.push((t(o.CreatedDate) - t(o.PurchaseDate)) / 6e4); c.ce.push((t(o.CreatedDate) - t(o.EntryDate)) / 6e4);
-      if (D.length) c.dm.push((Math.max(...D.map(d => t(d.ModifiedDate) || t(d.CreatedDate))) - Math.min(...D.map(d => t(d.CreatedDate)))) / 6e4);
-      keys(o.Extra, out.ex, ''); D.forEach(d => { if (d.Extra) keys(d.Extra, out.dex, ''); });
-    });
-    const q = (a) => { const b = a.filter(Number.isFinite).sort((x, y) => x - y); return b.length ? [0, .25, .5, .75, 1].map(p => b[Math.round(p * (b.length - 1))].toFixed(1)).join(' / ') : '-'; };
-    Object.values(out.ch).forEach(c => { c.cp = q(c.cp); c.ce = q(c.ce); c.dm = q(c.dm); });
-    try { const iv = (await get('/api/invoices?format=json&$top=100&$orderby=PurchaseDate%20desc&Includes=' + encodeURIComponent('["InvoiceDetails"]') + flt.replace(')%22', '') + B)).Data, O = {}; all.forEach(o => { O[o.Id] = O[o.Uuid] = o; }); const g = {}; iv.forEach(v => { const o = O[v.OrderId] || O[v.OrderUuid] || O[v.Uuid]; if (o) (g[nm(o)] = g[nm(o)] || []).push((t(v.CreatedDate) - Math.min(t(o.PurchaseDate), t(o.CreatedDate), t(o.EntryDate) || Infinity)) / 6e4); }); out.inv = Object.entries(g).map(([k, a]) => k + ' ' + a.length + ' đơn: ' + q(a)).join(' | ') + ' || trường: ' + Object.keys(iv[0] || {}).sort().join(','); } catch (e) { out.inv = String(e.message); }
-    for (let i = 0; i < 5; i++) { const s0 = Date.now(), j = (await get(U(0, 60))).Data; out.ms.push(Date.now() - s0); const c = {}; j.filter(o => o.Status === 1).forEach(o => { const k = nm(o); (c[k] = c[k] || []).push(Math.round((Date.now() - t(o.CreatedDate)) / 6e4) + 'p'); T[o.Id] = 1; }); out.poll.push(JSON.stringify(c)); if (i < 4) await new Promise(z => setTimeout(z, 14000)); }
-    out.seen = Object.keys(T).length; return out;
+    const q = '&$top=100&$orderby=PurchaseDate%20desc&$inlinecount=allpages&$filter=' + encodeURIComponent(`(BranchId eq ${bid} and PurchaseDate ge datetime'${day}T00:00:00+07:00')`) + '&BranchIds=' + encodeURIComponent('[' + bid + ']');
+    const [o, v] = await Promise.all([get('/api/orders?format=json&Includes=' + encodeURIComponent('["SaleChannel"]') + q), get('/api/invoices?format=json&Includes=' + encodeURIComponent('["InvoiceDetails"]') + q)]);
+    const now = Date.now(), I = {}; v.Data.forEach(x => { I[x.OrderId] = I[x.OrderUuid] = x; });
+    const L = o.Data.filter(x => x.PartnerOrderId && now - new Date(x.CreatedDate) < 6e6).map(x => { const i = I[x.Id] || I[x.Uuid]; return { k: x.SaleChannel && x.SaleChannel.Name, tuoi: Math.round((now - new Date(x.CreatedDate)) / 6e4), st: x.Status, hd: i ? Math.round((new Date(i.CreatedDate) - new Date(x.CreatedDate)) / 6e4) : null, hst: i ? i.Status : null }; });
+    const all = o.Data.filter(x => x.PartnerOrderId); return { L, n: all.length, s3khongHD: all.filter(x => x.Status === 3 && !I[x.Id] && !I[x.Uuid]).length, tam: all.filter(x => x.Status === 1).length };
   }, { bid, day });
-  log('Phút (nhỏ nhất / 25% / giữa / 75% / lớn nhất)');
-  Object.entries(r.ch).forEach(([k, c]) => log('  ', k, JSON.stringify(c)));
-  log('Trường trong Extra của đơn:', JSON.stringify(r.ex)); log('Trường trong Extra của món:', JSON.stringify(r.dex)); log('Đặt → ra hoá đơn:', r.inv);
-  r.poll.forEach((x, i) => log('Đang mở lần', i + 1, x, r.ms[i] + 'ms'));
+  log('Đơn app xem', r.n, '· Hoàn thành mà chưa có hoá đơn', r.s3khongHD, '· Phiếu tạm', r.tam);
+  r.L.forEach(x => log('  ', x.k, '· đặt cách đây', x.tuoi + 'p', '· trạng thái', x.st, '· ra hoá đơn sau', x.hd == null ? 'chưa' : x.hd + 'p (TT ' + x.hst + ')'));
 }
 
 async function main() {
