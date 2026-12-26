@@ -155,21 +155,20 @@ async function orders(page) {
   res.forEach(o => { log('== ', o.u, 'HTTP', o.st || o.err, '·', o.n == null ? '' : o.n + ' dòng', o.total == null ? '' : '/ ' + o.total); if (o.keys) log('   TRƯỜNG', o.keys.slice(0, 5000)); Object.entries(o.val || {}).sort((a, b) => b[1] - a[1]).slice(0, 40).forEach(([k, n]) => log('   ', k, '→', n)); });
 }
 
-/* MODE=orders2: đơn app 100 phút gần nhất đang ở trạng thái nào, đã ra hoá đơn chưa. Chỉ GET, chỉ in số phút và số đếm. */
+/* MODE=orders2: xem DẠNG mã đơn (chữ số che thành 9, chữ thành A), chỉ GET. Không in mã thật, tên, món, tiền. */
 async function orders2(page) {
   await page.goto(BASE + '/man/#/DashBoard', { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForTimeout(1500);
-  const bid = Object.keys(JSON.parse(env('KV_BRANCH_MAP', '{"10249361":"B1"}')))[0], day = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+  const bid = Object.keys(JSON.parse(env('KV_BRANCH_MAP', '{"10249361":"B1"}')))[0], day = new Date(Date.now() + 7 * 3600e3 - 864e5).toISOString().slice(0, 10);
   const r = await page.evaluate(async ({ bid, day }) => {
-    const get = async (u) => { const x = await fetch(u, { credentials: 'include' }); if (!x.ok) throw new Error('HTTP ' + x.status); return x.json(); };
-    const q = '&$top=100&$orderby=PurchaseDate%20desc&$inlinecount=allpages&$filter=' + encodeURIComponent(`(BranchId eq ${bid} and PurchaseDate ge datetime'${day}T00:00:00+07:00')`) + '&BranchIds=' + encodeURIComponent('[' + bid + ']');
-    const [o, v] = await Promise.all([get('/api/orders?format=json&Includes=' + encodeURIComponent('["SaleChannel"]') + q), get('/api/invoices?format=json&Includes=' + encodeURIComponent('["InvoiceDetails"]') + q)]);
-    const now = Date.now(), I = {}; v.Data.forEach(x => { I[x.OrderId] = I[x.OrderUuid] = x; });
-    const L = o.Data.filter(x => x.PartnerOrderId && now - new Date(x.CreatedDate) < 6e6).map(x => { const i = I[x.Id] || I[x.Uuid]; return { k: x.SaleChannel && x.SaleChannel.Name, tuoi: Math.round((now - new Date(x.CreatedDate)) / 6e4), st: x.Status, hd: i ? Math.round((new Date(i.CreatedDate) - new Date(x.CreatedDate)) / 6e4) : null, hst: i ? i.Status : null }; });
-    const all = o.Data.filter(x => x.PartnerOrderId); return { L, n: all.length, s3khongHD: all.filter(x => x.Status === 3 && !I[x.Id] && !I[x.Uuid]).length, tam: all.filter(x => x.Status === 1).length };
+    const x = await fetch('/api/orders?format=json&Includes=' + encodeURIComponent('["OrderDetails","SaleChannel"]') + '&$top=100&$orderby=PurchaseDate%20desc&$filter=' + encodeURIComponent(`(BranchId eq ${bid} and PurchaseDate ge datetime'${day}T00:00:00+07:00')`) + '&BranchIds=' + encodeURIComponent('[' + bid + ']'), { credentials: 'include' });
+    const D = (await x.json()).Data.filter(o => o.PartnerOrderId), m = (s) => String(s == null ? '' : s).replace(/\d/g, '9').replace(/\p{Lu}/gu, 'A').replace(/\p{L}/gu, 'a').replace(/a{4,}/g, 'a+').replace(/\s+/g, ' ').slice(0, 90), C = {};
+    const add = (k) => { C[k] = (C[k] || 0) + 1; };
+    D.forEach(o => { const n = (o.SaleChannel || {}).Name; add(n + ' | đối tác: ' + m(o.PartnerOrderId)); add(n + ' | mã: ' + m(o.Code)); add(n + ' | ghi chú: ' + m(o.Description)); add(n + ' | trạng thái ' + o.Status + ' ' + o.StatusValue); add(n + ' | đuôi ghi chú nằm trong mã đối tác: ' + (/[0-9]{3,4}/.test(o.Description || '') && String(o.PartnerOrderId).includes((String(o.Description).match(/[0-9A-Z]{3,}/) || ['~'])[0])));
+      add(n + ' | món có ghi chú ' + (o.OrderDetails || []).some(d => d.Note) + ', topping ' + (o.OrderDetails || []).some(d => d.ToppingParentUuid)); add(n + ' | giờ: ' + m(o.CreatedDate) + ' / ' + m(o.PurchaseDate)); });
+    return Object.entries(C).sort((a, b) => a[0] < b[0] ? -1 : 1);
   }, { bid, day });
-  log('Đơn app xem', r.n, '· Hoàn thành mà chưa có hoá đơn', r.s3khongHD, '· Phiếu tạm', r.tam);
-  r.L.forEach(x => log('  ', x.k, '· đặt cách đây', x.tuoi + 'p', '· trạng thái', x.st, '· ra hoá đơn sau', x.hd == null ? 'chưa' : x.hd + 'p (TT ' + x.hst + ')'));
+  const seen = {}; r.forEach(([k, n]) => { const g = k.split(':')[0]; seen[g] = (seen[g] || 0) + 1; if (seen[g] <= 8) log('  ', k, '→', n); });
 }
 
 async function main() {
