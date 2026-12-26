@@ -108,74 +108,9 @@ async function catalog(page) {
   log('Đã in', n, 'đoạn bản mã');
 }
 
-/* MODE=orders: DÒ xem đọc được đơn đang làm / đã xong của GrabFood, ShopeeFood không (cho màn hình tài xế).
-   CHỈ GET, không mở trang Thu ngân hay Bếp (mở lên có thể tự xác nhận đơn), chỉ tải mã nguồn trang về tìm đường dẫn API.
-   Repo công khai: chỉ in mã HTTP, tên trường, giá trị trường trạng thái và số đếm. Không in tên khách, món, tiền, ghi chú. */
-async function orders(page) {
-  await page.goto(BASE + '/man/#/DashBoard', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForTimeout(2000);
-  const js = await page.evaluate(async (B) => {
-    const out = {};
-    for (const r of ['/sale/', '/kitchen/', '/man/']) {
-      const o = out[r] = { st: 0, js: 0, api: {}, hub: {} };
-      try {
-        const h = await fetch(B + r, { credentials: 'include' }); o.st = h.status; const t = await h.text();
-        const src = [...t.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map(m => new URL(m[1], h.url).href).slice(0, 40);
-        const all = [t]; await Promise.all(src.map(async u => { try { const x = await fetch(u); if (x.ok) { all.push(await x.text()); o.js++; } } catch (e) {} }));
-        const T = all.join('\n');
-        for (const m of T.matchAll(/["'`]([\w\-\/.${}]{3,90})["'`?]/g)) if (/\//.test(m[1]) && /order|kitchen|food|grab|spf|deliver|partner|cook/i.test(m[1]) && !/\.(html|js|css|png|svg|jpg|mp3)$/i.test(m[1])) o.api[m[1]] = 1;
-        for (const m of T.matchAll(/(?:https?:|wss?:)\/\/[\w.\-]+(?:\/[\w\-]+){0,3}/g)) if (/hub|signal|realtime|socket|food|order|kitchen|fnb/i.test(m[0])) o.hub[m[0]] = 1;
-      } catch (e) { o.err = String(e.message).slice(0, 120); }
-      o.api = Object.keys(o.api).sort().slice(0, 160); o.hub = Object.keys(o.hub).slice(0, 40);
-    }
-    return out;
-  }, BASE);
-  for (const r in js) { const o = js[r]; log('== trang', r, 'HTTP', o.st, '·', o.js, 'file mã ·', o.err || ''); for (let i = 0; i < o.api.length; i += 8) log('   API', o.api.slice(i, i + 8).join('  ')); if (o.hub.length) log('   MÁY CHỦ', o.hub.join('  ')); }
-  const bid = Object.keys(JSON.parse(env('KV_BRANCH_MAP', '{"10249361":"B1"}')))[0], q = '&$top=100&$inlinecount=allpages&BranchIds=' + encodeURIComponent('[' + bid + ']');
-  const day = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10), flt = '&$filter=' + encodeURIComponent(`(BranchId eq ${bid} and PurchaseDate ge datetime'${day}T00:00:00+07:00')`);
-  const L = ['/api/invoices?format=json' + q + '&$orderby=PurchaseDate%20desc&Includes=' + encodeURIComponent('["InvoiceDetails","InvoiceDelivery","SaleChannel"]') + flt,
-    '/api/orders?format=json' + q + '&$orderby=PurchaseDate%20desc&Includes=' + encodeURIComponent('["OrderDetails","SaleChannel"]') + flt, '/api/orders?format=json' + q, '/api/orders/active?format=json&branchId=' + bid,
-    '/api/kitchens?format=json' + q, '/api/kitchen?format=json&branchId=' + bid, '/api/foodapp/orders?format=json' + q, '/api/salechannel?format=json&$top=200'];
-  const res = await page.evaluate(async (L) => {
-    const out = [], flat = (o, pre, acc) => { Object.entries(o || {}).forEach(([k, v]) => { if (v && typeof v === 'object') flat(Array.isArray(v) ? (v[0] && typeof v[0] === 'object' ? v[0] : {}) : v, pre + k + '.', acc); else acc[pre + k] = v; }); return acc; };
-    for (const u of L) {
-      const o = { u: u.split('?')[0] + (/filter/.test(u) ? ' (hôm nay)' : '') };
-      try {
-        const r = await fetch(u, { credentials: 'include' }); o.st = r.status;
-        if (r.ok && /json/.test(r.headers.get('content-type') || '')) {
-          const j = await r.json(), D = Array.isArray(j) ? j : (j.Data || j.data || []); o.n = D.length; o.total = j.Total; const K = {}, V = {};
-          D.forEach(d => { const f = flat(d, '', {}), ch = 'kênh ' + (d.SaleChannelId || 0); Object.entries(f).forEach(([k, v]) => { K[k] = 1; const s = String(v); if (/status|state/i.test(k) && !/date|time|name$/i.test(k) && s.length <= 24) { const x = ch + ' · ' + k + '=' + s; V[x] = (V[x] || 0) + 1; } }); });
-          o.keys = Object.keys(K).sort().join(','); o.val = V;
-        }
-      } catch (e) { o.err = String(e.message).slice(0, 100); }
-      out.push(o);
-    }
-    return out;
-  }, L);
-  res.forEach(o => { log('== ', o.u, 'HTTP', o.st || o.err, '·', o.n == null ? '' : o.n + ' dòng', o.total == null ? '' : '/ ' + o.total); if (o.keys) log('   TRƯỜNG', o.keys.slice(0, 5000)); Object.entries(o.val || {}).sort((a, b) => b[1] - a[1]).slice(0, 40).forEach(([k, n]) => log('   ', k, '→', n)); });
-}
-
-/* MODE=orders2: KiotViet có giữ số ngắn "GF-123" của Grab ở đâu không, và lọc Status eq 1 có chạy không. Chỉ GET, chỉ in tên trường + số đếm. */
-async function orders2(page) {
-  await page.goto(BASE + '/man/#/DashBoard', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForTimeout(1500);
-  const bid = Object.keys(JSON.parse(env('KV_BRANCH_MAP', '{"10249361":"B1"}')))[0], day = new Date(Date.now() + 7 * 3600e3 - 864e5).toISOString().slice(0, 10);
-  const r = await page.evaluate(async ({ bid, day }) => {
-    const out = [], C = {}, g = async (u) => { try { const x = await fetch(u, { credentials: 'include' }); return x.ok ? await x.json() : { err: x.status }; } catch (e) { return { err: String(e.message).slice(0, 60) }; } };
-    const F = (x) => '&$filter=' + encodeURIComponent(`(BranchId eq ${bid} and PurchaseDate ge datetime'${day}T00:00:00+07:00'${x})`) + '&BranchIds=' + encodeURIComponent('[' + bid + ']') + '&$top=60&$orderby=PurchaseDate%20desc&$inlinecount=allpages';
-    const walk = (v, pre) => { if (v && typeof v === 'object') Object.entries(v).forEach(([k, w]) => walk(w, pre + '.' + (/^\d+$/.test(k) ? '#' : k))); else if (typeof v === 'string' && /\bGF[- ]?\d{2,}/i.test(v)) C[pre] = (C[pre] || 0) + 1; };
-    const o = await g('/api/orders?format=json&Includes=' + encodeURIComponent('["OrderDetails","SaleChannel"]') + F('')), G = (o.Data || []).filter(x => /grab/i.test((x.SaleChannel || {}).Name || ''));
-    out.push('đơn Grab ' + G.length); G.forEach(x => walk(x, 'order'));
-    for (const x of G.slice(0, 2)) for (const u of ['/api/orders/' + x.Id + '?format=json', '/api/orders/' + x.Id + '/detail?format=json']) { const d = await g(u); out.push(u.replace(/\d{4,}/g, '{id}') + ' → ' + (d.err || 'ok ' + Object.keys(d).length + ' trường')); walk(d, 'chiTiet'); }
-    const v = await g('/api/invoices?format=json&Includes=' + encodeURIComponent('["InvoiceDetails","InvoiceDeliveries","DeliveryInfoes","PartnerInvoiceFees"]') + F('')); out.push('hoá đơn ' + (v.err || (v.Data || []).length)); (v.Data || []).forEach(x => walk(x, 'invoice'));
-    const s1 = await g('/api/orders?format=json&Includes=' + encodeURIComponent('["SaleChannel"]') + F(' and Status eq 1')); out.push('lọc Status eq 1 → ' + (s1.err || s1.Total + ' đơn, sai trạng thái ' + (s1.Data || []).filter(x => x.Status !== 1).length));
-    out.push('chỗ có GF-số: ' + (JSON.stringify(C))); return out;
-  }, { bid, day });
-  r.forEach(x => log('  →', x));
-}
-
 async function main() {
   if (!env('KV_USER')) { log('Chưa có KV_USER — bỏ qua'); return; }
+  if (MODE === 'driver') { const { spawnSync } = await import('child_process'); process.exit(spawnSync('node', ['orders.mjs'], { stdio: 'inherit', env: { ...process.env, MODE: '', DRY_RUN: '1', MAX_SEC: '100' } }).status); }
   const browser = await chromium.launch({ headless: true });
   const ctx = await browser.newContext({ locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh', viewport: { width: 1400, height: 900 } });
   const page = await ctx.newPage();
@@ -183,8 +118,6 @@ async function main() {
     await login(page);
     if (MODE === 'discover') await discover(page);
     else if (MODE === 'catalog') await catalog(page);
-    else if (MODE === 'orders') await orders(page);
-    else if (MODE === 'orders2') await orders2(page);
     else throw new Error('MODE chưa hỗ trợ: ' + MODE);
   } finally { await browser.close(); }
 }

@@ -1,0 +1,58 @@
+# Robot đơn giao đi: 15 giây một lần đọc đơn GrabFood / ShopeeFood đang mở trên KiotViet → màn hình cho tài xế (trang "Đơn giao đi").
+# CHỈ ĐỌC KiotViet. Repo công khai: log chỉ có số đếm, không tên khách, không tiền. Cách nối lượt: xem đầu robot/kiotviet-sync/orders.mjs.
+name: Robot KiotViet – đơn giao đi
+on:
+  schedule:
+    # Giờ UTC. 5h42 sáng VN đánh thức, sau đó mỗi 30 phút canh một lần: thấy robot còn sống thì tự thoát ngay
+    - cron: '42 22 * * *'
+    - cron: '12,42 23 * * *'
+    - cron: '12,42 0-16 * * *'
+  workflow_dispatch:
+    inputs:
+      take:
+        description: 'Giành quyền từ lượt đang chạy (dùng khi nối lượt hoặc khi robot treo)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: write
+jobs:
+  orders:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        working-directory: robot/kiotviet-sync
+    env:
+      FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+      TAKE: ${{ inputs.take == true && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: robot/kiotviet-sync/package-lock.json
+      - run: npm ci
+      - name: Có robot nào đang chạy chưa
+        id: check
+        env:
+          MODE: check
+        run: node orders.mjs
+      - name: Cache trình duyệt Playwright
+        if: steps.check.outputs.run == 'yes'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('robot/kiotviet-sync/package-lock.json') }}
+      - if: steps.check.outputs.run == 'yes'
+        run: npx playwright install --with-deps chromium
+      - name: Đọc đơn đang mở
+        if: steps.check.outputs.run == 'yes'
+        env:
+          KV_SHOP: ${{ secrets.KV_SHOP || 'hihecf' }}
+          KV_USER: ${{ secrets.KV_USER }}
+          KV_PASS: ${{ secrets.KV_PASS }}
+          KV_BRANCH_MAP: ${{ secrets.KV_BRANCH_MAP || '{"10249361":"B1"}' }}
+          GH_TOKEN: ${{ github.token }}
+        run: node orders.mjs
