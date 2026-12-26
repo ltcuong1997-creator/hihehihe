@@ -26,7 +26,7 @@ if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIn
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Hí Hế — Quản trị nhân sự & vận hành</title>
 <!-- Icon tĩnh cho lúc app chưa chạy JS; sau đó useAppIcon() ghi đè theo logo trong Cấu hình -->
-<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="icon" href="/favicon-clear.png" type="image/png">
 <link rel="apple-touch-icon" href="/icon-192.png" sizes="180x180">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,7 +90,7 @@ svg{flex-shrink:0}
    Ảnh đặt bằng background nên mọi chỗ đang viết <div class="logo"><span/><span/><span/></div>
    (thanh điều hướng, màn đăng nhập) đều tự đổi theo, không phải sửa từng nơi.
    Ba thẻ span cũ vẽ 3 vạch sóng nhạc — nay ẩn đi, giữ lại để khỏi phải đụng vào JSX. */
-.logo{width:36px;height:36px;border-radius:10px;flex:0 0 36px;background:#fff url('/logo-mark.png') center/contain no-repeat;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.logo{width:36px;height:36px;border-radius:10px;flex:0 0 36px;background:url('/logo-clear.png') center/contain no-repeat;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .logo span{display:none}
 .logo img{width:100%;height:100%;object-fit:cover;display:block}
 .nav-brand b{font-size:15px;font-weight:700;letter-spacing:-.01em;display:block;line-height:1.15}
@@ -10915,13 +10915,18 @@ html:root .dnv-br.inp:not(#zz){width:auto;min-width:130px;height:44px}.dnvm .dnv
 .dnv-tv aside li{padding:calc(var(--u)*.42) 0}.dnv-tv aside li b{font-size:calc(var(--u)*2.15)}.dnv-tv aside ul.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--u)*2)}.dnv-tv aside ul.two li{grid-template-columns:minmax(0,1fr) auto}.dnv-tv aside ul.two li small{display:none}.dnv-tv aside ul.two li.m{grid-column:1/-1}
 .dnvm.tb .dnv-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.dnvm.tb .dnv-g section{grid-template-columns:minmax(0,1fr)}.dnvm.tb .dnv-k{padding:14px}.dnvm.tb .dnv-k header{flex-wrap:wrap}.dnvm.tb .dnv-k footer{grid-template-columns:minmax(0,1fr)}.dnvm.tb .dnv-k footer .d{order:-1}
 @media (prefers-reduced-motion:reduce){.dnv-tv .dnv-x>.hot{animation:none}}
+/* ---- LOGO KHÔNG PHÔNG (26/12/2026): bỏ mọi ô nền / bóng sau logo, logo chiếm trọn ô ---- */
+html:root :is(.logo,.zl-lg,.zh-lg,.z-bl,.zp-lo):not(#zz){background-color:transparent;box-shadow:none;border-radius:0;overflow:visible}html:root .zp-lo:not(#zz){padding:0}
+html:root :is(.logo,.zl-lg,.zh-lg,.z-bl):not(#zz)>img{width:100%;height:100%;object-fit:contain;border-radius:0;background:none}html:root .logo:not(#zz):has(>img){background-image:none}
+/* màn đăng nhập có ảnh nền tối: logo tô trắng cho rõ */
+.login-art:not(.z-sea) .logo{filter:brightness(0) invert(1)}
 </style>
 </head>
 <body>
 <div id="root"></div>
 <!-- Màn hình tải: nền trắng liền với app, logo + thanh tải màu Hí Hế -->
 <div id="boot" style="min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:#fff;color:#8C7767;font-family:K2D,system-ui,sans-serif">
-  <img src="/logo-mark.png" alt="Hí Hế" width="104" height="104" style="width:104px;height:104px;display:block">
+  <img src="/logo-clear.png" alt="Hí Hế" width="104" height="104" style="width:104px;height:104px;display:block">
   <div style="font-size:24px;font-weight:700;color:#2E2019;letter-spacing:-.03em;margin-top:14px">Hí Hế</div>
   <div style="font-size:14px;margin-top:2px">Tiệm Trà &amp; Cà phê</div>
   <div style="width:min(180px,50vw);height:4px;background:#F4EDE5;border-radius:4px;overflow:hidden;margin-top:28px">
@@ -12173,7 +12178,7 @@ const payslipHtml = (r, opt) => {
   const vnd = (n) => Math.round(n || 0).toLocaleString('vi-VN') + ' đ';
   const br = branchOf((e.branches || [])[0]) || {};
   const brand = bd.appName || DEFAULT_BRAND.appName;
-  const logo = bd.logo || (location.origin + '/logo-mark.png');
+  const logo = bd.logo || (location.origin + '/logo-clear.png');
   const [yy, mm] = [mo.slice(0, 4), mo.slice(5)];
   const totMins = r.mins + r.leaveMins;
   const qr = payQrUrl(e, mo, r.net);
@@ -14158,7 +14163,43 @@ const zvHm = (d) => pad(d.getHours()) + ':' + pad(d.getMinutes());
 const zvLeft = (m) => m >= 60 ? Math.floor(m / 60) + 'h' + pad(m % 60) : m + ' phút';
 const zvNum = (v, dec = 1) => (Math.round(v * Math.pow(10, dec)) / Math.pow(10, dec)).toLocaleString('vi-VN');
 const zvFold = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
-const zvLogo = (brand) => { const b = { ...DEFAULT_BRAND, ...(brand || {}) }; return { src: b.logo || '/logo-mark.png', name: b.appName || 'Hí Hế' }; };
+const zvLogo = (brand) => { const b = { ...DEFAULT_BRAND, ...(brand || {}) }; return { src: b.logo ? imgUrl(b.logo) : '/logo-clear.png', name: b.appName || 'Hí Hế' }; };
+/* LOGO KHÔNG PHÔNG (26/12/2026): logo tự tải lên hay còn nền trắng / nền một màu -> tách nền ngay trên máy rồi mới
+   vẽ. Ảnh đã trong suốt, nền nhiều màu hoặc máy chủ ảnh không cho đọc điểm ảnh thì giữ nguyên ảnh gốc. */
+const logoCut = (src) => {
+  const M = logoCut.m = logoCut.m || {};
+  if (!src || /^\/[\w-]+\.png$/.test(src)) return Promise.resolve(src);
+  return M[src] = M[src] || new Promise(res => {
+    const im = new Image(), g = /drive\.google\.com\/thumbnail\?id=([-\w]+)/.exec(src);
+    if (!/^data:/.test(src)) im.crossOrigin = 'anonymous';
+    im.onerror = () => res(src);
+    im.onload = () => { try {
+      const k = Math.min(1, 400 / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.max(1, Math.round(im.naturalWidth * k)), h = Math.max(1, Math.round(im.naturalHeight * k));
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h);
+      const D = x.getImageData(0, 0, w, h), d = D.data, cn = [0, w - 1, (h - 1) * w, h * w - 1].map(i => [0, 1, 2, 3].map(j => d[i * 4 + j]));
+      if (cn.some(q => q[3] < 250)) return res(src);
+      const bg = [0, 1, 2].map(j => cn.reduce((a, q) => a + q[j], 0) / 4);
+      if (cn.some(q => bg.some((v, j) => Math.abs(q[j] - v) > 16))) return res(src);
+      const far = (i) => Math.max(Math.abs(d[i * 4] - bg[0]), Math.abs(d[i * 4 + 1] - bg[1]), Math.abs(d[i * 4 + 2] - bg[2]));
+      const cut = (i) => { const a = Math.min(1, Math.max(0, (far(i) - 14) / 90)); if (a < 1) { for (let j = 0; j < 3; j++) d[i * 4 + j] = a ? Math.min(255, Math.max(0, (d[i * 4 + j] - (1 - a) * bg[j]) / a)) : 0; d[i * 4 + 3] = Math.round(a * 255); } return a; };
+      if (Math.min(...bg) > 232) for (let i = 0; i < w * h; i++) cut(i);
+      else {
+        /* nền có màu: chỉ loang từ mép vào, không đụng mảng cùng màu nằm trong logo */
+        const seen = new Uint8Array(w * h), st = [], add = (i) => { if (!seen[i]) { seen[i] = 1; st.push(i); } };
+        for (let i = 0; i < w; i++) { add(i); add((h - 1) * w + i); } for (let i = 0; i < h; i++) { add(i * w); add(i * w + w - 1); }
+        while (st.length) { const i = st.pop(); if (cut(i) > .3) continue; const X = i % w; if (X) add(i - 1); if (X < w - 1) add(i + 1); if (i >= w) add(i - w); if (i < (h - 1) * w) add(i + w); }
+      }
+      x.putImageData(D, 0, 0); res(c.toDataURL('image/png'));
+    } catch (e) { res(src); } };
+    im.src = g ? 'https://lh3.googleusercontent.com/d/' + g[1] + '=w400' : src;
+  });
+};
+const LogoImg = ({ brand, src, ...p }) => {
+  const o = src ? { src } : zvLogo(brand), [v, setV] = useState({});
+  useEffect(() => { let on = true; logoCut(o.src).then(u => on && setV({ s: o.src, u })); return () => { on = false; }; }, [o.src]);
+  return <img alt="" {...p} src={v.s === o.src ? v.u : o.src} />;
+};
 const zvBuoi = (h) => h < 11 ? 'sáng' : h < 14 ? 'trưa' : h < 18 ? 'chiều' : 'tối';
 const zvCa = (s) => s ? (s.name || s.code) : '';
 /* Vòng tiến độ nét mảnh (ring20 của bản demo) */
@@ -14595,7 +14636,7 @@ function ZvHero({ d, ck, badge, onMap, holdRef }) {
       <ZvSea lay={h.lay} />
       <div className="zh-top">
         <header className="zh-hd">
-          <span className="zh-lg"><img src={logo.src} alt={logo.name} /></span>
+          <span className="zh-lg"><LogoImg src={logo.src} alt={logo.name} /></span>
           <button type="button" className="zh-who" onClick={() => go('profile')}><small>{d.posName}{user.branches.length === 1 ? ', ' + d.brName : ''}</small><b>Chào buổi {zvBuoi(now.getHours())}, {d.first.split(' ').pop()}</b></button>
           <button type="button" className="zh-bell" aria-label="Thông báo" onClick={() => d.setBell && d.setBell(v => !v)}><ZI k="bel" />{badge > 0 && <i />}</button>
           <button type="button" className="zh-av" aria-label="Hồ sơ của tôi" onClick={() => go('profile')}><ZvFace user={user} /></button>
@@ -15267,7 +15308,7 @@ function WebNav({ user, page, go, badgeBy = {}, badge, bell, setBell, bellItems,
   const brN = user.branches.length > 1 ? user.branches.length + ' chi nhánh' : branchOf(user.branches[0]).name;
   return (
     <header className="zv z-wnav">
-      <span className="z-wlogo" onClick={() => go('home')}><span className="z-bl"><img src={logo.src} alt={logo.name} /></span><span className="z-wlt"><b className="z-bn">{logo.name}</b><em className="z-bb">{brN}</em></span><span className="z-cv" /></span>
+      <span className="z-wlogo" onClick={() => go('home')}><span className="z-bl"><LogoImg brand={brand} alt={logo.name} /></span><span className="z-wlt"><b className="z-bn">{logo.name}</b><em className="z-bb">{brN}</em></span><span className="z-cv" /></span>
       <VpPill groups={groups} items={items} page={page} badgeBy={badgeBy} go={go} />
       <span className="z-wsr">{search}</span>
       <span style={{ position: 'relative' }}>
@@ -16001,7 +16042,7 @@ function ZpProfile({ v }) {
       <ZqMe />
       <div className="zp-id" onPointerMove={zqTilt} onPointerLeave={zqTilt0} onPointerUp={zqTilt0} onPointerCancel={zqTilt0}><i className="zp-gl" />
         <AvatarPicker name={user.name} value={user.avatar} size="lg" onChange={(x) => { saveEmp({ ...user, avatar: x }); toast(x ? 'Đã cập nhật ảnh đại diện' : 'Đã xóa ảnh'); }} />
-        <img className="zp-lo" src={zvLogo(brand).src} alt="" />
+        <LogoImg className="zp-lo" brand={brand} />
         <div><b>{user.name}</b><span>{pos !== '—' ? pos : roleOf(user.role).label}</span><small>{user.code}, {user.branches.length > 1 ? user.branches.length + ' chi nhánh' : branchOf(user.branches[0]).name}</small></div>
       </div>
       <div className="zp-in">{R.map(([k, x]) => <ZpRow key={k} t={k} r={x} />)}
@@ -50373,7 +50414,7 @@ function BrandTab() {
           <Field label="Logo thương hiệu" hint="Ảnh vuông — hiện ở menu bên trái và màn hình đăng nhập, thay 3 vạch mặc định">
             <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
               <div className="logo" style={{ width: 62, height: 62, borderRadius: 14 }}>
-                {bd.logo ? <img src={imgUrl(bd.logo)} alt="logo" /> : <span style={{ color: 'var(--ink)' }}>—</span>}
+                {bd.logo ? <LogoImg brand={bd} alt="logo" /> : <span style={{ color: 'var(--ink)' }}>—</span>}
               </div>
               <button className="btn btn-p" onClick={() => logoRef.current.click()}><Ic.upload size={15} /> Tải logo lên</button>
               {bd.logo && <button className="btn btn-o" onClick={() => set('logo', '')}>Xóa logo</button>}
@@ -52253,7 +52294,7 @@ function ZvLogin({ bd, mode, email, setEmail, pw, setPw, err, setErr, sent, caps
     <div className="zl" ref={box}>
       <ZvSea lay={lay} slow={22} />
       <form className="zl-f" noValidate onSubmit={e => { e.preventDefault(); if (!busy) submit(); }}>
-        <div className="zl-hd"><span className="zl-lg"><img src={bd.logo ? imgUrl(bd.logo) : '/logo-mark.png'} alt="" /></span><div><b>{name}</b><small>Dành cho nhân viên</small></div></div>
+        <div className="zl-hd"><span className="zl-lg"><LogoImg brand={bd} /></span><div><b>{name}</b><small>Dành cho nhân viên</small></div></div>
         <h1>Chào bạn trở lại</h1>
         <div className={'zl-i' + (eM ? ' z-sai' : '')}><label htmlFor="zl-em">Email</label>
           <input id="zl-em" type="email" inputMode="email" autoComplete="username" autoCapitalize="none" enterKeyHint="next" placeholder="ten.ban@vinuong.vn" aria-invalid={eM} value={email}
@@ -53033,7 +53074,7 @@ function RcpStage({ recipe, idx, t, playing, onUse }) {
           </filter>
         </defs>
 
-        <BarRoom name={(brand || {}).appName} logo={imgUrl((brand || {}).appIcon) || '/logo-mark.png'}
+        <BarRoom name={(brand || {}).appName} logo={imgUrl((brand || {}).appIcon) || '/logo-clear.png'}
           tool={S.tool} playing={playing} onUse={onUse} has={hasAct} />
 
         {/* Ly và mọi thứ quanh ly giữ nguyên hệ toạ độ gốc 200×268, chỉ thu nhỏ và
@@ -68745,7 +68786,7 @@ function Nav({ user, page, go, badgeBy, min, onToggle }) {
   return (
     <nav className="nav">
       <div className="nav-brand">
-        <div className="logo">{bd.logo ? <img src={imgUrl(bd.logo)} alt="logo" /> : <><span /><span /><span /></>}</div>
+        <div className="logo">{bd.logo ? <LogoImg brand={bd} alt="logo" /> : <><span /><span /><span /></>}</div>
         <div className="nav-nm"><b>Hí Hế</b><small>Coffee and Tea</small></div>
         {/* Thu gọn cột menu còn dải icon — trang nào có bảng rộng (P&L, xếp lịch, đối soát) thì
             lấy lại được gần 200px bề ngang mà vẫn đi lại được giữa các chức năng. */}
@@ -69513,7 +69554,8 @@ function useAppIcon(brand) {
       if (sizes) el.sizes = sizes;
     };
     const icon = b.appIcon ? imgUrl(b.appIcon) : '/icon-192.png';
-    put('icon', icon);
+    /* Tab trình duyệt: icon không phông. Icon màn hình chính PHẢI giữ nền — iPhone tô đen mọi chỗ trong suốt */
+    if (b.appIcon) logoCut(icon).then(u => put('icon', u)); else put('icon', '/favicon-clear.png');
     put('apple-touch-icon', icon, '180x180');
     /* ---- Màu vùng hệ thống ăn thẳng theo giao diện app, KHÔNG cho cấu hình nữa ----
        Trước đây có ô "Màu nền khi mở app" trong Cấu hình và giá trị đó được đổ vào theme-color.
