@@ -155,20 +155,23 @@ async function orders(page) {
   res.forEach(o => { log('== ', o.u, 'HTTP', o.st || o.err, '·', o.n == null ? '' : o.n + ' dòng', o.total == null ? '' : '/ ' + o.total); if (o.keys) log('   TRƯỜNG', o.keys.slice(0, 5000)); Object.entries(o.val || {}).sort((a, b) => b[1] - a[1]).slice(0, 40).forEach(([k, n]) => log('   ', k, '→', n)); });
 }
 
-/* MODE=orders2: xem DẠNG mã đơn (chữ số che thành 9, chữ thành A), chỉ GET. Không in mã thật, tên, món, tiền. */
+/* MODE=orders2: KiotViet có giữ số ngắn "GF-123" của Grab ở đâu không, và lọc Status eq 1 có chạy không. Chỉ GET, chỉ in tên trường + số đếm. */
 async function orders2(page) {
   await page.goto(BASE + '/man/#/DashBoard', { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForTimeout(1500);
   const bid = Object.keys(JSON.parse(env('KV_BRANCH_MAP', '{"10249361":"B1"}')))[0], day = new Date(Date.now() + 7 * 3600e3 - 864e5).toISOString().slice(0, 10);
   const r = await page.evaluate(async ({ bid, day }) => {
-    const x = await fetch('/api/orders?format=json&Includes=' + encodeURIComponent('["OrderDetails","SaleChannel"]') + '&$top=100&$orderby=PurchaseDate%20desc&$filter=' + encodeURIComponent(`(BranchId eq ${bid} and PurchaseDate ge datetime'${day}T00:00:00+07:00')`) + '&BranchIds=' + encodeURIComponent('[' + bid + ']'), { credentials: 'include' });
-    const D = (await x.json()).Data.filter(o => o.PartnerOrderId), m = (s) => String(s == null ? '' : s).replace(/\d/g, '9').replace(/\p{Lu}/gu, 'A').replace(/\p{L}/gu, 'a').replace(/a{4,}/g, 'a+').replace(/\s+/g, ' ').slice(0, 90), C = {};
-    const add = (k) => { C[k] = (C[k] || 0) + 1; };
-    D.forEach(o => { const n = (o.SaleChannel || {}).Name; add(n + ' | đối tác: ' + m(o.PartnerOrderId)); add(n + ' | mã: ' + m(o.Code)); add(n + ' | ghi chú: ' + m(o.Description)); add(n + ' | trạng thái ' + o.Status + ' ' + o.StatusValue); add(n + ' | đuôi ghi chú nằm trong mã đối tác: ' + (/[0-9]{3,4}/.test(o.Description || '') && String(o.PartnerOrderId).includes((String(o.Description).match(/[0-9A-Z]{3,}/) || ['~'])[0])));
-      add(n + ' | món có ghi chú ' + (o.OrderDetails || []).some(d => d.Note) + ', topping ' + (o.OrderDetails || []).some(d => d.ToppingParentUuid)); add(n + ' | giờ: ' + m(o.CreatedDate) + ' / ' + m(o.PurchaseDate)); });
-    return Object.entries(C).sort((a, b) => a[0] < b[0] ? -1 : 1);
+    const out = [], C = {}, g = async (u) => { try { const x = await fetch(u, { credentials: 'include' }); return x.ok ? await x.json() : { err: x.status }; } catch (e) { return { err: String(e.message).slice(0, 60) }; } };
+    const F = (x) => '&$filter=' + encodeURIComponent(`(BranchId eq ${bid} and PurchaseDate ge datetime'${day}T00:00:00+07:00'${x})`) + '&BranchIds=' + encodeURIComponent('[' + bid + ']') + '&$top=60&$orderby=PurchaseDate%20desc&$inlinecount=allpages';
+    const walk = (v, pre) => { if (v && typeof v === 'object') Object.entries(v).forEach(([k, w]) => walk(w, pre + '.' + (/^\d+$/.test(k) ? '#' : k))); else if (typeof v === 'string' && /\bGF[- ]?\d{2,}/i.test(v)) C[pre] = (C[pre] || 0) + 1; };
+    const o = await g('/api/orders?format=json&Includes=' + encodeURIComponent('["OrderDetails","SaleChannel"]') + F('')), G = (o.Data || []).filter(x => /grab/i.test((x.SaleChannel || {}).Name || ''));
+    out.push('đơn Grab ' + G.length); G.forEach(x => walk(x, 'order'));
+    for (const x of G.slice(0, 2)) for (const u of ['/api/orders/' + x.Id + '?format=json', '/api/orders/' + x.Id + '/detail?format=json']) { const d = await g(u); out.push(u.replace(/\d{4,}/g, '{id}') + ' → ' + (d.err || 'ok ' + Object.keys(d).length + ' trường')); walk(d, 'chiTiet'); }
+    const v = await g('/api/invoices?format=json&Includes=' + encodeURIComponent('["InvoiceDetails","InvoiceDeliveries","DeliveryInfoes","PartnerInvoiceFees"]') + F('')); out.push('hoá đơn ' + (v.err || (v.Data || []).length)); (v.Data || []).forEach(x => walk(x, 'invoice'));
+    const s1 = await g('/api/orders?format=json&Includes=' + encodeURIComponent('["SaleChannel"]') + F(' and Status eq 1')); out.push('lọc Status eq 1 → ' + (s1.err || s1.Total + ' đơn, sai trạng thái ' + (s1.Data || []).filter(x => x.Status !== 1).length));
+    out.push('chỗ có GF-số: ' + (JSON.stringify(C))); return out;
   }, { bid, day });
-  const seen = {}; r.forEach(([k, n]) => { const g = k.split(':')[0]; seen[g] = (seen[g] || 0) + 1; if (seen[g] <= 8) log('  ', k, '→', n); });
+  r.forEach(x => log('  →', x));
 }
 
 async function main() {
