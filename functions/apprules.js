@@ -10,8 +10,8 @@ const hoursTxt = (mins) => `${Math.floor(mins / 60)}h${mins % 60 ? pad(mins % 60
 const dShort = (k) => k ? k.slice(8, 10) + '/' + k.slice(5, 7) : '';
 let _uidSeq = 0;
 const uid = (p) => p + (Date.now().toString(36).slice(-4) + (_uidSeq++).toString(36) + Math.random().toString(36).slice(2, 4)).toUpperCase();
-const ALL_PAGES = ['home', 'notices', 'guide', 'sop', 'shifts', 'schedule', 'attendance', 'payroll', 'payslip', 'vouchers', 'checklist', 'issues', 'requests', 'revenue', 'pnl', 'cash', 'recon', 'lookup', 'opsmap', 'staff', 'settings', 'profile', 'stock', 'purchase', 'poreceipt', 'poreq', 'sales', 'nvlout', 'nxt', 'recipes', 'norms', 'mats', 'prep', 'layout', 'latelog'];
-const BASE_PAGES = ['home', 'notices', 'guide', 'sop', 'requests', 'shifts', 'attendance', 'payslip', 'vouchers', 'checklist', 'issues', 'lookup', 'recipes', 'prep', 'layout', 'mats', 'profile'];
+const ALL_PAGES = ['home', 'group', 'notices', 'guide', 'sop', 'shifts', 'schedule', 'attendance', 'payroll', 'payslip', 'vouchers', 'checklist', 'issues', 'requests', 'revenue', 'pnl', 'cash', 'recon', 'lookup', 'opsmap', 'staff', 'settings', 'profile', 'stock', 'purchase', 'poreceipt', 'poreq', 'sales', 'nvlout', 'nxt', 'recipes', 'norms', 'mats', 'prep', 'layout', 'latelog', 'drv', 'chi'];
+const BASE_PAGES = ['home', 'group', 'notices', 'guide', 'sop', 'requests', 'shifts', 'attendance', 'payslip', 'vouchers', 'checklist', 'issues', 'lookup', 'recipes', 'prep', 'layout', 'mats', 'profile', 'drv'];
 const DEFAULT_ROLES = [
   { id: 'ADMIN', label: 'Quản trị hệ thống', short: 'Admin',     level: 99, tag: 't-gray',   scope: 'all',    ticket: 'any',     issue: 'any',    manage: true,  inOrg: false, pages: ALL_PAGES.slice() },
   { id: 'OM',    label: 'Giám đốc vận hành', short: 'OM',        level: 80, tag: 't-violet', scope: 'all',    ticket: 'close',   issue: 'close',  manage: true,  pages: ALL_PAGES.filter(p => p !== 'settings') },
@@ -496,7 +496,7 @@ const stkRecon = ({ cfg, stocks, pos, sales, moves, bid, baseDate, from, to, onl
     /* actOn: bản đếm có đúng ngày mình chọn không. soldPartial: có tháng nào không cắt được theo ngày. */
     actOn: !!(act && act.date === aDate), actDate: aDate, soldPartial: !!soldPartial, soldCut: !!soldCut,
     /* Món bán ra đã quy về NVL theo BOM, và món có mã nhưng CHƯA có định mức (không trừ được gì) */
-    soldBom: Object.values(soldBom), soldNoBom: Object.values(soldBom).filter(x => x.noBom),
+    soldBom: Object.values(soldBom), soldNoBom: Object.values(soldBom).filter(x => x.noBom && !bomSkipOf(cfg, x.code)),
     nDiff: cnt.length,
     absQty: rows.reduce((a, r) => a + Math.abs(r.diff || 0), 0),
     /* Tách hụt và dư: gộp lại thành một số thì hụt 10 triệu và dư 10 triệu trông như hoàn hảo */

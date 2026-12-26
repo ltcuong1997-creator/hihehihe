@@ -7,7 +7,7 @@
   },
   "main": "index.js",
   "scripts": {
-    "test": "node scripts/selftest-zalo.js",
+    "test": "node scripts/selftest-zalo.js && node scripts/selftest-bill.js",
     "zalo": "node scripts/zalo-setup.mjs"
   },
   "dependencies": {

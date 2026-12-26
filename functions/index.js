@@ -10,6 +10,7 @@
      · zaloReportDaily — 23:50 giờ VN: ảnh báo cáo ngày vào nhóm ban quản trị (zaloauto.js)
      · zaloTick     — mỗi 15 phút 7h–23h45: cảnh báo chưa vào ca / sự cố quá hạn / doanh thu tụt / việc chờ duyệt, 20h nhắc lịch
      · zaloReportTest — ADMIN gửi thử báo cáo hôm nay vào Zalo của chính mình
+     · readBill     — AI đọc ảnh hoá đơn cho trang Nhập chi phí (bill.js); chưa đẩy hàm này thì app tự đọc bằng bộ đọc chữ trên máy
    CHỈ ĐỌC ops_config (khoá `zalo`), không bao giờ ghi.
 
    Khoá nằm trong Secret Manager (KHÔNG BAO GIỜ commit — repo này công khai):
@@ -25,6 +26,7 @@ const logger = require('firebase-functions/logger');
 const admin = require('firebase-admin');
 const { FieldValue } = require('firebase-admin/firestore');
 const ZL = require('./zalo');
+const { createBill } = require('./bill');
 
 admin.initializeApp();
 const db = admin.firestore();
@@ -118,3 +120,7 @@ exports.zaloReportDaily = onSchedule({ ...ZL_OPTS, memory: '1GiB', schedule: '50
 exports.zaloTick = onSchedule({ ...ZL_OPTS, memory: '512MiB', schedule: '*/15 7-23 * * *', timeZone: TZ, retryCount: 0, secrets: [ZALO_BOT_TOKEN], timeoutSeconds: 240 },
   async () => { const r = await zalo.autoTick(); if (r.sent) logger.info('zalo: tự báo', { sent: r.sent, kinds: r.kinds.join(',') }); });
 exports.zaloReportTest = onCall({ ...ZL_OPTS, cpu: 1, memory: '1GiB', secrets: [ZALO_BOT_TOKEN], timeoutSeconds: 120 }, (req) => zalo.reportTest(req));
+
+/* Đọc hoá đơn: ảnh nặng tới vài MB nên cần thêm bộ nhớ */
+const bill = createBill({ db, FV: FieldValue, HttpsError, findEmp, log: logger, getAiKey: () => { try { return ANTHROPIC_API_KEY.value(); } catch (e) { return ''; } } });
+exports.readBill = onCall({ ...ZL_OPTS, cpu: 1, memory: '512MiB', secrets: [ANTHROPIC_API_KEY], timeoutSeconds: 200, maxInstances: 3 }, (req) => bill.readBill(req));
