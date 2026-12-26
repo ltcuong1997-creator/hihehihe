@@ -110,7 +110,7 @@ async function catalog(page) {
 
 async function main() {
   if (!env('KV_USER')) { log('Chưa có KV_USER — bỏ qua'); return; }
-  if (MODE === 'driver') { const { spawnSync } = await import('child_process'); process.exit(spawnSync('node', ['orders.mjs'], { stdio: 'inherit', env: { ...process.env, MODE: '', DRY_RUN: '1', MAX_SEC: '100' } }).status); }
+  if (MODE === 'driver') { const { spawnSync } = await import('child_process'); process.exit(spawnSync('node', ['orders.mjs'], { stdio: 'inherit', env: { ...process.env, MODE: '', DRY_RUN: '1', TRY_DONE: '1', MAX_SEC: '40' } }).status); }
   const browser = await chromium.launch({ headless: true });
   const ctx = await browser.newContext({ locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh', viewport: { width: 1400, height: 900 } });
   const page = await ctx.newPage();

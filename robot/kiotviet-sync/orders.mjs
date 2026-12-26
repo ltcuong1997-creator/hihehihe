@@ -26,6 +26,8 @@ const on = (k) => ['1', 'true'].includes(String(env(k, '')));
 const BASE = `https://fnb.kiotviet.vn/${env('KV_SHOP', 'hihecf')}`;
 const BRANCH_MAP = JSON.parse(env('KV_BRANCH_MAP', '{"10249361":"B1"}'));
 const DRY = on('DRY_RUN'), TAKE = on('TAKE'), RUN = env('GITHUB_RUN_ID', 'tay') + '-' + env('GITHUB_RUN_ATTEMPT', '1');
+/* chỉ khi chạy thử: đọc đơn đã Hoàn thành để xem dạng mã lúc quán vắng */
+const WANT = DRY && on('TRY_DONE') ? 3 : 1;
 const EVERY = 15e3, BEAT = 30e3, ALIVE = 120e3, HAND_AT = +env('HAND_SEC', 18900) * 1e3, MAX = +env('MAX_SEC', 20100) * 1e3, KEEP_H = 6;
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const zz = (ms) => new Promise(r => setTimeout(r, ms));
@@ -66,17 +68,17 @@ async function login(browser) {
   } catch (e) { await ctx.close().catch(() => {}); throw e; }
 }
 /* Mọi đơn app giao hàng còn mở của một chi nhánh, kèm mã giao hàng cho những đơn chưa biết */
-const readOpen = (page, bid, known) => page.evaluate(async ({ bid, known, from }) => {
+const readOpen = (page, bid, known) => page.evaluate(async ({ bid, known, from, want }) => {
   const get = async (u) => { const c = new AbortController(), h = setTimeout(() => c.abort(), 20000); try { const r = await fetch(u, { credentials: 'include', signal: c.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); if (!/json/.test(r.headers.get('content-type') || '')) throw new Error('KiotViet trả về trang đăng nhập'); return await r.json(); } finally { clearTimeout(h); } };
   const j = await get('/api/orders?format=json&Includes=' + encodeURIComponent('["OrderDetails","SaleChannel"]') + '&$top=100&$orderby=PurchaseDate%20desc&$inlinecount=allpages&$filter='
-    + encodeURIComponent(`(BranchId eq ${bid} and Status eq 1 and PurchaseDate ge datetime'${from}')`) + '&BranchIds=' + encodeURIComponent('[' + bid + ']'));
+    + encodeURIComponent(`(BranchId eq ${bid} and Status eq ${want} and PurchaseDate ge datetime'${from}')`) + '&BranchIds=' + encodeURIComponent('[' + bid + ']'));
   if (!Array.isArray(j.Data)) throw new Error('KiotViet trả dữ liệu lạ');
-  const D = j.Data.filter(o => o.PartnerOrderId && o.Status === 1), dc = {}, sh = {};
+  const D = j.Data.filter(o => o.PartnerOrderId && o.Status === want), dc = {}, sh = {};
   await Promise.all(D.filter(o => !known.includes(String(o.Id))).slice(0, 12).map(async o => {
     try { const x = await get('/api/orders/' + o.Id + '?format=json'), v = x.DeliveryDetail || {}; dc[o.Id] = String(v.DeliveryCode || ''); Object.entries(v).forEach(([k, w]) => { if (w != null && typeof w !== 'object') sh[k] = String(w).replace(/\d/g, '9').replace(/\p{L}/gu, 'a').slice(0, 24); }); } catch (e) { /* lượt sau hỏi lại */ }
   }));
   return { D: D.map(o => ({ Id: o.Id, Code: o.Code, CreatedDate: o.CreatedDate, PurchaseDate: o.PurchaseDate, SaleChannel: { Name: (o.SaleChannel || {}).Name }, OrderDetails: (o.OrderDetails || []).map(d => ({ Uuid: d.Uuid, ToppingParentUuid: d.ToppingParentUuid, ProductName: d.ProductName, ProductSName: d.ProductSName, ProductCode: d.ProductCode, Quantity: d.Quantity })) })), dc, sh };
-}, { bid, known, from: new Date(Date.now() + 7 * 3600e3 - KEEP_H * 3600e3).toISOString().slice(0, 19) + '+07:00' });
+}, { bid, known, want: WANT, from: new Date(Date.now() + 7 * 3600e3 - KEEP_H * 3600e3).toISOString().slice(0, 19) + '+07:00' });
 
 /* ---- Firestore ---- */
 export async function openStore() {
@@ -105,7 +107,7 @@ export async function loop({ store, connect, read, hand, brs = Object.entries(BR
       if (!page) page = await connect();
       for (const [bid, br] of brs) {
         const s = S[br], r = await read(page, bid, Object.keys(s.dc)), dc = {};
-        r.D.forEach(o => { const k = String(o.Id), v = r.dc[k] != null ? r.dc[k] : s.dc[k]; if (v != null) dc[k] = v; });
+        r.D.forEach(o => { const k = String(o.Id), v = r.dc[k] != null ? r.dc[k] : s.dc[k]; if (v || (v === '' && chOf((o.SaleChannel || {}).Name) !== 'grab')) dc[k] = v; });   /* đơn Grab chưa có số GF thì lượt sau hỏi lại */
         s.dc = dc;
         const list = r.D.map(o => rowOf(o, dc[o.Id])).sort((a, b) => a.t - b.t), j = JSON.stringify(list);
         /* ghi khi có đổi, còn không thì 30 giây một nhịp để màn hình biết robot còn sống */
