@@ -153,7 +153,7 @@ Trang này dùng chung khoá API, model và trần USD/tháng với bot Zalo, kh
    ```
 3. Mở lại trang Nhập chi phí. Thấy dòng **Trợ lý AI đang bật** là xong.
 
-Chưa bật, hết trần tháng hoặc mất kết nối thì trang vẫn đọc hoá đơn trên máy và ghi chi được, chỉ không trả lời câu hỏi tự do. Ảnh hoá đơn, sổ chi và số liệu liên quan tới câu hỏi được gửi tới Anthropic để trả lời; lương, thưởng chỉ gửi số tổng.
+Chưa bật, hết trần tháng hoặc mất kết nối thì trang vẫn đọc hoá đơn trên máy và ghi chi được, chỉ không trả lời câu hỏi tự do. Ảnh hoá đơn, sổ chi và số liệu liên quan tới câu hỏi được gửi tới Anthropic để trả lời; khoản lương, thưởng chỉ gửi số tiền, không gửi nội dung ghi trong sổ.
 
 ## Gỡ lỗi
 
