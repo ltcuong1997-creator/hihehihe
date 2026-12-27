@@ -1,4 +1,4 @@
-/* Kiểm thử trợ lý chi phí bằng db + AI giả: node tro-ly/scripts/selftest.js */
+/* Kiểm thử Trợ lý Hí Hế bằng db + AI giả: node tro-ly/scripts/selftest.js */
 const { createChiChat, badMessages, TOOLS } = require('../chichat');
 let n = 0, bad = 0; const ok = (c, t) => { n++; if (!c) { bad++; console.log('  HỎNG ', t); } else console.log('  OK  ', t); };
 class HttpsError extends Error { constructor(c, m) { super(m); this.code = c; } }
