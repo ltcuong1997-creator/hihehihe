@@ -1,7 +1,7 @@
 /* =====================================================================
    ROBOT ĐƠN GIAO ĐI: đơn GrabFood / ShopeeFood đang mở trên KiotViet → màn hình cho tài xế
    ---------------------------------------------------------------------
-   Khác sync.mjs (số bán, 20 phút một lần), robot này đứng chạy liên tục trong giờ bán, cứ 15 giây hỏi KiotViet
+   Khác sync.mjs (số bán, 20 phút một lần), robot này chạy liên tục, trong giờ bán cứ 15 giây hỏi KiotViet
    một lần: đơn nào của app giao hàng còn ở "Phiếu tạm" (Status 1). Đơn ra hoá đơn hoặc bị huỷ thì tự rời danh sách.
    CHỈ GET bên KiotViet. Ghi Firestore:
      ops_driver/{cơ sở}  { up: giờ ghi (ms), list: [{ id, c: 'grab'|'shopee'|'be'|'o', no: mã ngắn, t: giờ đặt (ms), n: số ly, it: [{ n, q, tp }] }] }
@@ -31,7 +31,8 @@ const WANT = DRY && on('TRY_DONE') ? 3 : 1;
 const EVERY = 15e3, BEAT = 30e3, ALIVE = 120e3, HAND_AT = +env('HAND_SEC', 18900) * 1e3, MAX = +env('MAX_SEC', 20100) * 1e3, KEEP_H = 6;
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const zz = (ms) => new Promise(r => setTimeout(r, ms));
-/* Đêm 0h45–5h40 giờ VN: quán nghỉ, robot nghỉ */
+/* Đêm 0h45–5h40 giờ VN: quán nghỉ, robot ngưng hỏi KiotViet nhưng vẫn thức và vẫn nối lượt. Không tắt hẳn rồi chờ
+   lịch hẹn sáng, vì GitHub hay bỏ lịch: sáng 27/12/2026 hẹn 5h42 mà 8h55 mới có lượt chạy. */
 export const isNight = (t = Date.now()) => { const d = new Date(t + 7 * 3600e3), hm = d.getUTCHours() * 100 + d.getUTCMinutes(); return hm >= 45 && hm < 540; };
 
 /* ---- Đổi đơn KiotViet ra dòng cho màn hình ---- */
@@ -97,13 +98,14 @@ export async function openStore() {
 
 export async function loop({ store, connect, read, hand, brs = Object.entries(BRANCH_MAP), max = MAX, every = EVERY, handAt = HAND_AT, night = isNight }) {
   const T0 = Date.now(), S = Object.fromEntries(brs.map(([, br]) => [br, { dc: {}, last: '', at: 0, n: 0 }]));
-  let page = null, bad = 0, handed = false, beatAt = Date.now(), sweepAt = Date.now(), polls = 0, why = '';
+  let page = null, bad = 0, handed = false, beatAt = Date.now(), sweepAt = Date.now(), polls = 0, why = '', rest = false;
   while (true) {
     const t0 = Date.now();
     if (t0 - T0 > max) { why = 'hết giờ'; break; }
-    if (night()) { why = 'đêm, quán nghỉ'; break; }
     if (!handed && t0 - T0 > handAt) { handed = true; try { hand(); log('Đã gọi lượt nối tiếp, vẫn chạy tới khi lượt mới vào'); } catch (e) { log('Chưa gọi được lượt nối:', String(e.message).slice(0, 120)); handed = false; handAt += 6e4; } }
-    try {
+    const off = night();
+    if (off !== rest) { rest = off; log(off ? 'Quán nghỉ, ngưng hỏi KiotViet tới sáng' : 'Vào giờ bán'); if (off) { bad = 0; if (page) { await page.context().close().catch(() => {}); page = null; } } }
+    if (!off) try {
       if (!page) page = await connect();
       for (const [bid, br] of brs) {
         const s = S[br], r = await read(page, bid, Object.keys(s.dc)), dc = {};
@@ -123,7 +125,7 @@ export async function loop({ store, connect, read, hand, brs = Object.entries(BR
     if (Date.now() - beatAt > 55e3) {
       beatAt = Date.now();
       try { if (!(await store.beat({ ok: bad === 0, err: bad ? 'Đang mất kết nối KiotViet' : '' }))) { why = 'lượt mới đã vào thay'; break; } } catch (e) { log('Chưa ghi được nhịp'); }
-      if (!bad && Date.now() - sweepAt > 6e5) { sweepAt = Date.now(); for (const [, br] of brs) await store.sweep(br, S[br].ids || new Set()).catch(() => {}); }
+      if (!off && !bad && Date.now() - sweepAt > 6e5) { sweepAt = Date.now(); for (const [, br] of brs) await store.sweep(br, S[br].ids || new Set()).catch(() => {}); }
     }
     /* lỗi liên tiếp thì thưa dần, khỏi dồn dập đăng nhập làm KiotViet bật captcha */
     await zz(Math.max(1000, (bad > 1 ? Math.min(9e4, every * bad) : every) - (Date.now() - t0)));
@@ -134,8 +136,8 @@ export async function loop({ store, connect, read, hand, brs = Object.entries(BR
 
 async function main() {
   if (env('MODE') === 'check') {
-    let go = !isNight(); if (go && !TAKE) go = !(await (await openStore()).alive());
-    log(go ? 'Chưa có robot nào đang chạy, vào việc' : 'Đã có robot đang chạy hoặc quán nghỉ, thôi'); if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'run=' + (go ? 'yes' : 'no') + '\n');
+    const go = TAKE || !(await (await openStore()).alive());
+    log(go ? 'Chưa có robot nào đang chạy, vào việc' : 'Đã có robot đang chạy, thôi'); if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'run=' + (go ? 'yes' : 'no') + '\n');
     return;
   }
   const { chromium } = await import('playwright'), browser = await chromium.launch({ headless: true });

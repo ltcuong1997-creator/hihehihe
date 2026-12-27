@@ -3,7 +3,7 @@
 name: Robot KiotViet – đơn giao đi
 on:
   schedule:
-    # Giờ UTC. 5h42 sáng VN đánh thức, sau đó mỗi 30 phút canh một lần: thấy robot còn sống thì tự thoát ngay
+    # Robot tự nối lượt suốt ngày đêm. Lịch này (giờ UTC) chỉ để dựng lại khi robot chết: thấy còn sống thì tự thoát ngay
     - cron: '42 22 * * *'
     - cron: '12,42 23 * * *'
     - cron: '12,42 0-16 * * *'
