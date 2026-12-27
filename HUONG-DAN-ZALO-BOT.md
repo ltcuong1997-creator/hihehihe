@@ -136,6 +136,25 @@ Nếu script báo lỗi, bạn cũng có thể đặt webhook trong trang quản
 
 Model mặc định là **Claude Opus 5.5** (thông minh nhất, $4 / $20 mỗi triệu token vào / ra). **Haiku 5.5** rẻ hơn khoảng 40 lần ($0,1 / $0,5), ZSpace đang dùng loại này. Đổi model trong tab Bot Zalo, không cần deploy lại.
 
+## Trợ lý chi phí (trang Nhập chi phí)
+
+Trang này dùng chung khoá API, model và trần USD/tháng với bot Zalo, không cần bot đang chạy. Chạy ở folder `hihehihe`:
+
+1. Lưu khoá (đã lưu cho bot rồi thì bỏ qua). Khoá chỉ nằm trong Secret Manager, đừng dán vào app, chat hay file trong repo:
+   ```powershell
+   "KHOA_API" | firebase functions:secrets:set ANTHROPIC_API_KEY --data-file -
+   ```
+2. Lấy code mới rồi đẩy riêng hàm này:
+   ```powershell
+   git pull
+   ```
+   ```powershell
+   firebase deploy --only functions:chiChat
+   ```
+3. Mở lại trang Nhập chi phí. Thấy dòng **Trợ lý AI đang bật** là xong.
+
+Chưa bật, hết trần tháng hoặc mất kết nối thì trang vẫn đọc hoá đơn trên máy và ghi chi được, chỉ không trả lời câu hỏi tự do. Ảnh hoá đơn, sổ chi và số liệu liên quan tới câu hỏi được gửi tới Anthropic để trả lời; lương, thưởng chỉ gửi số tổng.
+
 ## Gỡ lỗi
 
 | Hiện tượng | Nguyên nhân thường gặp |
