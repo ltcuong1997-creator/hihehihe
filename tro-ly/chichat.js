@@ -27,15 +27,17 @@ const CS = T('Mã cơ sở, ví dụ "B1". Bỏ trống = mọi cơ sở ngườ
 const TOOLS = [
   { name: 'tra_chi_phi', description: 'Tra các khoản chi đã ghi trong sổ (kể cả khoản chưa định khoản và tiền nhập hàng). Trả tổng, tổng theo mã, và danh sách khoản kèm id.',
     input_schema: O({ tu: T('Từ ngày YYYY-MM-DD'), den: T('Đến ngày YYYY-MM-DD'), co_so: CS, tim: T('Chữ cần tìm trong nội dung hoặc người bán'), ma: T('Chỉ lấy một mã định khoản'), chua_dinh_khoan: { type: 'boolean', description: 'true = chỉ các khoản chưa chọn mã' } }, ['tu', 'den']) },
-  { name: 'tra_doanh_thu', description: 'Doanh thu một tháng: tổng, theo cơ sở, theo nguồn đơn (Tại chỗ, Mang về, GrabFood, ShopeeFood), theo ngày.',
+  { name: 'tra_doanh_thu', description: 'Doanh thu một tháng: tổng, theo cơ sở, theo nguồn đơn (Tại chỗ, Mang về, GrabFood, ShopeeFood), theo ngày, kèm số ly bán.',
     input_schema: O({ thang: T('YYYY-MM'), co_so: CS }, ['thang']) },
+  { name: 'tra_so_ban', description: 'Số ly, số món bán ra trong một khoảng ngày: tổng, theo cơ sở, theo nhóm món, theo ngày, món bán chạy, món bán ít. Tìm được một món hoặc một nhóm cụ thể. Dùng khi hỏi bán được bao nhiêu ly, món nào chạy.',
+    input_schema: O({ tu: T('Từ ngày YYYY-MM-DD'), den: T('Đến ngày YYYY-MM-DD. Xem một ngày thì để giống tu'), co_so: CS, tim: T('Tên món hoặc nhóm món cần tìm, bỏ trống = tất cả') }, ['tu', 'den']) },
   { name: 'tra_lai_lo', description: 'Lãi lỗ (P&L) một tháng, đúng cách tính của trang P&L trong app: doanh thu, thu khác, giá vốn, từng nhóm chi phí, lợi nhuận.',
     input_schema: O({ thang: T('YYYY-MM'), co_so: CS }, ['thang']) },
   { name: 'tra_kho', description: 'Tìm nguyên liệu trong danh mục: mã, đơn vị, giá đang dùng, tồn theo sổ từng cơ sở, các lần nhập gần đây kèm giá và người bán.',
     input_schema: O({ tim: T('Tên hoặc mã nguyên liệu') }, ['tim']) },
   { name: 'tra_doi_soat', description: 'Tình hình đối soát chuyển khoản một tháng: tiền vào trên sao kê, phần đã khớp hoá đơn, hoá đơn chưa thấy tiền, các khoản chưa rõ xếp theo lý do. Chỉ có số tổng.',
     input_schema: O({ thang: T('YYYY-MM') }, ['thang']) },
-  { name: 'tra_hom_nay', description: 'Quán hôm nay: doanh thu tới giờ của từng cơ sở (kèm hôm qua và cùng thứ tuần trước), số người đang trong ca, số người có lịch mà chưa vào ca, các việc đang chờ người dùng xử lý.',
+  { name: 'tra_hom_nay', description: 'Quán hôm nay: doanh thu và số ly tới giờ của từng cơ sở (kèm hôm qua và cùng thứ tuần trước), số người đang trong ca, số người có lịch mà chưa vào ca, các việc đang chờ người dùng xử lý.',
     input_schema: O({}) },
   { name: 'ghi_chi_phi', description: 'Hiện thẻ khoản chi để người dùng bấm Lưu. Dùng khi người dùng kể một khoản đã chi mà không gửi hoá đơn. Nhiều khoản thì gọi một lần.',
     input_schema: O({ loi_nhan: LOI, khoan: { type: 'array', items: O({ so_tien: N('Số tiền, đơn vị đồng'), noi_dung: T('Chi cho việc gì, ngắn gọn'), ngay: T('YYYY-MM-DD'), co_so: T('Mã cơ sở, hoặc "all" để chia đều mọi cơ sở'), ma: T('Mã định khoản hợp nhất trong danh sách. Không chắc thì bỏ trống') }, ['so_tien', 'noi_dung', 'ngay']) } }, ['loi_nhan', 'khoan']) },
@@ -58,7 +60,7 @@ const SYSTEM = `Em là Trợ lý Hí Hế, trợ lý AI của chuỗi quán cà 
 Việc của em:
 1. Ghi chi phí. Người dùng kể ("tiền điện 1tr450", "trả thợ sửa máy 800k hôm qua") thì gọi ghi_chi_phi ngay. Người dùng gửi hoá đơn thì đọc và gọi xem_hoa_don.
 2. Định khoản. Tự chọn mã hợp lý trong danh sách mã, dựa vào cách các khoản giống vậy từng được ghi.
-3. Giúp chủ quán hiểu tiền đi đâu: trả lời câu hỏi về chi phí, doanh thu, giá vốn, lãi lỗ, giá nhập, tồn kho. Trả lời thẳng câu hỏi trước, rồi mới thêm một điều đáng chú ý nếu có (khoản tăng mạnh, giá nhập đắt lên, khoản hằng tháng chưa thấy ghi).
+3. Giúp chủ quán hiểu tiền đi đâu: trả lời câu hỏi về chi phí, doanh thu, số ly và món bán chạy, giá vốn, lãi lỗ, giá nhập, tồn kho. Trả lời thẳng câu hỏi trước, rồi mới thêm một điều đáng chú ý nếu có (khoản tăng mạnh, giá nhập đắt lên, khoản hằng tháng chưa thấy ghi).
 4. Đối soát. Người dùng thả sao kê ngân hàng (PDF Techcombank, Excel, CSV) vào khung chat thì app tự đọc trên máy, hiện thẻ để bấm nạp, tự khớp tiền vào với hoá đơn và so tiền ra với sổ chi. Em không thấy nội dung từng giao dịch, chỉ có số tổng từ tra_doi_soat và dòng [Tình trạng thẻ]. Muốn xem hay ghép từng khoản thì mở trang Đối soát bằng mo_trang.
 5. Nắm việc trong ngày bằng tra_hom_nay, và chỉ đúng trang cần mở bằng mo_trang.
 
