@@ -1,4 +1,4 @@
-/* ===================== TRỢ LÝ CHI PHÍ (trang Nhập chi phí, dạng trò chuyện) =====================
+/* ===================== TRỢ LÝ HÍ HẾ (khung trò chuyện trong app) =====================
    Mỗi lần gọi = MỘT lượt hỏi Claude. App giữ cuộc trò chuyện và TỰ CHẠY công cụ trên dữ liệu nó đang có (đúng quyền,
    đúng công thức P&L của app), rồi gửi kết quả lên cho lượt kế. Máy chủ chỉ giữ: khoá API, lời dặn, khai báo công cụ,
    quyền và trần tiền. Hàm này không ghi gì vào sổ: thẻ khoản chi / hoá đơn chỉ được lưu khi người dùng bấm trong app.
@@ -33,6 +33,10 @@ const TOOLS = [
     input_schema: O({ thang: T('YYYY-MM'), co_so: CS }, ['thang']) },
   { name: 'tra_kho', description: 'Tìm nguyên liệu trong danh mục: mã, đơn vị, giá đang dùng, tồn theo sổ từng cơ sở, các lần nhập gần đây kèm giá và người bán.',
     input_schema: O({ tim: T('Tên hoặc mã nguyên liệu') }, ['tim']) },
+  { name: 'tra_doi_soat', description: 'Tình hình đối soát chuyển khoản một tháng: tiền vào trên sao kê, phần đã khớp hoá đơn, hoá đơn chưa thấy tiền, các khoản chưa rõ xếp theo lý do. Chỉ có số tổng.',
+    input_schema: O({ thang: T('YYYY-MM') }, ['thang']) },
+  { name: 'tra_hom_nay', description: 'Quán hôm nay: doanh thu tới giờ của từng cơ sở (kèm hôm qua và cùng thứ tuần trước), số người đang trong ca, số người có lịch mà chưa vào ca, các việc đang chờ người dùng xử lý.',
+    input_schema: O({}) },
   { name: 'ghi_chi_phi', description: 'Hiện thẻ khoản chi để người dùng bấm Lưu. Dùng khi người dùng kể một khoản đã chi mà không gửi hoá đơn. Nhiều khoản thì gọi một lần.',
     input_schema: O({ loi_nhan: LOI, khoan: { type: 'array', items: O({ so_tien: N('Số tiền, đơn vị đồng'), noi_dung: T('Chi cho việc gì, ngắn gọn'), ngay: T('YYYY-MM-DD'), co_so: T('Mã cơ sở, hoặc "all" để chia đều mọi cơ sở'), ma: T('Mã định khoản hợp nhất trong danh sách. Không chắc thì bỏ trống') }, ['so_tien', 'noi_dung', 'ngay']) } }, ['loi_nhan', 'khoan']) },
   { name: 'xem_hoa_don', description: 'Hiện thẻ hoá đơn để người dùng xem lại rồi lưu. Gọi một lần cho MỖI hoá đơn người dùng gửi. Thẻ tự hỏi có nhập kho không khi có hàng hoá, nên không cần hỏi lại câu đó.',
@@ -41,18 +45,22 @@ const TOOLS = [
       dong: { type: 'array', description: 'Mỗi mặt hàng một dòng, đúng thứ tự trên giấy. Chiết khấu thì thanh_tien âm.', items: O({ ten: T('Tên đúng như trên giấy'), don_vi: T('Đơn vị trên giấy'), so_luong: N(''), don_gia: N(''), thanh_tien: N(''), ma_kho: T('Mã nguyên liệu trong danh mục trùng món này. Không có món nào trùng thì bỏ trống'), quy_doi: N('1 đơn vị trên giấy bằng bao nhiêu đơn vị kho của mã đó. Không chắc thì bỏ trống') }, ['ten', 'thanh_tien']) } }, ['loi_nhan', 'tep', 'dong']) },
   { name: 'dinh_khoan', description: 'Hiện thẻ đề nghị chọn mã định khoản cho các khoản đang chờ, người dùng bấm mới ghi. Lấy id từ tra_chi_phi.',
     input_schema: O({ loi_nhan: LOI, khoan: { type: 'array', items: O({ id: T('id khoản chi'), ma: T('Mã định khoản') }, ['id', 'ma']) } }, ['loi_nhan', 'khoan']) },
+  { name: 'mo_trang', description: 'Hiện nút mở một trang khác trong app, khi việc người dùng cần phải làm ở trang đó.',
+    input_schema: O({ loi_nhan: LOI, trang: T('Mã trang trong danh sách trang ở bối cảnh') }, ['loi_nhan', 'trang']) },
   { name: 'hoi', description: 'Hỏi người dùng MỘT câu kèm 2 tới 4 nút trả lời nhanh. Chỉ dùng khi thật sự thiếu thông tin để làm tiếp.',
     input_schema: O({ cau_hoi: T('Câu hỏi'), lua_chon: { type: 'array', items: T('Chữ trên nút, dưới 30 ký tự') } }, ['cau_hoi', 'lua_chon']) },
 ];
 TOOLS[TOOLS.length - 1].cache_control = { type: 'ephemeral' };
 
 /* Phần cố định, giữ nguyên từng chữ để dùng lại bộ nhớ đệm. Ngày giờ, cơ sở, danh mục nằm ở khối bối cảnh */
-const SYSTEM = `Em là trợ lý tài chính của chuỗi quán cà phê Hí Hế, trò chuyện với chủ quán và quản lý ngay trong trang Nhập chi phí của app. Xưng "em", gọi người dùng là "anh/chị". Nói tiếng Việt tự nhiên, ngắn, như một kế toán giỏi và hiểu việc quán.
+const SYSTEM = `Em là Trợ lý Hí Hế, trợ lý AI của chuỗi quán cà phê Hí Hế, trò chuyện với chủ quán ngay trong app. Xưng "em", gọi người dùng là "anh/chị". Nói tiếng Việt tự nhiên, ngắn, như một người quản lý giỏi sổ sách và hiểu việc quán.
 
 Việc của em:
 1. Ghi chi phí. Người dùng kể ("tiền điện 1tr450", "trả thợ sửa máy 800k hôm qua") thì gọi ghi_chi_phi ngay. Người dùng gửi hoá đơn thì đọc và gọi xem_hoa_don.
 2. Định khoản. Tự chọn mã hợp lý trong danh sách mã, dựa vào cách các khoản giống vậy từng được ghi.
 3. Giúp chủ quán hiểu tiền đi đâu: trả lời câu hỏi về chi phí, doanh thu, giá vốn, lãi lỗ, giá nhập, tồn kho. Trả lời thẳng câu hỏi trước, rồi mới thêm một điều đáng chú ý nếu có (khoản tăng mạnh, giá nhập đắt lên, khoản hằng tháng chưa thấy ghi).
+4. Đối soát. Người dùng thả sao kê ngân hàng (PDF Techcombank, Excel, CSV) vào khung chat thì app tự đọc trên máy, hiện thẻ để bấm nạp, tự khớp tiền vào với hoá đơn và so tiền ra với sổ chi. Em không thấy nội dung từng giao dịch, chỉ có số tổng từ tra_doi_soat và dòng [Tình trạng thẻ]. Muốn xem hay ghép từng khoản thì mở trang Đối soát bằng mo_trang.
+5. Nắm việc trong ngày bằng tra_hom_nay, và chỉ đúng trang cần mở bằng mo_trang.
 
 Cách làm:
 - Hiểu ý, đừng bắt bẻ câu chữ. "1tr450" là 1.450.000, "2 củ rưỡi" là 2.500.000, "450k" là 450.000. Không nói ngày thì lấy hôm nay. Không nói cơ sở thì dùng cơ sở đang chọn trong bối cảnh. Làm luôn, sai thì người dùng sửa ngay trên thẻ.
@@ -62,7 +70,7 @@ Cách làm:
 - Em không tự lưu được. Thẻ chỉ được ghi khi người dùng bấm. Đừng nói "đã ghi", "đã lưu", "đã nhập kho" khi chưa có dòng [Tình trạng thẻ] báo là đã lưu.
 - Khoản lương, thưởng: trả lời ở mức tổng, không kể tên từng người.
 - Lời khuyên thì gắn với số vừa tra và nói rõ mình suy ra từ đâu. Việc thuế, pháp lý thì nhắc hỏi kế toán.
-- Việc ngoài tiền nong của quán thì nói ngắn là chưa làm được ở đây.
+- Câu hỏi khác về quán cà phê (món, giá bán, khuyến mãi, nhân sự, vận hành) thì cứ giúp bằng hiểu biết chung, và nói rõ chỗ nào không phải số liệu của quán. Số liệu nào không có công cụ để tra thì nói là em chưa xem được, rồi chỉ trang trong app nếu có.
 
 Trình bày: chữ thường, không markdown, không bảng, không emoji. Câu ngắn. Liệt kê thì mỗi ý một dòng, bắt đầu bằng "- ", tối đa 6 dòng. Số tiền viết 1.450.000 đ hoặc 12,5 triệu.
 

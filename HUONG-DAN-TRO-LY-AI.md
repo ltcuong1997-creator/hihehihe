@@ -1,4 +1,4 @@
-# Bật trợ lý AI trong app (trang Nhập chi phí)
+# Bật Trợ lý Hí Hế (trợ lý AI trong app)
 
 Trợ lý này nằm trong app Hí Hế, không liên quan bot Zalo và không cần cài bot Zalo.
 
@@ -22,12 +22,18 @@ Chạy trong PowerShell, ở folder `hihehihe`:
    ```powershell
    firebase deploy --only functions:tro-ly
    ```
-5. Mở lại trang Nhập chi phí. Thấy dòng **Trợ lý AI đang bật** là xong.
+5. Mở lại trang Trợ lý Hí Hế. Thấy dòng **Trợ lý AI đang bật** là xong.
 
 ## Ai được dùng, tốn bao nhiêu
 
-ADMIN bấm **Cài đặt** ngay trong trang Nhập chi phí để chọn người được dùng, model và trần tiền mỗi tháng. Mặc định chỉ Giám đốc vận hành và Quản trị dùng được AI, trần 20 USD/tháng. Người khác vào trang vẫn ghi chi và đọc hoá đơn trên máy, không tốn tiền AI.
+ADMIN bấm **Cài đặt** ngay trong trang Trợ lý Hí Hế để chọn người được dùng, model và trần tiền mỗi tháng. Mặc định chỉ Giám đốc vận hành và Quản trị dùng được AI, trần 20 USD/tháng. Người khác vào trang vẫn ghi chi, đọc hoá đơn và đối soát sao kê trên máy, không tốn tiền AI.
+
+## Đối soát sao kê
+
+Thả file sao kê (PDF Techcombank, Excel, CSV) vào khung chat rồi bấm **Nạp và tự đối soát**. Phần này chạy trên máy, không cần AI. Tiền vào được khớp với hoá đơn, giống trang Đối soát. Tiền ra được so với sổ chi, khoản nào chưa ghi thì hiện ra để ghi.
 
 ## Dữ liệu gửi đi
+
+Nội dung từng giao dịch trên sao kê không gửi cho AI, AI chỉ nhận số lượng và tổng tiền. Khoản tiền ra đã lưu vào sổ chi thì được tra như mọi khoản chi khác.
 
 Ảnh hoá đơn, câu hỏi và số liệu cần để trả lời được gửi tới Anthropic. Khoản lương, thưởng chỉ gửi số tiền, không gửi nội dung ghi trong sổ. Model Opus 5.6 yêu cầu Anthropic lưu dữ liệu 30 ngày.
