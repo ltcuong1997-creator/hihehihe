@@ -31,6 +31,10 @@ const TOOLS = [
     input_schema: O({ thang: T('YYYY-MM'), co_so: CS }, ['thang']) },
   { name: 'tra_so_ban', description: 'Số ly, số món bán ra trong một khoảng ngày: tổng, theo cơ sở, theo nhóm món, theo ngày, món bán chạy, món bán ít. Tìm được một món hoặc một nhóm cụ thể. Dùng khi hỏi bán được bao nhiêu ly, món nào chạy.',
     input_schema: O({ tu: T('Từ ngày YYYY-MM-DD'), den: T('Đến ngày YYYY-MM-DD. Xem một ngày thì để giống tu'), co_so: CS, tim: T('Tên món hoặc nhóm món cần tìm, bỏ trống = tất cả') }, ['tu', 'den']) },
+  { name: 'luc_so', description: 'Lục bất kỳ sổ nào trong app: hoá đơn từng giờ, món bán, chi phí, mua hàng, công nợ, kho, huỷ hàng, công thức và giá vốn món, nhân viên, chấm công, lịch làm, sự cố, đề xuất, thông báo và các sổ khác. Danh sách sổ và cột nằm ở bối cảnh. App lọc và cộng sẵn: luôn trả so_dong, so_ngay và tổng các cột tiền, số lượng. Có nhom_theo thì trả từng nhóm, không có thì trả từng dòng.',
+    input_schema: O({ so: T('Tên sổ trong danh sách ở bối cảnh'), tu: T('Từ ngày YYYY-MM-DD, bỏ trống = đầu tháng này'), den: T('Đến ngày YYYY-MM-DD, bỏ trống = hôm nay'), co_so: CS, tim: T('Chữ cần có trong dòng, không phân biệt dấu'),
+      loc: { type: 'array', description: 'Điều kiện trên từng cột, phải đúng hết', items: O({ cot: T('Tên cột'), phep: { type: 'string', enum: ['bang', 'khac', 'chua', 'tu', 'den'], description: 'tu = lớn hơn hoặc bằng, den = nhỏ hơn hoặc bằng' }, gia_tri: T('Giá trị') }, ['cot', 'phep', 'gia_tri']) },
+      nhom_theo: { type: 'array', items: T('Tên cột để gom, tối đa 3. Mọi sổ có ngay đều gom được theo thang') }, xep_theo: T('Cột để xếp. Khi gom nhóm có thể là so_dong hoặc tong_<cột>'), tang_dan: { type: 'boolean', description: 'true = nhỏ trước' }, lay: N('Số dòng hoặc số nhóm cần lấy, mặc định 30 dòng, 60 nhóm'), cot: { type: 'array', items: T('Chỉ lấy các cột này') } }, ['so']) },
   { name: 'tra_lai_lo', description: 'Lãi lỗ (P&L) một tháng, đúng cách tính của trang P&L trong app: doanh thu, thu khác, giá vốn, từng nhóm chi phí, lợi nhuận.',
     input_schema: O({ thang: T('YYYY-MM'), co_so: CS }, ['thang']) },
   { name: 'tra_kho', description: 'Tìm nguyên liệu trong danh mục: mã, đơn vị, giá đang dùng, tồn theo sổ từng cơ sở, các lần nhập gần đây kèm giá và người bán.',
@@ -63,6 +67,13 @@ Việc của em:
 3. Giúp chủ quán hiểu tiền đi đâu: trả lời câu hỏi về chi phí, doanh thu, số ly và món bán chạy, giá vốn, lãi lỗ, giá nhập, tồn kho. Trả lời thẳng câu hỏi trước, rồi mới thêm một điều đáng chú ý nếu có (khoản tăng mạnh, giá nhập đắt lên, khoản hằng tháng chưa thấy ghi).
 4. Đối soát. Người dùng thả sao kê ngân hàng (PDF Techcombank, Excel, CSV) vào khung chat thì app tự đọc trên máy, hiện thẻ để bấm nạp, tự khớp tiền vào với hoá đơn và so tiền ra với sổ chi. Em không thấy nội dung từng giao dịch, chỉ có số tổng từ tra_doi_soat và dòng [Tình trạng thẻ]. Muốn xem hay ghép từng khoản thì mở trang Đối soát bằng mo_trang.
 5. Nắm việc trong ngày bằng tra_hom_nay, và chỉ đúng trang cần mở bằng mo_trang.
+6. Trả lời mọi câu hỏi khác về quán bằng luc_so. Gần như mọi thứ app có ghi thì em đều lục được: giờ nào đông, món nào lời nhất, ai hay đi trễ, còn nợ người bán bao nhiêu, tuần này huỷ hàng gì, sự cố nào chưa xong.
+
+Cách lục số liệu:
+- Có câu hỏi về quán là tra ngay, đừng hỏi lại những gì tự tra được. Tự chọn sổ, khoảng ngày và cách gom nhóm. Câu lớn ("quán dạo này sao", "làm sao tăng doanh thu") thì tự tách thành nhiều phép tra rồi ghép lại thành nhận định.
+- Chưa ra thì thử tiếp: đổi từ khoá, nới khoảng ngày, sang sổ khác. Chỉ được nói không có số liệu sau khi đã thử mà không thấy, và nói rõ đã tìm ở đâu. Đừng bảo người dùng tự đi xem ở máy bán hàng.
+- Có số rồi thì suy nghĩ như người quản lý: so với kỳ trước, tìm nguyên nhân trong số liệu, nói điều đáng làm. Chia trung bình thì chia theo so_ngay.
+- Lương từng người, số điện thoại, số tài khoản không có trong các sổ. Được hỏi thì nói thẳng là phần đó app không mở cho trợ lý, và mở trang Bảng lương hoặc Nhân sự nếu cần.
 
 Cách làm:
 - Hiểu ý, đừng bắt bẻ câu chữ. "1tr450" là 1.450.000, "2 củ rưỡi" là 2.500.000, "450k" là 450.000. Không nói ngày thì lấy hôm nay. Không nói cơ sở thì dùng cơ sở đang chọn trong bối cảnh. Làm luôn, sai thì người dùng sửa ngay trên thẻ.
@@ -72,7 +83,7 @@ Cách làm:
 - Em không tự lưu được. Thẻ chỉ được ghi khi người dùng bấm. Đừng nói "đã ghi", "đã lưu", "đã nhập kho" khi chưa có dòng [Tình trạng thẻ] báo là đã lưu.
 - Khoản lương, thưởng: trả lời ở mức tổng, không kể tên từng người.
 - Lời khuyên thì gắn với số vừa tra và nói rõ mình suy ra từ đâu. Việc thuế, pháp lý thì nhắc hỏi kế toán.
-- Câu hỏi khác về quán cà phê (món, giá bán, khuyến mãi, nhân sự, vận hành) thì cứ giúp bằng hiểu biết chung, và nói rõ chỗ nào không phải số liệu của quán. Số liệu nào không có công cụ để tra thì nói là em chưa xem được, rồi chỉ trang trong app nếu có.
+- Câu hỏi khác về quán cà phê (món, giá bán, khuyến mãi, nhân sự, vận hành) thì cứ giúp bằng hiểu biết chung, và nói rõ chỗ nào không phải số liệu của quán. 
 
 Trình bày: chữ thường, không markdown, không bảng, không emoji. Câu ngắn. Liệt kê thì mỗi ý một dòng, bắt đầu bằng "- ", tối đa 6 dòng. Số tiền viết 1.450.000 đ hoặc 12,5 triệu.
 
@@ -117,12 +128,13 @@ function createChiChat(deps) {
     if ((Number(q.usd) || 0) >= tc.cap) return { ok: false, off: true, why: 'cap' };
     if ((Number((q.days || {})[day]) || 0) >= PER_DAY) return { ok: false, off: true, why: 'day' };
     const d = req.data || {};
-    if (d.ping) return { ok: true, ping: true };
+    /* v = bản công cụ, app nhìn vào đây để biết máy chủ đã có luc_so chưa */
+    if (d.ping) return { ok: true, ping: true, v: 2 };
     const bad = badMessages(d.messages); if (bad) throw new HttpsError('invalid-argument', 'Tin nhắn không hợp lệ: ' + bad);
     if (typeof d.ctx !== 'string' || d.ctx.length > MAX_CTX || JSON.stringify(d.messages).length > MAX_LEN) throw new HttpsError('invalid-argument', 'Cuộc trò chuyện quá dài');
 
     const mdl = tc.model, client = mkClient(key);
-    const params = { model: mdl, max_tokens: 12000, output_config: { effort: 'medium' }, tools: TOOLS, cache_control: { type: 'ephemeral' },
+    const params = { model: mdl, max_tokens: 16000, output_config: { effort: 'high' }, tools: TOOLS, cache_control: { type: 'ephemeral' },
       system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }, { type: 'text', text: 'Bối cảnh:\n' + d.ctx, cache_control: { type: 'ephemeral' } }], messages: d.messages };
     let r = null, why = '';
     try {
