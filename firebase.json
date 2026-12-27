@@ -20,6 +20,7 @@
       ".claude/**",
       "robot/**",
       "functions/**",
+      "tro-ly/**",
       ".github/**",
       "package.json",
       "package-lock.json",
@@ -58,11 +59,20 @@
       }
     ]
   },
-  "functions": {
-    "source": "functions",
-    "runtime": "nodejs22",
-    "ignore": ["node_modules", ".git", ".env", "scripts/**", "*.local"]
-  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "runtime": "nodejs22",
+      "ignore": ["node_modules", ".git", ".env", "scripts/**", "*.local"]
+    },
+    {
+      "source": "tro-ly",
+      "codebase": "tro-ly",
+      "runtime": "nodejs22",
+      "ignore": ["node_modules", ".git", ".env", "scripts/**", "*.local"]
+    }
+  ],
   "firestore": {
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"

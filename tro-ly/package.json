@@ -1,0 +1,17 @@
+{
+  "name": "hihe-tro-ly",
+  "description": "Máy chủ trợ lý AI trong app Hí Hế",
+  "private": true,
+  "engines": {
+    "node": "22"
+  },
+  "main": "index.js",
+  "scripts": {
+    "test": "node scripts/selftest.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.8.0",
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^6.1.1"
+  }
+}

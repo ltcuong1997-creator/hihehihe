@@ -4,9 +4,20 @@
    quyền và trần tiền. Hàm này không ghi gì vào sổ: thẻ khoản chi / hoá đơn chỉ được lưu khi người dùng bấm trong app.
 
    Khối assistant (kể cả thinking) app gửi lại NGUYÊN VẸN và cuộc trò chuyện chỉ nối thêm, không sửa đoạn cũ.
-   Dùng chung khoá, model (cfg.zalo.aiModel) và trần USD tháng với bot Zalo. Không ghi nội dung trò chuyện vào log. */
-const { usdOf, MODELS, DEF_MODEL } = require('./zaloai');
-const ZL = require('./zalo');
+   Đứng riêng, không dính bot Zalo: cài đặt ở cfg.tro { on, model, cap, roles, emps } (nút Cài đặt trong trang), số đã dùng
+   ở ops_zquota/tro-{tháng} (chung bảng để ăn luật bảo vệ sẵn có: chỉ máy chủ ghi, ADMIN đọc). Không ghi nội dung chat vào log. */
+
+/* USD / 1 triệu token: vào, ra, đọc bộ nhớ đệm, ghi bộ nhớ đệm. Cùng danh sách với TRO_MODELS trong index.html */
+const MODELS = {
+  'claude-opus-5-6': { in: 4, out: 20, r: 0.2, w: 5, fallback: true },
+  'claude-sonnet-5-6': { in: 2, out: 10, r: 0.1, w: 2.5, fallback: true },
+  'claude-haiku-5-5': { in: 0.1, out: 0.5, r: 0.01, w: 0.125, fallback: false },
+};
+const DEF_MODEL = 'claude-opus-5-6';
+const usdOf = (u, m) => { const p = MODELS[m] || MODELS[DEF_MODEL]; return (u.in * p.in + u.out * p.out + u.cacheR * p.r + u.cacheW * p.w) / 1e6; };
+/* Cùng quy tắc với troCfg() trong index.html: mặc định chỉ chủ quán và quản trị */
+const troCfg = (cfg) => { const t = isO((cfg || {}).tro) ? cfg.tro : {}, n = Number(t.cap); return { on: t.on !== false, model: MODELS[t.model] ? t.model : DEF_MODEL, cap: t.cap != null && Number.isFinite(n) && n >= 0 ? Math.min(n, 1000) : 20, roles: Array.isArray(t.roles) ? t.roles : ['OM', 'ADMIN'], emps: Array.isArray(t.emps) ? t.emps : [] }; };
+const dayVN = (ms) => new Date(ms + 7 * 3600e3).toISOString().slice(0, 10);
 
 const O = (properties, required) => ({ type: 'object', properties, required: required || [] });
 const T = (description) => ({ type: 'string', description }), N = (description) => ({ type: 'number', description });
@@ -86,21 +97,21 @@ function createChiChat(deps) {
     if (!req.auth) throw new HttpsError('unauthenticated', 'Cần đăng nhập');
     const emp = await findEmp(req);
     if (!emp || emp.active === false) throw new HttpsError('permission-denied', 'Không tìm thấy hồ sơ nhân sự');
-    const cs = await db.collection(ZL.COL.cfg).doc('main').get(), cfg = (cs.exists ? cs.data() : {}) || {};
-    const role = require('./apprules')(cfg).roleOf(emp.role);
-    if (!((role.level || 0) >= 60 || role.manage)) throw new HttpsError('permission-denied', 'Chỉ quản lý mới dùng được trợ lý chi phí');
-    const key = String(getAiKey() || '').trim(), zc = ZL.zcfg(cfg);
+    const cs = await db.collection('ops_config').doc('main').get(), tc = troCfg(cs.exists ? cs.data() : {});
+    if (!(tc.roles.includes(emp.role) || tc.emps.includes(emp.id))) return { ok: false, off: true, why: 'role' };
+    if (!tc.on) return { ok: false, off: true, why: 'set' };
+    const key = String(getAiKey() || '').trim();
     if (!key) return { ok: false, off: true, why: 'no_key' };
-    const day = ZL.dayVN(now()), qref = db.collection(ZL.COL.quota).doc(ZL.monthVN(now()));
+    const day = dayVN(now()), qref = db.collection('ops_zquota').doc('tro-' + day.slice(0, 7));
     const q = await qref.get().then(d => (d.exists ? d.data() : {}) || {});
-    if ((Number((q.ai || {}).usd) || 0) >= zc.aiCapUsd) return { ok: false, off: true, why: 'cap' };
-    if ((Number((q.chi || {})[day]) || 0) >= PER_DAY) return { ok: false, off: true, why: 'day' };
+    if ((Number(q.usd) || 0) >= tc.cap) return { ok: false, off: true, why: 'cap' };
+    if ((Number((q.days || {})[day]) || 0) >= PER_DAY) return { ok: false, off: true, why: 'day' };
     const d = req.data || {};
     if (d.ping) return { ok: true, ping: true };
     const bad = badMessages(d.messages); if (bad) throw new HttpsError('invalid-argument', 'Tin nhắn không hợp lệ: ' + bad);
     if (typeof d.ctx !== 'string' || d.ctx.length > MAX_CTX || JSON.stringify(d.messages).length > MAX_LEN) throw new HttpsError('invalid-argument', 'Cuộc trò chuyện quá dài');
 
-    const mdl = MODELS[zc.aiModel] ? zc.aiModel : DEF_MODEL, client = mkClient(key);
+    const mdl = tc.model, client = mkClient(key);
     const params = { model: mdl, max_tokens: 12000, output_config: { effort: 'medium' }, tools: TOOLS, cache_control: { type: 'ephemeral' },
       system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }, { type: 'text', text: 'Bối cảnh:\n' + d.ctx, cache_control: { type: 'ephemeral' } }], messages: d.messages };
     let r = null, why = '';
@@ -111,11 +122,11 @@ function createChiChat(deps) {
     } catch (e) { why = e && e.status === 401 ? 'bad_key' : e && e.status === 429 ? 'busy' : 'api_error'; log.error('chiChat: gọi AI lỗi', { status: e && e.status, type: e && e.constructor && e.constructor.name }); }
     const u = (r && r.usage) || {}, use = { in: Number(u.input_tokens) || 0, out: Number(u.output_tokens) || 0, cacheR: Number(u.cache_read_input_tokens) || 0, cacheW: Number(u.cache_creation_input_tokens) || 0 };
     const good = !!r && ['end_turn', 'tool_use'].includes(r.stop_reason) && Array.isArray(r.content) && r.content.length > 0;
-    await qref.set({ month: ZL.monthVN(now()), chi: { [day]: FV.increment(1) }, ai: { usd: FV.increment(usdOf(use, mdl)), in: FV.increment(use.in), out: FV.increment(use.out), calls: FV.increment(1), fails: FV.increment(good ? 0 : 1) }, updatedAt: FV.serverTimestamp() }, { merge: true }).catch(() => {});
+    await qref.set({ month: day.slice(0, 7), days: { [day]: FV.increment(1) }, usd: FV.increment(usdOf(use, mdl)), calls: FV.increment(1), fails: FV.increment(good ? 0 : 1), updatedAt: FV.serverTimestamp() }, { merge: true }).catch(() => {});
     if (!good) return { ok: false, why: why || String((r && r.stop_reason) || 'empty') };
     /* JSON thuần để đi qua callable và quay lại y nguyên */
     return { ok: true, stop: r.stop_reason, content: JSON.parse(JSON.stringify(r.content)) };
   }
   return { chiChat };
 }
-module.exports = { createChiChat, badMessages, TOOLS, SYSTEM };
+module.exports = { createChiChat, badMessages, troCfg, usdOf, TOOLS, SYSTEM };
