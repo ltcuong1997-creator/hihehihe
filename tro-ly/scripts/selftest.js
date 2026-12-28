@@ -18,7 +18,7 @@ const R = (m, x) => ({ auth: { uid: 'u' }, data: { messages: m, ctx: 'Hôm nay',
   const marks = JSON.stringify({ a: p.tools, b: p.system, c: p.cache_control }).split('"cache_control"').length - 1 + 1; ok(marks <= 4, 'không quá 4 mốc bộ nhớ đệm (' + marks + ')');
   ok(Math.abs(t.sets[0].usd - .005) < 1e-9 && t.sets[0].days['2026-12-23'] === 1, 'cộng tiền và lượt vào hạn mức');
   t = mk({ model: 'claude-haiku-5-5' }); await t.b.chiChat(R([U('a')])); ok(!t.calls[0].beta && !t.calls[0].fallbacks, 'Haiku gọi đường thường');
-  t = mk(); r = await t.b.chiChat({ auth: {}, data: { ping: true } }); ok(r.ping && r.v >= 2 && !t.calls.length && !t.sets.length, 'hỏi thăm không tốn tiền');
+  t = mk(); r = await t.b.chiChat({ auth: {}, data: { ping: true } }); ok(r.ping && r.v >= 3 && !t.calls.length && !t.sets.length, 'hỏi thăm không tốn tiền');
   t = mk({ key: '' }); r = await t.b.chiChat({ auth: {}, data: { ping: true } }); ok(r.off && r.why === 'no_key', 'thiếu khoá thì báo tắt');
   t = mk({ q: { usd: 5 } }); r = await t.b.chiChat(R([U('a')])); ok(r.off && r.why === 'cap' && !t.calls.length, 'hết trần tháng thì không gọi AI');
   t = mk({ q: { days: { '2026-12-23': 600 } } }); r = await t.b.chiChat(R([U('a')])); ok(r.why === 'day', 'hết lượt ngày');
@@ -36,6 +36,6 @@ const R = (m, x) => ({ auth: { uid: 'u' }, data: { messages: m, ctx: 'Hôm nay',
   t = mk({ res: { stop_reason: 'max_tokens', content: [{ type: 'tool_use', id: 'x', name: 'hoi', input: {} }] } }); r = await t.b.chiChat(R([U('a')])); ok(!r.ok, 'bị cắt giữa chừng thì bỏ, không chạy công cụ dở');
   t = mk({ err: Object.assign(new Error('x'), { status: 401 }) }); r = await t.b.chiChat(R([U('a')])); ok(r.why === 'bad_key' && t.sets.length === 1, 'khoá sai báo rõ');
   ok(TOOLS.every(x => x.name && x.description && x.input_schema.type === 'object' && x.input_schema.required.every(k => x.input_schema.properties[k])), 'khai báo công cụ hợp lệ');
-  ok(TOOLS.some(x => x.name === 'luc_so') && TOOLS.some(x => x.name === 'tra_so_ban') && new Set(TOOLS.map(x => x.name)).size === TOOLS.length, 'có công cụ lục sổ, không trùng tên');
+  ok(TOOLS.some(x => x.name === 'luc_so') && TOOLS.some(x => x.name === 'tra_so_ban') && TOOLS.some(x => x.name === 'lam_viec') && new Set(TOOLS.map(x => x.name)).size === TOOLS.length, 'có công cụ lục sổ, không trùng tên');
   console.log(bad ? '\n' + bad + '/' + n + ' ca HỎNG' : '\n' + n + ' ca kiểm thử đều qua.'); process.exit(bad ? 1 : 0);
 })();
