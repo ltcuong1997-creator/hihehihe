@@ -1,5 +1,6 @@
 /* Kiểm thử Trợ lý Hí Hế bằng db + AI giả: node tro-ly/scripts/selftest.js */
 const { createChiChat, badMessages, TOOLS } = require('../chichat');
+const { SCHEMA } = require('../vietbai'), { createNhac } = require('../nhacbai');
 let n = 0, bad = 0; const ok = (c, t) => { n++; if (!c) { bad++; console.log('  HỎNG ', t); } else console.log('  OK  ', t); };
 class HttpsError extends Error { constructor(c, m) { super(m); this.code = c; } }
 const mk = (o = {}) => {
@@ -37,5 +38,25 @@ const R = (m, x) => ({ auth: { uid: 'u' }, data: { messages: m, ctx: 'Hôm nay',
   t = mk({ err: Object.assign(new Error('x'), { status: 401 }) }); r = await t.b.chiChat(R([U('a')])); ok(r.why === 'bad_key' && t.sets.length === 1, 'khoá sai báo rõ');
   ok(TOOLS.every(x => x.name && x.description && x.input_schema.type === 'object' && x.input_schema.required.every(k => x.input_schema.properties[k])), 'khai báo công cụ hợp lệ');
   ok(TOOLS.some(x => x.name === 'luc_so') && TOOLS.some(x => x.name === 'tra_so_ban') && TOOLS.some(x => x.name === 'lam_viec') && new Set(TOOLS.map(x => x.name)).size === TOOLS.length, 'có công cụ lục sổ, không trùng tên');
+  /* ---- Trang Social: viết bài ---- */
+  const J = { ngan: 'A', ke_mon: 'B', ru_re: 'C' }, bRes = { stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: '', signature: 'x' }, { type: 'text', text: JSON.stringify(J) }], usage: { input_tokens: 1000, output_tokens: 100 } }, B = (x) => ({ auth: { uid: 'u' }, data: { mode: 'bai', pics: ['QUJD'], note: 'dặn', menu: 'Trà Ổi 45.000đ', ...x } });
+  t = mk({ res: bRes }); r = await t.b.chiChat(B()); p = t.calls[0]; ok(r.ok && r.bai.length === 3 && r.bai[1].t === 'B', 'viết bài: trả 3 bản');
+  ok(!p.tools && p.output_config.format.schema === SCHEMA && p.messages[0].content[0].type === 'image' && /Trà Ổi/.test(p.messages[0].content[1].text) && t.sets.length === 1, 'viết bài: gửi hình, thực đơn, có tính tiền');
+  t = mk({ res: { ...bRes, content: [{ type: 'text', text: '{"ngan":' }] } }); r = await t.b.chiChat(B()); ok(!r.ok && t.sets[0].fails === 1, 'viết bài: chữ hỏng thì báo lỗi');
+  ok(await err(() => mk().b.chiChat(B({ pics: [], note: '' }))) === 'invalid-argument' && await err(() => mk().b.chiChat(B({ pics: ['<x>'] }))) === 'invalid-argument' && await err(() => mk().b.chiChat(B({ pics: Array(5).fill('QUJD') }))) === 'invalid-argument', 'viết bài: chặn dữ liệu lạ');
+  t = mk({ emp: { id: 'E', role: 'NV' } }); r = await t.b.chiChat(B()); ok(r.why === 'role' && !t.calls.length, 'viết bài: đúng quyền trợ lý');
+  /* ---- Trang Social: nhắc đăng ---- */
+  const nh = (D, iso, o = {}) => { const sent = []; D = { ops_social: {}, ops_employees: { E1: { fcmTokens: ['a', 'b'] } }, ops_config: { main: {} }, ops_zquota: {}, ...D };
+    const db = { collection: (c) => ({ doc: (i) => ({ get: async () => ({ exists: !!(D[c] || {})[i], data: () => D[c][i] }), set: async (x) => { D[c][i] = { ...D[c][i], ...x }; } }), where: (k, _, v) => { const g = async () => { const docs = Object.entries(D[c]).filter(([, x]) => x[k] === v).map(([id, x]) => ({ id, data: () => x })); return { docs, empty: !docs.length }; }; return { get: g, limit: () => ({ get: g }) }; } }) };
+    const messaging = { sendEachForMulticast: async (m) => { sent.push(m); if (o.fail) return { successCount: 0, responses: m.tokens.map(() => ({ success: false, error: { code: 'messaging/internal-error' } })) }; return { successCount: 1, responses: m.tokens.map((x) => o.dead === x ? { success: false, error: { code: 'messaging/registration-token-not-registered' } } : { success: true }) }; } };
+    return { D, sent, n: createNhac({ db, messaging, FV: { arrayRemove: (...a) => ({ rm: a }) }, now: () => Date.parse(iso), log: { error() {} } }) }; };
+  const bai = (x) => ({ ops_social: { S1: { st: 'w', by: 'E1', at: '2026-12-28T04:00:00.000Z', text: 'Trà ổi\nngon', ...x } } });
+  let h = nh(bai(), '2026-12-28T04:03:00Z'); await h.n.tick(); await h.n.tick(); ok(h.sent.length === 1 && h.sent[0].tokens.length === 2 && h.sent[0].data.body === 'Trà ổi ngon' && !h.sent[0].notification, 'nhắc: tới giờ đẩy đúng một lần');
+  h.D.ops_social.S1.at = '2026-12-28T04:05:00.000Z'; h.n = nh(h.D, '2026-12-28T04:06:00Z'); await h.n.n.tick(); ok(h.n.sent.length === 1, 'nhắc: dời giờ thì nhắc lại');
+  h = nh(bai(), '2026-12-28T03:59:00Z'); await h.n.tick(); ok(!h.sent.length, 'nhắc: chưa tới giờ thì im'); h = nh(bai({ st: 'd' }), '2026-12-28T04:03:00Z'); await h.n.tick(); ok(!h.sent.length, 'nhắc: đăng rồi thì im');
+  h = nh(bai(), '2026-12-28T04:03:00Z', { fail: 1 }); await h.n.tick(); ok(!h.D.ops_social.S1.nat, 'nhắc: đẩy hỏng thì lượt sau thử lại');
+  h = nh(bai(), '2026-12-28T04:03:00Z', { dead: 'b' }); await h.n.tick(); ok(h.D.ops_employees.E1.fcmTokens.rm[0] === 'b' && h.D.ops_social.S1.nat, 'nhắc: gỡ máy đã gỡ app');
+  const lich = { ops_config: { main: { soc: { by: 'E1', days: [1], time: '11:00' } } } }; h = nh({ ...lich }, '2026-12-28T04:03:00Z'); await h.n.tick(); await h.n.tick(); ok(h.sent.length === 1 && /chưa có bài/.test(h.sent[0].data.title), 'nhắc lịch cố định: ngày trống nhắc một lần');
+  h = nh({ ...lich, ops_social: { S: { st: 'd', day: '2026-12-28' } } }, '2026-12-28T04:03:00Z'); await h.n.tick(); ok(!h.sent.length, 'nhắc lịch cố định: đã có bài thì im'); h = nh({ ...lich }, '2026-12-29T04:03:00Z'); await h.n.tick(); ok(!h.sent.length, 'nhắc lịch cố định: ngày khác thì im');
   console.log(bad ? '\n' + bad + '/' + n + ' ca HỎNG' : '\n' + n + ' ca kiểm thử đều qua.'); process.exit(bad ? 1 : 0);
 })();

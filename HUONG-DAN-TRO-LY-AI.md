@@ -63,3 +63,18 @@ Khi được hỏi, kết quả tra sổ (gồm tên nhân viên trong lịch l�
 Nội dung từng giao dịch trên sao kê không gửi cho AI, AI chỉ nhận số lượng và tổng tiền. Khoản tiền ra đã lưu vào sổ chi thì được tra như mọi khoản chi khác.
 
 Ảnh hoá đơn, câu hỏi và số liệu cần để trả lời được gửi tới Anthropic. Khoản lương, thưởng chỉ gửi số tiền, không gửi nội dung ghi trong sổ. Model Opus 5.6 yêu cầu Anthropic lưu dữ liệu 30 ngày.
+
+## Trang Social: AI viết bài và nhắc đăng Facebook
+
+App không tự đăng. Tới giờ app nhắc, bấm **Đăng** thì bài được chép sẵn, điện thoại mở bảng chia sẻ kèm hình để chọn Facebook, qua đó dán bài vào.
+
+- **Kho ảnh** cất mockup, thiết kế, poster, hình món theo nhóm để soạn bài chọn lại. Hình nặng được thu nhỏ còn dưới 1 MB, cạnh dài tối đa 2048 điểm ảnh, đủ để đăng Facebook. File thiết kế gốc và file để in vẫn phải giữ riêng ngoài app.
+- **AI viết bài** dùng chung máy chủ, khoá API và trần tiền với Trợ lý Hí Hế. Chạy lại bước 4 ở trên là có. Hình, lời dặn và tên, giá món trong thực đơn được gửi tới Anthropic.
+- **Nhắc khi app đang mở**: có sẵn, không cần cài gì.
+- **Nhắc khi app đang đóng**: cần bật một lần.
+  1. Vào Firebase Console, mục Project settings, Cloud Messaging, Web Push certificates, bấm tạo khoá rồi chép khoá công khai.
+  2. Trong app, ADMIN vào Cấu hình, Thông báo đẩy, dán khoá vào ô VAPID và bật lên. Trang Social không cần phần Apps Script.
+  3. Trên từng điện thoại, vào Social, Cài đặt, bấm **Bật thông báo**. iPhone phải thêm app vào màn hình chính trước.
+- Chưa bật thông báo đẩy thì sau khi hẹn giờ, bấm **Thêm vào lịch điện thoại** để máy tự báo.
+
+Mặc định chỉ Giám đốc vận hành và Quản trị thấy trang này. Cho người khác vào thì ADMIN mở quyền trang trong Cấu hình, vai trò.
