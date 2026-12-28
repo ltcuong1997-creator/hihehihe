@@ -22,11 +22,15 @@ Chạy trong PowerShell, ở folder `hihehihe`:
    ```powershell
    firebase deploy --only functions:tro-ly
    ```
-5. Mở lại trang Trợ lý Hí Hế. Thấy dòng **Trợ lý AI đang bật** là xong.
+5. Đăng nhập tài khoản ADMIN, bấm biểu tượng ngôi sao **Trợ lý** trên menu. Không thấy dòng **AI đang tắt** phía trên ô gõ là xong.
 
 ## Ai được dùng, tốn bao nhiêu
 
-ADMIN bấm **Cài đặt** ngay trong trang Trợ lý Hí Hế để chọn người được dùng, model và trần tiền mỗi tháng. Mặc định chỉ Giám đốc vận hành và Quản trị dùng được AI, trần 20 USD/tháng. Người khác vào trang vẫn ghi chi, đọc hoá đơn và đối soát sao kê trên máy, không tốn tiền AI.
+**Trò chuyện với trợ lý chỉ mở cho tài khoản ADMIN.** Người khác không thấy biểu tượng, gọi thẳng thì máy chủ cũng chặn, và không có ô nào để mở thêm. Họ vẫn ghi khoản chi, gửi hoá đơn, nạp sao kê ở trang **Ghi chi phí** (nhóm Tài chính) bằng bộ đọc trên máy, không tốn tiền AI.
+
+ADMIN bấm **Cài đặt** ở cuối cột phiên để chọn model, trần tiền mỗi tháng (mặc định 20 USD) và ai được dùng AI viết bài ở trang Social (mặc định thêm Giám đốc vận hành).
+
+**Phiên trò chuyện** tự lưu lên máy chủ, mở máy nào cũng thấy, mỗi ADMIN chỉ thấy phiên của mình. Đổi tên, chuyển mục, xoá phiên ở nút ba chấm. Xoá phiên không đụng tới việc đã làm trong app. Ảnh hoá đơn không lưu theo phiên.
 
 ## Đối soát sao kê
 
