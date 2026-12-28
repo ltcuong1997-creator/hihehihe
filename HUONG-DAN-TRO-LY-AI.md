@@ -32,7 +32,33 @@ ADMIN bấm **Cài đặt** ngay trong trang Trợ lý Hí Hế để chọn ng�
 
 Thả file sao kê (PDF Techcombank, Excel, CSV) vào khung chat rồi bấm **Nạp và tự đối soát**. Phần này chạy trên máy, không cần AI. Tiền vào được khớp với hoá đơn, giống trang Đối soát. Tiền ra được so với sổ chi, khoản nào chưa ghi thì hiện ra để ghi.
 
+## Trợ lý tra được gì
+
+Hầu hết sổ sách trong app: hoá đơn từng giờ, món bán, chi phí, mua hàng, công nợ, tồn kho, huỷ hàng, công thức và giá vốn, chấm công, lịch làm, sự cố, đề xuất, thông báo. Trợ lý chỉ xem được trang nào người hỏi có quyền xem.
+
+## Trợ lý làm giúp được gì
+
+Bảo một câu ("duyệt hết đơn chờ", "xếp Bảo vào ca tối mai", "sữa đặc lên 35 nghìn một lon") thì trợ lý soạn sẵn, app hiện thẻ ghi rõ sẽ làm gì, **bấm mới chạy**. Nhiều việc gom vào một thẻ, bỏ được từng dòng.
+
+| Việc | Hoàn tác ngay trên thẻ |
+|---|---|
+| Đăng thông báo nội bộ | Có (gỡ thông báo, tin đã đẩy về máy thì không rút lại được) |
+| Đặt mục tiêu doanh thu tháng | Có |
+| Duyệt, từ chối đề nghị, đề xuất mua hàng, đơn sửa công và làm thêm | Không |
+| Lập đề xuất mua hàng | Có |
+| Xếp người vào ca, bỏ khỏi ca | Có |
+| Báo sự cố, chuyển bước sự cố | Không |
+| Đổi giá nguyên liệu, sửa định lượng công thức | Có |
+| Sửa, xoá khoản chi | Có |
+
+Quyền giống hệt trang gốc: ai không duyệt được ở trang đó thì ở đây cũng không. Nút Hoàn tác mất khi tải lại app. Chưa cho trợ lý làm: xác nhận đã trả tiền (cần mã 4 số), lương, tài khoản nhân viên, cài đặt, xoá hẳn bản ghi.
+
+Nếu đầu khung chat ghi "AI đang chạy bản cũ" thì cần `git pull` rồi `firebase deploy --only functions:tro-ly`.
+
 ## Dữ liệu gửi đi
+
+Khi được hỏi, kết quả tra sổ (gồm tên nhân viên trong lịch làm, chấm công, đề xuất) được gửi cho Claude để trả lời. Lương từng người, số điện thoại, địa chỉ, số tài khoản và mật khẩu không gửi.
+
 
 Nội dung từng giao dịch trên sao kê không gửi cho AI, AI chỉ nhận số lượng và tổng tiền. Khoản tiền ra đã lưu vào sổ chi thì được tra như mọi khoản chi khác.
 
