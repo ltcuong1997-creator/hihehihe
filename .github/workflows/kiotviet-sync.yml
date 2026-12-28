@@ -6,7 +6,8 @@ name: Robot KiotViet – số bán + sổ quỹ mỗi giờ
 
 # CHẾ ĐỘ CHẠY NỐI (12/2026): lịch của GitHub bỏ gần hết lượt (có ngày 3 lượt, cách nhau 20–30 tiếng) nên
 # lượt nào được chạy theo lịch sẽ TỰ ĐỨNG CHẠY ~5 tiếng, cứ 20 phút kéo số một lần, rồi tự gọi lượt kế tiếp
-# (workflow_dispatch loop=true bằng GITHUB_TOKEN). Đêm 0h45–6h giờ VN nghỉ, sáng lịch đánh thức lại.
+# (workflow_dispatch loop=true bằng GITHUB_TOKEN). Đêm 0h45–5h40 giờ VN nghỉ. Sáng robot đơn giao đi
+# (kiotviet-orders.yml, thức suốt) gọi dậy, giữa ngày thấy robot này không chạy cũng gọi; lịch bên dưới là dự phòng.
 # Bấm tay / nút "Đồng bộ ngay" trên app (có ngày) vẫn chạy 1 lượt riêng, không phải xếp hàng sau lượt nối.
 on:
   schedule:
@@ -94,8 +95,8 @@ jobs:
             if node sync.mjs; then fail=0; else fail=$((fail+1)); echo "Lượt $n lỗi ($fail lần liền) — 20 phút nữa thử lại"; fi
             hm=$((10#$(TZ=Asia/Ho_Chi_Minh date +%H%M)))
             el=$(( $(date +%s) - start ))
-            # Đêm 0h45–5h59 VN: nghỉ. Gần hết 5 tiếng: dừng để lượt sau nối tiếp.
-            if [ $hm -ge 45 ] && [ $hm -lt 600 ]; then echo "Đêm rồi — robot nghỉ, sáng chạy lại"; break; fi
+            # Đêm 0h45–5h39 VN: nghỉ. Gần hết 5 tiếng: dừng để lượt sau nối tiếp.
+            if [ $hm -ge 45 ] && [ $hm -lt 540 ]; then echo "Đêm rồi — robot nghỉ, sáng chạy lại"; break; fi
             if [ $el -gt 17400 ]; then echo "Đủ ~5 tiếng — chuyển cho lượt sau"; break; fi
             if [ $fail -ge 6 ]; then echo "Lỗi 6 lượt liền — dừng để báo"; exit 1; fi
             sleep 1200
@@ -108,5 +109,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           hm=$((10#$(TZ=Asia/Ho_Chi_Minh date +%H%M)))
-          if [ $hm -ge 45 ] && [ $hm -lt 600 ]; then echo "Đêm — không gọi lượt sau"; exit 0; fi
+          if [ $hm -ge 45 ] && [ $hm -lt 540 ]; then echo "Đêm — không gọi lượt sau"; exit 0; fi
           gh workflow run kiotviet-sync.yml --repo "$GITHUB_REPOSITORY" --ref main -f loop=true && echo "Đã gọi lượt nối tiếp"

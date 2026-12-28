@@ -96,15 +96,17 @@ export async function openStore() {
   };
 }
 
-export async function loop({ store, connect, read, hand, brs = Object.entries(BRANCH_MAP), max = MAX, every = EVERY, handAt = HAND_AT, night = isNight }) {
+export async function loop({ store, connect, read, hand, brs = Object.entries(BRANCH_MAP), max = MAX, every = EVERY, handAt = HAND_AT, night = isNight, wake = null, wakeEvery = 20 * 60e3 }) {
   const T0 = Date.now(), S = Object.fromEntries(brs.map(([, br]) => [br, { dc: {}, last: '', at: 0, n: 0 }]));
-  let page = null, bad = 0, handed = false, beatAt = Date.now(), sweepAt = Date.now(), polls = 0, why = '', rest = false;
+  let page = null, bad = 0, handed = false, beatAt = Date.now(), sweepAt = Date.now(), polls = 0, why = '', rest = false, wakeAt = 0;
   while (true) {
     const t0 = Date.now();
     if (t0 - T0 > max) { why = 'hết giờ'; break; }
     if (!handed && t0 - T0 > handAt) { handed = true; try { hand(); log('Đã gọi lượt nối tiếp, vẫn chạy tới khi lượt mới vào'); } catch (e) { log('Chưa gọi được lượt nối:', String(e.message).slice(0, 120)); handed = false; handAt += 6e4; } }
     const off = night();
     if (off !== rest) { rest = off; log(off ? 'Quán nghỉ, ngưng hỏi KiotViet tới sáng' : 'Vào giờ bán'); if (off) { bad = 0; if (page) { await page.context().close().catch(() => {}); page = null; } } }
+    /* Robot số bán (kiotviet-sync.yml) nhờ lịch GitHub đánh thức mà lịch hay trễ, hay bỏ lượt. Robot này thức suốt nên ngó giùm: giờ bán mà bên đó không chạy thì gọi dậy */
+    if (!off && wake && Date.now() - wakeAt > wakeEvery) { wakeAt = Date.now(); try { if (wake()) log('Robot số bán đang nghỉ, đã gọi dậy'); } catch (e) { log('Chưa ngó được robot số bán'); } }
     if (!off) try {
       if (!page) page = await connect();
       for (const [bid, br] of brs) {
@@ -134,6 +136,13 @@ export async function loop({ store, connect, read, hand, brs = Object.entries(BR
   return { why, polls, handed };
 }
 
+/* Trả true khi vừa gọi robot số bán dậy. Còn lượt đang chạy hoặc đang chờ thì thôi, không bao giờ gọi chồng */
+export function wakeSync(run = (a) => execFileSync('gh', a, { stdio: 'pipe', timeout: 25000 }).toString()) {
+  const repo = process.env.GITHUB_REPOSITORY, n = run(['api', 'repos/' + repo + '/actions/workflows/kiotviet-sync.yml/runs?per_page=20', '--jq', '[.workflow_runs[] | select(.status != "completed")] | length']).trim();
+  if (n !== '0') return false;
+  run(['workflow', 'run', 'kiotviet-sync.yml', '--repo', repo, '--ref', 'main', '-f', 'loop=true']); return true;
+}
+
 async function main() {
   if (env('MODE') === 'check') {
     const go = TAKE || !(await (await openStore()).alive());
@@ -146,7 +155,8 @@ async function main() {
     const store = DRY ? dry : await openStore(); let shape = 0;
     await store.take();
     await loop({ store, connect: () => login(browser), read: async (p, b, k) => { const r = await readOpen(p, b, k); if (DRY && !shape && Object.keys(r.sh).length) { shape = 1; log('  dạng DeliveryDetail:', JSON.stringify(r.sh)); } return r; },
-      hand: () => { if (DRY) return; execFileSync('gh', ['workflow', 'run', 'kiotviet-orders.yml', '--repo', process.env.GITHUB_REPOSITORY, '--ref', 'main', '-f', 'take=true'], { stdio: 'pipe' }); } });
+      hand: () => { if (DRY) return; execFileSync('gh', ['workflow', 'run', 'kiotviet-orders.yml', '--repo', process.env.GITHUB_REPOSITORY, '--ref', 'main', '-f', 'take=true'], { stdio: 'pipe' }); },
+      wake: DRY ? null : wakeSync });
   } finally { await browser.close(); }
 }
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) main().then(() => process.exit(0)).catch(e => { console.error('LỖI:', String((e && e.message) || e).split('\n')[0]); process.exit(1); });
