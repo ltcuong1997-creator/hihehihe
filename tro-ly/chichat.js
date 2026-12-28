@@ -7,6 +7,8 @@
    Đứng riêng, không dính bot Zalo: cài đặt ở cfg.tro { on, model, cap, roles, emps } (nút Cài đặt trong trang), số đã dùng
    ở ops_zquota/tro-{tháng} (chung bảng để ăn luật bảo vệ sẵn có: chỉ máy chủ ghi, ADMIN đọc). Không ghi nội dung chat vào log. */
 
+const { baiParams, baiOut } = require('./vietbai');
+
 /* USD / 1 triệu token: vào, ra, đọc bộ nhớ đệm, ghi bộ nhớ đệm. Cùng danh sách với TRO_MODELS trong index.html */
 const MODELS = {
   'claude-opus-5-6': { in: 4, out: 20, r: 0.2, w: 5, fallback: true },
@@ -140,11 +142,12 @@ function createChiChat(deps) {
     const d = req.data || {};
     /* v = bản công cụ, app nhìn vào đây để biết máy chủ đã có luc_so (2), lam_viec (3) chưa */
     if (d.ping) return { ok: true, ping: true, v: 3 };
-    const bad = badMessages(d.messages); if (bad) throw new HttpsError('invalid-argument', 'Tin nhắn không hợp lệ: ' + bad);
-    if (typeof d.ctx !== 'string' || d.ctx.length > MAX_CTX || JSON.stringify(d.messages).length > MAX_LEN) throw new HttpsError('invalid-argument', 'Cuộc trò chuyện quá dài');
+    const bai = d.mode === 'bai' ? baiParams(d) : null; /* trang Social: viết bài Facebook */
+    const bad = bai ? bai.bad : badMessages(d.messages); if (bad) throw new HttpsError('invalid-argument', 'Tin nhắn không hợp lệ: ' + bad);
+    if (!bai && (typeof d.ctx !== 'string' || d.ctx.length > MAX_CTX || JSON.stringify(d.messages).length > MAX_LEN)) throw new HttpsError('invalid-argument', 'Cuộc trò chuyện quá dài');
 
     const mdl = tc.model, client = mkClient(key);
-    const params = { model: mdl, max_tokens: 16000, output_config: { effort: 'high' }, tools: TOOLS, cache_control: { type: 'ephemeral' },
+    const params = bai ? { model: mdl, ...bai.params } : { model: mdl, max_tokens: 16000, output_config: { effort: 'high' }, tools: TOOLS, cache_control: { type: 'ephemeral' },
       system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }, { type: 'text', text: 'Bối cảnh:\n' + d.ctx, cache_control: { type: 'ephemeral' } }], messages: d.messages };
     let r = null, why = '';
     try {
@@ -153,9 +156,10 @@ function createChiChat(deps) {
         : await client.messages.create(params);
     } catch (e) { why = e && e.status === 401 ? 'bad_key' : e && e.status === 429 ? 'busy' : 'api_error'; log.error('chiChat: gọi AI lỗi', { status: e && e.status, type: e && e.constructor && e.constructor.name }); }
     const u = (r && r.usage) || {}, use = { in: Number(u.input_tokens) || 0, out: Number(u.output_tokens) || 0, cacheR: Number(u.cache_read_input_tokens) || 0, cacheW: Number(u.cache_creation_input_tokens) || 0 };
-    const good = !!r && ['end_turn', 'tool_use'].includes(r.stop_reason) && Array.isArray(r.content) && r.content.length > 0;
+    const L = bai ? baiOut(r) : null, good = bai ? !!L : !!r && ['end_turn', 'tool_use'].includes(r.stop_reason) && Array.isArray(r.content) && r.content.length > 0;
     await qref.set({ month: day.slice(0, 7), days: { [day]: FV.increment(1) }, usd: FV.increment(usdOf(use, mdl)), calls: FV.increment(1), fails: FV.increment(good ? 0 : 1), updatedAt: FV.serverTimestamp() }, { merge: true }).catch(() => {});
     if (!good) return { ok: false, why: why || String((r && r.stop_reason) || 'empty') };
+    if (bai) return { ok: true, bai: L };
     /* JSON thuần để đi qua callable và quay lại y nguyên */
     return { ok: true, stop: r.stop_reason, content: JSON.parse(JSON.stringify(r.content)) };
   }
