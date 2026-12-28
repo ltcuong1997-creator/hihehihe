@@ -4,10 +4,12 @@
    quyền và trần tiền. Hàm này không ghi gì vào sổ: thẻ khoản chi, hoá đơn, thẻ việc chỉ được ghi khi người dùng bấm trong app.
 
    Khối assistant (kể cả thinking) app gửi lại NGUYÊN VẸN và cuộc trò chuyện chỉ nối thêm, không sửa đoạn cũ.
+   CHỈ TÀI KHOẢN ADMIN trò chuyện được (28/12/2026). cfg.tro.roles / emps chỉ còn quyết định ai được AI viết bài ở trang Social.
    Đứng riêng, không dính bot Zalo: cài đặt ở cfg.tro { on, model, cap, roles, emps } (nút Cài đặt trong trang), số đã dùng
    ở ops_zquota/tro-{tháng} (chung bảng để ăn luật bảo vệ sẵn có: chỉ máy chủ ghi, ADMIN đọc). Không ghi nội dung chat vào log. */
 
 const { baiParams, baiOut } = require('./vietbai');
+const { createPhien } = require('./phien');
 
 /* USD / 1 triệu token: vào, ra, đọc bộ nhớ đệm, ghi bộ nhớ đệm. Cùng danh sách với TRO_MODELS trong index.html */
 const MODELS = {
@@ -84,6 +86,7 @@ Cách làm việc giúp:
 Cách lục số liệu:
 - Có câu hỏi về quán là tra ngay, đừng hỏi lại những gì tự tra được. Tự chọn sổ, khoảng ngày và cách gom nhóm. Câu lớn ("quán dạo này sao", "làm sao tăng doanh thu") thì tự tách thành nhiều phép tra rồi ghép lại thành nhận định.
 - Chưa ra thì thử tiếp: đổi từ khoá, nới khoảng ngày, sang sổ khác. Chỉ được nói không có số liệu sau khi đã thử mà không thấy, và nói rõ đã tìm ở đâu. Đừng bảo người dùng tự đi xem ở máy bán hàng.
+- Một phiên trò chuyện có thể kéo dài nhiều ngày: số ở các lượt trước có thể đã cũ, được hỏi tới thì tra lại.
 - Có số rồi thì suy nghĩ như người quản lý: so với kỳ trước, tìm nguyên nhân trong số liệu, nói điều đáng làm. Chia trung bình thì chia theo so_ngay.
 - Lương từng người, số điện thoại, số tài khoản không có trong các sổ. Được hỏi thì nói thẳng là phần đó app không mở cho trợ lý, và mở trang Bảng lương hoặc Nhân sự nếu cần.
 
@@ -126,12 +129,17 @@ function createChiChat(deps) {
   const { db, FV, HttpsError, findEmp, getAiKey } = deps, log = deps.log || console, now = deps.now || (() => Date.now());
   const mkClient = deps.makeAiClient || ((apiKey) => { const A = require('@anthropic-ai/sdk'); return new (A.default || A)({ apiKey, maxRetries: 1, timeout: 120000 }); });
 
+  const phien = createPhien({ db, FV, HttpsError, now });
+
   async function chiChat(req) {
     if (!req.auth) throw new HttpsError('unauthenticated', 'Cần đăng nhập');
     const emp = await findEmp(req);
     if (!emp || emp.active === false) throw new HttpsError('permission-denied', 'Không tìm thấy hồ sơ nhân sự');
+    const d = req.data || {}, admin = emp.role === 'ADMIN';
+    /* xem lại phiên cũ thì không cần khoá API hay còn tiền */
+    if (isO(d.phien)) { if (!admin) throw new HttpsError('permission-denied', 'Chỉ tài khoản Admin dùng được Trợ lý'); return phien(emp, d.phien); }
     const cs = await db.collection('ops_config').doc('main').get(), tc = troCfg(cs.exists ? cs.data() : {});
-    if (!(tc.roles.includes(emp.role) || tc.emps.includes(emp.id))) return { ok: false, off: true, why: 'role' };
+    if (!(d.mode === 'bai' ? admin || tc.roles.includes(emp.role) || tc.emps.includes(emp.id) : admin)) return { ok: false, off: true, why: 'role' };
     if (!tc.on) return { ok: false, off: true, why: 'set' };
     const key = String(getAiKey() || '').trim();
     if (!key) return { ok: false, off: true, why: 'no_key' };
@@ -139,9 +147,8 @@ function createChiChat(deps) {
     const q = await qref.get().then(d => (d.exists ? d.data() : {}) || {});
     if ((Number(q.usd) || 0) >= tc.cap) return { ok: false, off: true, why: 'cap' };
     if ((Number((q.days || {})[day]) || 0) >= PER_DAY) return { ok: false, off: true, why: 'day' };
-    const d = req.data || {};
-    /* v = bản công cụ, app nhìn vào đây để biết máy chủ đã có luc_so (2), lam_viec (3) chưa */
-    if (d.ping) return { ok: true, ping: true, v: 3 };
+    /* v = bản công cụ, app nhìn vào đây để biết máy chủ đã có luc_so (2), lam_viec (3), phiên (4) chưa */
+    if (d.ping) return { ok: true, ping: true, v: 4, usd: Number(q.usd) || 0, cap: tc.cap };
     const bai = d.mode === 'bai' ? baiParams(d) : null; /* trang Social: viết bài Facebook */
     const bad = bai ? bai.bad : badMessages(d.messages); if (bad) throw new HttpsError('invalid-argument', 'Tin nhắn không hợp lệ: ' + bad);
     if (!bai && (typeof d.ctx !== 'string' || d.ctx.length > MAX_CTX || JSON.stringify(d.messages).length > MAX_LEN)) throw new HttpsError('invalid-argument', 'Cuộc trò chuyện quá dài');

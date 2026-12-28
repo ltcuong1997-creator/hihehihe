@@ -7,7 +7,7 @@ const mk = (o = {}) => {
   const sets = [], calls = [], data = { ops_config: { main: { tro: { cap: 5, model: o.model, ...o.tro } } }, ops_zquota: { 'tro-2026-12': o.q || {} } };
   const db = { collection: (c) => ({ doc: (d) => ({ get: async () => { const v = (data[c] || {})[d]; return { exists: !!v, data: () => v }; }, set: async (x) => { sets.push(x); } }) }) };
   const create = (beta) => async (p) => { calls.push({ ...p, beta }); if (o.err) throw o.err; return o.res || { stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: '', signature: 'abc' }, { type: 'text', text: 'Dạ' }], usage: { input_tokens: 1000, output_tokens: 50 } }; };
-  const b = createChiChat({ db, FV: { increment: (v) => v, serverTimestamp: () => 0 }, HttpsError, log: { error() {} }, now: () => Date.parse('2026-12-23T03:00:00Z'), findEmp: async () => ('emp' in o ? o.emp : { id: 'E1', role: 'OM' }), getAiKey: () => ('key' in o ? o.key : 'k'), makeAiClient: () => ({ messages: { create: create(false) }, beta: { messages: { create: create(true) } } }) });
+  const b = createChiChat({ db, FV: { increment: (v) => v, serverTimestamp: () => 0 }, HttpsError, log: { error() {} }, now: () => Date.parse('2026-12-23T03:00:00Z'), findEmp: async () => ('emp' in o ? o.emp : { id: 'E1', role: 'ADMIN' }), getAiKey: () => ('key' in o ? o.key : 'k'), makeAiClient: () => ({ messages: { create: create(false) }, beta: { messages: { create: create(true) } } }) });
   return { b, sets, calls };
 };
 const U = (...c) => ({ role: 'user', content: c.map(x => (typeof x === 'string' ? { type: 'text', text: x } : x)) }), img = (d) => ({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: d } });
@@ -24,9 +24,9 @@ const R = (m, x) => ({ auth: { uid: 'u' }, data: { messages: m, ctx: 'Hôm nay',
   t = mk({ q: { usd: 5 } }); r = await t.b.chiChat(R([U('a')])); ok(r.off && r.why === 'cap' && !t.calls.length, 'hết trần tháng thì không gọi AI');
   t = mk({ q: { days: { '2026-12-23': 600 } } }); r = await t.b.chiChat(R([U('a')])); ok(r.why === 'day', 'hết lượt ngày');
   ok(await err(() => mk().b.chiChat({ data: {} })) === 'unauthenticated', 'chưa đăng nhập thì chặn');
-  t = mk({ emp: { id: 'E', role: 'AM' } }); r = await t.b.chiChat(R([U('a')])); ok(r.off && r.why === 'role' && !t.calls.length, 'mặc định quản lý khu vực không dùng AI');
-  t = mk({ emp: { id: 'E9', role: 'AM' }, tro: { emps: ['E9'] } }); r = await t.b.chiChat(R([U('a')])); ok(r.ok, 'người được chọn riêng thì dùng được');
-  t = mk({ tro: { roles: ['ADMIN'] } }); r = await t.b.chiChat(R([U('a')])); ok(r.why === 'role', 'bỏ tick vai trò thì chặn');
+  t = mk({ emp: { id: 'E', role: 'OM' } }); r = await t.b.chiChat(R([U('a')])); ok(r.off && r.why === 'role' && !t.calls.length, 'trò chuyện: chỉ ADMIN, giám đốc vận hành cũng bị chặn');
+  t = mk({ emp: { id: 'E9', role: 'AM' }, tro: { emps: ['E9'], roles: ['AM', 'OM'] } }); r = await t.b.chiChat(R([U('a')])); ok(r.why === 'role' && !t.calls.length, 'trò chuyện: tick trong cài đặt cũng không mở được');
+  t = mk({ emp: { id: 'E', role: 'OM' } }); r = await t.b.chiChat({ auth: {}, data: { ping: true } }); ok(r.off && r.why === 'role', 'hỏi thăm bằng tài khoản khác thì báo đúng lý do');
   t = mk({ tro: { on: false } }); r = await t.b.chiChat(R([U('a')])); ok(r.off && r.why === 'set' && !t.calls.length, 'tắt trong cài đặt thì không gọi AI');
   ok(await err(() => mk({ emp: { id: 'E', role: 'OM', active: false } }).b.chiChat(R([U('a')]))) === 'permission-denied', 'người đã nghỉ thì chặn');
   ok(await err(() => mk().b.chiChat(R([U('a')], { ctx: 'x'.repeat(60001) }))) === 'invalid-argument', 'bối cảnh quá dài thì chặn');
@@ -44,7 +44,23 @@ const R = (m, x) => ({ auth: { uid: 'u' }, data: { messages: m, ctx: 'Hôm nay',
   ok(!p.tools && p.output_config.format.schema === SCHEMA && p.messages[0].content[0].type === 'image' && /Trà Ổi/.test(p.messages[0].content[1].text) && t.sets.length === 1, 'viết bài: gửi hình, thực đơn, có tính tiền');
   t = mk({ res: { ...bRes, content: [{ type: 'text', text: '{"ngan":' }] } }); r = await t.b.chiChat(B()); ok(!r.ok && t.sets[0].fails === 1, 'viết bài: chữ hỏng thì báo lỗi');
   ok(await err(() => mk().b.chiChat(B({ pics: [], note: '' }))) === 'invalid-argument' && await err(() => mk().b.chiChat(B({ pics: ['<x>'] }))) === 'invalid-argument' && await err(() => mk().b.chiChat(B({ pics: Array(5).fill('QUJD') }))) === 'invalid-argument', 'viết bài: chặn dữ liệu lạ');
-  t = mk({ emp: { id: 'E', role: 'NV' } }); r = await t.b.chiChat(B()); ok(r.why === 'role' && !t.calls.length, 'viết bài: đúng quyền trợ lý');
+  t = mk({ emp: { id: 'E', role: 'NV' } }); r = await t.b.chiChat(B()); ok(r.why === 'role' && !t.calls.length, 'viết bài: người không được giao thì chặn');
+  t = mk({ emp: { id: 'E', role: 'OM' }, res: bRes }); r = await t.b.chiChat(B()); ok(r.ok, 'viết bài: giám đốc vận hành vẫn dùng được');
+  t = mk({ emp: { id: 'E9', role: 'AM' }, tro: { emps: ['E9'] }, res: bRes }); r = await t.b.chiChat(B()); ok(r.ok, 'viết bài: người được chọn riêng dùng được');
+  /* ---- Phiên trò chuyện ---- */
+  { const D = {}, cnt = { ai: 0 }; let clock = 1e12, who = { id: 'E1', role: 'ADMIN' };
+    const snap = (k) => ({ exists: !!D[k], id: k, data: () => D[k] }), ref = (k) => ({ k, get: async () => snap(k), set: async (x, o) => { D[k] = o && o.merge ? { ...D[k], ...x } : x; }, delete: async () => { delete D[k]; } });
+    const db = { collection: (c) => (c === 'ops_zguard' ? { doc: ref, where: (f, _, v) => ({ select: () => ({ get: async () => ({ docs: Object.keys(D).filter(k => D[k][f] === v).map(snap) }) }) }) } : { doc: () => ({ get: async () => { cnt.ai++; return { exists: false }; } }) }),
+      runTransaction: (f) => f({ get: (x) => x.get(), set: (x, v) => { D[x.k] = v; } }) };
+    const b = createChiChat({ db, FV: {}, HttpsError, log: { error() {} }, now: () => clock++, findEmp: async () => who, getAiKey: () => '' }), P = (d) => b.chiChat({ auth: { uid: 'u' }, data: { phien: d } }), A = 'phien0001', Z = 'phien0002', j = JSON.stringify([{ id: 'M1', r: 'u', t: 'chào' }]);
+    r = await P({ luu: A, moi: 1, title: ' Tiền  điện ', muc: 'chi', j }); ok(r.ok && D['chat_E1_' + A].title === 'Tiền điện' && D['chat_E1_' + A].chatOf === 'E1' && !cnt.ai, 'phiên: lưu được, không cần khoá API');
+    await P({ luu: Z, moi: 1, title: 'B', muc: 'la', j }); r = await P({ list: 1 }); ok(r.list.length === 2 && r.list[0].id === Z && r.list[0].muc === 'khac' && !('j' in r.list[0]), 'phiên: danh sách mới trước, không kèm nội dung');
+    r = await P({ open: A }); ok(r.j === j && r.muc === 'chi', 'phiên: mở lại đúng nội dung');
+    await P({ sua: A, title: 'Điện', muc: 'tien' }); ok(D['chat_E1_' + A].title === 'Điện' && D['chat_E1_' + A].muc === 'tien' && D['chat_E1_' + A].j === j, 'phiên: đổi tên, chuyển mục');
+    who = { id: 'E2', role: 'ADMIN' }; r = await P({ list: 1 }); const g = await P({ open: A }); await P({ del: A }); ok(!r.list.length && g.gone && D['chat_E1_' + A], 'phiên: không xem, không xoá được phiên của người khác');
+    who = { id: 'E3', role: 'OM' }; ok(await err(() => P({ list: 1 })) === 'permission-denied' && await err(() => P({ luu: A, moi: 1, j })) === 'permission-denied', 'phiên: chỉ ADMIN');
+    who = { id: 'E1', role: 'ADMIN' }; await P({ del: A }); r = await P({ luu: A, j }); ok(r.gone && !D['chat_E1_' + A], 'phiên: đã xoá thì không tự sống lại');
+    ok(await err(() => P({ luu: '../x', j })) === 'invalid-argument' && await err(() => P({ luu: Z, j: '{}' })) === 'invalid-argument' && await err(() => P({ luu: Z, j: '["' + 'x'.repeat(760000) + '"]' })) === 'invalid-argument', 'phiên: chặn mã lạ, nội dung lạ, quá dài'); }
   /* ---- Trang Social: nhắc đăng ---- */
   const nh = (D, iso, o = {}) => { const sent = []; D = { ops_social: {}, ops_employees: { E1: { fcmTokens: ['a', 'b'] } }, ops_config: { main: {} }, ops_zquota: {}, ...D };
     const db = { collection: (c) => ({ doc: (i) => ({ get: async () => ({ exists: !!(D[c] || {})[i], data: () => D[c][i] }), set: async (x) => { D[c][i] = { ...D[c][i], ...x }; } }), where: (k, _, v) => { const g = async () => { const docs = Object.entries(D[c]).filter(([, x]) => x[k] === v).map(([id, x]) => ({ id, data: () => x })); return { docs, empty: !docs.length }; }; return { get: g, limit: () => ({ get: g }) }; } }) };
